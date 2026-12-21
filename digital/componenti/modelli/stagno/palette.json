@@ -1,0 +1,21 @@
+{
+  "base": "fortuna",
+  "varianti": {
+    "fortuna": {
+      "primario": "#E8506E",
+      "secondario": "#B23050",
+      "fondo": "#B8DDF0",
+      "testo": "#1A2340",
+      "accento": "#FFFFFF",
+      "metallo": "#1A2340"
+    },
+    "guaio": {
+      "primario": "#3E78D0",
+      "secondario": "#204E9A",
+      "fondo": "#B8DDF0",
+      "testo": "#1A2340",
+      "accento": "#FFFFFF",
+      "metallo": "#1A2340"
+    }
+  }
+}

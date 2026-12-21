@@ -1,0 +1,28 @@
+{
+  "id": "drawing",
+  "nome": "Disegno",
+  "nome_en": "Drawing",
+  "nome_bgg": "Drawing",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si disegna per far indovinare o per esprimersi.",
+  "descrizione_en": "Players draw to make others guess or to express themselves.",
+  "come_funziona": "Si disegna su un blocchetto entro un tempo; gli altri indovinano.",
+  "giochi": [
+    "Pictionary",
+    "Telestrations"
+  ],
+  "pregi": "Risate, accessibile.",
+  "rischi": "Chi non sa disegnare si sente in difetto.",
+  "domande": [
+    "C'è un tempo limite?"
+  ],
+  "collegate": [
+    "Paper-and-Pencil"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/drawing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 177,
+  "avvio": false
+}

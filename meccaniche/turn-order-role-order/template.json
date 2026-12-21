@@ -1,0 +1,30 @@
+{
+  "id": "turn-order-role-order",
+  "nome": "Ordine dei ruoli",
+  "nome_en": "Turn Order: Role Order",
+  "nome_bgg": "Turn Order: Role Order",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Ogni ruolo ha un numero: l'ordine di turno segue i ruoli scelti.",
+  "descrizione_en": "Each role has a number: turn order follows the roles chosen.",
+  "come_funziona": "Si scelgono i ruoli (spesso di nascosto), poi si gioca dal numero più basso.",
+  "giochi": [
+    "Citadels",
+    "Race for the Galaxy",
+    "San Juan"
+  ],
+  "pregi": "Il ruolo e il momento di gioco si scelgono insieme.",
+  "rischi": "Con pochi giocatori alcuni ruoli restano fuori.",
+  "domande": [
+    "Quanti ruoli, e cosa fa ognuno?"
+  ],
+  "collegate": [
+    "Action Drafting",
+    "Variable Phase Order"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-role-order.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 5,
+  "avvio": false
+}

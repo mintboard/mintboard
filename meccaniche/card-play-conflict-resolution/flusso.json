@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Pesca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca una carta",
+          "tipo": "obbligatoria",
+          "comando": "pesca(mazzo, 1)"
+        }
+      ]
+    },
+    {
+      "nome": "Gioca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Gioca carte pagando energia",
+          "tipo": "ripetibile",
+          "comando": "gioca(carta)"
+        }
+      ]
+    },
+    {
+      "nome": "Attacco",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Le unità attaccano nella loro corsia",
+          "tipo": "facoltativa",
+          "comando": "attacca(corsia)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vince chi porta l'avversario a 0 vita o conquista più corsie."
+}

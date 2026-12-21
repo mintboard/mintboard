@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Bramblerun» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 70,
+    "y": 690,
+    "w": 610,
+    "h": 130,
+    "font": "Lilita One",
+    "corpo": 120,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Tana"
+  },
+  "tipo": {
+    "x": 90,
+    "y": 950,
+    "w": 570,
+    "h": 56,
+    "font": "Poppins",
+    "corpo": 24,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "testo": "Pesca quando ti fermi su una pietra rossa"
+  }
+}

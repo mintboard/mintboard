@@ -1,0 +1,2934 @@
+{
+  "_nota": "Catalogo dei tabelloni (D3). Ogni voce viene dalla ricerca R4 (digital/ricerca/tabelloni/<gioco>.md). base = fondo illustrato senza spazi, generato con prompt_gemini; spazi, numeri e tracciati li disegna il motore dai dati. Struttura dai giochi veri, nomi e grafica originali.",
+  "tabelloni": [
+    {
+      "id": "aia-dei-quattordici-raccolti",
+      "nome": "Aia dei Quattordici Raccolti",
+      "ispirato_a": [
+        "Agricola"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "non verificato (orizzontale, si allunga con le estensioni)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "azione_fissa",
+          "quanti": 6,
+          "posti": 1,
+          "costo": null,
+          "premio": "costruire, primo giocatore, grano, arare, mestiere, cibo",
+          "icone": []
+        },
+        {
+          "tipo": "accumula",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": "il mucchio di legno, argilla, canne o cibo",
+          "icone": [
+            "accumula"
+          ]
+        },
+        {
+          "tipo": "round",
+          "quanti": 14,
+          "posti": 1,
+          "costo": null,
+          "premio": "l'azione della carta rivelata",
+          "icone": [
+            "fase_1_6",
+            "raccolto"
+          ]
+        },
+        {
+          "tipo": "estensione",
+          "quanti": 6,
+          "posti": 1,
+          "costo": null,
+          "premio": "risorse in più",
+          "icone": [
+            "solo_3_4_giocatori"
+          ]
+        },
+        {
+          "tipo": "miglioria_maggiore",
+          "quanti": 10,
+          "posti": 0,
+          "costo": "risorse",
+          "premio": "miglioria",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "round",
+          "da": 1,
+          "a": 14,
+          "posizione": "griglia a destra con i raccolti dopo 4, 7, 9, 11, 13, 14"
+        }
+      ],
+      "giocatori": "1-4; estensione diversa per 1-2, 3 e 4 giocatori",
+      "tema_consigliato": "fattoria",
+      "prompt_base": "Seventeenth-century countryside drawn with soft colored pencils, a patchwork of meadows, a small forest, a clay pit, a reed bank by a pond, a fishing spot, a village market with sheep and pigs, wooden fences, pale sky, earthy greens and ochres, naive rural style; empty background only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "spazi che accumulano",
+        "luogo nuovo rivelato a ogni round da pile per fase",
+        "simbolo di raccolto sui round",
+        "estensioni per numero di giocatori"
+      ],
+      "scheda": "tabelloni/agricola.md",
+      "base": "aia-dei-quattordici-raccolti-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Seventeenth-century countryside drawn with soft colored pencils, a patchwork of meadows, a small forest, a clay pit, a reed bank by a pond, a fishing spot, a village market with sheep and pigs, wooden fences, pale sky, earthy greens and ochres, naive rural style; empty background only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Agricola",
+        "autori": [
+          "Uwe Rosenberg"
+        ],
+        "anno": 2007,
+        "editore": "Lookout Games",
+        "tipo": "piazzamento lavoratori",
+        "fonte": "https://boardgamegeek.com/boardgame/31260"
+      }
+    },
+    {
+      "id": "riserva-del-consorzio",
+      "nome": "La Riserva del Consorzio",
+      "ispirato_a": [
+        "Ark Nova"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "non verificato (due tabelloni orizzontali affiancati)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "espositore_carte",
+          "quanti": 6,
+          "posti": 1,
+          "costo": "1-6 monete (numero della cartella)",
+          "premio": "la carta",
+          "icone": [
+            "moneta",
+            "reputazione"
+          ]
+        },
+        {
+          "tipo": "compito_reputazione",
+          "quanti": 1,
+          "posti": "1 lavoratore, 2 se ce n'è già uno tuo, bloccato dopo 3",
+          "costo": "forza 2",
+          "premio": "+2 reputazione",
+          "icone": [
+            "reputazione"
+          ]
+        },
+        {
+          "tipo": "compito_partner",
+          "quanti": 1,
+          "posti": "come sopra",
+          "costo": "forza 3",
+          "premio": "un partner da un continente",
+          "icone": [
+            "continente"
+          ]
+        },
+        {
+          "tipo": "compito_universita",
+          "quanti": 1,
+          "posti": "come sopra",
+          "costo": "forza 4",
+          "premio": "un'università (reputazione, icona ricerca)",
+          "icone": [
+            "ricerca"
+          ]
+        },
+        {
+          "tipo": "compito_progetto",
+          "quanti": 1,
+          "posti": "come sopra",
+          "costo": "forza 5",
+          "premio": "punti conservazione",
+          "icone": [
+            "conservazione"
+          ]
+        },
+        {
+          "tipo": "donazione",
+          "quanti": "griglia (numero non verificato)",
+          "posti": 1,
+          "costo": "crescente, ultima casella 12 ripetibile",
+          "premio": "+1 conservazione",
+          "icone": [
+            "moneta",
+            "conservazione"
+          ]
+        },
+        {
+          "tipo": "fila_progetti",
+          "quanti": "2-4 + 3-4 base",
+          "posti": 3,
+          "costo": "condizione su icone",
+          "premio": "conservazione per livello",
+          "icone": [
+            "conservazione"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti_attrattiva",
+          "da": 0,
+          "a": "oltre 100 (non verificato)",
+          "posizione": "giro",
+          "rendita_per_casella": true
+        },
+        {
+          "tipo": "punti_conservazione",
+          "da": 0,
+          "a": "circa 40 (non verificato)",
+          "posizione": "giro, verso opposto",
+          "bonus": [
+            2,
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "tipo": "reputazione",
+          "da": 0,
+          "a": 15,
+          "posizione": "accanto all'espositore"
+        },
+        {
+          "tipo": "pausa",
+          "da": "per n. giocatori",
+          "a": "ultima casella",
+          "posizione": "lato"
+        }
+      ],
+      "giocatori": "1-4; in 2 si coprono 3 donazioni e un livello per progetto base; progetti sopra 2/3/4 posti",
+      "tema_consigliato": "natura-selvatica",
+      "prompt_base": "Illustrated background for a wildlife conservation board game: two side-by-side panels, a sunny modern nature park seen from above with green lawns, sandy paths, ponds, wooden fences and leafy trees, soft daylight, clean flat painted style with gentle textures, calm sandy and green palette with soft rose accents; empty background only, no spaces, no numbers, no text, no tracks, no icons, no animals in the foreground",
+      "manca": [
+        "doppio tracciato contrapposto con aree di punteggio",
+        "espositore a cartelle con raggio di reputazione",
+        "costo in lavoratori crescente per lo stesso luogo",
+        "griglia di donazioni da coprire",
+        "fila di carte scorrevole con posti per n. giocatori"
+      ],
+      "scheda": "tabelloni/ark-nova.md",
+      "base": "riserva-del-consorzio-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a wildlife conservation board game: two side-by-side panels, a sunny modern nature park seen from above with green lawns, sandy paths, ponds, wooden fences and leafy trees, soft daylight, clean flat painted style with gentle textures, calm sandy and green palette with soft rose accents; empty background only, no spaces, no numbers, no text, no tracks, no icons, no animals in the foreground. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Ark Nova",
+        "autori": [
+          "Mathias Wigge"
+        ],
+        "anno": 2021,
+        "editore": "Feuerland Spiele",
+        "tipo": "gestionale con carte",
+        "fonte": "https://boardgamegeek.com/boardgame/342942"
+      }
+    },
+    {
+      "id": "valle-delle-fornaci",
+      "nome": "La Valle delle Fornaci",
+      "ispirato_a": [
+        "Brass: Birmingham"
+      ],
+      "tipo_base": "rete_costi",
+      "proporzioni": "1:1",
+      "orientamento": "quadrato",
+      "spazi": [
+        {
+          "tipo": "spazio_industria",
+          "quanti": 40,
+          "posti": 1,
+          "costo": "sulla tessera del giocatore",
+          "premio": "punti e rendita quando la tessera si gira",
+          "icone": [
+            "1-2 tipi di industria"
+          ]
+        },
+        {
+          "tipo": "collegamento",
+          "quanti": 35,
+          "posti": 1,
+          "costo": "canale 3; ferrovia 5 + 1 carbone",
+          "premio": "1 punto per icona ai due capi, a fine epoca",
+          "icone": [
+            "canale",
+            "ferrovia"
+          ]
+        },
+        {
+          "tipo": "birrificio_isolato",
+          "quanti": 2,
+          "posti": 1,
+          "costo": "come una birra",
+          "premio": "birra",
+          "icone": [
+            "birra"
+          ]
+        },
+        {
+          "tipo": "mercante",
+          "quanti": 5,
+          "posti": 2,
+          "costo": null,
+          "premio": "compra industrie; barile con bonus del luogo",
+          "icone": [
+            "industrie comprate",
+            "barile"
+          ]
+        },
+        {
+          "tipo": "mercato_carbone",
+          "quanti": 14,
+          "posti": 1,
+          "costo": "prezzo crescente della casella",
+          "premio": "1 carbone",
+          "icone": [
+            "prezzo"
+          ]
+        },
+        {
+          "tipo": "mercato_ferro",
+          "quanti": 10,
+          "posti": 1,
+          "costo": "prezzo crescente della casella",
+          "premio": "1 ferro",
+          "icone": [
+            "prezzo"
+          ]
+        },
+        {
+          "tipo": "ordine_turno",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 100,
+          "posizione": "giro"
+        },
+        {
+          "tipo": "rendita",
+          "da": -10,
+          "a": 30,
+          "posizione": "giro, stesso tracciato dei punti"
+        }
+      ],
+      "giocatori": "2-4; a 2 e 3 meno mercanti attivi; 10/9/8 giri per epoca",
+      "tema_consigliato": "rivoluzione-industriale",
+      "prompt_base": "Illustrated background for an industrial-era strategy board game: an invented hilly countryside valley seen from above, brick-red and soot-brown tones, winding canals and rivers, smoky skies at the edges, copper and sepia palette, realistic painterly style, warm gas-lamp glow. No towns, no buildings placed as spaces, no routes, no rails, no spaces, no numbers, no text, no labels, no tracks, no markets.",
+      "manca": [
+        "due segnalini su un tracciato con scala stampata accanto (punti + rendita)",
+        "nodo isolato collegato tramite una tratta esistente"
+      ],
+      "scheda": "tabelloni/brass-birmingham.md",
+      "base": "valle-delle-fornaci-base.jpg",
+      "formato": "1:1",
+      "prompt_gemini": "Square image, aspect ratio 1:1, at least 2048 x 2048. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for an industrial-era strategy board game: an invented hilly countryside valley seen from above, brick-red and soot-brown tones, winding canals and rivers, smoky skies at the edges, copper and sepia palette, realistic painterly style, warm gas-lamp glow. No towns, no buildings placed as spaces, no routes, no rails, no spaces, no numbers, no text, no labels, no tracks, no markets. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Brass: Birmingham",
+        "autori": [
+          "Gavan Brown",
+          "Matt Tolman",
+          "Martin Wallace"
+        ],
+        "anno": 2018,
+        "editore": "Roxley",
+        "tipo": "gestionale economico a rete",
+        "fonte": "https://boardgamegeek.com/boardgame/224517"
+      }
+    },
+    {
+      "id": "mercati-della-valle",
+      "nome": "Mercati della valle",
+      "ispirato_a": [
+        "The Castles of Burgundy"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "1:1",
+      "orientamento": "quadrato",
+      "spazi": [
+        {
+          "tipo": "deposito_dado",
+          "quanti": 6,
+          "posti": 4,
+          "costo": "valore del dado uguale al numero del deposito",
+          "premio": "una tessera esagonale + una merce",
+          "icone": [
+            "dado_1",
+            "dado_2",
+            "dado_3",
+            "dado_4",
+            "dado_5",
+            "dado_6"
+          ],
+          "posti_per_giocatori": {
+            "2": 2,
+            "3": 3,
+            "4": 4
+          }
+        },
+        {
+          "tipo": "deposito_centrale",
+          "quanti": 1,
+          "posti": 8,
+          "costo": "2 argento",
+          "premio": "una tessera a scelta",
+          "icone": [
+            "argento"
+          ],
+          "posti_per_giocatori": {
+            "2": 4,
+            "3": 6,
+            "4": 8
+          }
+        },
+        {
+          "tipo": "fase",
+          "quanti": 5,
+          "posti": 5,
+          "costo": null,
+          "premio": "punti per regione completata: 10, 8, 6, 4, 2",
+          "icone": [
+            "merce"
+          ]
+        },
+        {
+          "tipo": "turno",
+          "quanti": 5,
+          "posti": 1,
+          "costo": null,
+          "premio": "merce del turno",
+          "icone": [
+            "merce"
+          ]
+        },
+        {
+          "tipo": "bonus_colore",
+          "quanti": 12,
+          "posti": 1,
+          "costo": null,
+          "premio": "primo: 5-7 punti, secondo: 2-4 punti",
+          "icone": [
+            "colore"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 100,
+          "posizione": "giro"
+        },
+        {
+          "tipo": "ordine_turno",
+          "da": 1,
+          "a": 8,
+          "posizione": "fila interna",
+          "pila": true
+        }
+      ],
+      "giocatori": "2-4; posti nei depositi 2/3/4, deposito centrale 4/6/8",
+      "tema_consigliato": "rinascimento",
+      "prompt_base": "Flat pastel illustration of a medieval French river valley seen from above, vineyards in neat rows, green pastures, a winding blue river, small stone villages, monasteries and castles on low hills, clear light colors, simple readable shapes, gentle sunny mood, empty open meadow areas, no circles, no spaces, no numbers, no text, no tracks, no icons",
+      "manca": [
+        "posti per numero di giocatori",
+        "luogo scelto dal valore del dado",
+        "ordine di turno a pila",
+        "bonus primo/secondo per colore"
+      ],
+      "scheda": "tabelloni/castles-of-burgundy.md",
+      "base": "mercati-della-valle-base.jpg",
+      "formato": "1:1",
+      "prompt_gemini": "Square image, aspect ratio 1:1, at least 2048 x 2048. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Flat pastel illustration of a medieval French river valley seen from above, vineyards in neat rows, green pastures, a winding blue river, small stone villages, monasteries and castles on low hills, clear light colors, simple readable shapes, gentle sunny mood, empty open meadow areas, no circles, no spaces, no numbers, no text, no tracks, no icons. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "The Castles of Burgundy",
+        "autori": [
+          "Stefan Feld"
+        ],
+        "anno": 2011,
+        "editore": "alea",
+        "tipo": "gestionale con dadi e tessere",
+        "fonte": "https://boardgamegeek.com/boardgame/84876"
+      }
+    },
+    {
+      "id": "isola-dei-raccolti",
+      "nome": "L'Isola dei Raccolti",
+      "ispirato_a": [
+        "Catan"
+      ],
+      "tipo_base": "esagoni_catan",
+      "proporzioni": "1:1",
+      "orientamento": "quadrato",
+      "spazi": [
+        {
+          "tipo": "esagono_terreno",
+          "quanti": 19,
+          "posti": 0,
+          "costo": null,
+          "premio": "1 risorsa a ogni costruzione adiacente quando esce il numero",
+          "icone": [
+            "terreno",
+            "numero"
+          ]
+        },
+        {
+          "tipo": "incrocio",
+          "quanti": 54,
+          "posti": 1,
+          "costo": "colonia o città",
+          "premio": "1 o 2 punti",
+          "icone": []
+        },
+        {
+          "tipo": "lato",
+          "quanti": 72,
+          "posti": 1,
+          "costo": "strada",
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "porto",
+          "quanti": 9,
+          "posti": 0,
+          "costo": null,
+          "premio": "scambio 2:1 o 3:1",
+          "icone": [
+            "risorsa",
+            "rapporto"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "3-4; 5-6 con esagoni in più",
+      "tema_consigliato": "fattoria",
+      "prompt_base": "Illustrated background for a hex-tile settlement board game: a calm turquoise ocean with gentle waves and foam, seen from above, sandy shallows fading toward an empty centre, a few distant seabirds and small sailing boats at the edges, warm storybook painting style. No island, no hexagons, no tiles, no harbours, no spaces, no numbers, no text, no tracks.",
+      "manca": [
+        "porti sulla cornice legati a due incroci",
+        "gettone numero con puntini di probabilità",
+        "generatore di isola casuale con vincoli"
+      ],
+      "scheda": "tabelloni/catan.md",
+      "base": "isola-dei-raccolti-base.jpg",
+      "formato": "1:1",
+      "prompt_gemini": "Square image, aspect ratio 1:1, at least 2048 x 2048. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a hex-tile settlement board game: a calm turquoise ocean with gentle waves and foam, seen from above, sandy shallows fading toward an empty centre, a few distant seabirds and small sailing boats at the edges, warm storybook painting style. No island, no hexagons, no tiles, no harbours, no spaces, no numbers, no text, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "CATAN",
+        "autori": [
+          "Klaus Teuber"
+        ],
+        "anno": 1995,
+        "editore": "KOSMOS",
+        "tipo": "commercio e piazzamento",
+        "fonte": "https://boardgamegeek.com/boardgame/13"
+      }
+    },
+    {
+      "id": "rotte-del-mare-di-mezzo",
+      "nome": "Le Rotte del Mare di Mezzo",
+      "ispirato_a": [
+        "Concordia"
+      ],
+      "tipo_base": "antica",
+      "proporzioni": "3:2",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "capitale",
+          "quanti": 1,
+          "posti": 0,
+          "costo": null,
+          "premio": "partenza dei coloni",
+          "icone": []
+        },
+        {
+          "tipo": "citta",
+          "quanti": 30,
+          "posti": 5,
+          "costo": "merci + monete × case presenti",
+          "premio": "produce la merce della città",
+          "icone": [
+            "merce estratta a caso"
+          ]
+        },
+        {
+          "tipo": "strada_terra",
+          "quanti": 0,
+          "posti": 6,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colono di terra"
+          ]
+        },
+        {
+          "tipo": "rotta_mare",
+          "quanti": 0,
+          "posti": 6,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colono di mare"
+          ]
+        },
+        {
+          "tipo": "provincia",
+          "quanti": 12,
+          "posti": 1,
+          "costo": null,
+          "premio": "segnalino merce / monete",
+          "icone": [
+            "merce",
+            "moneta"
+          ]
+        },
+        {
+          "tipo": "fila_carte",
+          "quanti": 7,
+          "posti": 1,
+          "costo": "costo della carta + merce del posto",
+          "premio": "carta personaggio",
+          "icone": [
+            "merce in più"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 99,
+          "posizione": "giro"
+        }
+      ],
+      "giocatori": "faccia grande 3-5, faccia piccola 2-4",
+      "tema_consigliato": "grecia-mitologia",
+      "prompt_base": "Illustrated background for a classical trade board game: an invented inland sea surrounded by coastlines and islands, drawn as an antique parchment map, sand and ochre land, pale teal water, faint hills and rivers, subtle stains and fine engraved hatching, elegant but empty. No cities, no roads, no sea routes, no province borders, no spaces, no numbers, no text, no labels, no tracks, no compass rose with letters.",
+      "manca": [
+        "pezzi sulle tratte",
+        "province (gruppi di nodi con segnalino)",
+        "fila di carte con costo aggiuntivo per posizione"
+      ],
+      "scheda": "tabelloni/concordia.md",
+      "base": "rotte-del-mare-di-mezzo-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a classical trade board game: an invented inland sea surrounded by coastlines and islands, drawn as an antique parchment map, sand and ochre land, pale teal water, faint hills and rivers, subtle stains and fine engraved hatching, elegant but empty. No cities, no roads, no sea routes, no province borders, no spaces, no numbers, no text, no labels, no tracks, no compass rose with letters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Concordia",
+        "autori": [
+          "Mac Gerdts"
+        ],
+        "anno": 2013,
+        "editore": "PD-Verlag",
+        "tipo": "gestionale economico con carte",
+        "fonte": "https://boardgamegeek.com/boardgame/124361"
+      }
+    },
+    {
+      "id": "trono-delle-sabbie",
+      "nome": "Trono delle Sabbie",
+      "ispirato_a": [
+        "Dune: Imperium"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "non verificato (rettangolare)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "fazione",
+          "quanti": 8,
+          "posti": 1,
+          "costo": "nulla o spezie/acqua",
+          "premio": "risorse, truppe, carte + 1 influenza",
+          "icone": [
+            "fazione_1",
+            "fazione_2",
+            "fazione_3",
+            "fazione_4"
+          ]
+        },
+        {
+          "tipo": "citta",
+          "quanti": 4,
+          "posti": 1,
+          "costo": "nulla, acqua o requisito d'influenza",
+          "premio": "truppe, carte, acqua",
+          "icone": [
+            "citta",
+            "battaglia",
+            "controllo"
+          ]
+        },
+        {
+          "tipo": "deserto",
+          "quanti": 3,
+          "posti": 1,
+          "costo": "0/1/2 acqua",
+          "premio": "1/2/3 spezie + bonus accumulato",
+          "icone": [
+            "spezie",
+            "battaglia",
+            "accumula"
+          ]
+        },
+        {
+          "tipo": "commercio",
+          "quanti": 2,
+          "posti": 1,
+          "costo": "nulla o spezie",
+          "premio": "soldi",
+          "icone": [
+            "spezie"
+          ]
+        },
+        {
+          "tipo": "consiglio",
+          "quanti": 5,
+          "posti": 1,
+          "costo": "0-8 soldi",
+          "premio": "seggio, terzo agente, truppe, carte",
+          "icone": [
+            "consiglio"
+          ]
+        },
+        {
+          "tipo": "battaglia",
+          "quanti": 1,
+          "posti": "tutte le truppe",
+          "costo": null,
+          "premio": "premi della carta conflitto per 1°, 2°, 3°",
+          "icone": []
+        },
+        {
+          "tipo": "fila_carte",
+          "quanti": 5,
+          "posti": 0,
+          "costo": "persuasione",
+          "premio": "carta",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": null,
+          "posizione": "bordo (non verificato); vittoria a 10"
+        },
+        {
+          "tipo": "influenza",
+          "da": 0,
+          "a": 5,
+          "posizione": "4 colonne accanto agli spazi di fazione"
+        },
+        {
+          "tipo": "forza",
+          "da": 0,
+          "a": 20,
+          "posizione": "attorno alla zona di battaglia"
+        }
+      ],
+      "giocatori": "1-4; tabellone uguale, rivale automatico in 1-2, terzo premio in 4",
+      "tema_consigliato": "deserto",
+      "prompt_base": "Epic painted desert planet seen from orbit and ground, endless dunes in ochre and burnt orange, a fortified sandstone city on a rocky ridge, wide sand basins, a dark circular arena-like plain in the center, four tall ornate heraldic panels on the left in gold, deep blue, violet and sand tones, harsh sunlight, serious science-fiction mood; empty background only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "spazi abilitati dall'icona della carta",
+        "requisito d'influenza sullo spazio",
+        "tracciati d'influenza con segnalino conteso",
+        "zona di battaglia con guarnigioni e forza",
+        "bandierina di controllo con rendita",
+        "bonus che si accumula sugli spazi vuoti"
+      ],
+      "scheda": "tabelloni/dune-imperium.md",
+      "base": "trono-delle-sabbie-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Epic painted desert planet seen from orbit and ground, endless dunes in ochre and burnt orange, a fortified sandstone city on a rocky ridge, wide sand basins, a dark circular arena-like plain in the center, four tall ornate heraldic panels on the left in gold, deep blue, violet and sand tones, harsh sunlight, serious science-fiction mood; empty background only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Dune: Imperium",
+        "autori": [
+          "Paul Dennen"
+        ],
+        "anno": 2020,
+        "editore": "Dire Wolf",
+        "tipo": "deck-building e piazzamento lavoratori",
+        "fonte": "https://boardgamegeek.com/boardgame/316554"
+      }
+    },
+    {
+      "id": "radura-della-grande-quercia",
+      "nome": "Radura della Grande Quercia",
+      "ispirato_a": [
+        "Everdell"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "non verificato (rettangolare)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "luogo_base",
+          "quanti": 8,
+          "posti": "1 oppure illimitati",
+          "costo": null,
+          "premio": "risorse o carte",
+          "icone": [
+            "rametto",
+            "resina",
+            "sasso",
+            "bacca",
+            "carta",
+            "punto"
+          ]
+        },
+        {
+          "tipo": "luogo_foresta",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": "combinazione di risorse",
+          "icone": [
+            "solo_4_giocatori"
+          ]
+        },
+        {
+          "tipo": "evento",
+          "quanti": 8,
+          "posti": 1,
+          "costo": "requisito sulla città",
+          "premio": "punti",
+          "icone": [
+            "requisito"
+          ]
+        },
+        {
+          "tipo": "rifugio",
+          "quanti": 1,
+          "posti": "illimitati",
+          "costo": "2 carte",
+          "premio": "1 risorsa",
+          "icone": []
+        },
+        {
+          "tipo": "viaggio",
+          "quanti": 4,
+          "posti": "1 (quello da 2: illimitati)",
+          "costo": "carte pari ai punti",
+          "premio": "5/4/3/2 punti",
+          "icone": [
+            "autunno"
+          ]
+        },
+        {
+          "tipo": "fila_carte",
+          "quanti": 8,
+          "posti": 0,
+          "costo": "costo della carta",
+          "premio": "carta",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "1-4; foreste 3 con 2 giocatori, 4 con 3-4",
+      "tema_consigliato": "bosco-animali",
+      "prompt_base": "Storybook painted woodland valley seen from above, a winding blue river across the lower half with pebbly banks, grassy clearings in the forest, a flowery meadow at the bottom, a mountain path rising on the right, a huge ancient tree stump at the top center, warm autumn light, rich detailed fairy-tale illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "spazi condivisi illimitati",
+        "spazi con requisito sulla città",
+        "spazi attivi solo in una stagione",
+        "elemento 3D che fa da riserva e mazzo"
+      ],
+      "scheda": "tabelloni/everdell.md",
+      "base": "radura-della-grande-quercia-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Storybook painted woodland valley seen from above, a winding blue river across the lower half with pebbly banks, grassy clearings in the forest, a flowery meadow at the bottom, a mountain path rising on the right, a huge ancient tree stump at the top center, warm autumn light, rich detailed fairy-tale illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Everdell",
+        "autori": [
+          "James A. Wilson"
+        ],
+        "anno": 2018,
+        "editore": "Starling Games",
+        "tipo": "piazzamento lavoratori e tableau",
+        "fonte": "https://boardgamegeek.com/boardgame/199792"
+      }
+    },
+    {
+      "id": "pista-della-mandria",
+      "nome": "La pista della mandria",
+      "ispirato_a": [
+        "Great Western Trail"
+      ],
+      "tipo_base": "sentiero",
+      "proporzioni": "16:10",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "partenza",
+          "quanti": 1,
+          "posti": 4,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "partenza"
+          ]
+        },
+        {
+          "tipo": "edificio_neutro",
+          "quanti": 7,
+          "posti": 4,
+          "costo": null,
+          "premio": "azioni stampate sulla tessera",
+          "icone": [
+            "edificio"
+          ]
+        },
+        {
+          "tipo": "spazio_edificio",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "costruzione",
+          "premio": "edificio del giocatore; tassa a chi passa se c'è la mano",
+          "icone": [
+            "mano_verde",
+            "mano_nera"
+          ]
+        },
+        {
+          "tipo": "rischio",
+          "quanti": 12,
+          "posti": 1,
+          "costo": "passi in più",
+          "premio": "si compra per punti",
+          "icone": [
+            "alluvione",
+            "siccita",
+            "frana"
+          ]
+        },
+        {
+          "tipo": "banditi",
+          "quanti": 9,
+          "posti": 1,
+          "costo": "pedaggio",
+          "premio": "si compra per punti",
+          "icone": [
+            "banditi"
+          ]
+        },
+        {
+          "tipo": "arrivo",
+          "quanti": 1,
+          "posti": 4,
+          "costo": null,
+          "premio": "consegna, incasso, 3 scelte di previsione",
+          "icone": [
+            "citta"
+          ]
+        },
+        {
+          "tipo": "mercato_lavoro",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "stampato a destra della riga",
+          "premio": "lavoratore",
+          "icone": [
+            "lavoratore"
+          ]
+        },
+        {
+          "tipo": "ferrovia",
+          "quanti": 39,
+          "posti": 1,
+          "costo": null,
+          "premio": "stazioni con miglioria e scambio; città di consegna con valore",
+          "icone": [
+            "stazione",
+            "citta"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "ferrovia",
+          "da": 0,
+          "a": 39,
+          "posizione": "bordo superiore"
+        }
+      ],
+      "giocatori": "1-4; mercato del lavoro 3/5/7 tessere, mercato del bestiame 7/10/13, tasse diverse",
+      "tema_consigliato": "western",
+      "prompt_base": "Painted top-down view of a wide nineteenth century frontier landscape, golden prairie grass, a winding dusty cattle trail, shallow rivers, red rock canyons and mesas, a long steam railway line crossing the plains toward a small wooden town with corrals, warm dry afternoon light, detailed but calm, no spaces, no numbers, no text, no tracks drawn as game tracks, no icons, no people",
+      "manca": [
+        "ferrovia con stazioni e scambi",
+        "città di consegna a soglia",
+        "mercato del lavoro a righe con eventi",
+        "previsione a coppie",
+        "tassa di passaggio",
+        "tema western"
+      ],
+      "scheda": "tabelloni/great-western-trail.md",
+      "base": "pista-della-mandria-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Painted top-down view of a wide nineteenth century frontier landscape, golden prairie grass, a winding dusty cattle trail, shallow rivers, red rock canyons and mesas, a long steam railway line crossing the plains toward a small wooden town with corrals, warm dry afternoon light, detailed but calm, no spaces, no numbers, no text, no tracks drawn as game tracks, no icons, no people. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Great Western Trail",
+        "autori": [
+          "Alexander Pfister"
+        ],
+        "anno": 2016,
+        "editore": "eggertspiele",
+        "tipo": "deck-building e percorso",
+        "fonte": "https://boardgamegeek.com/boardgame/193738"
+      }
+    },
+    {
+      "id": "isola-delle-rovine-velate",
+      "nome": "Isola delle Rovine Velate",
+      "ispirato_a": [
+        "Lost Ruins of Arnak"
+      ],
+      "tipo_base": "luoghi",
+      "proporzioni": "non verificato (più alto che largo)",
+      "orientamento": "verticale",
+      "spazi": [
+        {
+          "tipo": "campo_base",
+          "quanti": 5,
+          "posti": 2,
+          "costo": "viaggio a stivali",
+          "premio": "risorse",
+          "icone": [
+            "stivale",
+            "bloccato_in_2_3"
+          ]
+        },
+        {
+          "tipo": "sito_livello_1",
+          "quanti": null,
+          "posti": 1,
+          "costo": "3 bussole per scoprire + viaggio jeep/barca",
+          "premio": "tessera a caso + idolo + guardiano",
+          "icone": [
+            "bussola",
+            "jeep",
+            "barca"
+          ]
+        },
+        {
+          "tipo": "sito_livello_2",
+          "quanti": null,
+          "posti": 1,
+          "costo": "6 bussole per scoprire + viaggio aereo",
+          "premio": "tessera a caso + idolo + guardiano",
+          "icone": [
+            "bussola",
+            "aereo"
+          ]
+        },
+        {
+          "tipo": "fila_carte",
+          "quanti": 6,
+          "posti": 0,
+          "costo": "bussole (artefatti) o monete (oggetti)",
+          "premio": "carta",
+          "icone": [
+            "segnale_mobile"
+          ]
+        },
+        {
+          "tipo": "ricerca",
+          "quanti": 1,
+          "posti": "2 segnalini per giocatore",
+          "costo": "stampato tra le file",
+          "premio": "premio per fila + bonus al primo + tempio 2/6/11",
+          "icone": [
+            "lente",
+            "taccuino"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "round",
+          "da": 1,
+          "a": 5,
+          "posizione": "segnale mobile sul mercato in alto"
+        },
+        {
+          "tipo": "ricerca",
+          "da": 0,
+          "a": null,
+          "posizione": "colonna verticale a destra (numero di file non verificato)"
+        }
+      ],
+      "giocatori": "1-4; posti dei campi base coperti in 2 (tutti e 5 i doppi) e in 3 (3 a caso)",
+      "tema_consigliato": "fantasy-avventura",
+      "prompt_base": "Lush painted tropical island seen from above, a sandy beach with explorer tents at the bottom, dense green jungle with vine-covered stone ruins in the middle, misty mountains and a hidden ancient temple at the top, a weathered stone stairway climbing along the right side, 1930s adventure mood, jungle greens, grey stone and antique gold; empty background only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "luoghi da scoprire con tessera a caso e guardiano",
+        "costo di viaggio a tipo",
+        "tracciato a due segnalini con bonus al primo",
+        "mercato diviso da un segnale mobile",
+        "posti bloccati col numero di giocatori"
+      ],
+      "scheda": "tabelloni/lost-ruins-of-arnak.md",
+      "base": "isola-delle-rovine-velate-base.jpg",
+      "formato": "10:16",
+      "prompt_gemini": "Portrait image, aspect ratio 10:16, at least 1500 x 2400. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Lush painted tropical island seen from above, a sandy beach with explorer tents at the bottom, dense green jungle with vine-covered stone ruins in the middle, misty mountains and a hidden ancient temple at the top, a weathered stone stairway climbing along the right side, 1930s adventure mood, jungle greens, grey stone and antique gold; empty background only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Lost Ruins of Arnak",
+        "autori": [
+          "Elwen",
+          "Mín"
+        ],
+        "anno": 2020,
+        "editore": "Czech Games Edition",
+        "tipo": "deck-building e piazzamento lavoratori",
+        "fonte": "https://boardgamegeek.com/boardgame/312484"
+      }
+    },
+    {
+      "id": "sentiero-delle-meraviglie",
+      "nome": "Il Sentiero delle Meraviglie",
+      "ispirato_a": [
+        "Magical Athlete"
+      ],
+      "tipo_base": "corsa",
+      "proporzioni": "non verificato (orizzontale)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "partenza",
+          "quanti": 1,
+          "posti": "tutti",
+          "costo": null,
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "casella",
+          "quanti": 28,
+          "posti": "illimitati",
+          "costo": null,
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "freccia",
+          "quanti": "non verificato (solo lato B)",
+          "posti": "illimitati",
+          "costo": null,
+          "premio": "sposta di N avanti o indietro",
+          "icone": [
+            "freccia"
+          ]
+        },
+        {
+          "tipo": "sasso",
+          "quanti": "non verificato (solo lato B)",
+          "posti": "illimitati",
+          "costo": null,
+          "premio": "salti il prossimo movimento",
+          "icone": [
+            "sasso"
+          ]
+        },
+        {
+          "tipo": "stella",
+          "quanti": "non verificato (solo lato B)",
+          "posti": "illimitati",
+          "costo": null,
+          "premio": "1 punto (stella di bronzo)",
+          "icone": [
+            "stella"
+          ]
+        },
+        {
+          "tipo": "traguardo",
+          "quanti": 1,
+          "posti": 2,
+          "costo": null,
+          "premio": "gettone oro al 1°, argento al 2°",
+          "icone": [
+            "bandiera"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "lunghezza_pista": 30,
+      "due_facce": true,
+      "giocatori": "2-6 (non verificato sul regolamento); il tabellone non cambia",
+      "tema_consigliato": "fantasy-avventura",
+      "prompt_base": "Illustrated background for a whimsical fantasy racing game: a winding dirt trail through bright meadows, mossy boulders, mushrooms, crooked trees and a looping hill, sunny day, saturated cartoon colors with bold clean outlines, playful and energetic; empty landscape only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "tabellone a due facce",
+        "casella freccia senza attivare i poteri",
+        "fine corsa al secondo arrivato con podio a gettoni"
+      ],
+      "scheda": "tabelloni/magical-athlete.md",
+      "base": "sentiero-delle-meraviglie-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a whimsical fantasy racing game: a winding dirt trail through bright meadows, mossy boulders, mushrooms, crooked trees and a looping hill, sunny day, saturated cartoon colors with bold clean outlines, playful and energetic; empty landscape only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Magical Athlete",
+        "autori": [
+          "Richard Garfield",
+          "Takashi Ishida"
+        ],
+        "anno": 2025,
+        "editore": "CMYK",
+        "tipo": "corsa con poteri e scommesse",
+        "fonte": "https://boardgamegeek.com/boardgame/454103"
+      }
+    },
+    {
+      "id": "rete-allerta-globale",
+      "nome": "Rete d'Allerta Globale",
+      "ispirato_a": [
+        "Pandemic"
+      ],
+      "tipo_base": "mondo",
+      "proporzioni": "3:2",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "citta",
+          "quanti": 48,
+          "posti": 3,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colore della regione",
+            "cubetti fino a 3 per colore",
+            "stazione"
+          ]
+        },
+        {
+          "tipo": "collegamento",
+          "quanti": 0,
+          "posti": 0,
+          "costo": "1 azione",
+          "premio": null,
+          "icone": [
+            "anche oltre il bordo"
+          ]
+        },
+        {
+          "tipo": "cura",
+          "quanti": 4,
+          "posti": 1,
+          "costo": "5 carte di un colore in una stazione",
+          "premio": "malattia curata",
+          "icone": [
+            "fiala",
+            "eradicata"
+          ]
+        },
+        {
+          "tipo": "mazzo",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "giocatori",
+            "infezione",
+            "scarti"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "velocita",
+          "da": 2,
+          "a": 4,
+          "posizione": "bordo, 7 caselle: 2-2-2-3-3-4-4"
+        },
+        {
+          "tipo": "focolai",
+          "da": 0,
+          "a": 8,
+          "posizione": "bordo"
+        }
+      ],
+      "giocatori": "2-4; cambia solo la mano iniziale (4/3/2) e le epidemie per difficoltà (4/5/6)",
+      "tema_consigliato": "guerra-fredda",
+      "prompt_base": "Illustrated background for a cooperative crisis board game: a stylised world map of an invented planet with imaginary continents, dark navy ocean, continents in slightly lighter cold blue, faint latitude and longitude grid, soft glow like a command-room screen, clean technical look. No cities, no dots, no connection lines, no spaces, no numbers, no text, no labels, no tracks, no icons.",
+      "manca": [
+        "collegamenti oltre il bordo (mappa che si avvolge)",
+        "cubetti per colore nel nodo con soglia visibile"
+      ],
+      "scheda": "tabelloni/pandemic.md",
+      "base": "rete-allerta-globale-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a cooperative crisis board game: a stylised world map of an invented planet with imaginary continents, dark navy ocean, continents in slightly lighter cold blue, faint latitude and longitude grid, soft glow like a command-room screen, clean technical look. No cities, no dots, no connection lines, no spaces, no numbers, no text, no labels, no tracks, no icons. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Pandemic",
+        "autori": [
+          "Matt Leacock"
+        ],
+        "anno": 2008,
+        "editore": "Z-Man Games",
+        "tipo": "cooperativo gestione crisi",
+        "fonte": "https://boardgamegeek.com/boardgame/30549"
+      }
+    },
+    {
+      "id": "sentiero-delle-stagioni",
+      "nome": "Sentiero delle quattro stagioni",
+      "ispirato_a": [
+        "Parks"
+      ],
+      "tipo_base": "viaggio",
+      "proporzioni": "6:1",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "partenza",
+          "quanti": 1,
+          "posti": 10,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "partenza"
+          ]
+        },
+        {
+          "tipo": "tappa_base",
+          "quanti": 5,
+          "posti": 1,
+          "costo": null,
+          "premio": "1 foresta, 1 montagna, 2 sole, 2 acqua, oppure borraccia/foto",
+          "icone": [
+            "foresta",
+            "montagna",
+            "sole",
+            "acqua",
+            "foto"
+          ]
+        },
+        {
+          "tipo": "tappa_avanzata",
+          "quanti": 4,
+          "posti": 1,
+          "costo": "1-2 gettoni",
+          "premio": "fauna, scambio, parco o attrezzatura, copia",
+          "icone": [
+            "fauna",
+            "scambio",
+            "parco",
+            "copia"
+          ]
+        },
+        {
+          "tipo": "tappa_extra",
+          "quanti": 1,
+          "posti": 1,
+          "costo": null,
+          "premio": "1 sole + 1 acqua",
+          "icone": [
+            "sole",
+            "acqua"
+          ],
+          "giocatori_min": 4
+        },
+        {
+          "tipo": "arrivo",
+          "quanti": 1,
+          "posti": 10,
+          "costo": null,
+          "premio": "3 aree: prenota, compra, visita; bonus al primo",
+          "icone": [
+            "parco",
+            "attrezzatura"
+          ]
+        },
+        {
+          "tipo": "mercato_parchi",
+          "quanti": 3,
+          "posti": 1,
+          "costo": "gettoni stampati sulla carta",
+          "premio": "punti",
+          "icone": [
+            "parco"
+          ]
+        },
+        {
+          "tipo": "mercato_attrezzatura",
+          "quanti": 4,
+          "posti": 1,
+          "costo": "sole",
+          "premio": "effetto permanente",
+          "icone": [
+            "attrezzatura"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "stagioni",
+          "da": 1,
+          "a": 4,
+          "posizione": "mazzo"
+        }
+      ],
+      "giocatori": "1-5; 6-9 tappe (7-10 a 4-5 giocatori), quarto posto attrezzatura a 4-5",
+      "tema_consigliato": "natura-selvatica",
+      "prompt_base": "Vintage screen-printed travel poster style panorama of a wild national landscape, layered mountain ridges, pine forest, a quiet valley, a lake and a distant waterfall, warm sunset sky in orange, teal and cream, flat color fields with subtle paper grain, calm adventurous mood, wide horizontal composition, no spaces, no numbers, no text, no tracks, no icons, no people",
+      "manca": [
+        "sentiero rimescolato che cresce a ogni stagione",
+        "gettoni meteo sulle tappe",
+        "fuoco per tappa occupata",
+        "arrivo a 3 aree",
+        "tappa che copia"
+      ],
+      "scheda": "tabelloni/parks.md",
+      "base": "sentiero-delle-stagioni-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Vintage screen-printed travel poster style panorama of a wild national landscape, layered mountain ridges, pine forest, a quiet valley, a lake and a distant waterfall, warm sunset sky in orange, teal and cream, flat color fields with subtle paper grain, calm adventurous mood, wide horizontal composition, no spaces, no numbers, no text, no tracks, no icons, no people. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "PARKS",
+        "autori": [
+          "Henry Audubon"
+        ],
+        "anno": 2019,
+        "editore": "Keymaster Games",
+        "tipo": "collezione set e percorso",
+        "fonte": "https://boardgamegeek.com/boardgame/266524"
+      }
+    },
+    {
+      "id": "isola-che-rinasce",
+      "nome": "L'isola che rinasce",
+      "ispirato_a": [
+        "Rebirth"
+      ],
+      "tipo_base": "griglie_vincoli",
+      "proporzioni": "3:4",
+      "orientamento": "verticale",
+      "spazi": [
+        {
+          "tipo": "fattoria_cibo",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "1 punto per tessera del gruppo contiguo",
+          "icone": [
+            "foglia"
+          ]
+        },
+        {
+          "tipo": "fattoria_energia",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "1 punto per tessera del gruppo contiguo",
+          "icone": [
+            "fulmine"
+          ]
+        },
+        {
+          "tipo": "vuoto",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "accetta cibo o energia",
+          "icone": []
+        },
+        {
+          "tipo": "insediamento",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "gruppo da 1-3 spazi: maggioranza di influenza quando è pieno (5/3, 8/5)",
+          "icone": [
+            "case"
+          ],
+          "gruppo": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tipo": "porto",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "+1 punto subito",
+          "icone": [
+            "ancora"
+          ]
+        },
+        {
+          "tipo": "castello",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": "controllo per maggioranza attorno: 5 punti a fine partita",
+          "icone": [
+            "castello"
+          ]
+        },
+        {
+          "tipo": "cattedrale",
+          "quanti": 8,
+          "posti": 0,
+          "costo": null,
+          "premio": "chi posa accanto pesca una missione segreta",
+          "icone": [
+            "cattedrale"
+          ]
+        },
+        {
+          "tipo": "acqua",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "blocco_2g",
+          "quanti": 0,
+          "posti": 1,
+          "costo": null,
+          "premio": "a 2 giocatori ci va una tessera coperta",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 100,
+          "posizione": "giro",
+          "giri": true
+        }
+      ],
+      "giocatori": "2-4; 36/27 tessere a testa a 4/3, blocchi sugli spazi gialli a 2; faccia avanzata con gruppi da 4",
+      "tema_consigliato": "natura-selvatica",
+      "prompt_base": "Illustrated top-down map of a green northern island coming back to life, rugged coastline, deep blue sea and lochs, rolling green hills, small wind turbines and orchards, old stone castle ruins and a few cathedrals seen from above, soft hopeful morning light, painterly but clean, no hexagons, no spaces, no numbers, no text, no tracks, no icons",
+      "manca": [
+        "gruppi di spazi con contorno contati quando pieni",
+        "luogo controllato per maggioranza attorno",
+        "punti per gruppo contiguo",
+        "spazi d'acqua non occupabili",
+        "spazi di blocco a 2 giocatori",
+        "giri del tracciato a 100"
+      ],
+      "scheda": "tabelloni/rebirth.md",
+      "base": "isola-che-rinasce-base.jpg",
+      "formato": "10:16",
+      "prompt_gemini": "Portrait image, aspect ratio 10:16, at least 1500 x 2400. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated top-down map of a green northern island coming back to life, rugged coastline, deep blue sea and lochs, rolling green hills, small wind turbines and orchards, old stone castle ruins and a few cathedrals seen from above, soft hopeful morning light, painterly but clean, no hexagons, no spaces, no numbers, no text, no tracks, no icons. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Rebirth",
+        "autori": [
+          "Reiner Knizia"
+        ],
+        "anno": 2024,
+        "editore": "Mighty Boards",
+        "tipo": "piazzamento tessere",
+        "fonte": "https://boardgamegeek.com/boardgame/417197"
+      }
+    },
+    {
+      "id": "radure-del-sottobosco",
+      "nome": "Radure del sottobosco",
+      "ispirato_a": [
+        "Root"
+      ],
+      "tipo_base": "bosco",
+      "proporzioni": "4:3",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "radura",
+          "quanti": 12,
+          "posti": 3,
+          "costo": null,
+          "premio": "seme della radura: volpe, coniglio o topo; 1-3 posti per edifici",
+          "icone": [
+            "seme",
+            "posto_edificio"
+          ]
+        },
+        {
+          "tipo": "rovina",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": "oggetto nascosto, si libera esplorando",
+          "icone": [
+            "rovina"
+          ]
+        },
+        {
+          "tipo": "bosco",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": "area tra i sentieri, solo per un pezzo speciale",
+          "icone": []
+        },
+        {
+          "tipo": "angolo",
+          "quanti": 4,
+          "posti": 0,
+          "costo": null,
+          "premio": "radura di partenza di una fazione",
+          "icone": [
+            "partenza"
+          ]
+        },
+        {
+          "tipo": "deposito_oggetti",
+          "quanti": 12,
+          "posti": 1,
+          "costo": null,
+          "premio": "oggetto da fabbricare",
+          "icone": [
+            "stivale",
+            "borsa",
+            "balestra",
+            "martello",
+            "spada",
+            "te",
+            "moneta"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 30,
+          "posizione": "bordo superiore"
+        }
+      ],
+      "giocatori": "2-4 (6 con espansioni); il tabellone non cambia, cambiano le fazioni; faccia inverno con semi casuali",
+      "tema_consigliato": "bosco-animali",
+      "prompt_base": "Top-down illustrated woodland seen from above, flat vector style with rounded tree crowns drawn as soft circles, warm autumn oranges, ochres and greens, twelve empty round dirt clearings scattered across the forest, a winding light-blue river, faint dotted footpaths between clearings, cozy storybook mood, no spaces, no numbers, no text, no tracks, no icons, no characters",
+      "manca": [
+        "faccia inverno con semi casuali da segnalini",
+        "boschi come spazi tra i sentieri",
+        "rovine con oggetto nascosto",
+        "deposito oggetti stampato"
+      ],
+      "scheda": "tabelloni/root.md",
+      "base": "radure-del-sottobosco-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Top-down illustrated woodland seen from above, flat vector style with rounded tree crowns drawn as soft circles, warm autumn oranges, ochres and greens, twelve empty round dirt clearings scattered across the forest, a winding light-blue river, faint dotted footpaths between clearings, cozy storybook mood, no spaces, no numbers, no text, no tracks, no icons, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Root",
+        "autori": [
+          "Cole Wehrle"
+        ],
+        "anno": 2018,
+        "editore": "Leder Games",
+        "tipo": "wargame asimmetrico",
+        "fonte": "https://boardgamegeek.com/boardgame/237182"
+      }
+    },
+    {
+      "id": "campagna-delle-macchine",
+      "nome": "Campagna delle macchine",
+      "ispirato_a": [
+        "Scythe"
+      ],
+      "tipo_base": "confini_esagoni",
+      "proporzioni": "4:3",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "terreno",
+          "quanti": 50,
+          "posti": 0,
+          "costo": null,
+          "premio": "produzione per tipo: metallo, legno, petrolio, cibo, lavoratori",
+          "icone": [
+            "montagna",
+            "foresta",
+            "tundra",
+            "campi",
+            "villaggio"
+          ]
+        },
+        {
+          "tipo": "lago",
+          "quanti": 6,
+          "posti": 0,
+          "costo": null,
+          "premio": "nessuno, blocca il movimento",
+          "icone": [
+            "acqua"
+          ]
+        },
+        {
+          "tipo": "tunnel",
+          "quanti": 6,
+          "posti": 0,
+          "costo": null,
+          "premio": "adiacente a tutti gli altri tunnel",
+          "icone": [
+            "tunnel"
+          ]
+        },
+        {
+          "tipo": "incontro",
+          "quanti": 11,
+          "posti": 1,
+          "costo": null,
+          "premio": "pesca un incontro, scegli 1 di 3",
+          "icone": [
+            "incontro"
+          ]
+        },
+        {
+          "tipo": "centro",
+          "quanti": 1,
+          "posti": 0,
+          "costo": null,
+          "premio": "carta speciale al primo che arriva; vale 3 territori",
+          "icone": [
+            "fabbrica"
+          ]
+        },
+        {
+          "tipo": "base",
+          "quanti": 7,
+          "posti": 0,
+          "costo": null,
+          "premio": "partenza della fazione, fuori dalla griglia",
+          "icone": [
+            "stemma"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "obiettivi",
+          "da": 0,
+          "a": 10,
+          "posizione": "alto a sinistra"
+        },
+        {
+          "tipo": "popolarita",
+          "da": 0,
+          "a": 18,
+          "posizione": "bordo",
+          "fasce": [
+            6,
+            12,
+            18
+          ]
+        },
+        {
+          "tipo": "potere",
+          "da": 0,
+          "a": 16,
+          "posizione": "basso a destra"
+        }
+      ],
+      "giocatori": "1-5 (7 con espansione); il tabellone non cambia, le basi vuote restano libere",
+      "tema_consigliato": "dieselpunk",
+      "prompt_base": "Oil painting of a rural Eastern European countryside in the 1920s seen from above at a slight angle, rolling farm fields, snowy tundra, dark pine forests, rocky mountains, grey lakes and small villages, a large rusty industrial complex in the center, misty grey sky light, muted earthy palette, melancholic mood, no hexagons, no spaces, no numbers, no text, no tracks, no icons, no robots",
+      "manca": [
+        "basi fuori dalla griglia",
+        "tunnel adiacenti tra loro",
+        "popolarità a fasce",
+        "fila di obiettivi come tracciato",
+        "spazi incontro con segnalino"
+      ],
+      "scheda": "tabelloni/scythe.md",
+      "base": "campagna-delle-macchine-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Oil painting of a rural Eastern European countryside in the 1920s seen from above at a slight angle, rolling farm fields, snowy tundra, dark pine forests, rocky mountains, grey lakes and small villages, a large rusty industrial complex in the center, misty grey sky light, muted earthy palette, melancholic mood, no hexagons, no spaces, no numbers, no text, no tracks, no icons, no robots. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Scythe",
+        "autori": [
+          "Jamey Stegmaier"
+        ],
+        "anno": 2016,
+        "editore": "Stonemaier Games",
+        "tipo": "gestionale e controllo territorio",
+        "fonte": "https://boardgamegeek.com/boardgame/169786"
+      }
+    },
+    {
+      "id": "linee-del-nuovo-continente",
+      "nome": "Linee del Nuovo Continente",
+      "ispirato_a": [
+        "Ticket to Ride"
+      ],
+      "tipo_base": "rete_citta",
+      "proporzioni": "3:2",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "citta",
+          "quanti": 36,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "nome"
+          ]
+        },
+        {
+          "tipo": "tratta",
+          "quanti": 90,
+          "posti": 1,
+          "costo": "1-6 carte di un colore",
+          "premio": "punti per lunghezza: 1,2,4,7,10,15",
+          "icone": [
+            "colore"
+          ]
+        },
+        {
+          "tipo": "tratta_grigia",
+          "quanti": 10,
+          "posti": 1,
+          "costo": "1-6 carte di un colore qualsiasi",
+          "premio": "punti per lunghezza",
+          "icone": []
+        },
+        {
+          "tipo": "tratta_doppia",
+          "quanti": 0,
+          "posti": 2,
+          "costo": "come la tratta",
+          "premio": "come la tratta",
+          "icone": [
+            "a 2-3 giocatori un solo posto"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 100,
+          "posizione": "giro"
+        }
+      ],
+      "giocatori": "2-5; a 2-3 le tratte doppie hanno un solo posto",
+      "tema_consigliato": "rivoluzione-industriale",
+      "prompt_base": "Illustrated background for a railway board game: an invented continent seen from above as a vintage early-1900s wall map, soft beige and sage-green land, pale blue sea and lakes, faint mountain ranges and rivers, subtle paper texture and gentle vignette. No cities, no routes, no rail lines, no spaces, no numbers, no text, no labels, no tracks, no borders drawn as game elements.",
+      "manca": [],
+      "scheda": "tabelloni/ticket-to-ride.md",
+      "base": "linee-del-nuovo-continente-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a railway board game: an invented continent seen from above as a vintage early-1900s wall map, soft beige and sage-green land, pale blue sea and lakes, faint mountain ranges and rivers, subtle paper texture and gentle vignette. No cities, no routes, no rail lines, no spaces, no numbers, no text, no labels, no tracks, no borders drawn as game elements. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Ticket to Ride",
+        "autori": [
+          "Alan R. Moon"
+        ],
+        "anno": 2004,
+        "editore": "Days of Wonder",
+        "tipo": "collezione set e rotte",
+        "fonte": "https://boardgamegeek.com/boardgame/9209"
+      }
+    },
+    {
+      "id": "colline-delle-botti",
+      "nome": "Colline delle Botti",
+      "ispirato_a": [
+        "Viticulture"
+      ],
+      "tipo_base": "stagioni",
+      "proporzioni": "non verificato (rettangolare)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "azione_estate",
+          "quanti": 6,
+          "posti": 3,
+          "costo": null,
+          "premio": "vite, lire, edificio, visitatore, vendita, piantare",
+          "icone": [
+            "bonus_su_uno_spazio"
+          ]
+        },
+        {
+          "tipo": "azione_inverno",
+          "quanti": 6,
+          "posti": 3,
+          "costo": "4 lire solo per addestrare",
+          "premio": "ordine, raccolta, lavoratore, visitatore, vino, ordine evaso",
+          "icone": [
+            "bonus_su_uno_spazio"
+          ]
+        },
+        {
+          "tipo": "carretto",
+          "quanti": 1,
+          "posti": "illimitati",
+          "costo": null,
+          "premio": "1 lira",
+          "icone": []
+        },
+        {
+          "tipo": "sveglia",
+          "quanti": 7,
+          "posti": 1,
+          "costo": null,
+          "premio": "nulla, vite, ordine, lira, visitatore, punto, lavoratore temporaneo",
+          "icone": []
+        },
+        {
+          "tipo": "mazzo",
+          "quanti": 4,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": -5,
+          "a": null,
+          "posizione": "fascia orizzontale (massimo stampato e posizione non verificati; nessun limite di punti)"
+        },
+        {
+          "tipo": "rendite",
+          "da": 0,
+          "a": 5,
+          "posizione": "lato"
+        },
+        {
+          "tipo": "sveglia",
+          "da": 1,
+          "a": 7,
+          "posizione": "colonna a lato"
+        }
+      ],
+      "giocatori": "1-6; spazi per azione: 1 con 1-2 giocatori, 2 con 3-4, 3 con 5-6",
+      "tema_consigliato": "rinascimento",
+      "prompt_base": "Soft painted Tuscan countryside at golden hour, rolling hills covered with vine rows, a stone farmhouse and wine cellar, a wooden cart, the upper half bathed in warm summer yellow light and the lower half in cool blue winter tones with light frost, cream paper texture, gentle warm illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "spazi che si aprono col numero di giocatori",
+        "lavoratore speciale su azione piena",
+        "ordine di sveglia con premio per riga",
+        "bonus su un solo spazio dell'azione"
+      ],
+      "scheda": "tabelloni/viticulture.md",
+      "base": "colline-delle-botti-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Soft painted Tuscan countryside at golden hour, rolling hills covered with vine rows, a stone farmhouse and wine cellar, a wooden cart, the upper half bathed in warm summer yellow light and the lower half in cool blue winter tones with light frost, cream paper texture, gentle warm illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Viticulture",
+        "autori": [
+          "Jamey Stegmaier",
+          "Alan Stone"
+        ],
+        "anno": 2013,
+        "editore": "Stonemaier Games",
+        "tipo": "piazzamento lavoratori",
+        "fonte": "https://boardgamegeek.com/boardgame/128621"
+      }
+    },
+    {
+      "id": "ferrovie-della-costa-orientale",
+      "nome": "Le Ferrovie della Costa Orientale",
+      "ispirato_a": [
+        "1830"
+      ],
+      "tipo_base": "esagoni",
+      "proporzioni": "non verificato (orizzontale)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "esagono_vuoto",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "terreno (montagna, fiume)",
+          "premio": null,
+          "icone": [
+            "costo terreno"
+          ]
+        },
+        {
+          "tipo": "citta_piccola",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": "valore della città",
+          "icone": [
+            "valore"
+          ]
+        },
+        {
+          "tipo": "citta_grande",
+          "quanti": 0,
+          "posti": 2,
+          "costo": null,
+          "premio": "valore della città",
+          "icone": [
+            "posto stazione"
+          ]
+        },
+        {
+          "tipo": "partenza_compagnia",
+          "quanti": 8,
+          "posti": 1,
+          "costo": null,
+          "premio": "prima stazione",
+          "icone": [
+            "marchio della compagnia"
+          ]
+        },
+        {
+          "tipo": "borsa",
+          "quanti": 1,
+          "posti": 0,
+          "costo": null,
+          "premio": "prezzo dell'azione",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "borsa",
+          "da": 0,
+          "a": 0,
+          "posizione": "griglia a parte"
+        }
+      ],
+      "giocatori": "2-6, mappa uguale",
+      "tema_consigliato": "rivoluzione-industriale",
+      "prompt_base": "Illustrated background for a railway investment board game: an invented nineteenth century coastal region drawn as an engraved antique map, cream and sage green land, pale blue lakes and ocean, hatched hills and mountain ridges, winding rivers, sober and technical copperplate style, empty. No hexagon grid, no cities, no railways, no spaces, no numbers, no text, no labels, no tracks.",
+      "manca": [
+        "binari che si sostituiscono per colore",
+        "città con posti stazione",
+        "rotte calcolate",
+        "borsa a griglia"
+      ],
+      "scheda": "tabelloni/1830.md",
+      "base": "ferrovie-della-costa-orientale-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a railway investment board game: an invented nineteenth century coastal region drawn as an engraved antique map, cream and sage green land, pale blue lakes and ocean, hatched hills and mountain ridges, winding rivers, sober and technical copperplate style, empty. No hexagon grid, no cities, no railways, no spaces, no numbers, no text, no labels, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters. The region must NOT resemble Middle-earth or any famous fantasy or fictional map: a plausible, realistic-looking invented coastline with the ocean along the right (eastern) edge, like a real nineteenth century survey map with every place name erased. Important: a completely unlabeled map, no place names, no river names, no captions, no cartouche, no compass rose, not a single word or letter anywhere.",
+      "gioco_originale": {
+        "nome": "1830: Railways & Robber Barons",
+        "autori": [
+          "Francis Tresham"
+        ],
+        "anno": 1986,
+        "editore": "Avalon Hill",
+        "tipo": "ferrovie e borsa (18xx)",
+        "fonte": "https://boardgamegeek.com/boardgame/421"
+      }
+    },
+    {
+      "id": "vallo-dei-due-regni",
+      "nome": "Il Vallo dei Due Regni",
+      "ispirato_a": [
+        "7 Wonders Duel"
+      ],
+      "tipo_base": "giochi_unici",
+      "proporzioni": "non verificato (striscia lunga orizzontale, circa 4:1)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "neutro",
+          "quanti": 1,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "fune",
+          "quanti": 18,
+          "posti": 1,
+          "costo": null,
+          "premio": "zona da 0, 2, 5 o 10 punti a fine partita",
+          "icone": [
+            "scudo"
+          ]
+        },
+        {
+          "tipo": "capitale",
+          "quanti": 2,
+          "posti": 1,
+          "costo": null,
+          "premio": "vittoria immediata",
+          "icone": [
+            "corona"
+          ]
+        },
+        {
+          "tipo": "gettone_saccheggio",
+          "quanti": 4,
+          "posti": 1,
+          "costo": null,
+          "premio": "l'avversario perde 2 o 5 monete, una volta",
+          "icone": [
+            "moneta"
+          ]
+        },
+        {
+          "tipo": "gettone_progresso",
+          "quanti": 5,
+          "posti": 1,
+          "costo": "una coppia di simboli scientifici",
+          "premio": "effetto permanente",
+          "icone": [
+            "ingranaggio"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "fune",
+          "da": -9,
+          "a": 9,
+          "posizione": "centro, per tutta la lunghezza"
+        }
+      ],
+      "giocatori": "2; nulla cambia",
+      "tema_consigliato": "grecia-mitologia",
+      "prompt_base": "Illustrated background for an ancient strategy game strip: a long stone causeway between two fortified ancient cities at opposite ends, bronze inlays, marble and sandstone, warm sunset light, painterly realistic style; empty surface only, no spaces, no numbers, no text, no tracks, no tokens",
+      "manca": [
+        "premio una tantum all'ingresso in una zona",
+        "zone di punti sul tracciato fune",
+        "piramide di carte coperte e scoperte"
+      ],
+      "scheda": "tabelloni/7-wonders-duel.md",
+      "base": "vallo-dei-due-regni-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for an ancient strategy game strip: a long stone causeway between two fortified ancient cities at opposite ends, bronze inlays, marble and sandstone, warm sunset light, painterly realistic style; empty surface only, no spaces, no numbers, no text, no tracks, no tokens The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "7 Wonders Duel",
+        "autori": [
+          "Antoine Bauza",
+          "Bruno Cathala"
+        ],
+        "anno": 2015,
+        "editore": "Repos Production",
+        "tipo": "draft di carte a due",
+        "fonte": "https://boardgamegeek.com/boardgame/173346"
+      }
+    },
+    {
+      "id": "isolati-della-metropoli",
+      "nome": "Gli Isolati della Metropoli",
+      "ispirato_a": [
+        "Acquire"
+      ],
+      "tipo_base": "griglia",
+      "proporzioni": "4:3",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "casella",
+          "quanti": 108,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "coordinata"
+          ]
+        },
+        {
+          "tipo": "compagnia",
+          "quanti": 7,
+          "posti": 0,
+          "costo": "prezzo azione per taglia",
+          "premio": "premi di maggioranza alla fusione",
+          "icone": [
+            "quartier generale",
+            "colore"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "2-6, tabellone uguale",
+      "tema_consigliato": "astratto-mosaico",
+      "prompt_base": "Illustrated background for a real estate board game: an abstract modern city plan seen from directly above, a regular pattern of empty city blocks separated by thin pale streets, mid-century blueprint mood, soft grey blue and warm beige tones, subtle paper texture, clean and empty. No buildings, no grid labels, no spaces, no numbers, no letters, no text, no tracks.",
+      "manca": [
+        "compagnie come gruppi di caselle",
+        "fusioni",
+        "borsa con prezzo per taglia"
+      ],
+      "scheda": "tabelloni/acquire.md",
+      "base": "isolati-della-metropoli-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a real estate board game: an abstract modern city plan seen from directly above, a regular pattern of empty city blocks separated by thin pale streets, mid-century blueprint mood, soft grey blue and warm beige tones, subtle paper texture, clean and empty. No buildings, no grid labels, no spaces, no numbers, no letters, no text, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Acquire",
+        "autori": [
+          "Sid Sackson"
+        ],
+        "anno": 1964,
+        "editore": "3M",
+        "tipo": "borsa e fusioni di catene alberghiere",
+        "fonte": "https://boardgamegeek.com/boardgame/5"
+      }
+    },
+    {
+      "id": "villa-delle-nove-stanze",
+      "nome": "Villa delle Nove Stanze",
+      "ispirato_a": [
+        "Cluedo"
+      ],
+      "tipo_base": "dungeon",
+      "proporzioni": "1:1",
+      "orientamento": "quadrato",
+      "spazi": [
+        {
+          "tipo": "stanza",
+          "quanti": 9,
+          "posti": 0,
+          "costo": null,
+          "premio": "si può fare un'ipotesi",
+          "icone": [
+            "porte",
+            "pavimento della stanza"
+          ]
+        },
+        {
+          "tipo": "passaggio_segreto",
+          "quanti": 4,
+          "posti": 0,
+          "costo": "il turno invece dei dadi",
+          "premio": "va all'angolo opposto",
+          "icone": [
+            "botola"
+          ]
+        },
+        {
+          "tipo": "corridoio",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "1 punto del tiro di 2d6",
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "partenza",
+          "quanti": 6,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colore del sospettato"
+          ]
+        },
+        {
+          "tipo": "busta",
+          "quanti": 1,
+          "posti": 3,
+          "costo": null,
+          "premio": "la soluzione",
+          "icone": [
+            "busta chiusa"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "3-6; il tabellone non cambia, cambiano le carte in mano (3-6)",
+      "tema_consigliato": "rinascimento",
+      "prompt_base": "Top-down illustrated floor plan of an elegant invented country mansion from the 1930s: nine rooms around the edges with distinct floors (polished parquet, chequered marble, kitchen tiles, green billiard felt, a glass conservatory with plants), furniture seen from above, warm lamp light, a plain light corridor area between the rooms, a closed central room. No grid, no squares, no numbers, no text, no labels, no people, no tokens.",
+      "manca": [
+        "passaggi segreti tra caselle lontane",
+        "stanza come area unica con porte",
+        "busta centrale delle carte segrete",
+        "stile di griglia elegante (non pietra)"
+      ],
+      "scheda": "tabelloni/cluedo.md",
+      "base": "villa-delle-nove-stanze-base.jpg",
+      "formato": "1:1",
+      "prompt_gemini": "Square image, aspect ratio 1:1, at least 2048 x 2048. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Top-down illustrated floor plan of an elegant invented country mansion from the 1930s: nine rooms around the edges with distinct floors (polished parquet, chequered marble, kitchen tiles, green billiard felt, a glass conservatory with plants), furniture seen from above, warm lamp light, a plain light corridor area between the rooms, a closed central room. No grid, no squares, no numbers, no text, no labels, no people, no tokens. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Cluedo",
+        "autori": [
+          "Anthony E. Pratt"
+        ],
+        "anno": 1949,
+        "editore": "Waddingtons",
+        "tipo": "deduzione con movimento a dadi",
+        "fonte": "https://boardgamegeek.com/boardgame/1294"
+      }
+    },
+    {
+      "id": "concerto-delle-sette-corone",
+      "nome": "Concerto delle Sette Corone",
+      "ispirato_a": [
+        "Diplomacy"
+      ],
+      "tipo_base": "regioni_storiche",
+      "proporzioni": "4:3",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "regione_terra",
+          "quanti": 56,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colore della corona",
+            "costa singola o doppia"
+          ]
+        },
+        {
+          "tipo": "regione_mare",
+          "quanti": 19,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "solo flotte"
+          ]
+        },
+        {
+          "tipo": "centro",
+          "quanti": 34,
+          "posti": 1,
+          "costo": null,
+          "premio": "un'unità in più in inverno",
+          "icone": [
+            "stella",
+            "segnalino di controllo"
+          ]
+        },
+        {
+          "tipo": "invalicabile",
+          "quanti": 1,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "anno_stagione",
+          "da": 1,
+          "a": 0,
+          "posizione": "riquadro a parte (non verificato)"
+        }
+      ],
+      "giocatori": "7, una corona a testa; meno giocatori solo con varianti",
+      "tema_consigliato": "rivoluzione-industriale",
+      "prompt_base": "Illustrated background for a diplomacy war game: an invented continent seen as an early twentieth century political atlas, irregular coastlines, peninsulas and islands, inland seas, flat muted pastel land, light blue sea with fine engraved waves, aged paper texture, decorative compass rose and empty cartouche. No borders, no regions, no dots, no numbers, no text, no labels, no tracks, no units.",
+      "manca": [
+        "regioni di mare",
+        "coste doppie",
+        "regione invalicabile",
+        "ordini simultanei con frecce sulla mappa"
+      ],
+      "scheda": "tabelloni/diplomacy.md",
+      "base": "concerto-delle-sette-corone-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a diplomacy war game: an invented continent seen as an early twentieth century political atlas, irregular coastlines, peninsulas and islands, inland seas, flat muted pastel land, light blue sea with fine engraved waves, aged paper texture, decorative compass rose and empty cartouche. No borders, no regions, no dots, no numbers, no text, no labels, no tracks, no units. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters. The continent must be clearly invented: it must NOT resemble Earth, Europe or any real continent or world map. Land in one single uniform muted pastel tone, no coloured countries.",
+      "gioco_originale": {
+        "nome": "Diplomacy",
+        "autori": [
+          "Allan B. Calhamer"
+        ],
+        "anno": 1959,
+        "editore": "Allan B. Calhamer (autoedizione)",
+        "tipo": "negoziazione e ordini simultanei",
+        "fonte": "https://boardgamegeek.com/boardgame/483"
+      }
+    },
+    {
+      "id": "terre-del-sigillo",
+      "nome": "Le Terre del Sigillo",
+      "ispirato_a": [
+        "Duel for Middle-earth"
+      ],
+      "tipo_base": "territori",
+      "proporzioni": "non verificato (orizzontale)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "regione",
+          "quanti": 7,
+          "posti": "1 fortezza + unità",
+          "costo": null,
+          "premio": "controllo; tutte e 7 = vittoria immediata",
+          "icone": [
+            "stendardo"
+          ]
+        },
+        {
+          "tipo": "missione",
+          "quanti": "non verificato",
+          "posti": 2,
+          "costo": null,
+          "premio": "arrivo = vittoria; raggiunti = vittoria dell'inseguitore",
+          "icone": [
+            "anello"
+          ]
+        },
+        {
+          "tipo": "missione_bonus",
+          "quanti": "non verificato",
+          "posti": 2,
+          "costo": null,
+          "premio": "effetto al passaggio",
+          "icone": [
+            "stella"
+          ]
+        },
+        {
+          "tipo": "tessera_luogo",
+          "quanti": 3,
+          "posti": 1,
+          "costo": "abilità o monete + 1 moneta per fortezza",
+          "premio": "fortezza nella regione indicata",
+          "icone": [
+            "torre"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "inseguimento",
+          "da": 0,
+          "a": "non verificato",
+          "posizione": "tracciato separato accanto"
+        }
+      ],
+      "giocatori": "2; nulla cambia",
+      "tema_consigliato": "fantasy-avventura",
+      "prompt_base": "Illustrated fantasy map background seen from above: green rolling hills and old forests in the west, misty mountain ranges in the middle, a dark volcanic land with ash plains in the east, rivers and plains, painted storybook style with rich detail and golden light; landscape only, no spaces, no numbers, no text, no tracks, no labels, no borders",
+      "manca": [
+        "tracciato a inseguimento",
+        "posto fortezza unico per regione",
+        "pannello delle condizioni di vittoria"
+      ],
+      "scheda": "tabelloni/duel-for-middle-earth.md",
+      "base": "terre-del-sigillo-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated fantasy map background seen from above: green rolling hills and old forests in the west, misty mountain ranges in the middle, a dark volcanic land with ash plains in the east, rivers and plains, painted storybook style with rich detail and golden light; landscape only, no spaces, no numbers, no text, no tracks, no labels, no borders The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "The Lord of the Rings: Duel for Middle-earth",
+        "autori": [
+          "Antoine Bauza",
+          "Bruno Cathala"
+        ],
+        "anno": 2024,
+        "editore": "Repos Production",
+        "tipo": "draft di carte a due con territori",
+        "fonte": "https://boardgamegeek.com/boardgame/421006"
+      }
+    },
+    {
+      "id": "piana-dei-tre-fronti",
+      "nome": "La Piana dei Tre Fronti",
+      "ispirato_a": [
+        "Memoir '44"
+      ],
+      "tipo_base": "esagoni",
+      "proporzioni": "non verificato (circa 3:2)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "esagono",
+          "quanti": 117,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "settore",
+          "quanti": 3,
+          "posti": null,
+          "costo": null,
+          "premio": "le carte comando ordinano le unità di un settore",
+          "icone": [
+            "sinistra",
+            "centro",
+            "destra"
+          ]
+        },
+        {
+          "tipo": "terreno",
+          "quanti": "fino a 44 (scenario)",
+          "posti": 1,
+          "costo": null,
+          "premio": "modifica movimento e dadi",
+          "icone": [
+            "bosco",
+            "villaggio",
+            "collina",
+            "fiume"
+          ]
+        },
+        {
+          "tipo": "obiettivo",
+          "quanti": "scenario",
+          "posti": 1,
+          "costo": null,
+          "premio": "medaglia",
+          "icone": [
+            "medaglia"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "esagoni_colonne": 13,
+      "esagoni_righe": 9,
+      "due_facce": true,
+      "giocatori": "2 o squadre; cambia lo scenario, non il tabellone",
+      "tema_consigliato": "dieselpunk",
+      "prompt_base": "Top-down illustrated background of a mid twentieth century European countryside battlefield: green meadows, hedgerows, a few dirt roads, scattered stone farmhouses, soft muted olive and sand tones, realistic vintage print style, overcast light; terrain only, no spaces, no hex grid, no numbers, no text, no tracks, no units",
+      "manca": [
+        "esagoni in un rettangolo",
+        "settori del tabellone",
+        "tessere terreno illustrate",
+        "tema seconda guerra mondiale"
+      ],
+      "scheda": "tabelloni/memoir-44.md",
+      "base": "piana-dei-tre-fronti-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Top-down illustrated background of a mid twentieth century European countryside battlefield: green meadows, hedgerows, a few dirt roads, scattered stone farmhouses, soft muted olive and sand tones, realistic vintage print style, overcast light; terrain only, no spaces, no hex grid, no numbers, no text, no tracks, no units The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Memoir '44",
+        "autori": [
+          "Richard Borg"
+        ],
+        "anno": 2004,
+        "editore": "Days of Wonder",
+        "tipo": "wargame leggero a scenari",
+        "fonte": "https://boardgamegeek.com/boardgame/10630"
+      }
+    },
+    {
+      "id": "quotazioni-della-galleria",
+      "nome": "Le Quotazioni della Galleria",
+      "ispirato_a": [
+        "Modern Art"
+      ],
+      "tipo_base": "griglia",
+      "proporzioni": "5:4",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "testata_artista",
+          "quanti": 5,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "colore dell'artista"
+          ]
+        },
+        {
+          "tipo": "valore_round",
+          "quanti": 20,
+          "posti": 1,
+          "costo": null,
+          "premio": "tessera 30 / 20 / 10",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "valore",
+          "da": 0,
+          "a": 120,
+          "posizione": "somma di ogni colonna"
+        }
+      ],
+      "giocatori": "3-5, tabellone uguale",
+      "tema_consigliato": "astratto-mosaico",
+      "prompt_base": "Illustrated background for an art auction board game: the clean white wall of a contemporary art gallery, soft spotlights from above, light oak floor at the bottom edge, a few empty thin frames, warm white and soft grey palette, elegant and quiet. No paintings with content, no spaces, no numbers, no text, no labels, no tracks.",
+      "manca": [
+        "somma per colonna",
+        "aste di vario tipo"
+      ],
+      "scheda": "tabelloni/modern-art.md",
+      "base": "quotazioni-della-galleria-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for an art auction board game: the clean white wall of a contemporary art gallery, soft spotlights from above, light oak floor at the bottom edge, a few empty thin frames, warm white and soft grey palette, elegant and quiet. No paintings with content, no spaces, no numbers, no text, no labels, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Modern Art",
+        "autori": [
+          "Reiner Knizia"
+        ],
+        "anno": 1992,
+        "editore": "Hans im Glück",
+        "tipo": "aste di quadri",
+        "fonte": "https://boardgamegeek.com/boardgame/118"
+      }
+    },
+    {
+      "id": "porto-delle-spezie",
+      "nome": "Il Porto delle Spezie",
+      "ispirato_a": [
+        "Puerto Rico"
+      ],
+      "tipo_base": "mercati",
+      "proporzioni": "non verificato (orizzontale)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "edificio_produzione",
+          "quanti": 6,
+          "posti": 3,
+          "costo": "dobloni",
+          "premio": "trasforma una merce",
+          "icone": [
+            "merce",
+            "posto lavoratore"
+          ]
+        },
+        {
+          "tipo": "edificio_piccolo",
+          "quanti": 12,
+          "posti": 2,
+          "costo": "dobloni",
+          "premio": "potere permanente",
+          "icone": [
+            "posto lavoratore"
+          ]
+        },
+        {
+          "tipo": "edificio_grande",
+          "quanti": 5,
+          "posti": 1,
+          "costo": "dobloni",
+          "premio": "punti di fine partita",
+          "icone": [
+            "occupa due spazi"
+          ]
+        },
+        {
+          "tipo": "ruolo",
+          "quanti": 8,
+          "posti": 1,
+          "costo": null,
+          "premio": "privilegio + monete accumulate",
+          "icone": [
+            "moneta"
+          ]
+        },
+        {
+          "tipo": "nave_carico",
+          "quanti": 3,
+          "posti": 8,
+          "costo": null,
+          "premio": "punti per merce caricata",
+          "icone": [
+            "un solo tipo di merce"
+          ]
+        },
+        {
+          "tipo": "casa_commercio",
+          "quanti": 1,
+          "posti": 4,
+          "costo": null,
+          "premio": "dobloni per merce",
+          "icone": [
+            "niente doppioni"
+          ]
+        },
+        {
+          "tipo": "nave_lavoratori",
+          "quanti": 1,
+          "posti": 0,
+          "costo": null,
+          "premio": "lavoratori da distribuire",
+          "icone": []
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "3-5; ruoli e navi cambiano col numero",
+      "tema_consigliato": "pirati",
+      "prompt_base": "Illustrated background for a tropical trade board game: a sunny colonial harbor seen from above, wooden docks, warehouses with tiled roofs, terraced green fields on the hills, turquoise water with anchored sailing ships at the edges, warm painterly style, calm and empty. No buildings tiles, no spaces, no numbers, no text, no labels, no tracks.",
+      "manca": [
+        "navi con capacità e un solo tipo di merce",
+        "casa di commercio senza doppioni",
+        "riserva di edifici in pile con prezzo e copie"
+      ],
+      "scheda": "tabelloni/puerto-rico.md",
+      "base": "porto-delle-spezie-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a tropical trade board game: a sunny colonial harbor seen from above, wooden docks, warehouses with tiled roofs, terraced green fields on the hills, turquoise water with anchored sailing ships at the edges, warm painterly style, calm and empty. No buildings tiles, no spaces, no numbers, no text, no labels, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Puerto Rico",
+        "autori": [
+          "Andreas Seyfarth"
+        ],
+        "anno": 2002,
+        "editore": "alea",
+        "tipo": "gestionale a scelta dei ruoli",
+        "fonte": "https://boardgamegeek.com/boardgame/3076"
+      }
+    },
+    {
+      "id": "fiera-degli-alambicchi",
+      "nome": "La Fiera degli Alambicchi",
+      "ispirato_a": [
+        "The Quacks of Quedlinburg"
+      ],
+      "tipo_base": "anello",
+      "proporzioni": "non verificato (quasi quadrato)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "round",
+          "quanti": 9,
+          "posti": 1,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "fiamma"
+          ]
+        },
+        {
+          "tipo": "libro_ingrediente",
+          "quanti": 7,
+          "posti": 1,
+          "costo": null,
+          "premio": "regola dell'ingrediente",
+          "icone": [
+            "libro"
+          ]
+        },
+        {
+          "tipo": "mazzo_indovina",
+          "quanti": 1,
+          "posti": 1,
+          "costo": null,
+          "premio": "evento del round",
+          "icone": [
+            "carta"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 50,
+          "posizione": "giro",
+          "segni": "code di ratto tra alcune caselle"
+        }
+      ],
+      "plancia_personale": {
+        "tipo": "spirale",
+        "caselle": "non verificato",
+        "ultima": "15 punti, 35 monete",
+        "icone": [
+          "moneta",
+          "punti",
+          "rubino"
+        ]
+      },
+      "giocatori": "2-4; il tabellone non cambia",
+      "tema_consigliato": "fattoria",
+      "prompt_base": "Illustrated top-down background of a medieval town fair square: cobblestones, wooden market stalls with striped awnings, barrels, hanging herbs, colorful smoke rising from copper pots, warm firelight, soft cartoon style; empty surface only, no spaces, no numbers, no text, no tracks, no characters",
+      "manca": [
+        "code di ratto stampate sul tracciato",
+        "indicatore di soglia dei bianchi",
+        "tessera di giro 0/50"
+      ],
+      "scheda": "tabelloni/quacks-of-quedlinburg.md",
+      "base": "fiera-degli-alambicchi-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated top-down background of a medieval town fair square: cobblestones, wooden market stalls with striped awnings, barrels, hanging herbs, colorful smoke rising from copper pots, warm firelight, soft cartoon style; empty surface only, no spaces, no numbers, no text, no tracks, no characters The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Die Quacksalber von Quedlinburg",
+        "autori": [
+          "Wolfgang Warsch"
+        ],
+        "anno": 2018,
+        "editore": "Schmidt Spiele",
+        "tipo": "pesca dal sacchetto e spingi la fortuna",
+        "fonte": "https://boardgamegeek.com/boardgame/244521"
+      }
+    },
+    {
+      "id": "terre-dei-sette-colori",
+      "nome": "Le Terre dei Sette Colori",
+      "ispirato_a": [
+        "Terra Mystica"
+      ],
+      "tipo_base": "esagoni",
+      "proporzioni": "non verificato (orizzontale)",
+      "orientamento": "orizzontale",
+      "spazi": [
+        {
+          "tipo": "terreno",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "vanghe secondo il ciclo dei terreni",
+          "premio": "posto per costruire",
+          "icone": [
+            "terreno"
+          ]
+        },
+        {
+          "tipo": "fiume",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": null,
+          "icone": [
+            "ponte"
+          ]
+        },
+        {
+          "tipo": "azione_potere",
+          "quanti": 6,
+          "posti": 1,
+          "costo": "potere",
+          "premio": "ponte, sacerdote, lavoratori, monete o vanghe",
+          "icone": [
+            "si chiude a fine uso"
+          ]
+        },
+        {
+          "tipo": "punteggio_round",
+          "quanti": 6,
+          "posti": 1,
+          "costo": null,
+          "premio": "punti del round + premio di culto",
+          "icone": []
+        },
+        {
+          "tipo": "tracciato_culto",
+          "quanti": 4,
+          "posti": 4,
+          "costo": null,
+          "premio": "potere ai gradini",
+          "icone": [
+            "posto sacerdote"
+          ]
+        }
+      ],
+      "tracciati_bordo": [
+        {
+          "tipo": "punti",
+          "da": 0,
+          "a": 100,
+          "posizione": "giro"
+        }
+      ],
+      "giocatori": "2-5, mappa uguale",
+      "tema_consigliato": "fantasy-avventura",
+      "prompt_base": "Illustrated background for a fantasy land building board game: an invented magical land seen from above as a painted atlas, patches of golden desert, brown plains, dark swamps, blue lakes, green forests, grey mountains and red wastelands, a winding light blue river crossing the land, soft painterly style, readable and empty. No hexagons, no buildings, no spaces, no numbers, no text, no labels, no tracks.",
+      "manca": [
+        "terraformazione con ciclo dei terreni",
+        "esagoni di fiume con ponti",
+        "posti azione che si chiudono",
+        "posti sacerdote sotto i tracciati"
+      ],
+      "scheda": "tabelloni/terra-mystica.md",
+      "base": "terre-dei-sette-colori-base.jpg",
+      "formato": "16:10",
+      "prompt_gemini": "Wide image, aspect ratio 16:10, at least 2400 x 1500. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a fantasy land building board game: an invented magical land seen from above as a painted atlas, patches of golden desert, brown plains, dark swamps, blue lakes, green forests, grey mountains and red wastelands, a winding light blue river crossing the land, soft painterly style, readable and empty. No hexagons, no buildings, no spaces, no numbers, no text, no labels, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Terra Mystica",
+        "autori": [
+          "Helge Ostertag",
+          "Jens Drögemüller"
+        ],
+        "anno": 2012,
+        "editore": "Feuerland Spiele",
+        "tipo": "terraformazione e fazioni asimmetriche",
+        "fonte": "https://boardgamegeek.com/boardgame/120677"
+      }
+    },
+    {
+      "id": "scalata-del-serraglio",
+      "nome": "La Scalata del Serraglio",
+      "ispirato_a": [
+        "Zoo Vadis"
+      ],
+      "tipo_base": "piramide",
+      "proporzioni": "non verificato",
+      "orientamento": "verticale",
+      "spazi": [
+        {
+          "tipo": "recinto_piccolo",
+          "quanti": 0,
+          "posti": 1,
+          "costo": "il proprio voto",
+          "premio": null,
+          "icone": []
+        },
+        {
+          "tipo": "recinto_grande",
+          "quanti": 0,
+          "posti": 7,
+          "costo": "maggioranza dei voti dei presenti",
+          "premio": "un alloro a ogni votante",
+          "icone": [
+            "voto"
+          ]
+        },
+        {
+          "tipo": "sentiero",
+          "quanti": 0,
+          "posti": 0,
+          "costo": null,
+          "premio": "alloro di valore alto",
+          "icone": [
+            "alloro",
+            "guardiano"
+          ]
+        },
+        {
+          "tipo": "recinto_star",
+          "quanti": 1,
+          "posti": 0,
+          "costo": "maggioranza dei voti",
+          "premio": "diritto a vincere",
+          "icone": [
+            "stella"
+          ]
+        }
+      ],
+      "tracciati_bordo": [],
+      "giocatori": "3-7; secondo tabellone per 6-7 (non verificato)",
+      "tema_consigliato": "natura-selvatica",
+      "prompt_base": "Illustrated background for a negotiation board game set in a zoo: a cheerful zoo seen from above, grassy areas, a turquoise pond, palm trees, bushes and rocks, light winding footpaths climbing toward a grand stage area at the top, vivid flat cartoon colors, joyful and empty. No enclosures with animals, no spaces, no numbers, no text, no signs, no labels, no tracks.",
+      "manca": [
+        "voto a maggioranza dei presenti",
+        "trattativa tra giocatori",
+        "pezzi neutri corrompibili",
+        "punti nascosti"
+      ],
+      "scheda": "tabelloni/zoo-vadis.md",
+      "base": "scalata-del-serraglio-base.jpg",
+      "formato": "10:16",
+      "prompt_gemini": "Portrait image, aspect ratio 10:16, at least 1500 x 2400. The empty illustrated BACKGROUND of a board game board, original artwork. SCENE: Illustrated background for a negotiation board game set in a zoo: a cheerful zoo seen from above, grassy areas, a turquoise pond, palm trees, bushes and rocks, light winding footpaths climbing toward a grand stage area at the top, vivid flat cartoon colors, joyful and empty. No enclosures with animals, no spaces, no numbers, no text, no signs, no labels, no tracks. The whole surface is illustrated edge to edge; the engine will draw spaces, numbers and tracks on top, so keep the composition calm and evenly readable, important landmarks spread out, no strong focal point in a single spot. No spaces, no tracks, no numbers, no text, no letters, no logos, no characters.",
+      "gioco_originale": {
+        "nome": "Zoo Vadis",
+        "autori": [
+          "Reiner Knizia"
+        ],
+        "anno": 2023,
+        "editore": "Bitewing Games",
+        "tipo": "trattativa e voto",
+        "fonte": "non verificato (id BGG non trovato)"
+      }
+    }
+  ]
+}

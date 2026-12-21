@@ -1,0 +1,21 @@
+node_modules/
+.env
+*.local
+
+# your games stay on your computer (only the starting template is in the repo)
+giochi/*
+!giochi/_TEMPLATE/
+.cestino/
+
+# local settings and data
+dashboard/impostazioni.json
+dashboard/team.json
+dashboard/personale/
+
+# rebuilt by the dashboard
+digital/build/
+giochi/*/digital/build/
+
+# 3D printing: portable OpenSCAD and uploaded models
+strumenti/openscad/
+strumenti/stampa3d/modelli/

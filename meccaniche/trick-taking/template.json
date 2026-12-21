@@ -1,0 +1,32 @@
+{
+  "id": "trick-taking",
+  "nome": "Prese",
+  "nome_en": "Trick-taking",
+  "nome_bgg": "Trick-taking",
+  "famiglia": "Carte e mano",
+  "descrizione": "Ognuno gioca una carta, la più forte vince la presa.",
+  "descrizione_en": "Everyone plays a card; the strongest wins the trick.",
+  "come_funziona": "Chi apre sceglie il seme; gli altri rispondono se possono; la carta più alta (o la briscola) prende.",
+  "giochi": [
+    "Briscola",
+    "Tressette",
+    "Bridge",
+    "The Crew"
+  ],
+  "pregi": "Classico che si adatta a tutto.",
+  "rischi": "Le regole di risposta al seme vanno chiarite.",
+  "domande": [
+    "C'è una briscola?",
+    "Si deve rispondere al seme?"
+  ],
+  "collegate": [
+    "Predictive Bid",
+    "Score-and-Reset Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/trick-taking.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 46,
+  "avvio": true
+}

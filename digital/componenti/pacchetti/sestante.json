@@ -1,0 +1,66 @@
+{
+  "id": "sestante",
+  "nome": "Sestante",
+  "fonte": "ShuffleKit «Lodestar» (autorizzato)",
+  "formato": [
+    1050,
+    750
+  ],
+  "design": [
+    {
+      "nome": "Sestante 1",
+      "modello": "sestante-corvina",
+      "variante": "cuoio",
+      "rif": "pacchetti/lodestar-01.jpg",
+      "esempio": {
+        "nome": "Corvina",
+        "tipo": "Lettrice di stelle",
+        "fazione": "cuoio",
+        "testo": "La prima barca su cui sali ogni turno non ti costa Passi. Prima di salpare puoi guardare la prossima carta Tempesta."
+      }
+    },
+    {
+      "nome": "Sestante 2",
+      "modello": "sestante-sciabolina",
+      "variante": "rame",
+      "rif": "pacchetti/lodestar-02.jpg",
+      "esempio": {
+        "nome": "Sciabolina",
+        "tipo": "Flagello delle secche",
+        "fazione": "rame",
+        "testo": "Quando vinci uno scontro sulla riva, prendi un oro allo sconfitto. In mare puoi ritirare un dado in ogni scontro."
+      }
+    },
+    {
+      "nome": "Sestante 3",
+      "modello": "sestante-ostrica",
+      "variante": "abisso",
+      "rif": "pacchetti/lodestar-03.jpg",
+      "esempio": {
+        "nome": "Ostrica",
+        "tipo": "Pescatrice di perle",
+        "fazione": "abisso",
+        "testo": "Puoi scavare sulle caselle d'acqua come fossero sabbia. Ogni perla che riporti su vale un oro in più al mercato."
+      }
+    },
+    {
+      "nome": "Sestante 4",
+      "modello": "sestante-liana",
+      "variante": "giungla",
+      "rif": "pacchetti/lodestar-04.jpg",
+      "esempio": {
+        "nome": "Liana",
+        "tipo": "Apripista",
+        "fazione": "giungla",
+        "testo": "Attraversare la giungla non ti costa Passi extra. Ogni alleato che finisce il movimento sulla tua pista fa lo stesso."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "sestante-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/lodestar-05.jpg",
+      "dorso": true
+    }
+  ]
+}

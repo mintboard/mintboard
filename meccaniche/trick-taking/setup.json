@@ -1,0 +1,22 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 5,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo napoletano 40",
+      "x": 0,
+      "z": -10,
+      "mescola": true
+    },
+    {
+      "voce": "Scheda dei punteggi",
+      "x": 30,
+      "z": -10
+    }
+  ],
+  "per_giocatore": []
+}

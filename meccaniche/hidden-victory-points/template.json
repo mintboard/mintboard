@@ -1,0 +1,28 @@
+{
+  "id": "hidden-victory-points",
+  "nome": "Punti nascosti",
+  "nome_en": "Hidden Victory Points",
+  "nome_bgg": "Hidden Victory Points",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "I punti si scoprono solo a fine partita.",
+  "descrizione_en": "Points are revealed only at the end of the game.",
+  "come_funziona": "Obiettivi coperti o monete punti tenute nascoste.",
+  "giochi": [
+    "Small World (monete)",
+    "Ticket to Ride (biglietti)"
+  ],
+  "pregi": "Suspense fino alla fine.",
+  "rischi": "Si perde il senso di chi è in testa.",
+  "domande": [
+    "Cosa resta nascosto?"
+  ],
+  "collegate": [
+    "Victory Points as a Resource"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hidden-victory-points.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 170,
+  "avvio": false
+}

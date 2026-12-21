@@ -1,0 +1,103 @@
+{
+  "id": "brina",
+  "nome": "Villa Brina",
+  "fonte": "ShuffleKit «Mistlecombe» (autorizzato)",
+  "formato": [
+    825,
+    1425
+  ],
+  "design": [
+    {
+      "nome": "Villa Brina 1",
+      "modello": "brina",
+      "variante": "prugna",
+      "rif": "pacchetti/mistlecombe-01.jpg",
+      "esempio": {
+        "nome": "Capitan Ottone Rivo",
+        "tipo": "La lontra, vecchio capitano di fiume",
+        "testo": "Ho navigato il fiume per quarant'anni e una perla vera la riconosco. Chiedimi pure di barche, o del fiume dove fu trovata la Perla Azzurra.",
+        "tratti": "Quando le candele si sono spente sei sgattaiolato fuori a nuotare nello stagno della Duchessa. Te l'ha proibito, ma l'acqua fresca in una notte calda è troppo bella. Sei rientrato gocciolante prima che tornasse la luce. Non sei mai stato vicino alla Galleria Lunga.",
+        "ambientazione": "• Tieni segreta la nuotata, a meno che non te lo chiedano dritto.\n• La tua barca è stata venduta per pagare i debiti: scopri chi altro ha bisogno di soldi.\n• Scopri chi ha aperto la porta del giardino della galleria."
+      }
+    },
+    {
+      "nome": "Villa Brina 2",
+      "modello": "brina-b",
+      "variante": "abete",
+      "rif": "pacchetti/mistlecombe-02.jpg",
+      "esempio": {
+        "costo": "1",
+        "tipo": "Indizio",
+        "nome": "La teca vuota",
+        "testo": "Alle nove meno cinque la Duchessa ha mostrato a tutti la Perla Azzurra sotto la sua teca di vetro nella Galleria Lunga. Alle nove un colpo di vento ha spento ogni candela della villa. Quando il maggiordomo le ha riaccese, dieci minuti dopo, la teca era vuota.",
+        "ambientazione": "Leggilo a voce alta"
+      }
+    },
+    {
+      "nome": "Villa Brina 3",
+      "modello": "brina-c",
+      "variante": "notte",
+      "rif": "pacchetti/mistlecombe-03.jpg",
+      "esempio": {
+        "tipo": "Per il padrone di casa",
+        "nome": "Il racconto",
+        "testo": "Leggilo a voce alta.\n\nÈ la vigilia di mezza estate a Villa Brina. La vecchia Duchessa, una lepre grigia, ha invitato gli ospiti a cena. Alle nove meno cinque li ha portati nella Galleria Lunga a vedere la Perla Azzurra, la più grande mai trovata nel fiume, sotto una cupola di vetro.\n\nAlle nove un soffio di vento ha spento ogni candela della casa. Il maggiordomo ci ha messo dieci minuti a riaccenderle. Quando ha finito, la teca era vuota.\n\nNessuno ha lasciato la villa. Uno di voi ha preso la Perla Azzurra."
+      }
+    },
+    {
+      "nome": "Villa Brina 4",
+      "modello": "brina-c",
+      "variante": "vino",
+      "rif": "pacchetti/mistlecombe-04.jpg",
+      "esempio": {
+        "tipo": "La soluzione · da leggere per ultima",
+        "nome": "La soluzione",
+        "testo": "Chi è stato, e come.\n\nScrivi qui prima il nome del colpevole, poi cosa ha fatto passo per passo, e l'indizio che prova ogni passo. Spiega come ogni altro ospite è stato scagionato.\n\nLeggila a voce alta solo dopo che tutti hanno fatto la loro accusa."
+      }
+    },
+    {
+      "nome": "Dorso Ospite",
+      "modello": "brina-dorso",
+      "variante": "prugna",
+      "rif": "pacchetti/mistlecombe-05.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Ospite",
+        "tratti": "Villa Brina"
+      }
+    },
+    {
+      "nome": "Dorso Indizio",
+      "modello": "brina-dorso",
+      "variante": "abete",
+      "rif": "pacchetti/mistlecombe-06.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Indizio",
+        "tratti": "Da leggere a voce alta"
+      }
+    },
+    {
+      "nome": "Dorso Padrone di casa",
+      "modello": "brina-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/mistlecombe-07.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Padrone",
+        "tratti": "Solo per chi conduce"
+      }
+    },
+    {
+      "nome": "Dorso Soluzione",
+      "modello": "brina-dorso",
+      "variante": "vino",
+      "rif": "pacchetti/mistlecombe-08.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Soluzione",
+        "tratti": "Da leggere per ultima"
+      }
+    }
+  ]
+}

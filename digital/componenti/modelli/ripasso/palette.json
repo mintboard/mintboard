@@ -1,0 +1,37 @@
+{
+  "base": "matematica",
+  "varianti": {
+    "matematica": {
+      "primario": "#2F5FD8",
+      "secondario": "#8AA6EA",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A44",
+      "accento": "#FFFFFF",
+      "metallo": "#2F5FD8"
+    },
+    "scienze": {
+      "primario": "#1E9A6A",
+      "secondario": "#86D0B2",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A44",
+      "accento": "#FFFFFF",
+      "metallo": "#1E9A6A"
+    },
+    "lingue": {
+      "primario": "#E0702A",
+      "secondario": "#F2B48A",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A44",
+      "accento": "#FFFFFF",
+      "metallo": "#E0702A"
+    },
+    "storia": {
+      "primario": "#8A4EC0",
+      "secondario": "#C6A4E4",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A44",
+      "accento": "#FFFFFF",
+      "metallo": "#8A4EC0"
+    }
+  }
+}

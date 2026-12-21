@@ -1,0 +1,29 @@
+{
+  "id": "hand-management",
+  "nome": "Gestione della mano",
+  "nome_en": "Hand Management",
+  "nome_bgg": "Hand Management",
+  "famiglia": "Carte e mano",
+  "descrizione": "Si sceglie quando giocare, tenere o scartare le carte in mano.",
+  "descrizione_en": "You choose when to play, keep or discard the cards in your hand.",
+  "come_funziona": "La mano è una risorsa: l'ordine e il momento delle giocate contano.",
+  "giochi": [
+    "Ticket to Ride",
+    "Lost Cities",
+    "Coloretto"
+  ],
+  "pregi": "Decisioni continue.",
+  "rischi": "Mani sfortunate frustrano.",
+  "domande": [
+    "Quante carte in mano e come si rinnovano?"
+  ],
+  "collegate": [
+    "Deck, Bag, and Pool Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hand-management.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 36,
+  "avvio": false
+}

@@ -1,0 +1,66 @@
+{
+  "fonte": "disposizione da ShuffleKit «Dibbleton» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 110,
+    "y": 40,
+    "w": 530,
+    "h": 80,
+    "font": "Poppins",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 265,
+    "y": 130,
+    "w": 220,
+    "h": 32,
+    "font": "Poppins",
+    "corpo": 18,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "testo": {
+    "x": 84,
+    "y": 206,
+    "w": 582,
+    "h": 712,
+    "font": "Lora",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "marchio": {
+    "x": 210,
+    "y": 952,
+    "w": 330,
+    "h": 44,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Germogli"
+  },
+  "risorse": {
+    "x": 84,
+    "y": 832,
+    "w": 582,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

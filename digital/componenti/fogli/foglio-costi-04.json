@@ -1,0 +1,130 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "azione",
+      "nome": "Azione",
+      "sinonimi": [
+        "mossa",
+        "mano"
+      ]
+    },
+    {
+      "id": "influenza",
+      "nome": "Influenza",
+      "sinonimi": [
+        "megafono",
+        "voce"
+      ]
+    },
+    {
+      "id": "salute",
+      "nome": "Salute",
+      "sinonimi": [
+        "cerotto",
+        "cura"
+      ]
+    },
+    {
+      "id": "freccia",
+      "nome": "Freccia",
+      "sinonimi": [
+        "tiro",
+        "gittata"
+      ]
+    },
+    {
+      "id": "lavoro",
+      "nome": "Lavoro",
+      "sinonimi": [
+        "martello",
+        "costruzione"
+      ]
+    },
+    {
+      "id": "veleno",
+      "nome": "Veleno",
+      "sinonimi": [
+        "tossina"
+      ]
+    },
+    {
+      "id": "fortuna",
+      "nome": "Fortuna",
+      "sinonimi": [
+        "quadrifoglio"
+      ]
+    },
+    {
+      "id": "dado",
+      "nome": "Dado",
+      "sinonimi": [
+        "tiro di dado",
+        "caso"
+      ]
+    },
+    {
+      "id": "carta",
+      "nome": "Carta",
+      "sinonimi": [
+        "pesca"
+      ]
+    },
+    {
+      "id": "bandiera",
+      "nome": "Bandiera",
+      "sinonimi": [
+        "territorio",
+        "conquista"
+      ]
+    },
+    {
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "regno",
+        "potere"
+      ]
+    },
+    {
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [
+        "accesso"
+      ]
+    },
+    {
+      "id": "esplorazione",
+      "nome": "Esplorazione",
+      "sinonimi": [
+        "bussola",
+        "viaggio"
+      ]
+    },
+    {
+      "id": "campana",
+      "nome": "Campana",
+      "sinonimi": [
+        "allarme",
+        "chiamata"
+      ]
+    },
+    {
+      "id": "porto",
+      "nome": "Porto",
+      "sinonimi": [
+        "ancora",
+        "nave"
+      ]
+    },
+    {
+      "id": "idea",
+      "nome": "Idea",
+      "sinonimi": [
+        "lampadina",
+        "ricerca"
+      ]
+    }
+  ]
+}

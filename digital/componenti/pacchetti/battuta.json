@@ -1,0 +1,45 @@
+{
+  "id": "battuta",
+  "nome": "Battuta",
+  "fonte": "ShuffleKit «Deadpan» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Battuta 1",
+      "modello": "battuta",
+      "variante": "bianco",
+      "rif": "pacchetti/deadpan-01.jpg",
+      "esempio": {
+        "testo": "Leggere tutto il regolamento ad alta voce, facendo le voci."
+      }
+    },
+    {
+      "nome": "Battuta 2",
+      "modello": "battuta-b",
+      "variante": "nero",
+      "rif": "pacchetti/deadpan-02.jpg",
+      "esempio": {
+        "testo": "Per il compleanno volevo ______. Mi hanno regalato ______.",
+        "tratti": "Pesca 2",
+        "tipo": "Scegli 2"
+      }
+    },
+    {
+      "nome": "Dorso bianco",
+      "modello": "battuta-dorso",
+      "variante": "bianco",
+      "rif": "pacchetti/deadpan-03.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso nero",
+      "modello": "battuta-dorso-b",
+      "variante": "nero",
+      "rif": "pacchetti/deadpan-04.jpg",
+      "dorso": true
+    }
+  ]
+}

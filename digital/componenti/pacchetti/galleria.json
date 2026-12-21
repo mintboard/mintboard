@@ -1,0 +1,74 @@
+{
+  "id": "galleria",
+  "nome": "Galleria",
+  "fonte": "ShuffleKit «Delve» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Galleria 1",
+      "modello": "galleria",
+      "variante": "azzurro",
+      "rif": "pacchetti/delve-01.jpg",
+      "esempio": {
+        "nome": "Melma",
+        "tipo": "Melma / Mostro",
+        "testo": "GOCCIA: quando la Melma entra, metti un segnalino melma su una creatura. Ha -1 ATT per ogni segnalino.\nDIVISA: se sopravvive a un danno, crea una Melma 1/1 accanto.",
+        "rarita": "Rara",
+        "attacco": "3",
+        "difesa": "4"
+      }
+    },
+    {
+      "nome": "Galleria 2",
+      "modello": "galleria-b",
+      "variante": "rosso",
+      "rif": "pacchetti/delve-02.jpg",
+      "esempio": {
+        "nome": "Portatorcia",
+        "tipo": "Umano / Eroe",
+        "testo": "FAI LUCE: i mostri nelle stanze vicine perdono Furtività.\nSECONDO FIATO: una volta per discesa, se verrebbe sconfitto, la sua DIF diventa 1.",
+        "rarita": "Comune",
+        "attacco": "2",
+        "difesa": "3"
+      }
+    },
+    {
+      "nome": "Galleria 3",
+      "modello": "galleria-b",
+      "variante": "verde",
+      "rif": "pacchetti/delve-03.jpg",
+      "esempio": {
+        "nome": "Lama di brace",
+        "tipo": "Arma / Bottino",
+        "testo": "EQUIPAGGIA: assegnala a un eroe. Ha +2 ATT e ignora la Corazza.\nACCENDI: quando l'eroe sconfigge un mostro, 1 danno a ogni mostro nella stanza.",
+        "rarita": "Rara",
+        "attacco": "4",
+        "difesa": "1"
+      }
+    },
+    {
+      "nome": "Galleria 4",
+      "modello": "galleria-b",
+      "variante": "viola",
+      "rif": "pacchetti/delve-04.jpg",
+      "esempio": {
+        "nome": "Palla di fuoco",
+        "tipo": "Fuoco / Magia",
+        "testo": "Scegli una stanza: 3 danni a ogni mostro lì e 1 a ogni stanza accanto. Se ne sconfigge due o più, rimettila in mano invece di scartarla.",
+        "rarita": "Non comune",
+        "attacco": "4",
+        "difesa": "1"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "galleria-dorso",
+      "variante": "azzurro",
+      "rif": "pacchetti/delve-05.jpg",
+      "dorso": true
+    }
+  ]
+}

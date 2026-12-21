@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Witbloom» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 142,
+    "y": 770,
+    "w": 466,
+    "h": 68,
+    "font": "Bungee",
+    "corpo": 46,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "testo": "Domande"
+  },
+  "marchio": {
+    "x": 60,
+    "y": 878,
+    "w": 630,
+    "h": 112,
+    "font": "Bungee",
+    "corpo": 104,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "testo": "Petali"
+  }
+}

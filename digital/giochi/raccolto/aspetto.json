@@ -1,0 +1,20 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#35502A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "legno": { "colore": "#A0652E", "forma": "tronco", "etichetta": "Legno" },
+    "pietra": { "colore": "#A7AFB5", "forma": "gemma", "etichetta": "Pietra" },
+    "bacche": { "colore": "#8A3FB0", "forma": "goccia", "etichetta": "Bacche" }
+  },
+  "zone": [
+    { "id": "luoghi", "tipo": "luoghi", "dati": "luoghi", "colonne": 3, "x": 0.34, "y": 0.22, "larghezza": 0.62, "altezza": 0.34 },
+    { "id": "prato", "tipo": "fila", "dati": "prato", "scala": 0.95, "x": 0.34, "y": 0.565, "etichetta": "Il prato: edifici da costruire" },
+    { "id": "stagione", "tipo": "contatore", "dati": "stagione", "x": 0.83, "y": 0.07, "etichetta": "Stagione" },
+    { "id": "dadi", "tipo": "dadi", "dati": "dadi", "x": 0.83, "y": 0.17, "etichetta": "Dadi del Fiume" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.83, "y": 0.3, "larghezza": 0.28, "altezza": 0.15 },
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mazzo", "x": 0.83, "y": 0.72, "etichetta": "Edifici" },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.36, "y": 0.87, "larghezza": 0.66, "altezza": 0.23 }
+  ]
+}

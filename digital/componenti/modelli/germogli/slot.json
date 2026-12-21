@@ -1,0 +1,72 @@
+{
+  "fonte": "disposizione da ShuffleKit «Dibbleton» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 60,
+    "y": 164,
+    "w": 630,
+    "h": 422
+  },
+  "costo": {
+    "x": 59,
+    "y": 55,
+    "w": 74,
+    "h": 74,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 156,
+    "y": 46,
+    "w": 536,
+    "h": 92,
+    "font": "Poppins",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 245,
+    "y": 578,
+    "w": 260,
+    "h": 34,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "testo": {
+    "x": 80,
+    "y": 652,
+    "w": 590,
+    "h": 270,
+    "font": "Lora",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 250,
+    "y": 952,
+    "w": 250,
+    "h": 44,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  }
+}

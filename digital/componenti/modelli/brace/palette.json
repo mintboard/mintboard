@@ -1,0 +1,29 @@
+{
+  "base": "muschio",
+  "varianti": {
+    "muschio": {
+      "primario": "#2C3B2B",
+      "secondario": "#C9B48A",
+      "fondo": "#2A2521",
+      "testo": "#F1E8D4",
+      "accento": "#D2702E",
+      "metallo": "#B08A4E"
+    },
+    "cenere": {
+      "primario": "#3A3633",
+      "secondario": "#C9B48A",
+      "fondo": "#2A2521",
+      "testo": "#F1E8D4",
+      "accento": "#E0A33A",
+      "metallo": "#B08A4E"
+    },
+    "ruggine": {
+      "primario": "#4A2A1E",
+      "secondario": "#C9B48A",
+      "fondo": "#2A2521",
+      "testo": "#F1E8D4",
+      "accento": "#E2673A",
+      "metallo": "#C29458"
+    }
+  }
+}

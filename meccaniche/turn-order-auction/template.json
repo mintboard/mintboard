@@ -1,0 +1,30 @@
+{
+  "id": "turn-order-auction",
+  "nome": "Ordine all'asta",
+  "nome_en": "Turn Order: Auction",
+  "nome_bgg": "Turn Order: Auction",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Si fa un'offerta per scegliere la posizione nell'ordine di turno.",
+  "descrizione_en": "Players bid to choose their position in turn order.",
+  "come_funziona": "A inizio round si offre denaro o risorse; chi offre di più gioca prima.",
+  "giochi": [
+    "Cyclades",
+    "Evo",
+    "Tigris & Euphrates (varianti)"
+  ],
+  "pregi": "Il valore della precedenza lo fanno i giocatori.",
+  "rischi": "Allunga il round e richiede di saper valutare.",
+  "domande": [
+    "Quanto vale giocare primi in questo gioco?"
+  ],
+  "collegate": [
+    "Auction / Bidding",
+    "Selection Order Bid"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-auction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 4,
+  "avvio": false
+}

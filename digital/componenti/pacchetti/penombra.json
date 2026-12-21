@@ -1,0 +1,74 @@
+{
+  "id": "penombra",
+  "nome": "Penombra",
+  "fonte": "ShuffleKit «Gloaming» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Penombra 1",
+      "modello": "penombra",
+      "variante": "pergamena",
+      "rif": "pacchetti/gloaming-01.jpg",
+      "esempio": {
+        "nome": "Corno di rovo",
+        "costo": "4",
+        "tipo": "Creatura · Costrutto",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "pergamena"
+      }
+    },
+    {
+      "nome": "Penombra 2",
+      "modello": "penombra",
+      "variante": "muschio",
+      "rif": "pacchetti/gloaming-02.jpg",
+      "esempio": {
+        "nome": "Fuoco fatuo",
+        "costo": "2",
+        "tipo": "Creatura · Costrutto",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "muschio"
+      }
+    },
+    {
+      "nome": "Penombra 3",
+      "modello": "penombra",
+      "variante": "notte",
+      "rif": "pacchetti/gloaming-03.jpg",
+      "esempio": {
+        "nome": "Serpe dei canneti",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Penombra 4",
+      "modello": "penombra",
+      "variante": "pergamena",
+      "rif": "pacchetti/gloaming-04.jpg",
+      "esempio": {
+        "nome": "Guardiano del tumulo",
+        "costo": "5",
+        "tipo": "Creatura · Costrutto",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "pergamena"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "penombra-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/gloaming-05.jpg",
+      "dorso": true
+    }
+  ]
+}

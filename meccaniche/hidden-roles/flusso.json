@@ -1,0 +1,48 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Notte",
+      "chi": "tutti insieme",
+      "regola": "solo nel primo round",
+      "azioni": [
+        {
+          "testo": "I traditori si riconoscono a occhi chiusi",
+          "tipo": "obbligatoria",
+          "comando": "rivela(traditori)"
+        }
+      ]
+    },
+    {
+      "nome": "Missione",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Il capitano propone una squadra",
+          "tipo": "obbligatoria",
+          "comando": "proponi(squadra)"
+        },
+        {
+          "testo": "Tutti votano la squadra",
+          "tipo": "obbligatoria",
+          "comando": "vota()"
+        }
+      ]
+    },
+    {
+      "nome": "Esito",
+      "chi": "tutti a turno",
+      "azioni": [
+        {
+          "testo": "I membri della squadra giocano coperto successo o sabotaggio",
+          "tipo": "obbligatoria",
+          "comando": "gioca(segreto)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vince la squadra che arriva prima a 3 missioni riuscite o fallite."
+}

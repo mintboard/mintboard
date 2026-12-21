@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "disco-bersaglio",
+      "nome": "Disco a bersaglio",
+      "sinonimi": []
+    },
+    {
+      "id": "tessera-esagonale",
+      "nome": "Tessera esagonale",
+      "sinonimi": []
+    },
+    {
+      "id": "moneta-rame",
+      "nome": "Moneta di rame",
+      "sinonimi": []
+    },
+    {
+      "id": "moneta-argento",
+      "nome": "Moneta d'argento",
+      "sinonimi": []
+    },
+    {
+      "id": "moneta-oro",
+      "nome": "Moneta d'oro",
+      "sinonimi": []
+    },
+    {
+      "id": "ferita",
+      "nome": "Ferita",
+      "sinonimi": []
+    },
+    {
+      "id": "danno",
+      "nome": "Danno",
+      "sinonimi": []
+    },
+    {
+      "id": "segnalino-turno",
+      "nome": "Segnalino turno",
+      "sinonimi": []
+    },
+    {
+      "id": "segnalino-round",
+      "nome": "Segnalino round",
+      "sinonimi": []
+    }
+  ]
+}

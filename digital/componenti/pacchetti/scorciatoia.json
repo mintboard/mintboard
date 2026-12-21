@@ -1,0 +1,70 @@
+{
+  "id": "scorciatoia",
+  "nome": "Scorciatoia",
+  "fonte": "ShuffleKit «Knucklecove» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Scorciatoia 1",
+      "modello": "scorciatoia",
+      "variante": "sfida",
+      "rif": "pacchetti/knucklecove-01.jpg",
+      "esempio": {
+        "nome": "Braccio di ferro",
+        "testo": "Chi è il più forte? Sfida il rivale più vicino a braccio di ferro e tienigli giù la mano mentre conti fino a tre.",
+        "ambientazione": "Vinci e avanza di",
+        "costo": "+5",
+        "tratti": "Passi"
+      }
+    },
+    {
+      "nome": "Scorciatoia 2",
+      "modello": "scorciatoia",
+      "variante": "oggetto",
+      "rif": "pacchetti/knucklecove-02.jpg",
+      "esempio": {
+        "nome": "Sandali a molla",
+        "testo": "Ogni passo lungo il sentiero diventa un balzo. Muoviti del doppio delle caselle che mostra il dado.",
+        "ambientazione": "Dura per i prossimi",
+        "costo": "2",
+        "tratti": "Turni"
+      }
+    },
+    {
+      "nome": "Scorciatoia 3",
+      "modello": "scorciatoia",
+      "variante": "magia",
+      "rif": "pacchetti/knucklecove-03.jpg",
+      "esempio": {
+        "nome": "Mantello di foglie",
+        "testo": "Nessuno ti vede, quindi nessuno può sfidarti. Passa dritto oltre ogni duello del sentiero.",
+        "ambientazione": "Dura per i prossimi",
+        "costo": "2",
+        "tratti": "Turni"
+      }
+    },
+    {
+      "nome": "Scorciatoia 4",
+      "modello": "scorciatoia",
+      "variante": "guaio",
+      "rif": "pacchetti/knucklecove-04.jpg",
+      "esempio": {
+        "nome": "Sabbie mobili",
+        "testo": "Hai messo il piede nella sabbia molle e sei sprofondato fino alle ginocchia. Esci all'indietro da dove sei venuto.",
+        "ambientazione": "Torna indietro di",
+        "costo": "-3",
+        "tratti": "Passi"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "scorciatoia-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/knucklecove-05.jpg",
+      "dorso": true
+    }
+  ]
+}

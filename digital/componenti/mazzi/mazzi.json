@@ -1,0 +1,1145 @@
+{
+  "_nota": "Mazzi d'esempio per i giochi di prese (e scalate, Briscola…), ognuno ispirato a un gioco famoso. Ogni mazzo = una base in scala di grigi (<id>-base.png) che il motore tinge col colore del seme e su cui scrive i numeri, più un dorso (<id>-dorso.png). Semi, valori e speciali sono dati: il motore genera le carte (vedi conoscenza/mazzi-digitali.md). I simboli dei semi sono forme vettoriali del motore. I campi prompt_* sono per Gemini.",
+  "mazzi": [
+    {
+      "id": "spazio",
+      "nome": "Missione spaziale",
+      "ispirato_a": [
+        "The Crew"
+      ],
+      "semi": [
+        [
+          "rosa",
+          "#E0457B",
+          "cerchio"
+        ],
+        [
+          "blu",
+          "#2F6FD6",
+          "rombo"
+        ],
+        [
+          "verde",
+          "#3FA35B",
+          "foglia"
+        ],
+        [
+          "giallo",
+          "#E8B93A",
+          "stella"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": {
+        "nome": "Razzo",
+        "colore": "#1B1B1F",
+        "simbolo": "razzo",
+        "valori": [
+          1,
+          4
+        ]
+      },
+      "base": "spazio-base.png",
+      "dorso": "spazio-dorso.jpg",
+      "prompt_base": "(già generata)",
+      "prompt_dorso": "the back of a playing card, deep space with a spiral galaxy and a small rocket trail inside an ornamental frame, navy and silver",
+      "gioco_originale": {
+        "nome": "The Crew: The Quest for Planet Nine",
+        "autori": [
+          "Thomas Sing"
+        ],
+        "anno": 2019,
+        "editore": "KOSMOS",
+        "tipo": "gioco di prese cooperativo",
+        "fonte": "https://boardgamegeek.com/boardgame/284083"
+      }
+    },
+    {
+      "id": "francesi",
+      "nome": "Carte francesi classiche",
+      "ispirato_a": [
+        "Bridge",
+        "Whist",
+        "Hearts"
+      ],
+      "semi": [
+        [
+          "cuori",
+          "#C0142B",
+          "cuori"
+        ],
+        [
+          "quadri",
+          "#C0142B",
+          "quadri"
+        ],
+        [
+          "fiori",
+          "#151515",
+          "fiori"
+        ],
+        [
+          "picche",
+          "#151515",
+          "picche"
+        ]
+      ],
+      "valori": [
+        1,
+        13
+      ],
+      "speciali": null,
+      "base": "francesi-base.jpg",
+      "dorso": "francesi-dorso.jpg",
+      "prompt_base": "classic casino playing card front, ivory paper with a fine engraved double border and delicate corner flourishes, a large empty central oval framed by a thin filigree line, small empty corner boxes top left and bottom right",
+      "prompt_dorso": "classic casino card back, intricate symmetrical guilloche pattern like a banknote, deep red and white, thin white margin",
+      "gioco_originale": {
+        "nome": "Bridge",
+        "autori": [],
+        "anno": null,
+        "editore": null,
+        "tipo": "gioco di carte tradizionale",
+        "fonte": "https://boardgamegeek.com/boardgame/2181"
+      }
+    },
+    {
+      "id": "napoletane",
+      "nome": "Carte italiane regionali",
+      "ispirato_a": [
+        "Briscola",
+        "Scopa",
+        "Tressette"
+      ],
+      "semi": [
+        [
+          "coppe",
+          "#C0392B",
+          "coppe"
+        ],
+        [
+          "denari",
+          "#C9962B",
+          "denari"
+        ],
+        [
+          "spade",
+          "#2E5E9E",
+          "spade"
+        ],
+        [
+          "bastoni",
+          "#3E7D3A",
+          "bastoni"
+        ]
+      ],
+      "valori": [
+        1,
+        10
+      ],
+      "speciali": null,
+      "base": "napoletane-base.jpg",
+      "dorso": "napoletane-dorso.jpg",
+      "prompt_base": "traditional Italian regional playing card front, old woodcut print style, thick decorative border with small floral corners, a large empty central area framed by a simple arch, small empty corner box top left, aged paper texture",
+      "prompt_dorso": "traditional Italian card back, repeating woodcut pattern of small diamonds and flowers in two tones, aged paper",
+      "gioco_originale": {
+        "nome": "Briscola",
+        "autori": [],
+        "anno": null,
+        "editore": null,
+        "tipo": "gioco di carte tradizionale",
+        "fonte": "https://boardgamegeek.com/boardgame/11733"
+      }
+    },
+    {
+      "id": "pirati",
+      "nome": "Pirati",
+      "ispirato_a": [
+        "Skull King"
+      ],
+      "semi": [
+        [
+          "pappagallo",
+          "#2E9E5B",
+          "piuma"
+        ],
+        [
+          "mappa",
+          "#8A5A2B",
+          "mappa"
+        ],
+        [
+          "forziere",
+          "#E2B84A",
+          "forziere"
+        ],
+        [
+          "bandiera",
+          "#1B1B1F",
+          "teschio-stilizzato"
+        ]
+      ],
+      "valori": [
+        1,
+        14
+      ],
+      "speciali": {
+        "nome": "Capitano",
+        "colore": "#8E1B2E",
+        "simbolo": "timone",
+        "valori": [
+          1,
+          5
+        ]
+      },
+      "base": "pirati-base.jpg",
+      "dorso": "pirati-dorso.jpg",
+      "prompt_base": "pirate adventure playing card front, weathered wooden planks and torn parchment with rope border and brass corner plates, a large empty round porthole in the center, small empty parchment tags in two corners, compass rose emblem at the bottom",
+      "prompt_dorso": "pirate card back, a ship's wheel over a faded treasure map inside a rope frame, dark wood and parchment",
+      "gioco_originale": {
+        "nome": "Skull King",
+        "autori": [
+          "Brent Beck",
+          "Jeffrey Beck"
+        ],
+        "anno": 2013,
+        "editore": "Grandpa Beck's Games",
+        "tipo": "gioco di prese con dichiarazione",
+        "fonte": "https://boardgamegeek.com/boardgame/150145"
+      }
+    },
+    {
+      "id": "fantasy-compagnia",
+      "nome": "Compagnia fantasy",
+      "ispirato_a": [
+        "The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game"
+      ],
+      "semi": [
+        [
+          "foreste",
+          "#3F7D3A",
+          "foglia"
+        ],
+        [
+          "colline",
+          "#B5651D",
+          "montagna"
+        ],
+        [
+          "montagne",
+          "#5C6B7A",
+          "montagna"
+        ],
+        [
+          "ombra",
+          "#3A2E4A",
+          "occhio-chiuso"
+        ]
+      ],
+      "valori": [
+        1,
+        8
+      ],
+      "speciali": {
+        "nome": "Anello",
+        "colore": "#C9A227",
+        "simbolo": "anello",
+        "valori": [
+          1,
+          4
+        ]
+      },
+      "base": "fantasy-compagnia-base.jpg",
+      "dorso": "fantasy-compagnia-dorso.jpg",
+      "prompt_base": "high fantasy journey playing card front, old parchment map with faint mountains and paths, elegant elvish-like leaf ornaments on the border without any letters, a large empty circle in the center like a medallion, small empty corner shields",
+      "prompt_dorso": "fantasy card back, a simple golden ring on dark green leather with a leaf border, no inscriptions",
+      "gioco_originale": {
+        "nome": "The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game",
+        "autori": [
+          "Bryan Bornmueller"
+        ],
+        "anno": 2025,
+        "editore": "Office Dog",
+        "tipo": "gioco di prese cooperativo",
+        "fonte": "https://boardgamegeek.com/boardgame/429293"
+      }
+    },
+    {
+      "id": "volpe-bosco",
+      "nome": "Fiaba del bosco",
+      "ispirato_a": [
+        "The Fox in the Forest"
+      ],
+      "semi": [
+        [
+          "chiavi",
+          "#5C86A3",
+          "chiave"
+        ],
+        [
+          "luna",
+          "#6A5ACD",
+          "luna"
+        ],
+        [
+          "campane",
+          "#D9A441",
+          "campana"
+        ],
+        [
+          "rose",
+          "#C0392B",
+          "rosa"
+        ]
+      ],
+      "valori": [
+        1,
+        11
+      ],
+      "speciali": null,
+      "base": "volpe-bosco-base.jpg",
+      "dorso": "volpe-bosco-dorso.jpg",
+      "prompt_base": "fairy tale woodland playing card front, storybook illustration style, a frame of twisting branches, mushrooms and small leaves, a large empty round clearing in the center, small empty corner leaves for numbers",
+      "prompt_dorso": "fairy tale card back, a fox silhouette curled under a crescent moon in a branch frame, deep forest green and gold",
+      "gioco_originale": {
+        "nome": "The Fox in the Forest",
+        "autori": [
+          "Joshua Buergel"
+        ],
+        "anno": 2017,
+        "editore": "Foxtrot Games",
+        "tipo": "gioco di prese per due",
+        "fonte": "https://boardgamegeek.com/boardgame/221965"
+      }
+    },
+    {
+      "id": "gatti",
+      "nome": "Gatti e scatole",
+      "ispirato_a": [
+        "Cat in the Box"
+      ],
+      "semi": [
+        [
+          "rosso",
+          "#D64541",
+          "zampa"
+        ],
+        [
+          "blu",
+          "#2E6FD8",
+          "zampa"
+        ],
+        [
+          "giallo",
+          "#E8B93A",
+          "zampa"
+        ],
+        [
+          "verde",
+          "#2E9E5B",
+          "zampa"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": {
+        "nome": "Gatto nero",
+        "colore": "#1B1B1F",
+        "simbolo": "gatto",
+        "valori": [
+          1,
+          3
+        ]
+      },
+      "base": "gatti-base.jpg",
+      "dorso": "gatti-dorso.jpg",
+      "prompt_base": "cute playful playing card front, cardboard box texture with simple doodle paw prints and a sleepy cat peeking from the bottom edge, a large empty round label in the center, small empty corner tags",
+      "prompt_dorso": "cute card back, a cardboard box with a curious cat's eyes peeking out from a dark gap, warm kraft paper colors",
+      "gioco_originale": {
+        "nome": "Cat in the Box",
+        "autori": [
+          "Muneyuki Yokouchi"
+        ],
+        "anno": 2020,
+        "editore": "Ayatsurare Ningyoukan",
+        "tipo": "gioco di prese con colori dichiarati",
+        "fonte": "https://boardgamegeek.com/boardgame/324345"
+      }
+    },
+    {
+      "id": "maghi",
+      "nome": "Maghi e profezie",
+      "ispirato_a": [
+        "Wizard"
+      ],
+      "semi": [
+        [
+          "umani",
+          "#2F6FD6",
+          "corona"
+        ],
+        [
+          "elfi",
+          "#3FA35B",
+          "foglia"
+        ],
+        [
+          "nani",
+          "#B5651D",
+          "martello"
+        ],
+        [
+          "giganti",
+          "#C0392B",
+          "montagna"
+        ]
+      ],
+      "valori": [
+        1,
+        13
+      ],
+      "speciali": {
+        "nome": "Mago",
+        "colore": "#4B2E83",
+        "simbolo": "stella",
+        "valori": [
+          1,
+          4
+        ]
+      },
+      "base": "maghi-base.jpg",
+      "dorso": "maghi-dorso.jpg",
+      "prompt_base": "arcane wizard playing card front, a starry night sky with constellations and alchemical circles, an ornate silver border, a large empty crystal ball circle in the center, small empty corner stars",
+      "prompt_dorso": "wizard card back, a pointed hat and a staff crossed over a starry sky inside an ornate silver frame, deep purple",
+      "gioco_originale": {
+        "nome": "Wizard",
+        "autori": [
+          "Ken Fisher"
+        ],
+        "anno": 1984,
+        "editore": "K. Fisher Enterprises Ltd.",
+        "tipo": "gioco di prese con dichiarazione",
+        "fonte": "https://boardgamegeek.com/boardgame/1465"
+      }
+    },
+    {
+      "id": "animaletti",
+      "nome": "Animaletti carini",
+      "ispirato_a": [
+        "For Northwood!"
+      ],
+      "semi": [
+        [
+          "foglie",
+          "#7FA54A",
+          "foglia"
+        ],
+        [
+          "ghiande",
+          "#B5651D",
+          "ghianda"
+        ],
+        [
+          "bacche",
+          "#A8324A",
+          "bacca"
+        ],
+        [
+          "fiori",
+          "#E8B93A",
+          "fiore"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "animaletti-base.jpg",
+      "dorso": "animaletti-dorso.jpg",
+      "prompt_base": "cozy cute woodland playing card front, soft pastel storybook style, a garland of tiny leaves, acorns and berries as border, a small sleepy hedgehog and a mouse at the bottom corners, a large empty round wooden sign in the center, small empty corner leaves",
+      "prompt_dorso": "cozy card back, a small burrow door in a tree with a lantern, autumn leaves around, warm pastel colors",
+      "gioco_originale": {
+        "nome": "For Northwood! A Solo Trick-Taking Game",
+        "autori": [
+          "Wilhelm Su"
+        ],
+        "anno": 2021,
+        "editore": "autopubblicato (print-and-play)",
+        "tipo": "gioco di prese in solitario",
+        "fonte": "https://boardgamegeek.com/boardgame/334590"
+      }
+    },
+    {
+      "id": "medievale",
+      "nome": "Corte medievale",
+      "ispirato_a": [
+        "Tichu",
+        "Le carte di corte dei tarocchi"
+      ],
+      "semi": [
+        [
+          "scudi",
+          "#2E5E9E",
+          "scudo"
+        ],
+        [
+          "torri",
+          "#7A7A7A",
+          "torre"
+        ],
+        [
+          "calici",
+          "#8E1B2E",
+          "calice"
+        ],
+        [
+          "spighe",
+          "#C9A227",
+          "spiga"
+        ]
+      ],
+      "valori": [
+        1,
+        14
+      ],
+      "speciali": {
+        "nome": "Re",
+        "colore": "#C9A227",
+        "simbolo": "corona",
+        "valori": [
+          1,
+          2
+        ]
+      },
+      "base": "medievale-base.jpg",
+      "dorso": "medievale-dorso.jpg",
+      "prompt_base": "medieval court playing card front, illuminated manuscript style, gilded vine ornaments on a vellum background, a large empty heraldic shield shape in the center, small empty corner squares framed in gold",
+      "prompt_dorso": "medieval card back, a heraldic pattern of small lilies and crowns repeated on deep blue with a gold border, no real coat of arms",
+      "gioco_originale": {
+        "nome": "Tichu",
+        "autori": [
+          "Urs Hostettler"
+        ],
+        "anno": 1991,
+        "editore": "Fata Morgana",
+        "tipo": "gioco di scarto a squadre",
+        "fonte": "https://boardgamegeek.com/boardgame/215"
+      }
+    },
+    {
+      "id": "circo",
+      "nome": "Circo minimal",
+      "ispirato_a": [
+        "Scout"
+      ],
+      "semi": [
+        [
+          "rosso",
+          "#E2483D",
+          "cerchio"
+        ],
+        [
+          "giallo",
+          "#F2C230",
+          "triangolo"
+        ],
+        [
+          "azzurro",
+          "#3BA3D9",
+          "quadrato"
+        ],
+        [
+          "verde",
+          "#4CAF6A",
+          "rombo"
+        ]
+      ],
+      "valori": [
+        1,
+        10
+      ],
+      "speciali": null,
+      "base": "circo-base.jpg",
+      "dorso": "circo-dorso.jpg",
+      "prompt_base": "minimal retro circus playing card front, flat graphic design with a striped circus tent pattern at the top and bottom edges, simple stars, a large empty circle in the center, small empty corner circles, Japanese minimal print style",
+      "prompt_dorso": "minimal circus card back, bold stripes radiating from the center like a circus tent top, one big star, flat retro colors",
+      "gioco_originale": {
+        "nome": "SCOUT",
+        "autori": [
+          "Kei Kajino"
+        ],
+        "anno": 2019,
+        "editore": "Oink Games",
+        "tipo": "gioco di scarto a combinazioni",
+        "fonte": "https://boardgamegeek.com/boardgame/291453"
+      }
+    },
+    {
+      "id": "mare-carta",
+      "nome": "Mare di carta",
+      "ispirato_a": [
+        "Sea Salt & Paper"
+      ],
+      "semi": [
+        [
+          "barche",
+          "#2F6FD6",
+          "barca"
+        ],
+        [
+          "pesci",
+          "#3BA3D9",
+          "pesce"
+        ],
+        [
+          "conchiglie",
+          "#E0A3B5",
+          "conchiglia"
+        ],
+        [
+          "granchi",
+          "#E2483D",
+          "granchio"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": {
+        "nome": "Sirena",
+        "colore": "#1F6F7A",
+        "simbolo": "onda",
+        "valori": [
+          1,
+          4
+        ]
+      },
+      "base": "mare-carta-base.jpg",
+      "dorso": "mare-carta-dorso.jpg",
+      "prompt_base": "origami paper sea playing card front, folded paper waves and small paper boats along the border, soft paper texture, a large empty round sun shape in the center, small empty corner circles",
+      "prompt_dorso": "origami card back, layered folded paper waves with a paper boat in the center, soft blue tones",
+      "gioco_originale": {
+        "nome": "Sea Salt & Paper",
+        "autori": [
+          "Bruno Cathala",
+          "Théo Rivière"
+        ],
+        "anno": 2022,
+        "editore": "Bombyx",
+        "tipo": "collezione set con carte",
+        "fonte": "https://boardgamegeek.com/boardgame/367220"
+      }
+    },
+    {
+      "id": "stampa-magenta",
+      "nome": "Stampa magenta",
+      "ispirato_a": [
+        "Hilt",
+        "Magical Athlete"
+      ],
+      "semi": [
+        [
+          "magenta",
+          "#FF3EA5",
+          "stella"
+        ],
+        [
+          "inchiostro",
+          "#1A0F1F",
+          "spade"
+        ],
+        [
+          "albicocca",
+          "#F2A65A",
+          "luna"
+        ],
+        [
+          "crema",
+          "#B89F7A",
+          "occhio-chiuso"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "stampa-magenta-base.jpg",
+      "dorso": "stampa-magenta-dorso.jpg",
+      "prompt_base": "Create an image. Portrait 2:3 blank playing card front template, no text, no letters. Linocut relief print style, flat inks: hot magenta, near-black, apricot orange on cream paper. A carved near-black border with small star and ray motifs, a large empty cream illustration window in the upper two thirds with an arched top, an empty horizontal title band below it, and an empty text box at the bottom. Flat, front view, card fills the frame, nothing inside the windows.",
+      "prompt_dorso": "Create an image. Portrait 2:3 back of a playing card, fills the frame, no text, no letters. Linocut relief print, hot magenta field with carved radiating lines, symmetric design, a central near-black and apricot emblem of a stylized eight-pointed star inside a crescent, mirrored top and bottom, thin cream border. Flat, front view.",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 130,
+          "y": 80,
+          "w": 370,
+          "h": 430
+        },
+        "nome": {
+          "x": 90,
+          "y": 540,
+          "w": 450,
+          "h": 56,
+          "colore": "#1A1A1A",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 450,
+          "y": 22,
+          "w": 150,
+          "h": 50
+        },
+        "tipo": {
+          "x": 110,
+          "y": 664,
+          "w": 410,
+          "h": 26,
+          "colore": "#1A1A1A"
+        },
+        "testo": {
+          "x": 110,
+          "y": 692,
+          "w": 410,
+          "h": 84,
+          "colore": "#1A1A1A"
+        },
+        "ambientazione": {
+          "x": 110,
+          "y": 778,
+          "w": 410,
+          "h": 40,
+          "colore": "#1A1A1A"
+        }
+      }
+    },
+    {
+      "id": "folla-pop",
+      "nome": "Folla pop",
+      "ispirato_a": [
+        "Fame & Fable"
+      ],
+      "semi": [
+        [
+          "verde acqua",
+          "#2BB3A3",
+          "chiave"
+        ],
+        [
+          "corallo",
+          "#FF6B6B",
+          "cuori"
+        ],
+        [
+          "mandarino",
+          "#FF9F1C",
+          "corona"
+        ],
+        [
+          "cobalto",
+          "#2F5DFF",
+          "luna"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "folla-pop-base.jpg",
+      "dorso": "folla-pop-dorso.jpg",
+      "prompt_base": "Create an image. Portrait 2:3 blank playing card front template, no text, no letters. Maximalist flat vector style: black card body with a thick border densely patterned with tiny teal, coral, tangerine and cobalt symbols (stars, eyes, flames, leaves), a large empty cream illustration window with rounded corners, an empty coral title banner below it, and an empty cream text box at the bottom. Thick uniform outlines, front view, card fills the frame.",
+      "prompt_dorso": "Create an image. Portrait 2:3 back of a playing card, fills the frame, no text, no letters. Black background densely packed with a symmetric pattern of small flat teal, coral, tangerine, cobalt and cream fairy-tale symbols (crowns, keys, eyes, moons, flames) with thick outlines, a large central cream medallion with an original grinning moon face, mirrored top and bottom.",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 116,
+          "y": 110,
+          "w": 400,
+          "h": 434
+        },
+        "nome": {
+          "x": 110,
+          "y": 582,
+          "w": 410,
+          "h": 44,
+          "colore": "#121212",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 430,
+          "y": 48,
+          "w": 160,
+          "h": 52
+        },
+        "tipo": {
+          "x": 110,
+          "y": 626,
+          "w": 410,
+          "h": 26,
+          "colore": "#121212",
+          "allinea": "centro"
+        },
+        "testo": {
+          "x": 116,
+          "y": 696,
+          "w": 396,
+          "h": 54,
+          "colore": "#121212"
+        },
+        "ambientazione": {
+          "x": 116,
+          "y": 752,
+          "w": 396,
+          "h": 22,
+          "colore": "#121212"
+        }
+      }
+    },
+    {
+      "id": "gotico-puntini",
+      "nome": "Gotico a puntini",
+      "ispirato_a": [
+        "UnderQuest"
+      ],
+      "semi": [
+        [
+          "osso",
+          "#8E8576",
+          "teschio-stilizzato"
+        ],
+        [
+          "sangue",
+          "#8B1A1A",
+          "calice"
+        ],
+        [
+          "viola",
+          "#8E6CB5",
+          "chiave"
+        ],
+        [
+          "carbone",
+          "#1E1E1E",
+          "scudo"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "gotico-puntini-base.jpg",
+      "dorso": "gotico-puntini-dorso.jpg",
+      "prompt_base": "Create an image. Portrait 2:3 blank playing card front template, no text, no letters. Pen and ink stipple style, charcoal stone texture border with carved corner skulls and chains, a large empty bone-white illustration window, an empty oxblood red title ribbon below it, three empty small round icon slots in a row, and an empty parchment text box at the bottom. Grayscale with oxblood red and muted violet accents, front view, card fills the frame.",
+      "prompt_dorso": "Create an image. Portrait 2:3 back of a playing card, fills the frame, no text, no letters. Dark charcoal stone texture, symmetric stippled pen and ink design, a central bone-white skull above crossed torches inside a gothic arch, oxblood red flame accents, thin muted violet border line, mirrored ornaments in the corners.",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 124,
+          "y": 44,
+          "w": 382,
+          "h": 382
+        },
+        "nome": {
+          "x": 90,
+          "y": 452,
+          "w": 450,
+          "h": 60,
+          "colore": "#F4EFE6",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 170,
+          "y": 530,
+          "w": 300,
+          "h": 80,
+          "posti": [
+            {
+              "x": 204,
+              "y": 570,
+              "d": 64
+            },
+            {
+              "x": 312,
+              "y": 570,
+              "d": 64
+            },
+            {
+              "x": 424,
+              "y": 570,
+              "d": 64
+            }
+          ]
+        },
+        "tipo": {
+          "x": 116,
+          "y": 648,
+          "w": 400,
+          "h": 26,
+          "colore": "#1A1A1A"
+        },
+        "testo": {
+          "x": 116,
+          "y": 676,
+          "w": 400,
+          "h": 86,
+          "colore": "#1A1A1A"
+        },
+        "ambientazione": {
+          "x": 116,
+          "y": 760,
+          "w": 400,
+          "h": 26,
+          "colore": "#1A1A1A"
+        }
+      }
+    },
+    {
+      "id": "avventura-dorata",
+      "nome": "Avventura dorata",
+      "ispirato_a": [
+        "giochi illustrati da Vincent Dutrait"
+      ],
+      "semi": [
+        [
+          "ocra",
+          "#D9A441",
+          "mappa"
+        ],
+        [
+          "terracotta",
+          "#C8643B",
+          "montagna"
+        ],
+        [
+          "verde acqua",
+          "#2F7F7A",
+          "barca"
+        ],
+        [
+          "blu notte",
+          "#1F3B5A",
+          "stella"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "avventura-dorata-base.jpg",
+      "dorso": "avventura-dorata-dorso.jpg",
+      "prompt_base": "Create an image. Portrait 2:3 blank playing card front template, no text, no letters. Warm gouache style, ornamental art nouveau frame in ochre and terracotta with teal leaf scrolls, a large empty parchment illustration window with an arched top, an empty deep blue title cartouche below it, and an empty parchment text box at the bottom. Front view, card fills the frame.",
+      "prompt_dorso": "Create an image. Portrait 2:3 back of a playing card, fills the frame, no text, no letters. Warm gouache, deep blue field with an ornamental art nouveau ochre frame, a central golden compass rose over a tiny painted hot-air balloon and distant mountains, symmetric terracotta and teal flourishes, golden light.",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 144,
+          "y": 114,
+          "w": 352,
+          "h": 346
+        },
+        "nome": {
+          "x": 130,
+          "y": 488,
+          "w": 370,
+          "h": 64,
+          "colore": "#F4EFE6",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 440,
+          "y": 30,
+          "w": 160,
+          "h": 54
+        },
+        "tipo": {
+          "x": 124,
+          "y": 608,
+          "w": 382,
+          "h": 28,
+          "colore": "#3B2414"
+        },
+        "testo": {
+          "x": 124,
+          "y": 638,
+          "w": 382,
+          "h": 106,
+          "colore": "#3B2414"
+        },
+        "ambientazione": {
+          "x": 124,
+          "y": 746,
+          "w": 382,
+          "h": 30,
+          "colore": "#3B2414"
+        }
+      }
+    },
+    {
+      "id": "anime",
+      "nome": "Anime",
+      "ispirato_a": [],
+      "semi": [
+        [
+          "rosa sakura",
+          "#F48FB1",
+          "cuori"
+        ],
+        [
+          "menta",
+          "#4DD0B1",
+          "stella"
+        ],
+        [
+          "cielo",
+          "#64B5F6",
+          "luna"
+        ],
+        [
+          "lilla",
+          "#B39DDB",
+          "fiore"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "anime-base.jpg",
+      "dorso": "anime-dorso.jpg",
+      "prompt_base": "Create an image. Portrait 2:3 blank playing card front template that fills the frame edge to edge, no background around the card, no text, no letters. Japanese anime illustration, clean confident line art, cel shading, vivid pastel colors (sakura pink, mint, sky blue, lemon, lilac) with dark indigo lines, sparkles, star and heart shaped glowing bullet patterns, energetic and cute. A pastel lilac card with a rounded frame of tiny stars and hearts, a large empty white illustration window, an empty sakura pink name ribbon below it, and an empty white text box at the bottom. Flat front view.",
+      "prompt_dorso": "Create an image. Portrait 2:3 back of a playing card that fills the frame edge to edge, no text, no letters. Japanese anime illustration, clean confident line art, cel shading, vivid pastel colors (sakura pink, mint, sky blue, lemon, lilac) with dark indigo lines, sparkles, star and heart shaped glowing bullet patterns, energetic and cute. Symmetric radial bullet-hell pattern of glowing pastel stars and hearts on deep indigo, a central heart emblem with wings, mirrored top and bottom. Flat front view.",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 96,
+          "y": 66,
+          "w": 448,
+          "h": 430
+        },
+        "nome": {
+          "x": 130,
+          "y": 530,
+          "w": 370,
+          "h": 56,
+          "colore": "#2A2350",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 450,
+          "y": 22,
+          "w": 160,
+          "h": 50
+        },
+        "tipo": {
+          "x": 84,
+          "y": 650,
+          "w": 462,
+          "h": 26,
+          "colore": "#2A2350"
+        },
+        "testo": {
+          "x": 84,
+          "y": 678,
+          "w": 462,
+          "h": 90,
+          "colore": "#2A2350"
+        },
+        "ambientazione": {
+          "x": 84,
+          "y": 770,
+          "w": 462,
+          "h": 26,
+          "colore": "#2A2350"
+        }
+      }
+    },
+    {
+      "id": "cartoon30",
+      "nome": "Cartoon anni '30",
+      "ispirato_a": [],
+      "semi": [
+        [
+          "rosso sbiadito",
+          "#C2483E",
+          "cuori"
+        ],
+        [
+          "senape",
+          "#D9A62E",
+          "stella"
+        ],
+        [
+          "blu notte",
+          "#2F4A6D",
+          "luna"
+        ],
+        [
+          "verde salvia",
+          "#6E8B5B",
+          "fiore"
+        ]
+      ],
+      "valori": [
+        1,
+        9
+      ],
+      "speciali": null,
+      "base": "cartoon30-base.jpg",
+      "dorso": "cartoon30-dorso.jpg",
+      "gioco_originale": null,
+      "layout": {
+        "arte": {
+          "x": 135,
+          "y": 190,
+          "w": 357,
+          "h": 341
+        },
+        "nome": {
+          "x": 140,
+          "y": 84,
+          "w": 350,
+          "h": 50,
+          "colore": "#1E1E1E",
+          "allinea": "centro"
+        },
+        "costo": {
+          "x": 390,
+          "y": 32,
+          "w": 140,
+          "h": 44
+        },
+        "tipo": {
+          "x": 90,
+          "y": 588,
+          "w": 450,
+          "h": 26,
+          "colore": "#2B2118"
+        },
+        "testo": {
+          "x": 90,
+          "y": 616,
+          "w": 450,
+          "h": 140,
+          "colore": "#2B2118"
+        },
+        "ambientazione": {
+          "x": 90,
+          "y": 762,
+          "w": 450,
+          "h": 28,
+          "colore": "#2B2118"
+        }
+      }
+    }
+  ]
+}

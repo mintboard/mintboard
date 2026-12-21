@@ -1,0 +1,32 @@
+{
+  "id": "cooperative-game",
+  "nome": "Gioco cooperativo",
+  "nome_en": "Cooperative Game",
+  "nome_bgg": "Cooperative Game",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Tutti i giocatori collaborano contro il gioco: si vince o si perde insieme.",
+  "descrizione_en": "All players work together against the game: everyone wins or loses together.",
+  "come_funziona": "Il gioco attacca con eventi che peggiorano; i giocatori coordinano le azioni per raggiungere l'obiettivo.",
+  "giochi": [
+    "Pandemic",
+    "Spirit Island",
+    "The Crew",
+    "Forbidden Island"
+  ],
+  "pregi": "Nessuno perde da solo, ottimo per le famiglie.",
+  "rischi": "Il giocatore «alfa» che decide per tutti.",
+  "domande": [
+    "Contro cosa si gioca?",
+    "Come si vince e come si perde?"
+  ],
+  "collegate": [
+    "Semi-Cooperative Game",
+    "Communication Limits"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/cooperative-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 161,
+  "avvio": true
+}

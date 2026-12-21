@@ -1,0 +1,28 @@
+{
+  "id": "multiple-maps",
+  "nome": "Più mappe",
+  "nome_en": "Multiple Maps",
+  "nome_bgg": "Multiple Maps",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si gioca su più mappe o livelli separati.",
+  "descrizione_en": "Play takes place on several separate maps or levels.",
+  "come_funziona": "Mappe diverse rappresentano luoghi o scale diverse.",
+  "giochi": [
+    "Mage Knight",
+    "Captain Sonar"
+  ],
+  "pregi": "Scale diverse.",
+  "rischi": "Spazio sul tavolo.",
+  "domande": [
+    "Come si passa da una mappa all'altra?"
+  ],
+  "collegate": [
+    "Minimap Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/multiple-maps.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 96,
+  "avvio": false
+}

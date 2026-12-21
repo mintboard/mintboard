@@ -1,0 +1,15 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2E3B33" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "vanghe": { "colore": "#8A5A2B", "forma": "cubo", "etichetta": "Vanghe" },
+    "monete": { "colore": "#D9B44A", "forma": "moneta", "etichetta": "Monete" }
+  },
+  "zone": [
+    { "id": "campo", "tipo": "esagoni", "dati": "pezzi_t", "colori": "colori_t", "colonne": 9, "righe": 7, "settori": [3, 6], "nomi_settori": ["Ovest", "Valle", "Est"], "x": 0.38, "y": 0.52, "larghezza": 0.7, "altezza": 0.84 },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.06, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.87, "y": 0.84, "larghezza": 0.22, "altezza": 0.14 }
+  ]
+}

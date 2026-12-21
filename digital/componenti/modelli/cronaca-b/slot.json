@@ -1,0 +1,124 @@
+{
+  "fonte": "disposizione da ShuffleKit «Broadsheet» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 35,
+    "y": 35,
+    "w": 680,
+    "h": 410
+  },
+  "nome": {
+    "x": 58,
+    "y": 466,
+    "w": 452,
+    "h": 62,
+    "font": "Barlow Condensed",
+    "corpo": 44,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 58,
+    "y": 536,
+    "w": 400,
+    "h": 30,
+    "font": "Barlow Condensed",
+    "corpo": 18,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1.5
+  },
+  "testo": {
+    "x": 58,
+    "y": 604,
+    "w": 634,
+    "h": 236,
+    "font": "Source Sans 3",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario"
+  },
+  "attacco": {
+    "x": 74,
+    "y": 898,
+    "w": 164,
+    "h": 56,
+    "font": "Barlow Condensed",
+    "corpo": 41,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 278,
+    "y": 878,
+    "w": 414,
+    "h": 90,
+    "font": "Source Sans 3",
+    "corpo": 22,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "stile": "corsivo"
+  },
+  "set": {
+    "x": 58,
+    "y": 984,
+    "w": 380,
+    "h": 24,
+    "font": "Barlow Condensed",
+    "corpo": 13,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1.5,
+    "testo": "CRONACA"
+  },
+  "fissi": [
+    {
+      "x": 74,
+      "y": 878,
+      "w": 164,
+      "h": 22,
+      "font": "Barlow Condensed",
+      "corpo": 16,
+      "peso": 700,
+      "allinea": "centro",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 1.5,
+      "testo": "ATTACCO"
+    },
+    {
+      "x": 492,
+      "y": 984,
+      "w": 200,
+      "h": 24,
+      "font": "Source Sans 3",
+      "corpo": 12,
+      "peso": 600,
+      "allinea": "destra",
+      "colore": "metallo",
+      "testo": "N. 03"
+    }
+  ],
+  "risorse": {
+    "x": 51,
+    "y": 355,
+    "w": 450,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

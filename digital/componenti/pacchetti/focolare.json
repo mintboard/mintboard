@@ -1,0 +1,66 @@
+{
+  "id": "focolare",
+  "nome": "Focolare",
+  "fonte": "ShuffleKit «Hearthwick» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Focolare 1",
+      "modello": "focolare",
+      "variante": "prato",
+      "rif": "pacchetti/hearthwick-01.jpg",
+      "esempio": {
+        "tipo": "Orto",
+        "nome": "Rametto",
+        "costo": "2",
+        "testo": "Annaffia due orti a scelta, poi prendi un chicco da ciascuno alla fine del turno."
+      }
+    },
+    {
+      "nome": "Focolare 2",
+      "modello": "focolare",
+      "variante": "mattone",
+      "rif": "pacchetti/hearthwick-02.jpg",
+      "esempio": {
+        "tipo": "Cucina",
+        "nome": "Raviolo",
+        "costo": "2",
+        "testo": "Cucina tre merci qualsiasi per servire un pasto: ogni drago al tavolo applaude."
+      }
+    },
+    {
+      "nome": "Focolare 3",
+      "modello": "focolare",
+      "variante": "laguna",
+      "rif": "pacchetti/hearthwick-03.jpg",
+      "esempio": {
+        "tipo": "Gemme",
+        "nome": "Gemma",
+        "costo": "5",
+        "testo": "Scambia una gemma con tre monete, o tre monete con una gemma, una volta per turno."
+      }
+    },
+    {
+      "nome": "Focolare 4",
+      "modello": "focolare",
+      "variante": "notte",
+      "rif": "pacchetti/hearthwick-04.jpg",
+      "esempio": {
+        "tipo": "Forgia",
+        "nome": "Favilla",
+        "costo": "4",
+        "testo": "Spendi una scintilla per forgiare un attrezzo; il drago a sinistra lo prende in prestito prima di te."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "focolare-dorso",
+      "variante": "crema",
+      "rif": "pacchetti/hearthwick-05.jpg",
+      "dorso": true
+    }
+  ]
+}

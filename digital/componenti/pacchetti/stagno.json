@@ -1,0 +1,40 @@
+{
+  "id": "stagno",
+  "nome": "Stagno",
+  "fonte": "ShuffleKit «Mossmere» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Stagno 1",
+      "modello": "stagno",
+      "variante": "fortuna",
+      "rif": "pacchetti/mossmere-01.jpg",
+      "esempio": {
+        "tipo": "Fortuna",
+        "nome": "Salto di rana",
+        "testo": "Salta avanti di 3 ninfee."
+      }
+    },
+    {
+      "nome": "Stagno 2",
+      "modello": "stagno",
+      "variante": "guaio",
+      "rif": "pacchetti/mossmere-02.jpg",
+      "esempio": {
+        "tipo": "Guaio",
+        "nome": "Ninfea scivolosa",
+        "testo": "Scivola indietro di 2 ninfee."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "stagno-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/mossmere-03.jpg",
+      "dorso": true
+    }
+  ]
+}

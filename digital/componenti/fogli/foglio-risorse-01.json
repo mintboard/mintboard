@@ -1,0 +1,122 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ]
+    },
+    {
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ]
+    },
+    {
+      "id": "pecora",
+      "nome": "Pecora",
+      "sinonimi": [
+        "lana"
+      ]
+    },
+    {
+      "id": "bacca",
+      "nome": "Bacca",
+      "sinonimi": [
+        "bacche",
+        "frutti di bosco"
+      ]
+    },
+    {
+      "id": "resina",
+      "nome": "Resina",
+      "sinonimi": [
+        "ambra"
+      ]
+    },
+    {
+      "id": "insetto",
+      "nome": "Insetto",
+      "sinonimi": [
+        "scarabeo",
+        "insetti"
+      ]
+    },
+    {
+      "id": "pesce",
+      "nome": "Pesce",
+      "sinonimi": [
+        "pesci"
+      ]
+    },
+    {
+      "id": "topo",
+      "nome": "Topo",
+      "sinonimi": [
+        "topi"
+      ]
+    },
+    {
+      "id": "foglia",
+      "nome": "Foglia",
+      "sinonimi": [
+        "foglie"
+      ]
+    },
+    {
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [
+        "pepita"
+      ]
+    },
+    {
+      "id": "argento",
+      "nome": "Argento",
+      "sinonimi": [
+        "lingotto d'argento"
+      ]
+    },
+    {
+      "id": "rame",
+      "nome": "Rame",
+      "sinonimi": []
+    },
+    {
+      "id": "acciaio",
+      "nome": "Acciaio",
+      "sinonimi": [
+        "ferro",
+        "trave"
+      ]
+    },
+    {
+      "id": "ceramica",
+      "nome": "Ceramica",
+      "sinonimi": [
+        "vaso",
+        "anfora"
+      ]
+    },
+    {
+      "id": "pane",
+      "nome": "Pane",
+      "sinonimi": [
+        "cibo"
+      ]
+    },
+    {
+      "id": "frutta",
+      "nome": "Frutta",
+      "sinonimi": [
+        "cesto di frutta"
+      ]
+    }
+  ]
+}

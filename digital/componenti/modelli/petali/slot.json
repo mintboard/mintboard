@@ -1,0 +1,94 @@
+{
+  "fonte": "disposizione da ShuffleKit «Witbloom» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 88,
+    "y": 208,
+    "w": 100,
+    "h": 100,
+    "valori": [
+      "Geografia",
+      "Scienza",
+      "Storia",
+      "Sport",
+      "Arte",
+      "Cucina"
+    ]
+  },
+  "tipo": {
+    "x": 52,
+    "y": 50,
+    "w": 646,
+    "h": 104,
+    "font": "Bungee",
+    "corpo": 70,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true
+  },
+  "costo": {
+    "x": 570,
+    "y": 212,
+    "w": 84,
+    "h": 66,
+    "font": "Bungee",
+    "corpo": 56,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 572,
+    "y": 274,
+    "w": 80,
+    "h": 22,
+    "font": "Poppins",
+    "corpo": 16,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Punti"
+  },
+  "testo": {
+    "x": 58,
+    "y": 420,
+    "w": 634,
+    "h": 300,
+    "font": "Poppins",
+    "corpo": 50,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 56,
+    "y": 844,
+    "w": 638,
+    "h": 30,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Risposta"
+  },
+  "nome": {
+    "x": 76,
+    "y": 880,
+    "w": 598,
+    "h": 106,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento"
+  }
+}

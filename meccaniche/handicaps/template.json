@@ -1,0 +1,29 @@
+{
+  "id": "handicaps",
+  "nome": "Handicap",
+  "nome_en": "Handicaps",
+  "nome_bgg": "Handicaps",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Regole di vantaggio per i giocatori meno esperti.",
+  "descrizione_en": "Advantage rules for less experienced players.",
+  "come_funziona": "Chi è più forte inizia con meno o con regole più difficili.",
+  "giochi": [
+    "Go (pedine di vantaggio)",
+    "Scacchi (handicap)",
+    "giochi da famiglia"
+  ],
+  "pregi": "Inclusione.",
+  "rischi": "Va dosato.",
+  "domande": [
+    "Come si equilibra la differenza?"
+  ],
+  "collegate": [
+    "Catch the Leader"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/handicaps.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 160,
+  "avvio": false
+}

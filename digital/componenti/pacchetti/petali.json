@@ -1,0 +1,30 @@
+{
+  "id": "petali",
+  "nome": "Petali",
+  "fonte": "ShuffleKit «Witbloom» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Petali 1",
+      "modello": "petali",
+      "variante": "geografia",
+      "rif": "pacchetti/witbloom-01.jpg",
+      "esempio": {
+        "tipo": "Geografia",
+        "costo": "1",
+        "testo": "Qual è l'oceano più grande della Terra?",
+        "nome": "L'oceano Pacifico"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "petali-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/witbloom-02.jpg",
+      "dorso": true
+    }
+  ]
+}

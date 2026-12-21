@@ -1,0 +1,29 @@
+{
+  "id": "chaining",
+  "nome": "Catene di effetti",
+  "nome_en": "Chaining",
+  "nome_bgg": "Chaining",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Un'azione ne attiva altre in catena.",
+  "descrizione_en": "One action triggers others in a chain.",
+  "come_funziona": "Si risolvono effetti a cascata: piazzare una carta attiva quelle accanto.",
+  "giochi": [
+    "Wingspan",
+    "Res Arcana",
+    "Dominion (alcune combo)"
+  ],
+  "pregi": "Soddisfazione delle combo.",
+  "rischi": "Turni lunghi, difficili da seguire per gli altri.",
+  "domande": [
+    "Le catene hanno un limite?"
+  ],
+  "collegate": [
+    "Tags"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/chaining.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 34,
+  "avvio": false
+}

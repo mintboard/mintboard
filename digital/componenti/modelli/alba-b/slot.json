@@ -1,0 +1,91 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sundial» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "icona_tipo": {
+    "x": 376.5,
+    "y": 62,
+    "w": 72,
+    "h": 72,
+    "valori": [
+      "Valori",
+      "Relazioni",
+      "Lavoro",
+      "Futuro"
+    ]
+  },
+  "tipo": {
+    "x": 120,
+    "y": 156,
+    "w": 585,
+    "h": 48,
+    "font": "Poppins",
+    "corpo": 26,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "nome": {
+    "x": 84,
+    "y": 282,
+    "w": 657,
+    "h": 116,
+    "font": "Poppins",
+    "corpo": 56,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 299.5,
+    "y": 414,
+    "w": 226,
+    "h": 42,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "testo": {
+    "x": 110,
+    "y": 530,
+    "w": 605,
+    "h": 670,
+    "font": "Lora",
+    "corpo": 38,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "marchio": {
+    "x": 262.5,
+    "y": 1300,
+    "w": 300,
+    "h": 36,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Alba"
+  },
+  "risorse": {
+    "x": 110,
+    "y": 1088,
+    "w": 605,
+    "h": 100,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "modular-board",
+  "nome": "Tabellone modulare",
+  "nome_en": "Modular Board",
+  "nome_bgg": "Modular Board",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Il tabellone è fatto di pezzi che si combinano in modi diversi.",
+  "descrizione_en": "The board is made of pieces that combine in different ways.",
+  "come_funziona": "All'inizio si assemblano i pezzi del tabellone.",
+  "giochi": [
+    "Catan",
+    "Betrayal at House on the Hill",
+    "Descent"
+  ],
+  "pregi": "Rigiocabilità.",
+  "rischi": "Alcune combinazioni sono sbilanciate.",
+  "domande": [
+    "Il tabellone si costruisce prima o durante?"
+  ],
+  "collegate": [
+    "Variable Set-up",
+    "Map Addition"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/modular-board.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 92,
+  "avvio": false
+}

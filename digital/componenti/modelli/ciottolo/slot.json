@@ -1,0 +1,45 @@
+{
+  "fonte": "disposizione da ShuffleKit «Tidestone» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 26,
+    "y": 28,
+    "w": 698,
+    "h": 956
+  },
+  "costo": {
+    "x": 16,
+    "y": 8,
+    "w": 300,
+    "h": 196,
+    "font": "Bungee Inline",
+    "corpo": 150,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "specchio": {
+      "x": 434,
+      "y": 837,
+      "w": 300,
+      "h": 196,
+      "rotazione": 0,
+      "allinea": "destra"
+    }
+  },
+  "nome": {
+    "x": 80,
+    "y": 990,
+    "w": 380,
+    "h": 34,
+    "font": "Josefin Sans",
+    "corpo": 22,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  }
+}

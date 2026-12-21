@@ -1,0 +1,11 @@
+{
+  "nota": "M73.2: soglie del controllo di stampabilità. Vengono da conoscenza/stampa-3d-ai.md (M73.1) e si cambiano qui.",
+  "fonte": "conoscenza/stampa-3d-ai.md",
+  "pareti_min": { "fdm": 0.9, "resina": 0.4 },
+  "sbalzo_gradi": { "fdm": 45, "resina": 60 },
+  "sbalzo_quota_max": 0.05,
+  "base_min_mm2": 20,
+  "piccolo_mm": 10,
+  "gioco_insert": 0.3,
+  "altezza": { "min": 5, "max": 250 }
+}

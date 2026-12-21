@@ -1,0 +1,31 @@
+{
+  "id": "turn-order-progressive",
+  "nome": "Primo giocatore a rotazione",
+  "nome_en": "Turn Order: Progressive",
+  "nome_bgg": "Turn Order: Progressive",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Il ruolo di primo giocatore passa al vicino a ogni round.",
+  "descrizione_en": "The first player role passes to the neighbor each round.",
+  "come_funziona": "Alla fine del round il segnalino del primo giocatore va a sinistra; chi lo ha agisce per primo nel round dopo.",
+  "giochi": [
+    "Puerto Rico",
+    "Agricola",
+    "Splendor"
+  ],
+  "pregi": "Semplice e percepito come giusto.",
+  "rischi": "Il vantaggio del primo giocatore resta: va compensato nel primo round.",
+  "domande": [
+    "Giocare primi dà un vantaggio? Quanto?",
+    "Serve un segnalino del primo giocatore?"
+  ],
+  "collegate": [
+    "Turn Order: Claim Action",
+    "Turn Order: Pass Order"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-progressive.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 0,
+  "avvio": false
+}

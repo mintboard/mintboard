@@ -1,0 +1,29 @@
+{
+  "id": "pick-up-and-deliver",
+  "nome": "Raccogli e consegna",
+  "nome_en": "Pick-up and Deliver",
+  "nome_bgg": "Pick-up and Deliver",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si raccoglie qualcosa in un luogo e lo si consegna in un altro.",
+  "descrizione_en": "Pick something up in one place and deliver it to another.",
+  "come_funziona": "Si carica la merce, ci si sposta e si consegna per una ricompensa.",
+  "giochi": [
+    "Istanbul",
+    "Merchants & Marauders"
+  ],
+  "pregi": "Logistica e pianificazione del percorso.",
+  "rischi": "Ripetitivo se il tragitto è lungo.",
+  "domande": [
+    "Quanta merce si può trasportare?"
+  ],
+  "collegate": [
+    "Resource to Move",
+    "Contracts"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/pick-up-and-deliver.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 124,
+  "avvio": false
+}

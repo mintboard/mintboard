@@ -1,0 +1,69 @@
+{
+  "base": "ferro",
+  "varianti": {
+    "ferro": {
+      "primario": "#8FA89A",
+      "secondario": "#E6EEE8",
+      "fondo": "#F4F7F4",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "ambra": {
+      "primario": "#D39A35",
+      "secondario": "#F7E6C2",
+      "fondo": "#FDF6E6",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "giglio": {
+      "primario": "#ABA6D2",
+      "secondario": "#ECEAF6",
+      "fondo": "#F8F7FC",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "mare": {
+      "primario": "#2F5FAF",
+      "secondario": "#DCE6F6",
+      "fondo": "#F2F6FC",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "palude": {
+      "primario": "#4B4357",
+      "secondario": "#E4E0EA",
+      "fondo": "#F3F1F6",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "brace": {
+      "primario": "#C0392B",
+      "secondario": "#F8DEDA",
+      "fondo": "#FDF2F0",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "bosco": {
+      "primario": "#2E8B3E",
+      "secondario": "#DDF0DF",
+      "fondo": "#F2FAF3",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    },
+    "prisma": {
+      "primario": "#C49AAE",
+      "secondario": "#F4E4EB",
+      "fondo": "#FCF5F8",
+      "testo": "#1E1E22",
+      "accento": "#C9A24A",
+      "metallo": "#2A2A30"
+    }
+  }
+}

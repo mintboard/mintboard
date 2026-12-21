@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "segnalino-punteggio",
+      "nome": "Segnalino punteggio",
+      "sinonimi": []
+    },
+    {
+      "id": "bandiera-partenza",
+      "nome": "Bandiera di partenza",
+      "sinonimi": []
+    },
+    {
+      "id": "bandiera-arrivo",
+      "nome": "Bandiera d'arrivo",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-bianco",
+      "nome": "Cubo bianco",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-bianco",
+      "nome": "Meeple bianco",
+      "sinonimi": []
+    },
+    {
+      "id": "casa",
+      "nome": "Casa",
+      "sinonimi": []
+    },
+    {
+      "id": "chiesa",
+      "nome": "Chiesa",
+      "sinonimi": []
+    },
+    {
+      "id": "castello",
+      "nome": "Castello",
+      "sinonimi": []
+    },
+    {
+      "id": "fabbrica",
+      "nome": "Fabbrica",
+      "sinonimi": []
+    }
+  ]
+}

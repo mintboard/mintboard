@@ -1,0 +1,29 @@
+{
+  "id": "line-of-sight",
+  "nome": "Linea di vista",
+  "nome_en": "Line of Sight",
+  "nome_bgg": "Line of Sight",
+  "famiglia": "Movimento",
+  "descrizione": "Si può colpire o vedere solo ciò che non è coperto da ostacoli.",
+  "descrizione_en": "You can hit or see only what is not blocked by obstacles.",
+  "come_funziona": "Si traccia una linea tra due pezzi: se è libera, la vista c'è.",
+  "giochi": [
+    "Zombicide",
+    "Descent",
+    "Heroscape"
+  ],
+  "pregi": "Tattica.",
+  "rischi": "Discussioni su cosa si vede.",
+  "domande": [
+    "Come si traccia la linea?"
+  ],
+  "collegate": [
+    "Grid Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/line-of-sight.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 88,
+  "avvio": false
+}

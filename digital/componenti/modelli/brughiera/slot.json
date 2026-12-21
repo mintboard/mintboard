@@ -1,0 +1,70 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hushwood» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 884
+  },
+  "nome": {
+    "x": 95,
+    "y": 63,
+    "w": 560,
+    "h": 62,
+    "font": "Barlow Condensed",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "tipo": {
+    "x": 110,
+    "y": 891,
+    "w": 444,
+    "h": 38,
+    "font": "Barlow Condensed",
+    "corpo": 27,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "attacco": {
+    "x": 574,
+    "y": 904,
+    "w": 46,
+    "h": 53,
+    "font": "Barlow Condensed",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "difesa": {
+    "x": 634,
+    "y": 904,
+    "w": 46,
+    "h": 53,
+    "font": "Barlow Condensed",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 130,
+    "y": 954,
+    "w": 490,
+    "h": 76,
+    "font": "Barlow Condensed",
+    "corpo": 24,
+    "peso": 500,
+    "allinea": "centro",
+    "colore": "metallo"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "porta",
+  "varianti": {
+    "porta": {
+      "primario": "#5E6A9E",
+      "secondario": "#2E3866",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "verde",
+  "varianti": {
+    "verde": {
+      "primario": "#3E9A4E",
+      "secondario": "#2A7A3A",
+      "fondo": "#FFF6DE",
+      "testo": "#1F2A1E",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    }
+  }
+}

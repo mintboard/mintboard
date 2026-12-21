@@ -1,0 +1,29 @@
+{
+  "id": "legacy-game",
+  "nome": "Legacy",
+  "nome_en": "Legacy Game",
+  "nome_bgg": "Legacy Game",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "La partita cambia per sempre i materiali del gioco.",
+  "descrizione_en": "Play permanently changes the game's components.",
+  "come_funziona": "Si scrive su carte e tabellone, si distruggono e si aprono scatole sigillate.",
+  "giochi": [
+    "Pandemic Legacy",
+    "Risk Legacy",
+    "Charterstone"
+  ],
+  "pregi": "Esperienza memorabile.",
+  "rischi": "Si gioca un numero limitato di volte.",
+  "domande": [
+    "Cosa cambia per sempre?"
+  ],
+  "collegate": [
+    "Scenario / Mission / Campaign Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/legacy-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 197,
+  "avvio": false
+}

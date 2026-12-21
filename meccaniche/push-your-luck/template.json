@@ -1,0 +1,32 @@
+{
+  "id": "push-your-luck",
+  "nome": "Tentare la fortuna",
+  "nome_en": "Push Your Luck",
+  "nome_bgg": "Push Your Luck",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si continua a rischiare per guadagnare di più, o ci si ferma e si incassa.",
+  "descrizione_en": "Keep taking risks to gain more, or stop and bank what you have.",
+  "come_funziona": "Si pesca o si tira finché si vuole; se si sballa si perde quanto guadagnato nel turno.",
+  "giochi": [
+    "Can't Stop",
+    "Quacks of Quedlinburg",
+    "Incan Gold",
+    "Zombie Dice"
+  ],
+  "pregi": "Tensione e risate.",
+  "rischi": "Chi sballa presto si sente punito.",
+  "domande": [
+    "Cosa fa sballare?",
+    "Cosa si mette al sicuro fermandosi?"
+  ],
+  "collegate": [
+    "Re-rolling and Locking",
+    "Deck, Bag, and Pool Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/push-your-luck.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 62,
+  "avvio": true
+}

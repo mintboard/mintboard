@@ -1,0 +1,29 @@
+{
+  "id": "lose-a-turn",
+  "nome": "Turno perso",
+  "nome_en": "Lose a Turn",
+  "nome_bgg": "Lose a Turn",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Un effetto fa saltare il turno a un giocatore.",
+  "descrizione_en": "An effect makes a player skip their turn.",
+  "come_funziona": "Una casella o una carta obbliga a non giocare il turno successivo.",
+  "giochi": [
+    "Gioco dell'oca",
+    "Uno",
+    "Trouble"
+  ],
+  "pregi": "Semplice da capire.",
+  "rischi": "Chi salta si annoia: meglio penalità che lasciano giocare.",
+  "domande": [
+    "Si può sostituire con una penalità diversa?"
+  ],
+  "collegate": [
+    "Roll / Spin and Move"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/lose-a-turn.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 13,
+  "avvio": false
+}

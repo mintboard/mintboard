@@ -1,0 +1,30 @@
+{
+  "id": "role-playing",
+  "nome": "Gioco di ruolo",
+  "nome_en": "Role Playing",
+  "nome_bgg": "Role Playing",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si interpreta un personaggio che cresce e prende decisioni narrative.",
+  "descrizione_en": "You play a character who grows and makes story decisions.",
+  "come_funziona": "Il personaggio ha caratteristiche e storia che evolvono.",
+  "giochi": [
+    "Dungeons & Dragons",
+    "Gloomhaven (in parte)",
+    "Mice and Mystics"
+  ],
+  "pregi": "Immedesimazione.",
+  "rischi": "Partite lunghe.",
+  "domande": [
+    "Il personaggio cresce tra le partite?"
+  ],
+  "collegate": [
+    "Stat Check Resolution",
+    "Scenario / Mission / Campaign Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/role-playing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 181,
+  "avvio": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "impulse-movement",
+  "nome": "Movimento a impulsi",
+  "nome_en": "Impulse Movement",
+  "nome_bgg": "Impulse Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Il turno è diviso in impulsi in cui tutti muovono un po'.",
+  "descrizione_en": "The turn is split into impulses in which everyone moves a little.",
+  "come_funziona": "In ogni impulso le unità avanzano di una frazione della loro velocità.",
+  "giochi": [
+    "Star Fleet Battles",
+    "Federation & Empire"
+  ],
+  "pregi": "Simultaneità simulata.",
+  "rischi": "Lento.",
+  "domande": [
+    "Quanti impulsi per turno?"
+  ],
+  "collegate": [
+    "Area-Impulse"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/impulse-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 79,
+  "avvio": false
+}

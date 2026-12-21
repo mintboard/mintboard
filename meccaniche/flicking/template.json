@@ -1,0 +1,29 @@
+{
+  "id": "flicking",
+  "nome": "Colpi con le dita",
+  "nome_en": "Flicking",
+  "nome_bgg": "Flicking",
+  "famiglia": "Movimento",
+  "descrizione": "Si colpiscono pezzi con le dita.",
+  "descrizione_en": "Pieces are flicked with the fingers.",
+  "come_funziona": "Si fa scattare un dischetto per colpire bersagli o spingere avversari.",
+  "giochi": [
+    "Crokinole",
+    "Flick 'em Up!",
+    "Carrom"
+  ],
+  "pregi": "Abilità fisica e risate.",
+  "rischi": "Chi è abile vince sempre.",
+  "domande": [
+    "Che superficie serve?"
+  ],
+  "collegate": [
+    "Slide / Push"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/flicking.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 90,
+  "avvio": false
+}

@@ -1,0 +1,86 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "formaggio",
+      "nome": "Formaggio",
+      "sinonimi": []
+    },
+    {
+      "id": "carbone",
+      "nome": "Carbone",
+      "sinonimi": []
+    },
+    {
+      "id": "ferro",
+      "nome": "Ferro",
+      "sinonimi": []
+    },
+    {
+      "id": "stoffa",
+      "nome": "Stoffa",
+      "sinonimi": []
+    },
+    {
+      "id": "attrezzo",
+      "nome": "Attrezzo",
+      "sinonimi": []
+    },
+    {
+      "id": "mappa",
+      "nome": "Mappa",
+      "sinonimi": []
+    },
+    {
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": []
+    },
+    {
+      "id": "bandiera",
+      "nome": "Bandiera",
+      "sinonimi": []
+    },
+    {
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": []
+    },
+    {
+      "id": "miele",
+      "nome": "Miele",
+      "sinonimi": []
+    },
+    {
+      "id": "farina",
+      "nome": "Farina",
+      "sinonimi": []
+    },
+    {
+      "id": "carne",
+      "nome": "Carne",
+      "sinonimi": []
+    },
+    {
+      "id": "cotone",
+      "nome": "Cotone",
+      "sinonimi": []
+    },
+    {
+      "id": "caffe",
+      "nome": "Caffè",
+      "sinonimi": []
+    },
+    {
+      "id": "te",
+      "nome": "Tè",
+      "sinonimi": []
+    },
+    {
+      "id": "lanterna",
+      "nome": "Lanterna",
+      "sinonimi": []
+    }
+  ]
+}

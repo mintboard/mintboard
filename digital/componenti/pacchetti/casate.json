@@ -1,0 +1,70 @@
+{
+  "id": "casate",
+  "nome": "Casate",
+  "fonte": "ShuffleKit «Banneret» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Casate 1",
+      "modello": "casate",
+      "variante": "rovospina",
+      "rif": "pacchetti/banneret-01.jpg",
+      "esempio": {
+        "nome": "Rugginoso",
+        "fazione": "rovospina",
+        "costo": "4",
+        "tipo": "Casata Rovospina",
+        "testo": "Quando reclami Rugginoso, prendi un personaggio reclamato da un rivale e mettilo coperto sotto questa carta. Conta per Rovospina fino a fine round."
+      }
+    },
+    {
+      "nome": "Casate 2",
+      "modello": "casate",
+      "variante": "pennalago",
+      "rif": "pacchetti/banneret-02.jpg",
+      "esempio": {
+        "nome": "Fischiafelci",
+        "fazione": "pennalago",
+        "costo": "3",
+        "tipo": "Casata Pennalago",
+        "testo": "Finché Fischiafelci è alla tua corte, chi reclama un personaggio deve dire ad alta voce per quale casata lo fa."
+      }
+    },
+    {
+      "nome": "Casate 3",
+      "modello": "casate",
+      "variante": "fosconotte",
+      "rif": "pacchetti/banneret-03.jpg",
+      "esempio": {
+        "nome": "Tarmafossa",
+        "fazione": "fosconotte",
+        "costo": "2",
+        "tipo": "Casata Fosconotte",
+        "testo": "Quando è reclamata, guarda ogni carta coperta sul tavolo, rimettila dov'era e non dire niente a nessuno."
+      }
+    },
+    {
+      "nome": "Casate 4",
+      "modello": "casate",
+      "variante": "solmarca",
+      "rif": "pacchetti/banneret-04.jpg",
+      "esempio": {
+        "nome": "Ottonello",
+        "fazione": "solmarca",
+        "costo": "3",
+        "tipo": "Casata Solmarca",
+        "testo": "Ogni volta che un rivale reclama un personaggio di costo quattro o più, Ottonello prende una moneta dal tesoro. Due monete comprano un reclamo fuori turno."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "casate-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/banneret-05.jpg",
+      "dorso": true
+    }
+  ]
+}

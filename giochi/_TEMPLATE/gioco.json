@@ -1,0 +1,15 @@
+{
+  "nome": "",
+  "slug": "",
+  "pitch": "",
+  "tipo": "competitivo",
+  "giocatori": { "min": 1, "max": 4, "ideale": 2 },
+  "durata_minuti": 0,
+  "eta_minima": 0,
+  "peso": 0,
+  "meccaniche": [],
+  "stato": "idea",
+  "versione": "0.1",
+  "creato": "YYYY-MM-DD",
+  "aggiornato": "YYYY-MM-DD"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "relative-movement",
+  "nome": "Movimento relativo",
+  "nome_en": "Relative Movement",
+  "nome_bgg": "Relative Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Il movimento dipende dalla posizione degli altri pezzi.",
+  "descrizione_en": "Movement depends on the position of other pieces.",
+  "come_funziona": "Si muove rispetto a un altro pezzo, o i pezzi si trascinano a vicenda.",
+  "giochi": [
+    "Camel Up (cammelli impilati)",
+    "Downforce"
+  ],
+  "pregi": "Interazione forte.",
+  "rischi": "Difficile da prevedere.",
+  "domande": [
+    "Come si influenzano i pezzi?"
+  ],
+  "collegate": [
+    "Track Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/relative-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 82,
+  "avvio": false
+}

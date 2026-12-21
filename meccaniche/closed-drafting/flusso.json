@@ -1,0 +1,60 @@
+{
+  "versione": 1,
+  "fine_turno": "Fine dell'era quando le mani sono vuote: confronti con i vicini.",
+  "note": "",
+  "ordine": "simultaneo",
+  "fasi_partita": [
+    {
+      "nome": "Era I",
+      "fine": "quando le mani sono finite"
+    },
+    {
+      "nome": "Era II",
+      "fine": "quando le mani sono finite"
+    },
+    {
+      "nome": "Era III",
+      "fine": "quando le mani sono finite"
+    },
+    {
+      "nome": "Conteggio finale",
+      "fine": ""
+    }
+  ],
+  "fasi": [
+    {
+      "nome": "Scegli",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Scegli una carta dalla mano e tienila coperta",
+          "tipo": "obbligatoria",
+          "comando": "scegli(mano, 1)"
+        }
+      ]
+    },
+    {
+      "nome": "Rivela e paga",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Rivela e metti in gioco la carta scelta, pagandone il costo",
+          "tipo": "obbligatoria",
+          "comando": "gioca(scelta)"
+        }
+      ]
+    },
+    {
+      "nome": "Passa",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Passa le carte rimaste al vicino (a sinistra nelle ere dispari)",
+          "tipo": "obbligatoria",
+          "comando": "passa(mano, vicino)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Dopo la terza era: somma dei punti di tutte le categorie."
+}

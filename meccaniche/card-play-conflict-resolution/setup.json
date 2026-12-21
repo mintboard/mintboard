@@ -1,0 +1,51 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 2,
+    "predefiniti": 2
+  },
+  "comuni": [
+    {
+      "voce": "Zona",
+      "x": -40,
+      "z": 0,
+      "nome": "Corsia 1"
+    },
+    {
+      "voce": "Zona",
+      "x": 0,
+      "z": 0,
+      "nome": "Corsia 2"
+    },
+    {
+      "voce": "Zona",
+      "x": 40,
+      "z": 0,
+      "nome": "Corsia 3"
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Mazzo 20 carte",
+      "davanti": 8,
+      "lato": -25,
+      "nome": "Mazzo",
+      "colore_giocatore": true,
+      "mescola": true
+    },
+    {
+      "voce": "Contatore",
+      "davanti": 6,
+      "lato": 25,
+      "nome": "Vita"
+    },
+    {
+      "voce": "Cristallo",
+      "davanti": 6,
+      "lato": 12,
+      "quantita": 3,
+      "nome": "Energia"
+    }
+  ]
+}

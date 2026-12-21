@@ -1,0 +1,29 @@
+{
+  "id": "point-to-point-movement",
+  "nome": "Movimento tra punti",
+  "nome_en": "Point to Point Movement",
+  "nome_bgg": "Point to Point Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Ci si muove tra punti collegati da linee.",
+  "descrizione_en": "Pieces move between points connected by lines.",
+  "come_funziona": "Le pedine si spostano lungo i collegamenti disegnati.",
+  "giochi": [
+    "Pandemic",
+    "Ticket to Ride",
+    "Scotland Yard"
+  ],
+  "pregi": "Mappa leggibile anche se grande.",
+  "rischi": "I collegamenti vanno disegnati bene.",
+  "domande": [
+    "Ci sono collegamenti speciali (traghetti, voli)?"
+  ],
+  "collegate": [
+    "Network and Route Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/point-to-point-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 73,
+  "avvio": false
+}

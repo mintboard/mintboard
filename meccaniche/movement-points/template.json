@@ -1,0 +1,29 @@
+{
+  "id": "movement-points",
+  "nome": "Punti movimento",
+  "nome_en": "Movement Points",
+  "nome_bgg": "Movement Points",
+  "famiglia": "Movimento",
+  "descrizione": "Ogni unità ha punti movimento da spendere; i terreni costano diversamente.",
+  "descrizione_en": "Each unit has movement points to spend; terrains cost differently.",
+  "come_funziona": "Si sottraggono i costi delle caselle attraversate.",
+  "giochi": [
+    "Eclipse",
+    "Memoir '44",
+    "molti wargame"
+  ],
+  "pregi": "Terreni con significato.",
+  "rischi": "Conti in più.",
+  "domande": [
+    "Quali terreni rallentano?"
+  ],
+  "collegate": [
+    "Grid Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/movement-points.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 75,
+  "avvio": false
+}

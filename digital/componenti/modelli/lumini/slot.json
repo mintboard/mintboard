@@ -1,0 +1,64 @@
+{
+  "fonte": "disposizione da ShuffleKit «Velada» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 280,
+    "y": 250,
+    "w": 190,
+    "h": 190,
+    "valori": [
+      "Dono",
+      "Teschio"
+    ]
+  },
+  "tipo": {
+    "x": 237,
+    "y": 484,
+    "w": 276,
+    "h": 54,
+    "font": "Oswald",
+    "corpo": 34,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8
+  },
+  "nome": {
+    "x": 72,
+    "y": 572,
+    "w": 606,
+    "h": 100,
+    "font": "Oswald",
+    "corpo": 66,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "testo": {
+    "x": 100,
+    "y": 744,
+    "w": 550,
+    "h": 204,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "risorse": {
+    "x": 100,
+    "y": 862,
+    "w": 550,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

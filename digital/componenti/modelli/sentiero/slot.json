@@ -1,0 +1,76 @@
+{
+  "fonte": "disposizione da ShuffleKit «Slatemoor» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 303,
+    "y": 114,
+    "w": 144,
+    "h": 144,
+    "valori": [
+      "Evento",
+      "Oggetto"
+    ]
+  },
+  "tipo": {
+    "x": 247,
+    "y": 316,
+    "w": 256,
+    "h": 46,
+    "font": "Cinzel",
+    "corpo": 28,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "nome": {
+    "x": 80,
+    "y": 410,
+    "w": 590,
+    "h": 100,
+    "font": "Cinzel",
+    "corpo": 58,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "testo": {
+    "x": 108,
+    "y": 584,
+    "w": 534,
+    "h": 280,
+    "font": "Lora",
+    "corpo": 38,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 96,
+    "y": 910,
+    "w": 558,
+    "h": 50,
+    "font": "Lora",
+    "corpo": 26,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "stile": "corsivo"
+  },
+  "risorse": {
+    "x": 108,
+    "y": 778,
+    "w": 534,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

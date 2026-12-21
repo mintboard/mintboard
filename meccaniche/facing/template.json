@@ -1,0 +1,28 @@
+{
+  "id": "facing",
+  "nome": "Orientamento",
+  "nome_en": "Facing",
+  "nome_bgg": "Facing",
+  "famiglia": "Movimento",
+  "descrizione": "Conta la direzione in cui guarda il pezzo.",
+  "descrizione_en": "The direction a piece faces matters.",
+  "come_funziona": "Il fronte, i fianchi e il retro hanno regole diverse.",
+  "giochi": [
+    "X-Wing Miniatures Game",
+    "wargame tattici"
+  ],
+  "pregi": "Realismo tattico.",
+  "rischi": "Più cose da ricordare.",
+  "domande": [
+    "Cosa cambia tra fronte e retro?"
+  ],
+  "collegate": [
+    "Line of Sight"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/facing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 87,
+  "avvio": false
+}

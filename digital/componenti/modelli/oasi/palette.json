@@ -1,0 +1,45 @@
+{
+  "base": "geografia",
+  "varianti": {
+    "geografia": {
+      "primario": "#2E9A5A",
+      "secondario": "#1E7444",
+      "fondo": "#FDF6E6",
+      "testo": "#1A2554",
+      "accento": "#FFFFFF",
+      "metallo": "#C88A12"
+    },
+    "storia": {
+      "primario": "#C8463A",
+      "secondario": "#952A20",
+      "fondo": "#FDF6E6",
+      "testo": "#1A2554",
+      "accento": "#FFFFFF",
+      "metallo": "#C88A12"
+    },
+    "scienza": {
+      "primario": "#2E86C8",
+      "secondario": "#1C5E96",
+      "fondo": "#FDF6E6",
+      "testo": "#1A2554",
+      "accento": "#FFFFFF",
+      "metallo": "#C88A12"
+    },
+    "arte": {
+      "primario": "#8A4EC0",
+      "secondario": "#5E2C8E",
+      "fondo": "#FDF6E6",
+      "testo": "#1A2554",
+      "accento": "#FFFFFF",
+      "metallo": "#C88A12"
+    },
+    "natura": {
+      "primario": "#E08A1E",
+      "secondario": "#A85E0A",
+      "fondo": "#FDF6E6",
+      "testo": "#1A2554",
+      "accento": "#FFFFFF",
+      "metallo": "#C88A12"
+    }
+  }
+}

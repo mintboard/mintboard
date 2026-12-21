@@ -1,0 +1,29 @@
+{
+  "id": "acting",
+  "nome": "Recitazione",
+  "nome_en": "Acting",
+  "nome_bgg": "Acting",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si mima o si recita per far indovinare.",
+  "descrizione_en": "Players mime or act things out for others to guess.",
+  "come_funziona": "Un giocatore mima, gli altri indovinano entro il tempo.",
+  "giochi": [
+    "Sciarade",
+    "Time's Up!",
+    "Charades"
+  ],
+  "pregi": "Party puro.",
+  "rischi": "Timidezza.",
+  "domande": [
+    "Si può parlare o solo mimare?"
+  ],
+  "collegate": [
+    "Storytelling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/acting.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 176,
+  "avvio": false
+}

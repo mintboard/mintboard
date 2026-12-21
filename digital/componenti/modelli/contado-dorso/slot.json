@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Harrow» (autorizzato); grafica originale Reiner",
+  "formato": [
+    1050,
+    750
+  ],
+  "marchio": {
+    "x": 380,
+    "y": 484,
+    "w": 290,
+    "h": 58,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Contado"
+  }
+}

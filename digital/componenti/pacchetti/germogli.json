@@ -1,0 +1,52 @@
+{
+  "id": "germogli",
+  "nome": "Germogli",
+  "fonte": "ShuffleKit «Dibbleton» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Germogli 1",
+      "modello": "germogli",
+      "variante": "verde",
+      "rif": "pacchetti/dibbleton-01.jpg",
+      "esempio": {
+        "costo": "4",
+        "nome": "Riccio",
+        "tipo": "Aiutante",
+        "testo": "Ogni altro giocatore sceglie 1 delle sue carte numero e te la dà.",
+        "ambientazione": "Azione"
+      }
+    },
+    {
+      "nome": "Germogli 2",
+      "modello": "germogli-b",
+      "variante": "rosso",
+      "rif": "pacchetti/dibbleton-02.jpg",
+      "esempio": {
+        "costo": "7",
+        "tipo": "Pomodori"
+      }
+    },
+    {
+      "nome": "Germogli 3",
+      "modello": "germogli-c",
+      "variante": "verde",
+      "rif": "pacchetti/dibbleton-03.jpg",
+      "esempio": {
+        "nome": "Come si gioca",
+        "tipo": "Riepilogo",
+        "testo": "1. Mescola le 36 carte numero e danne 5 a ogni giocatore. Mescola le 16 carte azione e scoprine 3 in fila: è il mercato.\n2. Nel tuo turno fai una cosa sola: pesca 2 carte numero, oppure gioca 1 carta azione dal mercato.\n3. Per giocare un'azione scarta carte numero del suo seme che arrivino almeno al suo costo, poi falla e scopri una nuova carta."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "germogli-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/dibbleton-04.jpg",
+      "dorso": true
+    }
+  ]
+}

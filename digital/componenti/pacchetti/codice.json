@@ -1,0 +1,71 @@
+{
+  "id": "codice",
+  "nome": "Codice",
+  "fonte": "ShuffleKit «Vellum» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Codice 1",
+      "modello": "codice",
+      "variante": "cuoio",
+      "rif": "pacchetti/vellum-01.jpg",
+      "esempio": {
+        "tipo": "Guerriero troll",
+        "nome": "Bruto di rovo",
+        "testo": "All'inizio del tuo turno, ogni altro Troll accanto al Bruto guarisce 1 danno. Finché resta accanto a una tua Struttura, quella ha +1 Difesa.",
+        "attacco": "2",
+        "difesa": "2",
+        "vita": "8"
+      }
+    },
+    {
+      "nome": "Codice 2",
+      "modello": "codice",
+      "variante": "noce",
+      "rif": "pacchetti/vellum-02.jpg",
+      "esempio": {
+        "tipo": "Eroe troll",
+        "nome": "Brunn Ciglioduro",
+        "testo": "Furia: una volta per turno, prima del combattimento, scarta due carte per dare +1 Attacco a ogni Troll fino a fine turno.",
+        "attacco": "5",
+        "difesa": "3",
+        "vita": "12"
+      }
+    },
+    {
+      "nome": "Codice 3",
+      "modello": "codice-b",
+      "variante": "ardesia",
+      "rif": "pacchetti/vellum-03.jpg",
+      "esempio": {
+        "tipo": "Struttura troll",
+        "nome": "Steccato a punte",
+        "testo": "I nemici non possono attraversarlo. Chi lo attacca in mischia subisce 1 danno. Puoi costruirne un secondo per una Legna.",
+        "attacco": "1",
+        "difesa": "6",
+        "vita": "14"
+      }
+    },
+    {
+      "nome": "Codice 4",
+      "modello": "codice-c",
+      "variante": "vino",
+      "rif": "pacchetti/vellum-04.jpg",
+      "esempio": {
+        "tipo": "Magia goblin",
+        "nome": "Brodaglia di palude",
+        "testo": "Scegli fino a tre Goblin: ognuno guarisce 3 e ha +1 Attacco fino alla fine del tuo prossimo turno. Se uno è un Eroe, pesca una carta."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "codice-dorso",
+      "variante": "pergamena",
+      "rif": "pacchetti/vellum-05.jpg",
+      "dorso": true
+    }
+  ]
+}

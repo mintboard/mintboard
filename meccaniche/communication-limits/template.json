@@ -1,0 +1,30 @@
+{
+  "id": "communication-limits",
+  "nome": "Comunicazione limitata",
+  "nome_en": "Communication Limits",
+  "nome_bgg": "Communication Limits",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si può comunicare solo in modi limitati.",
+  "descrizione_en": "Players can communicate only in limited ways.",
+  "come_funziona": "Si danno indizi codificati o non si può parlare affatto.",
+  "giochi": [
+    "Hanabi",
+    "The Crew",
+    "Magic Maze"
+  ],
+  "pregi": "Sfida cooperativa elegante.",
+  "rischi": "Regole facili da violare involontariamente.",
+  "domande": [
+    "Cosa si può dire e cosa no?"
+  ],
+  "collegate": [
+    "Cooperative Game",
+    "Targeted Clues"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/communication-limits.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 168,
+  "avvio": false
+}

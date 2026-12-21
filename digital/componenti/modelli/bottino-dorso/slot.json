@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Kerfuffle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 100,
+    "y": 740,
+    "w": 550,
+    "h": 100,
+    "font": "Macondo",
+    "corpo": 80,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Porta"
+  }
+}

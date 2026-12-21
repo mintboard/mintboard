@@ -1,0 +1,65 @@
+{
+  "id": "contrada",
+  "nome": "Contrada",
+  "fonte": "ShuffleKit «Hueborough» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Contrada 1",
+      "modello": "contrada",
+      "variante": "sorte",
+      "rif": "pacchetti/hueborough-01.jpg",
+      "esempio": {
+        "tipo": "Sorte",
+        "nome": "Torna a casa",
+        "testo": "Vai al Via e incassa 200 €."
+      }
+    },
+    {
+      "nome": "Contrada 2",
+      "modello": "contrada",
+      "variante": "cassa",
+      "rif": "pacchetti/hueborough-02.jpg",
+      "esempio": {
+        "tipo": "Cassa",
+        "nome": "Rimborso",
+        "testo": "Il comune ti deve dei soldi. Incassa 20 €."
+      }
+    },
+    {
+      "nome": "Contrada 3",
+      "modello": "contrada-b",
+      "variante": "rosso",
+      "rif": "pacchetti/hueborough-03.jpg",
+      "esempio": {
+        "nome": "Vicolo della Brace",
+        "costo": "60 €",
+        "testo": "Affitto 4 €\nCon 1 casa 20 €\nCon 2 case 60 €\nCon 3 case 160 €\nCon 4 case 220 €\nCon un albergo 280 €\nOgni casa costa 50 €\nIpoteca 30 €"
+      }
+    },
+    {
+      "nome": "Dorso Sorte",
+      "modello": "contrada-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/hueborough-04.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Cassa",
+      "modello": "contrada-dorso-b",
+      "variante": "unico",
+      "rif": "pacchetti/hueborough-05.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Atti",
+      "modello": "contrada-dorso-c",
+      "variante": "unico",
+      "rif": "pacchetti/hueborough-06.jpg",
+      "dorso": true
+    }
+  ]
+}

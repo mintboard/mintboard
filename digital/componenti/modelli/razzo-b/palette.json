@@ -1,0 +1,21 @@
+{
+  "base": "spinta",
+  "varianti": {
+    "spinta": {
+      "primario": "#137A62",
+      "secondario": "#137A62",
+      "fondo": "#E2F6EF",
+      "testo": "#1C1E4A",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "asteroide": {
+      "primario": "#B8502A",
+      "secondario": "#C8582E",
+      "fondo": "#FDE6DA",
+      "testo": "#1C1E4A",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    }
+  }
+}

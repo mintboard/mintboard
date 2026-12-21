@@ -1,0 +1,130 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "punti-natura",
+      "nome": "Punti natura",
+      "sinonimi": [
+        "germoglio",
+        "natura"
+      ]
+    },
+    {
+      "id": "preghiera",
+      "nome": "Preghiera",
+      "sinonimi": [
+        "fede",
+        "punti preghiera"
+      ]
+    },
+    {
+      "id": "pioggia",
+      "nome": "Pioggia",
+      "sinonimi": [
+        "acqua piovana"
+      ]
+    },
+    {
+      "id": "neve",
+      "nome": "Neve",
+      "sinonimi": [
+        "inverno"
+      ]
+    },
+    {
+      "id": "gemma-arancione",
+      "nome": "Gemma arancione",
+      "sinonimi": [
+        "ambra"
+      ]
+    },
+    {
+      "id": "gemma-rosa",
+      "nome": "Gemma rosa",
+      "sinonimi": [
+        "quarzo rosa"
+      ]
+    },
+    {
+      "id": "gemma-turchese",
+      "nome": "Gemma turchese",
+      "sinonimi": [
+        "acquamarina"
+      ]
+    },
+    {
+      "id": "gemma-marrone",
+      "nome": "Gemma marrone",
+      "sinonimi": [
+        "occhio di tigre"
+      ]
+    },
+    {
+      "id": "gemma-argento",
+      "nome": "Gemma argento",
+      "sinonimi": [
+        "diamante",
+        "argento"
+      ]
+    },
+    {
+      "id": "gemma-oro",
+      "nome": "Gemma oro",
+      "sinonimi": [
+        "oro",
+        "citrino"
+      ]
+    },
+    {
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "PV",
+        "alloro",
+        "gloria"
+      ]
+    },
+    {
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "carne",
+        "pasto"
+      ]
+    },
+    {
+      "id": "conoscenza",
+      "nome": "Conoscenza",
+      "sinonimi": [
+        "libro",
+        "sapere",
+        "studio"
+      ]
+    },
+    {
+      "id": "forza",
+      "nome": "Forza",
+      "sinonimi": [
+        "pugno",
+        "potenza"
+      ]
+    },
+    {
+      "id": "magia",
+      "nome": "Magia",
+      "sinonimi": [
+        "bacchetta",
+        "incantesimo"
+      ]
+    },
+    {
+      "id": "tempo",
+      "nome": "Tempo",
+      "sinonimi": [
+        "orologio",
+        "turno"
+      ]
+    }
+  ]
+}

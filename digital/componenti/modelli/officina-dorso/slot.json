@@ -1,0 +1,49 @@
+{
+  "fonte": "disposizione da ShuffleKit «Chassis» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 150,
+    "y": 88,
+    "w": 450,
+    "h": 60,
+    "font": "Orbitron",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Officina"
+  },
+  "tipo": {
+    "x": 150,
+    "y": 690,
+    "w": 450,
+    "h": 30,
+    "font": "Orbitron",
+    "corpo": 16,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Sistema di gettoni"
+  },
+  "set": {
+    "x": 150,
+    "y": 726,
+    "w": 450,
+    "h": 26,
+    "font": "Orbitron",
+    "corpo": 13,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "// OFC 0001 — RE1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "notte",
+  "varianti": {
+    "notte": {
+      "primario": "#8EC3EC",
+      "secondario": "#2C5C8A",
+      "fondo": "#FBF8F2",
+      "testo": "#3B4650",
+      "accento": "#2C5C8A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

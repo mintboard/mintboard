@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Boulevard» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 690,
+    "w": 590,
+    "h": 80,
+    "font": "Fjalla One",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 14,
+    "testo": "Belvedere"
+  }
+}

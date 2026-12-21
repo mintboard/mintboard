@@ -1,0 +1,93 @@
+{
+  "fonte": "disposizione da ShuffleKit «Dunewise» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 80,
+    "y": 90,
+    "w": 120,
+    "h": 120,
+    "valori": [
+      "Geografia",
+      "Storia",
+      "Scienza",
+      "Arte",
+      "Natura"
+    ]
+  },
+  "tipo": {
+    "x": 236,
+    "y": 104,
+    "w": 284,
+    "h": 92,
+    "font": "Lilita One",
+    "corpo": 56,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true
+  },
+  "costo": {
+    "x": 582,
+    "y": 108,
+    "w": 84,
+    "h": 66,
+    "font": "Lilita One",
+    "corpo": 58,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 584,
+    "y": 166,
+    "w": 80,
+    "h": 22,
+    "font": "Poppins",
+    "corpo": 16,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Punti"
+  },
+  "testo": {
+    "x": 55,
+    "y": 400,
+    "w": 640,
+    "h": 340,
+    "font": "Poppins",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 56,
+    "y": 852,
+    "w": 638,
+    "h": 30,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Risposta"
+  },
+  "nome": {
+    "x": 76,
+    "y": 886,
+    "w": 598,
+    "h": 102,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento"
+  }
+}

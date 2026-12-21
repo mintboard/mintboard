@@ -1,0 +1,29 @@
+{
+  "id": "slide-push",
+  "nome": "Scivolare e spingere",
+  "nome_en": "Slide / Push",
+  "nome_bgg": "Slide / Push",
+  "famiglia": "Movimento",
+  "descrizione": "I pezzi scivolano o si spingono a vicenda.",
+  "descrizione_en": "Pieces slide or push each other.",
+  "come_funziona": "Si spinge una fila di pezzi; chi esce dal bordo è perso.",
+  "giochi": [
+    "Abalone",
+    "Shuffleboard",
+    "Ice Cool"
+  ],
+  "pregi": "Fisico o astratto con interazione.",
+  "rischi": "Regole di spinta da chiarire.",
+  "domande": [
+    "Si può spingere più di un pezzo?"
+  ],
+  "collegate": [
+    "Flicking"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/slide-push.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 86,
+  "avvio": false
+}

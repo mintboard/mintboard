@@ -1,0 +1,29 @@
+{
+  "id": "enclosure",
+  "nome": "Recinzione",
+  "nome_en": "Enclosure",
+  "nome_bgg": "Enclosure",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si chiudono aree circondandole.",
+  "descrizione_en": "Areas are closed off by surrounding them.",
+  "come_funziona": "Si piazzano pezzi o linee per chiudere zone che fanno punti.",
+  "giochi": [
+    "Go",
+    "Agricola (recinti)",
+    "Carcassonne (città)"
+  ],
+  "pregi": "Obiettivi chiari.",
+  "rischi": "Calcolo delle aree.",
+  "domande": [
+    "Cosa vale un'area chiusa?"
+  ],
+  "collegate": [
+    "Area Majority / Influence"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/enclosure.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 99,
+  "avvio": false
+}

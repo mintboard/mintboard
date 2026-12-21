@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hushwood» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 175,
+    "y": 660,
+    "w": 400,
+    "h": 66,
+    "font": "Barlow Condensed",
+    "corpo": 44,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Brughiera"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 742,
+      "w": 510,
+      "h": 40,
+      "font": "Barlow Condensed",
+      "corpo": 26,
+      "peso": 600,
+      "allinea": "centro",
+      "colore": "metallo",
+      "spaziatura": 1,
+      "testo": "Pedine della landa antica"
+    }
+  ]
+}

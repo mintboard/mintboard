@@ -1,0 +1,40 @@
+{
+  "id": "tana",
+  "nome": "Tana",
+  "fonte": "ShuffleKit «Bramblerun» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Tana 1",
+      "modello": "tana",
+      "variante": "aiuto",
+      "rif": "pacchetti/bramblerun-01.jpg",
+      "esempio": {
+        "fazione": "aiuto",
+        "nome": "Gufo saggio",
+        "testo": "Vola avanti di 3 pietre."
+      }
+    },
+    {
+      "nome": "Tana 2",
+      "modello": "tana",
+      "variante": "guaio",
+      "rif": "pacchetti/bramblerun-02.jpg",
+      "esempio": {
+        "fazione": "guaio",
+        "nome": "Volpe furba",
+        "testo": "Salta indietro di 2 pietre."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "tana-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/bramblerun-03.jpg",
+      "dorso": true
+    }
+  ]
+}

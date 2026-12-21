@@ -1,0 +1,30 @@
+{
+  "id": "speed-matching",
+  "nome": "Abbinamento veloce",
+  "nome_en": "Speed Matching",
+  "nome_bgg": "Speed Matching",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Vince chi trova per primo l'abbinamento.",
+  "descrizione_en": "The first to find the match wins.",
+  "come_funziona": "Si girano carte; chi vede la corrispondenza la segnala per primo.",
+  "giochi": [
+    "Dobble (Spot It!)",
+    "Jungle Speed",
+    "Halli Galli"
+  ],
+  "pregi": "Rapidità e risate.",
+  "rischi": "Contatto fisico, chi è veloce vince sempre.",
+  "domande": [
+    "Come si segnala l'abbinamento?"
+  ],
+  "collegate": [
+    "Pattern Recognition",
+    "Real-Time"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/speed-matching.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 183,
+  "avvio": false
+}

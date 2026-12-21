@@ -1,0 +1,90 @@
+{
+  "id": "araldo",
+  "nome": "Araldo",
+  "fonte": "ShuffleKit «Paragon» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Araldo 1",
+      "modello": "araldo",
+      "variante": "cielo",
+      "rif": "pacchetti/paragon-01.jpg",
+      "esempio": {
+        "nome": "Filodoro",
+        "costo": "4",
+        "attacco": "5",
+        "difesa": "7",
+        "vita": "10",
+        "tipo": "Eroe",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "cielo"
+      }
+    },
+    {
+      "nome": "Araldo 2",
+      "modello": "araldo",
+      "variante": "notte",
+      "rif": "pacchetti/paragon-02.jpg",
+      "esempio": {
+        "nome": "Signor Miraggio",
+        "costo": "3",
+        "attacco": "5",
+        "difesa": "7",
+        "vita": "10",
+        "tipo": "Cattivo",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Araldo 3",
+      "modello": "araldo",
+      "variante": "fiamma",
+      "rif": "pacchetti/paragon-03.jpg",
+      "esempio": {
+        "nome": "Segugio",
+        "costo": "2",
+        "attacco": "5",
+        "difesa": "7",
+        "vita": "10",
+        "tipo": "Alleato",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "fiamma"
+      }
+    },
+    {
+      "nome": "Araldo 4",
+      "modello": "araldo",
+      "variante": "giada",
+      "rif": "pacchetti/paragon-04.jpg",
+      "esempio": {
+        "nome": "Salvataggio sul tetto",
+        "costo": "1",
+        "attacco": "5",
+        "difesa": "7",
+        "vita": "10",
+        "tipo": "Evento",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "giada"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "araldo-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/paragon-05.jpg",
+      "dorso": true
+    }
+  ]
+}

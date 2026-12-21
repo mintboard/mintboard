@@ -1,0 +1,30 @@
+{
+  "id": "income",
+  "nome": "Rendita",
+  "nome_en": "Income",
+  "nome_bgg": "Income",
+  "famiglia": "Economia e risorse",
+  "descrizione": "A ogni round si incassano risorse o denaro in base a ciò che si possiede.",
+  "descrizione_en": "Each round you collect resources or money based on what you own.",
+  "come_funziona": "Nella fase di rendita ognuno prende quanto indicato dai suoi edifici o tracciati.",
+  "giochi": [
+    "Power Grid",
+    "Terraforming Mars",
+    "Le Havre"
+  ],
+  "pregi": "Senso di crescita.",
+  "rischi": "Effetto valanga: chi parte avanti accelera.",
+  "domande": [
+    "Cosa produce rendita?"
+  ],
+  "collegate": [
+    "Tech Trees / Tech Tracks",
+    "Automatic Resource Growth"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/income.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 114,
+  "avvio": false
+}

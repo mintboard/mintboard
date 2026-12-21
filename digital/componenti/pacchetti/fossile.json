@@ -1,0 +1,57 @@
+{
+  "id": "fossile",
+  "nome": "Fossile",
+  "fonte": "ShuffleKit «Rumblenest» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Fossile 1",
+      "modello": "fossile",
+      "variante": "verde",
+      "rif": "pacchetti/rumblenest-01.jpg",
+      "esempio": {
+        "nome": "Stegosauro",
+        "ambientazione": "Giurassico",
+        "tipo": "Erbivoro",
+        "attacco": "9",
+        "testo": "Due file di alte placche ossee sulla schiena e una coda a spuntoni che teneva lontani i predatori."
+      }
+    },
+    {
+      "nome": "Fossile 2",
+      "modello": "fossile-b",
+      "variante": "corsa",
+      "rif": "pacchetti/rumblenest-02.jpg",
+      "esempio": {
+        "nome": "Fuggi fuggi",
+        "tipo": "Corsa",
+        "testo": "Una mandria enorme passa di corsa, e tu corri con lei.",
+        "ambientazione": "Corri avanti",
+        "costo": "+3"
+      }
+    },
+    {
+      "nome": "Fossile 3",
+      "modello": "fossile-b",
+      "variante": "frana",
+      "rif": "pacchetti/rumblenest-03.jpg",
+      "esempio": {
+        "nome": "Frana",
+        "tipo": "Frana",
+        "testo": "I massi rotolano giù dalla collina e bloccano il sentiero.",
+        "ambientazione": "Torna indietro",
+        "costo": "-3"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "fossile-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/rumblenest-04.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fonte": "disposizione da ShuffleKit «Curio» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 100,
+    "y": 770,
+    "w": 550,
+    "h": 80,
+    "font": "Cormorant SC",
+    "corpo": 58,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "spaziatura": 12,
+    "testo": "Mirabilia"
+  }
+}

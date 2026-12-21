@@ -1,0 +1,136 @@
+{
+  "fonte": "disposizione da ShuffleKit «Broadsheet» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 119,
+    "y": 35,
+    "w": 596,
+    "h": 392
+  },
+  "costo": {
+    "x": 35,
+    "y": 48,
+    "w": 84,
+    "h": 60,
+    "font": "Barlow Condensed",
+    "corpo": 57,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "nome": {
+    "x": 142,
+    "y": 448,
+    "w": 404,
+    "h": 60,
+    "font": "Barlow Condensed",
+    "corpo": 41,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 142,
+    "y": 518,
+    "w": 320,
+    "h": 30,
+    "font": "Barlow Condensed",
+    "corpo": 18,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1.5
+  },
+  "testo": {
+    "x": 142,
+    "y": 584,
+    "w": 550,
+    "h": 244,
+    "font": "Source Sans 3",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "attacco": {
+    "x": 158,
+    "y": 882,
+    "w": 158,
+    "h": 60,
+    "font": "Barlow Condensed",
+    "corpo": 45,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "difesa": {
+    "x": 368,
+    "y": 882,
+    "w": 158,
+    "h": 60,
+    "font": "Barlow Condensed",
+    "corpo": 47,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "set": {
+    "x": 142,
+    "y": 972,
+    "w": 550,
+    "h": 24,
+    "font": "Barlow Condensed",
+    "corpo": 13,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1.5,
+    "testo": "CRONACA"
+  },
+  "fissi": [
+    {
+      "x": 158,
+      "y": 860,
+      "w": 158,
+      "h": 22,
+      "font": "Barlow Condensed",
+      "corpo": 15,
+      "peso": 700,
+      "allinea": "centro",
+      "colore": "fondo",
+      "maiuscolo": true,
+      "spaziatura": 1.5,
+      "testo": "ATTACCO"
+    },
+    {
+      "x": 368,
+      "y": 860,
+      "w": 158,
+      "h": 22,
+      "font": "Barlow Condensed",
+      "corpo": 16,
+      "peso": 700,
+      "allinea": "centro",
+      "colore": "accento",
+      "maiuscolo": true,
+      "spaziatura": 1.5,
+      "testo": "DIFESA"
+    }
+  ],
+  "risorse": {
+    "x": 135,
+    "y": 337,
+    "w": 400,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "variable-set-up",
+  "nome": "Preparazione variabile",
+  "nome_en": "Variable Set-up",
+  "nome_bgg": "Variable Set-up",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "La preparazione cambia a ogni partita.",
+  "descrizione_en": "Setup changes every game.",
+  "come_funziona": "Si pescano o scelgono tessere, carte o obiettivi diversi all'inizio.",
+  "giochi": [
+    "Catan",
+    "Dominion (regni)",
+    "Terra Mystica"
+  ],
+  "pregi": "Rigiocabilità.",
+  "rischi": "Setup lunghi.",
+  "domande": [
+    "Cosa varia a ogni partita?"
+  ],
+  "collegate": [
+    "Modular Board"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/variable-set-up.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 194,
+  "avvio": false
+}

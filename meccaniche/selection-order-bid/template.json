@@ -1,0 +1,27 @@
+{
+  "id": "selection-order-bid",
+  "nome": "Offerta per l'ordine di scelta",
+  "nome_en": "Selection Order Bid",
+  "nome_bgg": "Selection Order Bid",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si offre per l'ordine con cui si sceglie.",
+  "descrizione_en": "Players bid for the order in which they choose.",
+  "come_funziona": "Chi offre di più sceglie per primo tra le opzioni.",
+  "giochi": [
+    "Vegas Showdown"
+  ],
+  "pregi": "La scelta ha un prezzo.",
+  "rischi": "Lenta.",
+  "domande": [
+    "Che cosa si sceglie dopo l'asta?"
+  ],
+  "collegate": [
+    "Turn Order: Auction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/selection-order-bid.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 146,
+  "avvio": false
+}

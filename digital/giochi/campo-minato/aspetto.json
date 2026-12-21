@@ -1,0 +1,12 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2F3A2A" },
+  "nascosto": true,
+  "mostra_punti": false,
+  "zone": [
+    { "id": "giro", "tipo": "cerchio", "dati": "posti", "squadra": "mia_squadra", "x": 0.42, "y": 0.42, "larghezza": 0.8, "altezza": 0.7 },
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mazzo", "x": 0.36, "y": 0.42, "etichetta": "Mazzo" },
+    { "id": "occhiata", "tipo": "fila", "dati": "occhiata_v", "scala": 0.5, "x": 0.52, "y": 0.42, "etichetta": "Solo tu vedi" },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.42, "y": 0.86, "etichetta": "La tua mano" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 6,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Gioco dell'oca (63 caselle)",
+      "x": 0,
+      "z": -5
+    },
+    {
+      "voce": "Dado d6 (puntini)",
+      "x": 60,
+      "z": 20,
+      "quantita": 2
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Pedone",
+      "davanti": 6,
+      "lato": 0,
+      "colore_giocatore": true
+    }
+  ]
+}

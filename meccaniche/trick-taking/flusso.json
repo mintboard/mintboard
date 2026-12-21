@@ -1,0 +1,49 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Distribuzione",
+      "chi": "tutti insieme",
+      "regola": "a inizio mano",
+      "azioni": [
+        {
+          "testo": "Il mazziere distribuisce le carte",
+          "tipo": "obbligatoria",
+          "comando": "distribuisci(3)"
+        }
+      ]
+    },
+    {
+      "nome": "Presa",
+      "chi": "tutti a turno",
+      "azioni": [
+        {
+          "testo": "Gioca una carta (rispondi al seme se la regola lo chiede)",
+          "tipo": "obbligatoria",
+          "comando": "gioca(carta)"
+        },
+        {
+          "testo": "Chi ha la carta più forte prende e apre la presa successiva",
+          "tipo": "obbligatoria",
+          "comando": "prendi(presa)"
+        }
+      ]
+    },
+    {
+      "nome": "Conteggio",
+      "chi": "tutti insieme",
+      "regola": "quando le carte sono finite",
+      "azioni": [
+        {
+          "testo": "Contate i punti delle prese",
+          "tipo": "obbligatoria",
+          "comando": "punteggio(prese)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Si gioca fino a un punteggio (es. 11 o 21)."
+}

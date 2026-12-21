@@ -1,0 +1,29 @@
+{
+  "id": "events",
+  "nome": "Eventi",
+  "nome_en": "Events",
+  "nome_bgg": "Events",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "Eventi pescati cambiano le regole o il tavolo.",
+  "descrizione_en": "Drawn events change the rules or the table.",
+  "come_funziona": "A intervalli si pesca un evento e si applica.",
+  "giochi": [
+    "Pandemic (epidemie)",
+    "Dead of Winter",
+    "Through the Ages"
+  ],
+  "pregi": "Imprevisti e narrativa.",
+  "rischi": "Un evento troppo forte decide la partita.",
+  "domande": [
+    "Gli eventi sono buoni, cattivi o entrambi?"
+  ],
+  "collegate": [
+    "Action / Event"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/events.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 195,
+  "avvio": false
+}

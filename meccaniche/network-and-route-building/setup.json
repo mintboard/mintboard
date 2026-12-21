@@ -1,0 +1,40 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 5,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Tabellone vuoto",
+      "x": 0,
+      "z": -10,
+      "p": {
+        "titolo": "Mappa delle rotte"
+      }
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 60,
+      "z": -25,
+      "nome": "Carte trasporto"
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 60,
+      "z": 5,
+      "nome": "Biglietti"
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Vagone treno",
+      "davanti": 6,
+      "lato": 0,
+      "quantita": 15,
+      "colore_giocatore": true,
+      "per_riga": 8
+    }
+  ]
+}

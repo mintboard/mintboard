@@ -1,0 +1,82 @@
+{
+  "id": "corazza",
+  "nome": "Corazza",
+  "fonte": "ShuffleKit «Hardpoint» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Corazza 1",
+      "modello": "corazza",
+      "variante": "ruggine",
+      "rif": "pacchetti/hardpoint-01.jpg",
+      "esempio": {
+        "nome": "Unità titano",
+        "tipo": "Creatura · Costrutto",
+        "costo": "6",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "ruggine"
+      }
+    },
+    {
+      "nome": "Corazza 2",
+      "modello": "corazza",
+      "variante": "ruggine",
+      "rif": "pacchetti/hardpoint-02.jpg",
+      "esempio": {
+        "nome": "Assaltatore ad arco",
+        "tipo": "Creatura · Costrutto",
+        "costo": "6",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "ruggine"
+      }
+    },
+    {
+      "nome": "Corazza 3",
+      "modello": "corazza",
+      "variante": "muschio",
+      "rif": "pacchetti/hardpoint-03.jpg",
+      "esempio": {
+        "nome": "Guardiano del baluardo",
+        "tipo": "Creatura · Costrutto",
+        "costo": "6",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "muschio"
+      }
+    },
+    {
+      "nome": "Corazza 4",
+      "modello": "corazza",
+      "variante": "cobalto",
+      "rif": "pacchetti/hardpoint-04.jpg",
+      "esempio": {
+        "nome": "Sovraccarico",
+        "tipo": "Tattica · Istantanea",
+        "costo": "6",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "cobalto"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "corazza-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/hardpoint-05.jpg",
+      "dorso": true
+    }
+  ]
+}

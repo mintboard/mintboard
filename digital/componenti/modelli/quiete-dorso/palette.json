@@ -1,0 +1,13 @@
+{
+  "base": "lago",
+  "varianti": {
+    "lago": {
+      "primario": "#3F6B4E",
+      "secondario": "#2A2420",
+      "fondo": "#E6EFDF",
+      "testo": "#2A2722",
+      "accento": "#C9A35A",
+      "metallo": "#FFF4DE"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fonte": "disposizione da ShuffleKit «Squintle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 880,
+    "w": 630,
+    "h": 90,
+    "font": "Poppins",
+    "corpo": 76,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "testo": "Indizio"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "stato-stordito",
+      "nome": "Stordito",
+      "sinonimi": [
+        "confuso"
+      ]
+    },
+    {
+      "id": "stato-ustione",
+      "nome": "Ustione",
+      "sinonimi": [
+        "bruciatura",
+        "fuoco"
+      ]
+    },
+    null,
+    {
+      "id": "stato-benedizione",
+      "nome": "Benedizione",
+      "sinonimi": [
+        "benedetto"
+      ]
+    },
+    {
+      "id": "stato-maledizione",
+      "nome": "Maledizione",
+      "sinonimi": [
+        "maledetto"
+      ]
+    },
+    null,
+    null,
+    {
+      "id": "stato-sonno",
+      "nome": "Sonno",
+      "sinonimi": [
+        "addormentato"
+      ]
+    },
+    null
+  ]
+}

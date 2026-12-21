@@ -1,0 +1,30 @@
+{
+  "id": "roll-spin-and-move",
+  "nome": "Tira e muovi",
+  "nome_en": "Roll / Spin and Move",
+  "nome_bgg": "Roll / Spin and Move",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si tira (o si gira una trottola) e si muove di quel numero.",
+  "descrizione_en": "Roll (or spin) and move that many spaces.",
+  "come_funziona": "Il risultato del dado dice di quante caselle avanzare.",
+  "giochi": [
+    "Gioco dell'oca",
+    "Monopoly",
+    "Trivial Pursuit"
+  ],
+  "pregi": "Zero regole da spiegare.",
+  "rischi": "Poche scelte: aggiungi decisioni (quale pedina, quale dado).",
+  "domande": [
+    "C'è una scelta oltre al tiro?"
+  ],
+  "collegate": [
+    "Track Movement",
+    "Race"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/roll-spin-and-move.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 66,
+  "avvio": false
+}

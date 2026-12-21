@@ -1,0 +1,47 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "minerale",
+      "nome": "Minerale",
+      "sinonimi": []
+    },
+    {
+      "id": "artefatto-alieno",
+      "nome": "Artefatto alieno",
+      "sinonimi": []
+    },
+    {
+      "id": "tanica",
+      "nome": "Tanica",
+      "sinonimi": []
+    },
+    {
+      "id": "microchip",
+      "nome": "Microchip",
+      "sinonimi": []
+    },
+    {
+      "id": "pezzo-robot",
+      "nome": "Pezzo di robot",
+      "sinonimi": []
+    },
+    {
+      "id": "satellite",
+      "nome": "Satellite",
+      "sinonimi": []
+    },
+    {
+      "id": "stato-veleno",
+      "nome": "Avvelenato",
+      "sinonimi": []
+    },
+    null,
+    {
+      "id": "stato-congelato",
+      "nome": "Congelato",
+      "sinonimi": []
+    }
+  ]
+}

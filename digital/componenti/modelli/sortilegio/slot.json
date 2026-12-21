@@ -1,0 +1,92 @@
+{
+  "fonte": "disposizione da ShuffleKit «Cantrip» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 664
+  },
+  "badge": {
+    "x": 80,
+    "y": 78,
+    "w": 56,
+    "h": 56
+  },
+  "costo": {
+    "x": 604,
+    "y": 60,
+    "w": 88,
+    "h": 80,
+    "font": "Cinzel",
+    "corpo": 56,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 56,
+    "y": 660,
+    "w": 638,
+    "h": 76,
+    "font": "Cinzel",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "testo": {
+    "x": 62,
+    "y": 740,
+    "w": 626,
+    "h": 188,
+    "font": "Lato",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 46,
+    "y": 962,
+    "w": 170,
+    "h": 44,
+    "font": "Lato",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "ambientazione": {
+    "x": 206,
+    "y": 958,
+    "w": 338,
+    "h": 48,
+    "font": "Cormorant Garamond",
+    "corpo": 21,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "stile": "corsivo"
+  },
+  "set": {
+    "x": 534,
+    "y": 962,
+    "w": 170,
+    "h": 44,
+    "font": "Lato",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "destra",
+    "colore": "accento",
+    "spaziatura": 3,
+    "testo": "SRT · 01"
+  }
+}

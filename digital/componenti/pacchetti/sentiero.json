@@ -1,0 +1,49 @@
+{
+  "id": "sentiero",
+  "nome": "Sentiero",
+  "fonte": "ShuffleKit «Slatemoor» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Sentiero 1",
+      "modello": "sentiero",
+      "variante": "evento",
+      "rif": "pacchetti/slatemoor-01.jpg",
+      "esempio": {
+        "tipo": "Evento",
+        "nome": "Vento in poppa",
+        "testo": "Avanza di 2 caselle.",
+        "ambientazione": "Risolvila, poi scartala."
+      }
+    },
+    {
+      "nome": "Sentiero 2",
+      "modello": "sentiero",
+      "variante": "oggetto",
+      "rif": "pacchetti/slatemoor-01.jpg",
+      "esempio": {
+        "tipo": "Oggetto",
+        "nome": "Lanterna cieca",
+        "testo": "Quando finisci su una casella buia, puoi ignorarla.",
+        "ambientazione": "Tienila finché non la giochi."
+      }
+    },
+    {
+      "nome": "Dorso Eventi",
+      "modello": "sentiero-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/slatemoor-02.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Oggetti",
+      "modello": "sentiero-dorso-b",
+      "variante": "unico",
+      "rif": "pacchetti/slatemoor-02.jpg",
+      "dorso": true
+    }
+  ]
+}

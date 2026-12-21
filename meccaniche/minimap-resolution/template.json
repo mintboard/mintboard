@@ -1,0 +1,27 @@
+{
+  "id": "minimap-resolution",
+  "nome": "Mappa secondaria",
+  "nome_en": "Minimap Resolution",
+  "nome_bgg": "Minimap Resolution",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Uno scontro si risolve su una piccola mappa a parte.",
+  "descrizione_en": "A fight is resolved on a small separate map.",
+  "come_funziona": "Quando avviene la battaglia si passa a una mappa tattica dedicata.",
+  "giochi": [
+    "alcuni wargame tattici"
+  ],
+  "pregi": "Dettaglio solo dove serve.",
+  "rischi": "Spezza il ritmo della partita.",
+  "domande": [
+    "Quando si apre la mappa secondaria?"
+  ],
+  "collegate": [
+    "Multiple Maps"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/minimap-resolution.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 61,
+  "avvio": false
+}

@@ -1,0 +1,58 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hearthwick» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 14,
+    "y": 164,
+    "w": 722,
+    "h": 738
+  },
+  "nome": {
+    "x": 186,
+    "y": 46,
+    "w": 400,
+    "h": 92,
+    "font": "Fredoka",
+    "corpo": 56,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "costo": {
+    "x": 618,
+    "y": 80,
+    "w": 100,
+    "h": 88,
+    "font": "Fredoka",
+    "corpo": 64,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "icona_tipo": {
+    "x": 58,
+    "y": 72,
+    "w": 84,
+    "h": 84,
+    "valori": [
+      "Orto",
+      "Cucina",
+      "Gemme",
+      "Forgia"
+    ]
+  },
+  "testo": {
+    "x": 214,
+    "y": 856,
+    "w": 456,
+    "h": 122,
+    "font": "Nunito",
+    "corpo": 26,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

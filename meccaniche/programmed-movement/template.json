@@ -1,0 +1,29 @@
+{
+  "id": "programmed-movement",
+  "nome": "Movimento programmato",
+  "nome_en": "Programmed Movement",
+  "nome_bgg": "Programmed Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Si programmano i movimenti prima di eseguirli.",
+  "descrizione_en": "Moves are programmed before being carried out.",
+  "come_funziona": "Si mettono coperte le carte movimento, poi si eseguono tutte insieme.",
+  "giochi": [
+    "RoboRally",
+    "Colt Express",
+    "Mechs vs. Minions"
+  ],
+  "pregi": "Caos divertente.",
+  "rischi": "Errori di programmazione frustrano.",
+  "domande": [
+    "Quanti passi si programmano?"
+  ],
+  "collegate": [
+    "Action Queue"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/programmed-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 81,
+  "avvio": false
+}

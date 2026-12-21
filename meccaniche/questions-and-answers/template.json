@@ -1,0 +1,29 @@
+{
+  "id": "questions-and-answers",
+  "nome": "Domande e risposte",
+  "nome_en": "Questions and Answers",
+  "nome_bgg": "Questions and Answers",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si fanno domande per scoprire un'informazione.",
+  "descrizione_en": "Ask questions to uncover a piece of information.",
+  "come_funziona": "Si chiede, si risponde sì o no, si restringe il campo.",
+  "giochi": [
+    "Indovina chi?",
+    "Twenty Questions",
+    "Spyfall"
+  ],
+  "pregi": "Immediato.",
+  "rischi": "Domande furbe sbilanciano.",
+  "domande": [
+    "Che domande sono ammesse?"
+  ],
+  "collegate": [
+    "Deduction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/questions-and-answers.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 174,
+  "avvio": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "action-queue",
+  "nome": "Coda di azioni",
+  "nome_en": "Action Queue",
+  "nome_bgg": "Action Queue",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le azioni si programmano in fila e si eseguono in ordine.",
+  "descrizione_en": "Actions are programmed in a queue and carried out in order.",
+  "come_funziona": "Si mettono carte azione in sequenza; si eseguono una alla volta, spesso in parallelo con gli altri.",
+  "giochi": [
+    "RoboRally",
+    "Mechs vs. Minions",
+    "Colt Express"
+  ],
+  "pregi": "Pianificazione e caos divertente.",
+  "rischi": "Un imprevisto rovina tutta la fila.",
+  "domande": [
+    "Quante azioni in coda? Si possono cambiare?"
+  ],
+  "collegate": [
+    "Programmed Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-queue.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 22,
+  "avvio": false
+}

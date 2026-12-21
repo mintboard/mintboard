@@ -1,0 +1,29 @@
+{
+  "id": "lane-battler",
+  "nome": "Battaglia nelle corsie",
+  "nome_en": "Lane Battler",
+  "nome_bgg": "Lane Battler",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Il campo è diviso in corsie dove ci si scontra.",
+  "descrizione_en": "The field is split into lanes where fights take place.",
+  "come_funziona": "Si giocano carte su corsie; ogni corsia si vince separatamente.",
+  "giochi": [
+    "Battle Line",
+    "Riftforce",
+    "Air, Land & Sea"
+  ],
+  "pregi": "Scelte chiare e duelli tesi.",
+  "rischi": "Tipico dei giochi a due.",
+  "domande": [
+    "Quante corsie e come si vincono?"
+  ],
+  "collegate": [
+    "Card Play Conflict Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/lane-battler.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 159,
+  "avvio": false
+}

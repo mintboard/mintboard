@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Klaxon» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 134,
+    "y": 726,
+    "w": 482,
+    "h": 64,
+    "font": "Bebas Neue",
+    "corpo": 70,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 14,
+    "testo": "Adunata"
+  },
+  "fissi": [
+    {
+      "x": 80,
+      "y": 836,
+      "w": 590,
+      "h": 48,
+      "font": "Oswald",
+      "corpo": 21,
+      "peso": 500,
+      "allinea": "centro",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 5,
+      "testo": "Un gioco di ordini e sirene"
+    }
+  ]
+}

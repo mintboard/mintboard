@@ -1,0 +1,29 @@
+{
+  "id": "pattern-movement",
+  "nome": "Movimento a schema",
+  "nome_en": "Pattern Movement",
+  "nome_bgg": "Pattern Movement",
+  "famiglia": "Movimento",
+  "descrizione": "I pezzi si muovono secondo uno schema fisso.",
+  "descrizione_en": "Pieces move according to a fixed pattern.",
+  "come_funziona": "Ogni pezzo ha il suo schema, come il cavallo negli scacchi.",
+  "giochi": [
+    "Scacchi",
+    "Onitama",
+    "Shogi"
+  ],
+  "pregi": "Astratti puliti.",
+  "rischi": "Schemi da memorizzare.",
+  "domande": [
+    "Gli schemi cambiano durante la partita?"
+  ],
+  "collegate": [
+    "Square Grid"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/pattern-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 80,
+  "avvio": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rondel",
+  "nome": "Rondella",
+  "nome_en": "Rondel",
+  "nome_bgg": "Rondel",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le azioni sono disposte su una ruota: ci si sposta avanti, e andare lontano costa.",
+  "descrizione_en": "Actions sit on a wheel: you move forward, and going far costs.",
+  "come_funziona": "Ogni turno si avanza la pedina sulla rondella e si fa l'azione dello spicchio.",
+  "giochi": [
+    "Navegador",
+    "Imperial",
+    "Antike"
+  ],
+  "pregi": "Facile da insegnare, pianificazione a lungo termine.",
+  "rischi": "Poca flessibilità.",
+  "domande": [
+    "Quante caselle si avanzano gratis?"
+  ],
+  "collegate": [
+    "Action Points"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/rondel.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 28,
+  "avvio": false
+}

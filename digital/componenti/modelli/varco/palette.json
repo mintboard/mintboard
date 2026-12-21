@@ -1,0 +1,45 @@
+{
+  "base": "oro",
+  "varianti": {
+    "oro": {
+      "primario": "#C9A13B",
+      "secondario": "#6E5414",
+      "fondo": "#F4ECD8",
+      "testo": "#1E1A14",
+      "accento": "#2A2010",
+      "metallo": "#FFFFFF"
+    },
+    "rame": {
+      "primario": "#D9772F",
+      "secondario": "#7A3510",
+      "fondo": "#F4ECD8",
+      "testo": "#1E1A14",
+      "accento": "#2A2010",
+      "metallo": "#FFFFFF"
+    },
+    "ametista": {
+      "primario": "#8E62C2",
+      "secondario": "#43246E",
+      "fondo": "#F4ECD8",
+      "testo": "#1E1A14",
+      "accento": "#2A2010",
+      "metallo": "#FFFFFF"
+    },
+    "smeraldo": {
+      "primario": "#2F9A78",
+      "secondario": "#0F4A38",
+      "fondo": "#F4ECD8",
+      "testo": "#1E1A14",
+      "accento": "#2A2010",
+      "metallo": "#FFFFFF"
+    },
+    "rosa": {
+      "primario": "#CC5C8E",
+      "secondario": "#6E1E44",
+      "fondo": "#F4ECD8",
+      "testo": "#1E1A14",
+      "accento": "#2A2010",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "fonte": "disposizione da ShuffleKit «Fernmint» (autorizzato); grafica originale Reiner",
+  "formato": [
+    1050,
+    750
+  ],
+  "illustrazione": {
+    "x": 548,
+    "y": 204,
+    "w": 328,
+    "h": 352
+  },
+  "marchio": {
+    "x": 206,
+    "y": 52,
+    "w": 638,
+    "h": 76,
+    "font": "Cinzel",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "spaziatura": 2,
+    "testo": "Banca della Zecca"
+  },
+  "tratti": {
+    "x": 220,
+    "y": 204,
+    "w": 140,
+    "h": 54,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "testo": "€"
+  },
+  "costo": {
+    "x": 66,
+    "y": 270,
+    "w": 448,
+    "h": 182,
+    "font": "Poppins",
+    "corpo": 170,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "specchio": [
+      {
+        "x": 74,
+        "y": 90,
+        "w": 88,
+        "h": 56,
+        "corpo": 38
+      },
+      {
+        "x": 888,
+        "y": 90,
+        "w": 88,
+        "h": 56,
+        "corpo": 38
+      },
+      {
+        "x": 74,
+        "y": 604,
+        "w": 88,
+        "h": 56,
+        "corpo": 38
+      },
+      {
+        "x": 888,
+        "y": 604,
+        "w": 88,
+        "h": 56,
+        "corpo": 38
+      }
+    ]
+  },
+  "nome": {
+    "x": 66,
+    "y": 458,
+    "w": 448,
+    "h": 58,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "ambientazione": {
+    "x": 284,
+    "y": 606,
+    "w": 482,
+    "h": 52,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Moneta da gioco"
+  }
+}

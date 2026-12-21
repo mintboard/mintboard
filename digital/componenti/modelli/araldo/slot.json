@@ -1,0 +1,147 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 40,
+    "y": 38,
+    "w": 84,
+    "h": 80,
+    "font": "Bangers",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 142,
+    "y": 44,
+    "w": 464,
+    "h": 62,
+    "font": "Bangers",
+    "corpo": 52,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "spaziatura": 1
+  },
+  "illustrazione": {
+    "x": 20,
+    "y": 20,
+    "w": 710,
+    "h": 690
+  },
+  "attacco": {
+    "x": 34,
+    "y": 154,
+    "w": 108,
+    "h": 70,
+    "font": "Bangers",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "simbolo": {
+      "file": "simboli/spada.svg",
+      "x": 76,
+      "y": 234,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "difesa": {
+    "x": 34,
+    "y": 288,
+    "w": 108,
+    "h": 70,
+    "font": "Bangers",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "simbolo": {
+      "file": "simboli/scudo.svg",
+      "x": 76,
+      "y": 368,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "vita": {
+    "x": 34,
+    "y": 422,
+    "w": 108,
+    "h": 70,
+    "font": "Bangers",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "simbolo": {
+      "file": "simboli/cuore.svg",
+      "x": 76,
+      "y": 502,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "tipo": {
+    "x": 486,
+    "y": 660,
+    "w": 220,
+    "h": 48,
+    "font": "Bangers",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1,
+    "esempio": "Eroe"
+  },
+  "tratti": {
+    "x": 58,
+    "y": 726,
+    "w": 634,
+    "h": 32,
+    "font": "Archivo",
+    "corpo": 20,
+    "peso": 800,
+    "stile": "corsivo",
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 58,
+    "y": 762,
+    "w": 634,
+    "h": 166,
+    "font": "Archivo",
+    "corpo": 23,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 58,
+    "y": 942,
+    "w": 554,
+    "h": 50,
+    "font": "Archivo",
+    "corpo": 16,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "sinistra",
+    "colore": "primario"
+  },
+  "badge": {
+    "x": 656,
+    "y": 972,
+    "w": 48,
+    "h": 48
+  }
+}

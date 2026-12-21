@@ -1,0 +1,77 @@
+{
+  "fonte": "disposizione da ShuffleKit «Talefolk» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 596
+  },
+  "costo": {
+    "x": 30,
+    "y": 34,
+    "w": 124,
+    "h": 118,
+    "font": "Montserrat",
+    "corpo": 100,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "badge": {
+    "x": 57,
+    "y": 160,
+    "w": 70,
+    "h": 70
+  },
+  "attacco": {
+    "x": 614,
+    "y": 50,
+    "w": 96,
+    "h": 84,
+    "font": "Montserrat",
+    "corpo": 66,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "nome": {
+    "x": 36,
+    "y": 612,
+    "w": 678,
+    "h": 58,
+    "font": "Montserrat",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "ambientazione": {
+    "x": 70,
+    "y": 672,
+    "w": 610,
+    "h": 66,
+    "font": "Lora",
+    "corpo": 24,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "stile": "corsivo"
+  },
+  "testo": {
+    "x": 58,
+    "y": 772,
+    "w": 634,
+    "h": 234,
+    "font": "Montserrat",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

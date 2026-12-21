@@ -1,0 +1,28 @@
+{
+  "id": "re-rolling-and-locking",
+  "nome": "Ritirare e bloccare",
+  "nome_en": "Re-rolling and Locking",
+  "nome_bgg": "Re-rolling and Locking",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si ritira una parte dei dadi tenendo gli altri.",
+  "descrizione_en": "Re-roll some of the dice while keeping the others.",
+  "come_funziona": "Fino a N volte si scelgono i dadi da tenere e si ritirano gli altri.",
+  "giochi": [
+    "Yahtzee",
+    "King of Tokyo"
+  ],
+  "pregi": "Caso con controllo.",
+  "rischi": "Turni lunghi se i ritiri sono tanti.",
+  "domande": [
+    "Quanti ritiri?"
+  ],
+  "collegate": [
+    "Push Your Luck"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/re-rolling-and-locking.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 53,
+  "avvio": false
+}

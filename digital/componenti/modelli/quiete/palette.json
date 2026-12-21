@@ -1,0 +1,37 @@
+{
+  "base": "salvia",
+  "varianti": {
+    "salvia": {
+      "primario": "#3F6B4E",
+      "secondario": "#2A2420",
+      "fondo": "#E6EFDF",
+      "testo": "#2A2722",
+      "accento": "#C9A35A",
+      "metallo": "#FFF4DE"
+    },
+    "rubino": {
+      "primario": "#7A2E2A",
+      "secondario": "#2A2420",
+      "fondo": "#F6DCC8",
+      "testo": "#2A2722",
+      "accento": "#C9A35A",
+      "metallo": "#FFF4DE"
+    },
+    "oliva": {
+      "primario": "#5D6B33",
+      "secondario": "#2A2420",
+      "fondo": "#E9EBD2",
+      "testo": "#2A2722",
+      "accento": "#C9A35A",
+      "metallo": "#FFF4DE"
+    },
+    "ametista": {
+      "primario": "#5B4A86",
+      "secondario": "#2A2420",
+      "fondo": "#E6DFF2",
+      "testo": "#2A2722",
+      "accento": "#C9A35A",
+      "metallo": "#FFF4DE"
+    }
+  }
+}

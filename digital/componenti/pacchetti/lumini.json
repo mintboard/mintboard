@@ -1,0 +1,47 @@
+{
+  "id": "lumini",
+  "nome": "Lumini",
+  "fonte": "ShuffleKit «Velada» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Lumini 1",
+      "modello": "lumini",
+      "variante": "dono",
+      "rif": "pacchetti/velada-01.jpg",
+      "esempio": {
+        "tipo": "Dono",
+        "nome": "Pane dolce",
+        "testo": "Pane ancora caldo dal forno, per l'altare. Avanza di 3 caselle."
+      }
+    },
+    {
+      "nome": "Lumini 2",
+      "modello": "lumini",
+      "variante": "teschio",
+      "rif": "pacchetti/velada-02.jpg",
+      "esempio": {
+        "tipo": "Teschio",
+        "nome": "Rima burlona",
+        "testo": "Qualcuno ti ha scritto una rima buffa e ride tutta la tavola. Torna indietro di 2 caselle."
+      }
+    },
+    {
+      "nome": "Dorso Doni",
+      "modello": "lumini-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/velada-03.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Teschi",
+      "modello": "lumini-dorso-b",
+      "variante": "unico",
+      "rif": "pacchetti/velada-04.jpg",
+      "dorso": true
+    }
+  ]
+}

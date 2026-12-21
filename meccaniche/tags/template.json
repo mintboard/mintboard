@@ -1,0 +1,30 @@
+{
+  "id": "tags",
+  "nome": "Etichette",
+  "nome_en": "Tags",
+  "nome_bgg": "Tags",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le carte hanno simboli (tag) che interagiscono con altre carte.",
+  "descrizione_en": "Cards carry symbols (tags) that interact with other cards.",
+  "come_funziona": "Si contano o si combinano i tag per sbloccare effetti e punti.",
+  "giochi": [
+    "Terraforming Mars",
+    "Wingspan",
+    "Race for the Galaxy"
+  ],
+  "pregi": "Sinergie e motori.",
+  "rischi": "Iconografia complessa.",
+  "domande": [
+    "Quanti tag diversi?"
+  ],
+  "collegate": [
+    "Chaining",
+    "Set Collection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/tags.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 33,
+  "avvio": false
+}

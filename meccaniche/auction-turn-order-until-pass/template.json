@@ -1,0 +1,29 @@
+{
+  "id": "auction-turn-order-until-pass",
+  "nome": "Rilancio a giro fino al passo",
+  "nome_en": "Auction: Turn Order Until Pass",
+  "nome_bgg": "Auction: Turn Order Until Pass",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si rilancia a turno finché tutti tranne uno hanno passato.",
+  "descrizione_en": "Players raise in turn until all but one have passed.",
+  "come_funziona": "Chi passa esce dall'asta del lotto.",
+  "giochi": [
+    "For Sale",
+    "High Society",
+    "Ra (varianti)"
+  ],
+  "pregi": "Semplice.",
+  "rischi": "Lunga con molti giocatori.",
+  "domande": [
+    "Chi passa recupera qualcosa?"
+  ],
+  "collegate": [
+    "Auction Compensation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-turn-order-until-pass.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 139,
+  "avvio": false
+}

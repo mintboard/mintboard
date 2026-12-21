@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Halcyon» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 736,
+    "w": 590,
+    "h": 110,
+    "font": "Cormorant Garamond",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Quiete"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 890,
+      "w": 510,
+      "h": 44,
+      "font": "Lora",
+      "corpo": 26,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "metallo",
+      "stile": "corsivo",
+      "testo": "Un gioco di carte collezionabili"
+    }
+  ]
+}

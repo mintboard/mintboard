@@ -1,0 +1,21 @@
+{
+  "base": "sorte",
+  "varianti": {
+    "sorte": {
+      "primario": "#1FA595",
+      "secondario": "#11655C",
+      "fondo": "#E2F4F1",
+      "testo": "#1F2238",
+      "accento": "#FFFFFF",
+      "metallo": "#1F2238"
+    },
+    "cassa": {
+      "primario": "#E2483D",
+      "secondario": "#981F1A",
+      "fondo": "#FCE4E1",
+      "testo": "#1F2238",
+      "accento": "#FFFFFF",
+      "metallo": "#1F2238"
+    }
+  }
+}

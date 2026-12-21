@@ -1,0 +1,29 @@
+{
+  "id": "connections",
+  "nome": "Collegamenti",
+  "nome_en": "Connections",
+  "nome_bgg": "Connections",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si collegano punti o lati per formare percorsi.",
+  "descrizione_en": "Points or edges are connected to form paths.",
+  "come_funziona": "Si piazzano pezzi o tessere per unire due estremi.",
+  "giochi": [
+    "Hex",
+    "Tsuro",
+    "TransAmerica"
+  ],
+  "pregi": "Astratto e chiaro.",
+  "rischi": "Poca varietà.",
+  "domande": [
+    "Cosa bisogna collegare?"
+  ],
+  "collegate": [
+    "Network and Route Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/connections.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 100,
+  "avvio": false
+}

@@ -1,0 +1,27 @@
+{
+  "id": "map-deformation",
+  "nome": "Mappa che si deforma",
+  "nome_en": "Map Deformation",
+  "nome_bgg": "Map Deformation",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "La mappa cambia forma o si sposta durante la partita.",
+  "descrizione_en": "The map changes shape or shifts during the game.",
+  "come_funziona": "Si spostano corridoi, righe o tessere già piazzate.",
+  "giochi": [
+    "Labirinto Magico (Labyrinth)"
+  ],
+  "pregi": "Sorprese.",
+  "rischi": "Difficile da pianificare.",
+  "domande": [
+    "Chi può spostare la mappa?"
+  ],
+  "collegate": [
+    "Map Addition"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/map-deformation.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 95,
+  "avvio": false
+}

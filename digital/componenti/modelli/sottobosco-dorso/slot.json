@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Thicket» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 152,
+    "y": 714,
+    "w": 446,
+    "h": 64,
+    "font": "Bitter",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Sottobosco"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 812,
+      "w": 510,
+      "h": 46,
+      "font": "Merriweather",
+      "corpo": 24,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "testo",
+      "stile": "corsivo",
+      "testo": "Un gioco di guardiani selvatici"
+    }
+  ]
+}

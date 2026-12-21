@@ -1,0 +1,28 @@
+{
+  "id": "constrained-bidding",
+  "nome": "Offerte vincolate",
+  "nome_en": "Constrained Bidding",
+  "nome_bgg": "Constrained Bidding",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si può offrire solo con certi valori o carte.",
+  "descrizione_en": "You can bid only with certain values or cards.",
+  "come_funziona": "Ognuno ha banconote o tessere precise e offre combinandole.",
+  "giochi": [
+    "Ra (tessere sole)",
+    "High Society (banconote)"
+  ],
+  "pregi": "Niente calcoli infiniti.",
+  "rischi": "Combinazioni bloccanti.",
+  "domande": [
+    "Con cosa si offre?"
+  ],
+  "collegate": [
+    "Auction / Bidding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/constrained-bidding.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 143,
+  "avvio": false
+}

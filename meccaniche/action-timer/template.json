@@ -1,0 +1,30 @@
+{
+  "id": "action-timer",
+  "nome": "Timer d'azione",
+  "nome_en": "Action Timer",
+  "nome_bgg": "Action Timer",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Il tempo per agire è limitato da una clessidra o un timer.",
+  "descrizione_en": "The time to act is limited by a sand timer or a clock.",
+  "come_funziona": "Il turno o la fase finisce quando scade il tempo.",
+  "giochi": [
+    "Escape: The Curse of the Temple",
+    "Galaxy Trucker",
+    "Magic Maze"
+  ],
+  "pregi": "Pressione e ritmo.",
+  "rischi": "Penalizza chi è lento o alle prime partite.",
+  "domande": [
+    "Quanto tempo, e cosa succede allo scadere?"
+  ],
+  "collegate": [
+    "Real-Time",
+    "Elapsed Real Time Ending"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-timer.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 15,
+  "avvio": false
+}

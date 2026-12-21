@@ -1,0 +1,14 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3A2E24" },
+  "nascosto": true,
+  "mostra_punti": true,
+  "risorse": { "monete": { "colore": "#D9B44A", "forma": "moneta", "etichetta": "Monete" } },
+  "zone": [
+    { "id": "ruoli", "tipo": "fila", "dati": "ruoli_v", "monete": "monete", "scala": 0.55, "x": 0.38, "y": 0.1, "etichetta": "Ruoli" },
+    { "id": "piramide", "tipo": "piramide_carte", "dati": "pir", "x": 0.38, "y": 0.5, "larghezza": 0.6, "altezza": 0.56 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.38, "y": 0.89, "etichetta": "La tua mano" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.06, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.87, "y": 0.84, "larghezza": 0.22, "altezza": 0.14 }
+  ]
+}

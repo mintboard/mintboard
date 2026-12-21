@@ -1,0 +1,71 @@
+{
+  "fonte": "disposizione da ShuffleKit «Kerfuffle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 740
+  },
+  "testo": {
+    "x": 70,
+    "y": 776,
+    "w": 610,
+    "h": 226,
+    "font": "Nunito",
+    "corpo": 31,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 46,
+    "y": 40,
+    "w": 500,
+    "h": 112,
+    "font": "Macondo",
+    "corpo": 54,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 48,
+    "y": 150,
+    "w": 470,
+    "h": 42,
+    "font": "Macondo",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento"
+  },
+  "costo": {
+    "x": 586,
+    "y": 70,
+    "w": 108,
+    "h": 84,
+    "font": "Macondo",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 60,
+    "y": 706,
+    "w": 630,
+    "h": 66,
+    "font": "Macondo",
+    "corpo": 46,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 2
+  }
+}

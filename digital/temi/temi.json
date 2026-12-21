@@ -1,0 +1,2384 @@
+{
+  "_nota": "Catalogo dei temi visivi del tavolo. Ogni tema ha la sua cartella digital/temi/<id>/ con gli asset generati (vedi README.md). I campi in inglese sono i frammenti dei prompt per Gemini; quelli in italiano sono per il co-designer e il designer.",
+  "temi": [
+    {
+      "id": "bosco-animali",
+      "nome": "Bosco degli animaletti",
+      "ondata": 1,
+      "ambientazione": "Un bosco accogliente abitato da piccoli animali vestiti: villaggi tra le radici, stagioni, scambi.",
+      "giochi": [
+        "Everdell",
+        "Root",
+        "Wingspan"
+      ],
+      "atmosfera": "accogliente, fiabesca, tranquilla",
+      "stile": "storybook watercolor illustration, fine ink outlines, warm soft colors, lightly textured paper",
+      "palette": "moss green, warm ochre, berry red, cream",
+      "ambiente": "a cozy forest clearing seen from above at a slight angle, a large flat tree stump in the center as the play surface, mossy roots, mushrooms, fallen leaves and tiny lanterns around the edges",
+      "plancia": "polished light oak wood with soft grain and a few faint painted leaves",
+      "dorso": "a round wooden door in a tree trunk framed by ivy, symmetrical ornament",
+      "terreni": [
+        [
+          "prato",
+          "a flowering meadow"
+        ],
+        [
+          "bosco",
+          "dense green forest canopy"
+        ],
+        [
+          "ruscello",
+          "a small stream with stones"
+        ],
+        [
+          "radura",
+          "a sunny clearing with a ring of mushrooms"
+        ],
+        [
+          "collina",
+          "a grassy hill with a burrow door"
+        ],
+        [
+          "stagno",
+          "a pond with lily pads"
+        ],
+        [
+          "campo",
+          "a tilled berry field"
+        ],
+        [
+          "sentiero",
+          "a dirt path between ferns"
+        ]
+      ],
+      "segnalini": [
+        [
+          "bacca",
+          "a red berry cluster"
+        ],
+        [
+          "ramo",
+          "a bundle of twigs"
+        ],
+        [
+          "resina",
+          "an amber drop of resin"
+        ],
+        [
+          "sasso",
+          "a smooth grey pebble"
+        ],
+        [
+          "ghianda",
+          "an acorn"
+        ],
+        [
+          "fungo",
+          "a red spotted mushroom"
+        ],
+        [
+          "moneta",
+          "a carved wooden coin"
+        ],
+        [
+          "punto",
+          "a golden leaf"
+        ]
+      ]
+    },
+    {
+      "id": "spazio",
+      "nome": "Spazio profondo",
+      "ondata": 1,
+      "ambientazione": "Galassie, pianeti da colonizzare, flotte, stazioni orbitali e razze aliene.",
+      "giochi": [
+        "Gaia Project",
+        "Cosmic Encounter",
+        "Twilight Imperium"
+      ],
+      "atmosfera": "vasta, epica, misteriosa",
+      "stile": "painted sci-fi concept art, crisp highlights, deep space glow, clean shapes",
+      "palette": "deep navy, nebula teal, magenta glow, silver",
+      "ambiente": "the command deck of a starship seen from above, a large dark holographic table in the center as the play surface, glowing control panels and a starfield window around the edges",
+      "plancia": "dark brushed metal panel with subtle hexagonal engraving and thin glowing seams",
+      "dorso": "a spiral galaxy inside a hexagonal frame of metal and light, symmetrical",
+      "terreni": [
+        [
+          "vuoto",
+          "empty space with distant stars"
+        ],
+        [
+          "nebulosa",
+          "a colorful nebula cloud"
+        ],
+        [
+          "pianeta-roccioso",
+          "a rocky red planet"
+        ],
+        [
+          "pianeta-oceano",
+          "a blue ocean planet"
+        ],
+        [
+          "gigante-gassoso",
+          "a banded gas giant"
+        ],
+        [
+          "asteroidi",
+          "an asteroid field"
+        ],
+        [
+          "stazione",
+          "an orbital space station"
+        ],
+        [
+          "buco-nero",
+          "a black hole with a glowing ring"
+        ]
+      ],
+      "segnalini": [
+        [
+          "energia",
+          "a glowing energy cell"
+        ],
+        [
+          "minerale",
+          "a purple crystal ore"
+        ],
+        [
+          "scienza",
+          "a holographic atom"
+        ],
+        [
+          "nave",
+          "a small arrow-shaped starship"
+        ],
+        [
+          "credito",
+          "a hexagonal credit chip"
+        ],
+        [
+          "popolazione",
+          "a tiny dome habitat"
+        ],
+        [
+          "danno",
+          "a cracked shield"
+        ],
+        [
+          "punto",
+          "a silver star"
+        ]
+      ]
+    },
+    {
+      "id": "antico-egitto",
+      "nome": "Antico Egitto",
+      "ondata": 1,
+      "ambientazione": "Il Nilo, piramidi in costruzione, templi, faraoni e mercanti del deserto.",
+      "giochi": [
+        "Cleopatra and the Society of Architects",
+        "Ra",
+        "Kemet"
+      ],
+      "atmosfera": "solenne, dorata, sacra",
+      "stile": "painted illustration inspired by ancient Egyptian wall art, flat profile figures, gold leaf accents, papyrus texture",
+      "palette": "sand beige, lapis blue, turquoise, gold, terracotta",
+      "ambiente": "the floor of a torch-lit temple hall seen from above, a large flat sandstone slab with carved borders in the center as the play surface, columns, papyrus scrolls and oil lamps around the edges",
+      "plancia": "smooth sandstone with faint carved hieroglyph-like ornaments that contain no readable signs",
+      "dorso": "a golden scarab with open wings on lapis blue, symmetrical border of lotus flowers",
+      "terreni": [
+        [
+          "deserto",
+          "rolling sand dunes"
+        ],
+        [
+          "nilo",
+          "the blue river with reeds"
+        ],
+        [
+          "oasi",
+          "an oasis with palm trees"
+        ],
+        [
+          "campi",
+          "green fields along the river"
+        ],
+        [
+          "piramide",
+          "a pyramid under construction"
+        ],
+        [
+          "tempio",
+          "a temple entrance with columns"
+        ],
+        [
+          "cava",
+          "a stone quarry"
+        ],
+        [
+          "villaggio",
+          "mud brick houses"
+        ]
+      ],
+      "segnalini": [
+        [
+          "pietra",
+          "a cut limestone block"
+        ],
+        [
+          "grano",
+          "a bundle of wheat"
+        ],
+        [
+          "oro",
+          "a gold ingot"
+        ],
+        [
+          "papiro",
+          "a rolled papyrus"
+        ],
+        [
+          "ankh",
+          "a golden ankh amulet"
+        ],
+        [
+          "lavoratore",
+          "a small worker figure in profile"
+        ],
+        [
+          "cammello",
+          "a camel"
+        ],
+        [
+          "punto",
+          "a golden eye of Horus shape"
+        ]
+      ]
+    },
+    {
+      "id": "vichinghi",
+      "nome": "Vichinghi",
+      "ondata": 1,
+      "ambientazione": "Fiordi, drakkar, villaggi di legno, razzie, commerci e saghe del Nord.",
+      "giochi": [
+        "A Feast for Odin",
+        "Raiders of the North Sea",
+        "Blood Rage"
+      ],
+      "atmosfera": "fredda, avventurosa, rude",
+      "stile": "painted Nordic illustration, carved wood and knotwork details, cold light, rugged textures",
+      "palette": "slate grey, icy blue, pine green, rust red, bone white",
+      "ambiente": "the inside of a longhouse seen from above, a large flat wooden feast table in the center as the play surface, furs, shields on the walls, a fire pit and drinking horns around the edges",
+      "plancia": "weathered dark pine planks with small carved knotwork details",
+      "dorso": "a dragon-headed longship prow inside a circular knotwork frame, symmetrical",
+      "terreni": [
+        [
+          "fiordo",
+          "a fjord between cliffs"
+        ],
+        [
+          "mare",
+          "rough grey sea"
+        ],
+        [
+          "foresta",
+          "a snowy pine forest"
+        ],
+        [
+          "villaggio",
+          "a village of longhouses"
+        ],
+        [
+          "montagna",
+          "a snowy mountain"
+        ],
+        [
+          "pascolo",
+          "a green pasture with sheep"
+        ],
+        [
+          "spiaggia",
+          "a rocky beach with a beached ship"
+        ],
+        [
+          "ghiacciaio",
+          "a blue glacier"
+        ]
+      ],
+      "segnalini": [
+        [
+          "legno",
+          "a stack of logs"
+        ],
+        [
+          "ferro",
+          "an iron bar"
+        ],
+        [
+          "argento",
+          "a silver arm ring"
+        ],
+        [
+          "pesce",
+          "a dried fish"
+        ],
+        [
+          "pelliccia",
+          "a fur pelt"
+        ],
+        [
+          "ascia",
+          "a bearded axe"
+        ],
+        [
+          "nave",
+          "a small longship"
+        ],
+        [
+          "punto",
+          "a carved rune stone with no readable signs"
+        ]
+      ]
+    },
+    {
+      "id": "lovecraft",
+      "nome": "Orrore cosmico",
+      "ondata": 1,
+      "ambientazione": "Una cittadina del New England anni Venti, investigatori, culti, portali e creature indicibili.",
+      "giochi": [
+        "Arkham Horror LCG",
+        "Eldritch Horror",
+        "Mansions of Madness"
+      ],
+      "atmosfera": "cupa, inquietante, misteriosa",
+      "stile": "dark painted 1920s illustration, heavy shadows, greenish eerie glow, aged paper grain",
+      "palette": "sepia, bottle green, deep teal, dried blood red, candle yellow",
+      "ambiente": "a cluttered occult study seen from above, a large flat old desk covered by a worn map as the play surface, candles, ancient books, a magnifying glass, a dark tentacle shadow creeping at one corner",
+      "plancia": "aged parchment with faint stains and small arcane circle ornaments without readable signs",
+      "dorso": "a closed eye inside a circle of tentacles and stars, symmetrical, eerie green glow",
+      "terreni": [
+        [
+          "strada",
+          "a foggy cobblestone street with a gas lamp"
+        ],
+        [
+          "villa",
+          "a dark mansion facade"
+        ],
+        [
+          "cimitero",
+          "a graveyard with crooked stones"
+        ],
+        [
+          "porto",
+          "a misty harbor pier"
+        ],
+        [
+          "bosco",
+          "a twisted dark forest"
+        ],
+        [
+          "biblioteca",
+          "an old library hall"
+        ],
+        [
+          "chiesa",
+          "an abandoned church"
+        ],
+        [
+          "portale",
+          "a swirling green portal"
+        ]
+      ],
+      "segnalini": [
+        [
+          "indizio",
+          "a magnifying glass"
+        ],
+        [
+          "sanita",
+          "a cracked brain shape"
+        ],
+        [
+          "salute",
+          "a red heart"
+        ],
+        [
+          "destino",
+          "a black hourglass"
+        ],
+        [
+          "tomo",
+          "a leather tome with a tentacle clasp"
+        ],
+        [
+          "chiave",
+          "an old iron key"
+        ],
+        [
+          "candela",
+          "a lit candle"
+        ],
+        [
+          "punto",
+          "an elder sign star shape"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-avventura",
+      "nome": "Fantasy e avventura",
+      "ondata": 1,
+      "ambientazione": "Eroi, dungeon, regni, draghi e mostri da sconfiggere.",
+      "giochi": [
+        "Gloomhaven",
+        "Mage Knight",
+        "War of the Ring"
+      ],
+      "atmosfera": "eroica, avventurosa, pericolosa",
+      "stile": "painted high fantasy illustration, rich saturated colors, dramatic lighting, detailed but readable",
+      "palette": "royal blue, crimson, forest green, gold, stone grey",
+      "ambiente": "a tavern war room seen from above, a large flat stone table in the center as the play surface, swords, a helmet, potions, a rolled map and candles around the edges",
+      "plancia": "carved grey stone slabs with worn edges",
+      "dorso": "a crossed sword and staff over a round shield with a dragon silhouette, symmetrical",
+      "terreni": [
+        [
+          "pianura",
+          "green plains"
+        ],
+        [
+          "foresta",
+          "a dark enchanted forest"
+        ],
+        [
+          "montagna",
+          "rocky mountains"
+        ],
+        [
+          "palude",
+          "a misty swamp"
+        ],
+        [
+          "dungeon",
+          "a stone dungeon floor with a torch"
+        ],
+        [
+          "castello",
+          "a castle on a hill"
+        ],
+        [
+          "rovine",
+          "ancient ruins"
+        ],
+        [
+          "lava",
+          "a lava field"
+        ]
+      ],
+      "segnalini": [
+        [
+          "oro",
+          "a pile of gold coins"
+        ],
+        [
+          "pozione",
+          "a red potion"
+        ],
+        [
+          "cristallo",
+          "a blue mana crystal"
+        ],
+        [
+          "spada",
+          "a sword"
+        ],
+        [
+          "scudo",
+          "a shield"
+        ],
+        [
+          "chiave",
+          "a golden key"
+        ],
+        [
+          "tesoro",
+          "a treasure chest"
+        ],
+        [
+          "punto",
+          "a glowing star"
+        ]
+      ]
+    },
+    {
+      "id": "astratto-mosaico",
+      "nome": "Astratto: mosaici e vetrate",
+      "ondata": 1,
+      "ambientazione": "Nessuna storia: piastrelle, vetrate, geometrie e colori puri, come un pavimento di cattedrale.",
+      "giochi": [
+        "Azul",
+        "Sagrada",
+        "Santorini"
+      ],
+      "atmosfera": "elegante, calma, luminosa",
+      "stile": "clean geometric illustration, glazed ceramic and stained glass, crisp edges, soft studio light",
+      "palette": "cobalt blue, amber, emerald, ruby red, white marble",
+      "ambiente": "a marble cathedral floor seen from above, a large flat square of polished white marble in the center as the play surface, stained glass light falling in colored patches around the edges",
+      "plancia": "white marble with thin gold inlaid geometric lines",
+      "dorso": "a rose window pattern of colored glass, perfectly symmetrical",
+      "terreni": [
+        [
+          "piastrella-blu",
+          "a blue glazed tile with a star pattern"
+        ],
+        [
+          "piastrella-ambra",
+          "an amber tile with a flower pattern"
+        ],
+        [
+          "piastrella-verde",
+          "an emerald tile with a diamond pattern"
+        ],
+        [
+          "piastrella-rossa",
+          "a ruby tile with a wave pattern"
+        ],
+        [
+          "piastrella-bianca",
+          "a white tile with a knot pattern"
+        ],
+        [
+          "vetrata",
+          "a square of stained glass"
+        ],
+        [
+          "marmo",
+          "plain polished marble"
+        ],
+        [
+          "oro",
+          "a gold leaf tile"
+        ]
+      ],
+      "segnalini": [
+        [
+          "gemma-blu",
+          "a faceted blue gem"
+        ],
+        [
+          "gemma-rossa",
+          "a faceted red gem"
+        ],
+        [
+          "gemma-verde",
+          "a faceted green gem"
+        ],
+        [
+          "gemma-gialla",
+          "a faceted yellow gem"
+        ],
+        [
+          "cubo",
+          "a glass cube"
+        ],
+        [
+          "disco",
+          "a glazed ceramic disc"
+        ],
+        [
+          "primo-giocatore",
+          "a round marble token with a gold ring"
+        ],
+        [
+          "punto",
+          "a small gold square"
+        ]
+      ]
+    },
+    {
+      "id": "rinascimento",
+      "nome": "Rinascimento",
+      "ondata": 1,
+      "ambientazione": "Città italiane del Quattrocento, famiglie di mercanti, botteghe d'artista, mecenati e cantieri.",
+      "giochi": [
+        "Lorenzo il Magnifico",
+        "Florenza",
+        "Medici"
+      ],
+      "atmosfera": "raffinata, ambiziosa, luminosa",
+      "stile": "Renaissance painting style, soft sfumato, warm daylight, fresco textures, elegant details",
+      "palette": "terracotta, ochre, Florentine red, sage green, gold",
+      "ambiente": "a merchant's study seen from above, a large flat walnut desk with a green velvet top in the center as the play surface, ledgers, quills, coins, a globe and architectural drawings around the edges",
+      "plancia": "dark red velvet with a subtle damask pattern",
+      "dorso": "a round coat of arms of a merchant family with laurel and gold ornaments, symmetrical, no letters",
+      "terreni": [
+        [
+          "citta",
+          "terracotta rooftops of a city"
+        ],
+        [
+          "campagna",
+          "Tuscan hills with cypress trees"
+        ],
+        [
+          "vigna",
+          "a vineyard"
+        ],
+        [
+          "porto",
+          "a port with merchant ships"
+        ],
+        [
+          "cantiere",
+          "a cathedral dome under construction"
+        ],
+        [
+          "bottega",
+          "an artist workshop"
+        ],
+        [
+          "piazza",
+          "a city square with a fountain"
+        ],
+        [
+          "fiume",
+          "a river with a stone bridge"
+        ]
+      ],
+      "segnalini": [
+        [
+          "fiorino",
+          "a gold florin coin"
+        ],
+        [
+          "seta",
+          "a roll of red silk"
+        ],
+        [
+          "marmo",
+          "a block of white marble"
+        ],
+        [
+          "pigmento",
+          "a pot of blue pigment"
+        ],
+        [
+          "pergamena",
+          "a sealed scroll"
+        ],
+        [
+          "spezie",
+          "a sack of spices"
+        ],
+        [
+          "opera",
+          "a small framed painting"
+        ],
+        [
+          "punto",
+          "a laurel wreath"
+        ]
+      ]
+    },
+    {
+      "id": "natura-selvatica",
+      "nome": "Natura selvatica",
+      "ondata": 2,
+      "ambientazione": "Habitat naturali, uccelli, animali e parchi: osservare, catalogare, conservare.",
+      "giochi": [
+        "Wingspan",
+        "Cascadia",
+        "Parks"
+      ],
+      "atmosfera": "serena, curiosa, naturalistica",
+      "stile": "naturalist field guide illustration, delicate watercolor, accurate animals, white paper margins",
+      "palette": "sage green, sky blue, warm brown, soft yellow",
+      "ambiente": "a naturalist's field desk seen from above, a large flat notebook-like wooden board in the center as the play surface, binoculars, feathers, pressed leaves and a magnifier around the edges",
+      "plancia": "light birch wood with a pale paper inlay",
+      "dorso": "a circle of feathers and leaves around a small nest with eggs, symmetrical",
+      "terreni": [
+        [
+          "foresta",
+          "a temperate forest"
+        ],
+        [
+          "prateria",
+          "a grassland with wildflowers"
+        ],
+        [
+          "zona-umida",
+          "a wetland with reeds"
+        ],
+        [
+          "montagna",
+          "alpine mountains"
+        ],
+        [
+          "fiume",
+          "a clear river"
+        ],
+        [
+          "deserto",
+          "a desert with cacti"
+        ],
+        [
+          "costa",
+          "a rocky coastline"
+        ],
+        [
+          "tundra",
+          "a snowy tundra"
+        ]
+      ],
+      "segnalini": [
+        [
+          "seme",
+          "a seed"
+        ],
+        [
+          "frutto",
+          "a berry"
+        ],
+        [
+          "pesce",
+          "a small fish"
+        ],
+        [
+          "insetto",
+          "a beetle"
+        ],
+        [
+          "roditore",
+          "a mouse"
+        ],
+        [
+          "uovo",
+          "a speckled egg"
+        ],
+        [
+          "impronta",
+          "an animal paw print"
+        ],
+        [
+          "punto",
+          "a feather"
+        ]
+      ]
+    },
+    {
+      "id": "fattoria",
+      "nome": "Fattoria e villaggio",
+      "ondata": 2,
+      "ambientazione": "Campi, animali, raccolti, recinti e una famiglia che cresce stagione dopo stagione.",
+      "giochi": [
+        "Agricola",
+        "Caverna",
+        "Stardew Valley Board Game"
+      ],
+      "atmosfera": "laboriosa, rustica, rassicurante",
+      "stile": "rustic painted illustration, warm sunlight, simple readable shapes, wood and straw textures",
+      "palette": "wheat yellow, barn red, grass green, brown",
+      "ambiente": "a farmhouse kitchen seen from above, a large flat rustic wooden table in the center as the play surface, baskets of vegetables, a bread loaf, a lantern and a straw hat around the edges",
+      "plancia": "rough barn wood planks with nails",
+      "dorso": "a red barn under a sun with wheat sheaves around it, symmetrical",
+      "terreni": [
+        [
+          "campo-grano",
+          "a wheat field"
+        ],
+        [
+          "orto",
+          "a vegetable garden"
+        ],
+        [
+          "pascolo",
+          "a fenced pasture"
+        ],
+        [
+          "bosco",
+          "a small wood"
+        ],
+        [
+          "stagno",
+          "a duck pond"
+        ],
+        [
+          "casa",
+          "a farmhouse"
+        ],
+        [
+          "stalla",
+          "a barn"
+        ],
+        [
+          "sentiero",
+          "a dirt road"
+        ]
+      ],
+      "segnalini": [
+        [
+          "grano",
+          "a wheat sheaf"
+        ],
+        [
+          "ortaggio",
+          "a pumpkin"
+        ],
+        [
+          "legno",
+          "a log"
+        ],
+        [
+          "argilla",
+          "a clay brick"
+        ],
+        [
+          "pecora",
+          "a sheep"
+        ],
+        [
+          "maiale",
+          "a pig"
+        ],
+        [
+          "mucca",
+          "a cow"
+        ],
+        [
+          "punto",
+          "a golden horseshoe"
+        ]
+      ]
+    },
+    {
+      "id": "grecia-mitologia",
+      "nome": "Grecia e mitologia",
+      "ondata": 2,
+      "ambientazione": "Isole dell'Egeo, dei dell'Olimpo, eroi, oracoli e mostri del mito.",
+      "giochi": [
+        "Santorini",
+        "Cyclades",
+        "Kemet"
+      ],
+      "atmosfera": "luminosa, epica, mitica",
+      "stile": "ancient Greek red-figure pottery style mixed with painted Aegean light, clean silhouettes",
+      "palette": "Aegean blue, white, terracotta orange, black, olive green",
+      "ambiente": "a sunlit marble terrace above the sea seen from above, a large flat marble slab with a meander border in the center as the play surface, columns, olive branches, amphorae and a lyre around the edges",
+      "plancia": "white marble with soft grey veins",
+      "dorso": "an owl in front of a round shield with a meander border, symmetrical",
+      "terreni": [
+        [
+          "mare",
+          "deep blue sea"
+        ],
+        [
+          "isola",
+          "a white village on an island"
+        ],
+        [
+          "olimpo",
+          "a mountain peak above clouds"
+        ],
+        [
+          "uliveto",
+          "an olive grove"
+        ],
+        [
+          "tempio",
+          "a Greek temple"
+        ],
+        [
+          "porto",
+          "a harbor with triremes"
+        ],
+        [
+          "labirinto",
+          "a stone labyrinth"
+        ],
+        [
+          "agora",
+          "a marketplace with columns"
+        ]
+      ],
+      "segnalini": [
+        [
+          "olio",
+          "an amphora of oil"
+        ],
+        [
+          "vino",
+          "a bunch of grapes"
+        ],
+        [
+          "bronzo",
+          "a bronze ingot"
+        ],
+        [
+          "oracolo",
+          "a smoking tripod"
+        ],
+        [
+          "fulmine",
+          "a lightning bolt"
+        ],
+        [
+          "tridente",
+          "a trident"
+        ],
+        [
+          "moneta",
+          "a silver drachma coin"
+        ],
+        [
+          "punto",
+          "an olive wreath"
+        ]
+      ]
+    },
+    {
+      "id": "rivoluzione-industriale",
+      "nome": "Rivoluzione industriale",
+      "ondata": 2,
+      "ambientazione": "Ferrovie, canali, fabbriche, carbone ed energia nell'Ottocento.",
+      "giochi": [
+        "Brass: Birmingham",
+        "Power Grid",
+        "Age of Steam"
+      ],
+      "atmosfera": "fumosa, operosa, ambiziosa",
+      "stile": "Victorian engraving mixed with muted oil painting, soot and brick textures, warm gaslight",
+      "palette": "brick red, coal black, brass, smoky grey, canal green",
+      "ambiente": "an engineer's office seen from above, a large flat drafting table with a map in the center as the play surface, brass instruments, a steam engine model, ledgers and coal dust around the edges",
+      "plancia": "dark riveted iron plate",
+      "dorso": "a steam locomotive front inside a gear-shaped frame, symmetrical",
+      "terreni": [
+        [
+          "citta",
+          "a brick industrial town"
+        ],
+        [
+          "campagna",
+          "green countryside"
+        ],
+        [
+          "miniera",
+          "a coal mine entrance"
+        ],
+        [
+          "fabbrica",
+          "a factory with chimneys"
+        ],
+        [
+          "canale",
+          "a canal with a narrowboat"
+        ],
+        [
+          "ferrovia",
+          "railway tracks"
+        ],
+        [
+          "porto",
+          "a dock with cranes"
+        ],
+        [
+          "centrale",
+          "a power plant"
+        ]
+      ],
+      "segnalini": [
+        [
+          "carbone",
+          "a lump of coal"
+        ],
+        [
+          "ferro",
+          "an iron ingot"
+        ],
+        [
+          "birra",
+          "a beer barrel"
+        ],
+        [
+          "cotone",
+          "a cotton bale"
+        ],
+        [
+          "sterlina",
+          "a gold coin"
+        ],
+        [
+          "locomotiva",
+          "a small locomotive"
+        ],
+        [
+          "energia",
+          "a light bulb"
+        ],
+        [
+          "punto",
+          "a brass gear"
+        ]
+      ]
+    },
+    {
+      "id": "dieselpunk",
+      "nome": "Dieselpunk",
+      "ondata": 2,
+      "ambientazione": "Un'Europa alternativa degli anni Venti: campagne, mech giganti, fazioni rivali.",
+      "giochi": [
+        "Scythe",
+        "Iron Harvest"
+      ],
+      "atmosfera": "malinconica, tesa, rurale",
+      "stile": "painterly alternative history art, giant rusty walking machines in peaceful farmland, soft atmospheric light",
+      "palette": "muted olive, rust orange, steel grey, wheat gold, faded red",
+      "ambiente": "a workshop table seen from above, a large flat steel and wood workbench in the center as the play surface, wrenches, oil cans, mech blueprints and a lantern around the edges",
+      "plancia": "riveted olive green steel plate with rust spots",
+      "dorso": "a giant walking machine silhouette inside a gear ring, symmetrical, no insignia",
+      "terreni": [
+        [
+          "fattoria",
+          "a farm with a windmill"
+        ],
+        [
+          "foresta",
+          "a misty birch forest"
+        ],
+        [
+          "montagna",
+          "rocky hills"
+        ],
+        [
+          "lago",
+          "a calm lake"
+        ],
+        [
+          "villaggio",
+          "a rural village"
+        ],
+        [
+          "tundra",
+          "a cold plain"
+        ],
+        [
+          "fabbrica",
+          "a giant factory"
+        ],
+        [
+          "campo",
+          "a wheat field with a parked mech"
+        ]
+      ],
+      "segnalini": [
+        [
+          "petrolio",
+          "an oil drum"
+        ],
+        [
+          "metallo",
+          "a metal plate"
+        ],
+        [
+          "legno",
+          "a log"
+        ],
+        [
+          "cibo",
+          "a sack of grain"
+        ],
+        [
+          "moneta",
+          "a coin"
+        ],
+        [
+          "mech",
+          "a small walking machine"
+        ],
+        [
+          "lavoratore",
+          "a worker figure"
+        ],
+        [
+          "punto",
+          "a brass star medal"
+        ]
+      ]
+    },
+    {
+      "id": "guerra-fredda",
+      "nome": "Guerra fredda e spionaggio",
+      "ondata": 2,
+      "ambientazione": "Due blocchi, influenza nel mondo, spie, crisi e diplomazia segreta.",
+      "giochi": [
+        "Twilight Struggle",
+        "Codenames",
+        "Coup"
+      ],
+      "atmosfera": "tesa, segreta, strategica",
+      "stile": "1960s spy poster illustration, bold flat shapes, halftone texture, strong shadows",
+      "palette": "steel blue, crimson, cream paper, black, khaki",
+      "ambiente": "a secret situation room seen from above, a large flat world map table under a lamp in the center as the play surface, red telephones, classified folders, a typewriter and coffee cups around the edges",
+      "plancia": "olive green painted metal with stencil-style stripes and no letters",
+      "dorso": "a stylized globe with crosshairs, symmetrical, no flags or insignia",
+      "terreni": [
+        [
+          "citta",
+          "a city skyline at night"
+        ],
+        [
+          "confine",
+          "a border fence with a watchtower"
+        ],
+        [
+          "mare",
+          "a navy sea"
+        ],
+        [
+          "deserto",
+          "a desert outpost"
+        ],
+        [
+          "giungla",
+          "a jungle"
+        ],
+        [
+          "capitale",
+          "a government palace"
+        ],
+        [
+          "ambasciata",
+          "an embassy building"
+        ],
+        [
+          "base",
+          "a radar base"
+        ]
+      ],
+      "segnalini": [
+        [
+          "influenza",
+          "a round influence marker"
+        ],
+        [
+          "spia",
+          "a figure in a trench coat and hat"
+        ],
+        [
+          "dossier",
+          "a folder with a red stamp shape"
+        ],
+        [
+          "telefono",
+          "a red telephone"
+        ],
+        [
+          "radar",
+          "a radar dish"
+        ],
+        [
+          "moneta",
+          "a coin"
+        ],
+        [
+          "bomba",
+          "a round bomb"
+        ],
+        [
+          "punto",
+          "a medal"
+        ]
+      ]
+    },
+    {
+      "id": "cyberpunk",
+      "nome": "Cyberpunk",
+      "ondata": 2,
+      "ambientazione": "Megalopoli al neon, corporazioni, hacker, impianti e reti da violare.",
+      "giochi": [
+        "Android: Netrunner",
+        "Neuroshima Hex",
+        "The Shadow"
+      ],
+      "atmosfera": "notturna, elettrica, ribelle",
+      "stile": "neon cyberpunk digital painting, rain reflections, high contrast, glowing edges",
+      "palette": "neon magenta, electric cyan, black, acid yellow",
+      "ambiente": "a hacker's den seen from above, a large flat dark desk with a glowing grid surface in the center as the play surface, cables, monitors, energy drink cans and neon light from a rainy window around the edges",
+      "plancia": "black glossy panel with thin neon circuit lines",
+      "dorso": "a glowing circuit chip with a stylized eye, symmetrical",
+      "terreni": [
+        [
+          "strada",
+          "a neon street in the rain"
+        ],
+        [
+          "grattacielo",
+          "a corporate skyscraper"
+        ],
+        [
+          "mercato",
+          "a night market"
+        ],
+        [
+          "server",
+          "a server room"
+        ],
+        [
+          "fogne",
+          "an underground tunnel"
+        ],
+        [
+          "tetto",
+          "a rooftop with antennas"
+        ],
+        [
+          "rete",
+          "a glowing digital grid"
+        ],
+        [
+          "laboratorio",
+          "a cyber lab"
+        ]
+      ],
+      "segnalini": [
+        [
+          "credito",
+          "a credit chip"
+        ],
+        [
+          "dati",
+          "a glowing data cube"
+        ],
+        [
+          "virus",
+          "a red glitch shape"
+        ],
+        [
+          "impianto",
+          "a cybernetic arm"
+        ],
+        [
+          "drone",
+          "a small drone"
+        ],
+        [
+          "chiave",
+          "a keycard"
+        ],
+        [
+          "energia",
+          "a battery"
+        ],
+        [
+          "punto",
+          "a neon star"
+        ]
+      ]
+    },
+    {
+      "id": "pirati",
+      "nome": "Pirati e mari",
+      "ondata": 2,
+      "ambientazione": "Isole tropicali, galeoni, tesori sepolti, porti e battaglie navali.",
+      "giochi": [
+        "Twin Sails",
+        "Jamaica",
+        "Libertalia"
+      ],
+      "atmosfera": "avventurosa, solare, spavalda",
+      "stile": "colorful adventure illustration, painted ocean light, bold shapes, weathered wood textures",
+      "palette": "turquoise sea, sand, mahogany brown, sail white, gold",
+      "ambiente": "a captain's cabin seen from above, a large flat wooden chart table with a sea map in the center as the play surface, a compass, a spyglass, a lantern, coins and a parrot feather around the edges",
+      "plancia": "dark mahogany ship deck planks",
+      "dorso": "a compass rose over crossed cutlasses, symmetrical, no flags",
+      "terreni": [
+        [
+          "mare",
+          "open turquoise sea"
+        ],
+        [
+          "isola",
+          "a tropical island with palms"
+        ],
+        [
+          "porto",
+          "a colonial port"
+        ],
+        [
+          "scogli",
+          "dangerous rocks"
+        ],
+        [
+          "laguna",
+          "a calm lagoon"
+        ],
+        [
+          "tempesta",
+          "a stormy sea"
+        ],
+        [
+          "relitto",
+          "a shipwreck"
+        ],
+        [
+          "forte",
+          "a coastal fort"
+        ]
+      ],
+      "segnalini": [
+        [
+          "oro",
+          "a gold doubloon"
+        ],
+        [
+          "rum",
+          "a rum barrel"
+        ],
+        [
+          "cannone",
+          "a cannon"
+        ],
+        [
+          "mappa",
+          "a treasure map"
+        ],
+        [
+          "vela",
+          "a sail"
+        ],
+        [
+          "tesoro",
+          "a treasure chest"
+        ],
+        [
+          "bussola",
+          "a compass"
+        ],
+        [
+          "punto",
+          "a pearl"
+        ]
+      ]
+    },
+    {
+      "id": "corse-epoca",
+      "nome": "Corse d'epoca",
+      "ondata": 3,
+      "ambientazione": "Gran premi degli anni Cinquanta e Sessanta: auto a ruote scoperte, box, tribune, sole e velocità.",
+      "giochi": [
+        "Heat: Pedal to the Metal",
+        "Flamme Rouge",
+        "Formula D"
+      ],
+      "atmosfera": "veloce, solare, nostalgica",
+      "stile": "vintage 1960s motorsport poster illustration, bold flat colors, halftone texture, clean shapes",
+      "palette": "racing red, track grey, sun yellow, sky blue, poster ivory",
+      "ambiente": "a vintage race team pit garage seen from above, a large flat workbench with a checkered cloth in the center as the play surface, tyres, fuel cans, helmets, stopwatches and goggles around the edges",
+      "plancia": "worn asphalt texture with faint painted lane lines",
+      "dorso": "a checkered flag crossed with a laurel wreath inside a round badge, symmetrical, no letters",
+      "terreni": [
+        [
+          "rettilineo",
+          "a straight piece of race track with a white edge line"
+        ],
+        [
+          "curva",
+          "a curved piece of race track with red and white kerbs"
+        ],
+        [
+          "box",
+          "the pit lane with a painted box"
+        ],
+        [
+          "traguardo",
+          "the finish line with a checkered stripe"
+        ],
+        [
+          "tribuna",
+          "a grandstand full of colorful spectators"
+        ],
+        [
+          "prato",
+          "green grass with hay bales"
+        ],
+        [
+          "ghiaia",
+          "a gravel run-off area"
+        ],
+        [
+          "ponte",
+          "a footbridge over the track"
+        ]
+      ],
+      "segnalini": [
+        [
+          "auto",
+          "a small vintage open-wheel race car"
+        ],
+        [
+          "casco",
+          "a racing helmet"
+        ],
+        [
+          "ruota",
+          "a tyre"
+        ],
+        [
+          "bandiera",
+          "a checkered flag"
+        ],
+        [
+          "cronometro",
+          "a stopwatch"
+        ],
+        [
+          "carburante",
+          "a fuel can"
+        ],
+        [
+          "coppa",
+          "a trophy cup"
+        ],
+        [
+          "punto",
+          "a laurel wreath"
+        ]
+      ]
+    },
+    {
+      "id": "western",
+      "nome": "Western",
+      "ondata": 3,
+      "ambientazione": "Frontiera americana dell'Ottocento: praterie, mandrie, ferrovie, saloon e stazioni di posta.",
+      "giochi": [
+        "Great Western Trail",
+        "Colt Express",
+        "Flash Point"
+      ],
+      "atmosfera": "polverosa, avventurosa, ruvida",
+      "stile": "painted western illustration, warm sunset light, dusty textures, bold silhouettes",
+      "palette": "desert orange, saddle brown, sky turquoise, sage green, bone white",
+      "ambiente": "a ranch office table seen from above, a large flat wooden table with a cowhide in the center as the play surface, a cowboy hat, lasso, lantern, train ticket stubs and spurs around the edges",
+      "plancia": "weathered barn wood planks with faint branding marks",
+      "dorso": "a horseshoe over two crossed lassos with a star, symmetrical, no letters",
+      "terreni": [
+        [
+          "prateria",
+          "open grassland with tall grass"
+        ],
+        [
+          "canyon",
+          "red rock canyon"
+        ],
+        [
+          "fiume",
+          "a shallow river crossing"
+        ],
+        [
+          "ranch",
+          "a ranch with corrals"
+        ],
+        [
+          "ferrovia",
+          "railway tracks across the plain"
+        ],
+        [
+          "citta",
+          "a small frontier town street"
+        ],
+        [
+          "deserto",
+          "cactus desert"
+        ],
+        [
+          "montagna",
+          "rocky mountains with pines"
+        ]
+      ],
+      "segnalini": [
+        [
+          "bestiame",
+          "a longhorn cow"
+        ],
+        [
+          "moneta",
+          "a silver dollar"
+        ],
+        [
+          "oro",
+          "a gold nugget"
+        ],
+        [
+          "cappello",
+          "a cowboy hat"
+        ],
+        [
+          "stella",
+          "a sheriff star badge"
+        ],
+        [
+          "locomotiva",
+          "a small steam locomotive"
+        ],
+        [
+          "ferro",
+          "a horseshoe"
+        ],
+        [
+          "punto",
+          "a lasso ring"
+        ]
+      ]
+    },
+    {
+      "id": "deserto",
+      "nome": "Deserto e dune",
+      "ondata": 3,
+      "ambientazione": "Un pianeta o un regno di dune: spezie, carovane, fortezze nella sabbia e fazioni rivali.",
+      "giochi": [
+        "Dune: Imperium",
+        "Dune",
+        "Sands of Time"
+      ],
+      "atmosfera": "arida, solenne, politica",
+      "stile": "epic desert sci-fi painting, hazy golden light, monumental shapes, fine sand textures",
+      "palette": "dune ochre, burnt orange, deep indigo shadow, spice cinnamon, pale gold",
+      "ambiente": "a war council room carved in sandstone seen from above, a large flat stone table in the center as the play surface, maps, a brass astrolabe, water flasks and folded cloaks around the edges",
+      "plancia": "smooth sandstone with faint wind-carved lines",
+      "dorso": "a sun over curved dunes inside a geometric frame, symmetrical, no letters",
+      "terreni": [
+        [
+          "dune",
+          "rolling sand dunes"
+        ],
+        [
+          "roccia",
+          "a rock outcrop shelter"
+        ],
+        [
+          "citta",
+          "a fortified desert city"
+        ],
+        [
+          "spezie",
+          "a glowing spice field"
+        ],
+        [
+          "oasi",
+          "a rare oasis"
+        ],
+        [
+          "canyon",
+          "a deep canyon"
+        ],
+        [
+          "tempesta",
+          "a sandstorm"
+        ],
+        [
+          "vulcano",
+          "a dark basalt ridge"
+        ]
+      ],
+      "segnalini": [
+        [
+          "spezia",
+          "a heap of orange spice"
+        ],
+        [
+          "acqua",
+          "a water flask"
+        ],
+        [
+          "moneta",
+          "a solari coin disc"
+        ],
+        [
+          "truppa",
+          "a small soldier figure"
+        ],
+        [
+          "ornitottero",
+          "a small winged flying machine"
+        ],
+        [
+          "sigillo",
+          "a wax seal"
+        ],
+        [
+          "verme",
+          "a giant sand worm head"
+        ],
+        [
+          "punto",
+          "a golden sun medal"
+        ]
+      ]
+    },
+    {
+      "id": "medioevo-rurale",
+      "nome": "Medioevo rurale",
+      "ondata": 4,
+      "ambientazione": "Campagna europea del Medioevo: campi, monasteri, strade di terra, città murate.",
+      "giochi": [
+        "Carcassonne",
+        "Kingdomino",
+        "Village"
+      ],
+      "atmosfera": "serena, laboriosa, pastorale",
+      "stile": "gentle illustrated medieval countryside, soft watercolor and ink, warm daylight",
+      "palette": "wheat gold, meadow green, stone grey, roof terracotta, sky blue",
+      "ambiente": "a farmhouse table seen from above, a large flat wooden table with a plain linen cloth in the center as the play surface, a loaf of bread, a wax seal, a quill, a small bag of grain and a candle around the edges",
+      "plancia": "smooth light oak planks with faint grain",
+      "dorso": "a small walled town on a hill inside a round wreath of wheat, symmetrical, no letters",
+      "terreni": [
+        [
+          "campo",
+          "golden wheat field in strips"
+        ],
+        [
+          "prato",
+          "green meadow with flowers"
+        ],
+        [
+          "bosco",
+          "a small deciduous wood"
+        ],
+        [
+          "strada",
+          "a dirt road between hedges"
+        ],
+        [
+          "citta",
+          "a walled town with red roofs"
+        ],
+        [
+          "monastero",
+          "a stone monastery with a cloister"
+        ],
+        [
+          "fiume",
+          "a gentle river with a wooden bridge"
+        ],
+        [
+          "collina",
+          "rolling hills with vineyards"
+        ]
+      ],
+      "segnalini": [
+        [
+          "grano",
+          "a sheaf of wheat"
+        ],
+        [
+          "legno",
+          "a stack of logs"
+        ],
+        [
+          "pietra",
+          "a cut stone block with a dark outline"
+        ],
+        [
+          "pane",
+          "a round loaf of bread"
+        ],
+        [
+          "moneta",
+          "a silver penny"
+        ],
+        [
+          "pecora",
+          "a white sheep with a dark outline"
+        ],
+        [
+          "croce",
+          "a small wooden monastery bell"
+        ],
+        [
+          "punto",
+          "a red wax seal"
+        ]
+      ]
+    },
+    {
+      "id": "giungla",
+      "nome": "Giungla d'esplorazione",
+      "ondata": 4,
+      "ambientazione": "Spedizioni in una giungla tropicale piena di rovine perdute, fiumi e templi coperti di liane.",
+      "giochi": [
+        "Lost Ruins of Arnak",
+        "The Quest for El Dorado",
+        "Jungle Speed"
+      ],
+      "atmosfera": "umida, avventurosa, misteriosa",
+      "stile": "adventure illustration, lush tropical foliage, warm god rays, painterly detail",
+      "palette": "jungle green, mossy stone grey, river teal, sunset orange, explorer khaki",
+      "ambiente": "an explorer camp table seen from above, a large flat canvas map table with a plain worn canvas in the center as the play surface, a compass, a machete, a pith helmet, rolled maps, a lantern and jungle leaves around the edges",
+      "plancia": "worn khaki canvas fabric with fine weave",
+      "dorso": "a stone idol face framed by jungle leaves and vines, symmetrical, no letters",
+      "terreni": [
+        [
+          "giungla",
+          "dense rainforest canopy"
+        ],
+        [
+          "fiume",
+          "a winding jungle river"
+        ],
+        [
+          "rovine",
+          "overgrown stone ruins"
+        ],
+        [
+          "tempio",
+          "a stepped temple covered in vines"
+        ],
+        [
+          "cascata",
+          "a waterfall into a pool"
+        ],
+        [
+          "palude",
+          "a misty swamp"
+        ],
+        [
+          "radura",
+          "a sunny clearing"
+        ],
+        [
+          "montagna",
+          "a misty green mountain"
+        ]
+      ],
+      "segnalini": [
+        [
+          "idolo",
+          "a small golden idol"
+        ],
+        [
+          "bussola",
+          "a brass compass"
+        ],
+        [
+          "moneta",
+          "an old gold coin with a plain rim"
+        ],
+        [
+          "frammento",
+          "a carved stone tablet fragment"
+        ],
+        [
+          "piuma",
+          "a bright parrot feather"
+        ],
+        [
+          "frutto",
+          "a tropical fruit"
+        ],
+        [
+          "gemma",
+          "a green jungle gem"
+        ],
+        [
+          "punto",
+          "a small explorer flag"
+        ]
+      ]
+    },
+    {
+      "id": "crisi-moderna",
+      "nome": "Crisi globale moderna",
+      "ondata": 4,
+      "ambientazione": "Il mondo di oggi in emergenza: centri di controllo, mappe con le allerte, squadre di specialisti.",
+      "giochi": [
+        "Pandemic",
+        "Flash Point",
+        "Daybreak"
+      ],
+      "atmosfera": "urgente, tecnica, corale",
+      "stile": "clean modern editorial illustration, cool screens glow, crisp flat shapes",
+      "palette": "alert red, control room navy, screen cyan, clinical white, warning amber",
+      "ambiente": "an emergency operations desk seen from above, a large flat dark desk with a plain matte surface in the center as the play surface, a headset, tablets with blank glowing screens, coffee cups, id lanyards and sticky notes without writing around the edges",
+      "plancia": "matte dark blue composite desk surface with fine texture",
+      "dorso": "a stylized globe with a circular radar sweep, symmetrical, no letters",
+      "terreni": [
+        [
+          "citta",
+          "a dense modern city from above"
+        ],
+        [
+          "aeroporto",
+          "an airport with runways"
+        ],
+        [
+          "porto",
+          "a container port"
+        ],
+        [
+          "campagna",
+          "farmland fields"
+        ],
+        [
+          "laboratorio",
+          "a research campus"
+        ],
+        [
+          "ospedale",
+          "a hospital complex with a helipad"
+        ],
+        [
+          "mare",
+          "open sea with a ship"
+        ],
+        [
+          "deserto",
+          "an arid region with roads"
+        ]
+      ],
+      "segnalini": [
+        [
+          "fiala",
+          "a vaccine vial"
+        ],
+        [
+          "allerta",
+          "a red alert beacon"
+        ],
+        [
+          "squadra",
+          "a small rescue helmet"
+        ],
+        [
+          "dato",
+          "a USB data drive"
+        ],
+        [
+          "kit",
+          "a first aid case"
+        ],
+        [
+          "satellite",
+          "a small satellite"
+        ],
+        [
+          "moneta",
+          "a modern coin with a plain rim"
+        ],
+        [
+          "punto",
+          "a cyan location pin"
+        ]
+      ]
+    },
+    {
+      "id": "giallo-classico",
+      "nome": "Giallo classico",
+      "ondata": 4,
+      "ambientazione": "Un delitto in una villa di campagna anni Trenta: biblioteche, serre, sale da biliardo, maggiordomi.",
+      "giochi": [
+        "Cluedo",
+        "Mysterium",
+        "Sherlock Holmes Consulting Detective"
+      ],
+      "atmosfera": "elegante, sospettosa, ironica",
+      "stile": "classic 1930s mystery illustration, art deco details, warm lamp light and deep shadows",
+      "palette": "burgundy, billiard green, walnut brown, brass gold, ivory",
+      "ambiente": "a detective desk in a country mansion library seen from above, a large flat walnut desk with a plain green leather blotter in the center as the play surface, a magnifying glass, a candlestick, a pipe, an envelope with a wax seal and a desk lamp around the edges",
+      "plancia": "polished walnut wood with fine grain",
+      "dorso": "an art deco keyhole inside a geometric frame, symmetrical, no letters",
+      "terreni": [
+        [
+          "biblioteca",
+          "a library room floor with bookshelves"
+        ],
+        [
+          "serra",
+          "a glass conservatory with plants"
+        ],
+        [
+          "cucina",
+          "a kitchen with checked tiles"
+        ],
+        [
+          "salone",
+          "a ballroom with a parquet floor"
+        ],
+        [
+          "biliardo",
+          "a billiard room with a green table"
+        ],
+        [
+          "studio",
+          "a study with a desk"
+        ],
+        [
+          "corridoio",
+          "a marble corridor"
+        ],
+        [
+          "giardino",
+          "a formal hedge garden"
+        ]
+      ],
+      "segnalini": [
+        [
+          "lente",
+          "a magnifying glass"
+        ],
+        [
+          "candeliere",
+          "a brass candlestick"
+        ],
+        [
+          "chiave",
+          "an old iron key"
+        ],
+        [
+          "busta",
+          "a sealed envelope"
+        ],
+        [
+          "orologio",
+          "a pocket watch"
+        ],
+        [
+          "tazza",
+          "a porcelain teacup"
+        ],
+        [
+          "impronta",
+          "a muddy footprint shape"
+        ],
+        [
+          "punto",
+          "a brass detective badge without letters"
+        ]
+      ]
+    },
+    {
+      "id": "seconda-guerra",
+      "nome": "Seconda guerra mondiale",
+      "ondata": 4,
+      "ambientazione": "Campagne europee degli anni Quaranta viste come in una stampa d'archivio: siepi, villaggi di pietra, spiagge, ponti.",
+      "giochi": [
+        "Memoir '44",
+        "Undaunted",
+        "Commands & Colors"
+      ],
+      "atmosfera": "storica, sobria, non cruenta",
+      "stile": "realistic 1940s period illustration, archival print look, muted grain",
+      "palette": "olive green, field grey, sand, hedgerow green, sepia",
+      "ambiente": "a field headquarters table seen from above, a large flat wooden map table with a plain faded canvas in the center as the play surface, binoculars, a field radio, a compass, folded blank maps and a tin mug around the edges, no insignia, no flags",
+      "plancia": "faded olive canvas with fine weave",
+      "dorso": "a compass rose over a laurel wreath, symmetrical, no letters, no insignia",
+      "terreni": [
+        [
+          "campagna",
+          "open farm fields"
+        ],
+        [
+          "siepi",
+          "hedgerow country"
+        ],
+        [
+          "bosco",
+          "a dense forest"
+        ],
+        [
+          "villaggio",
+          "a stone village"
+        ],
+        [
+          "spiaggia",
+          "a sandy beach"
+        ],
+        [
+          "fiume",
+          "a river with a stone bridge"
+        ],
+        [
+          "collina",
+          "a grassy hill"
+        ],
+        [
+          "palude",
+          "a marsh"
+        ]
+      ],
+      "segnalini": [
+        [
+          "medaglia",
+          "a round bronze medal without symbols"
+        ],
+        [
+          "sacchetti",
+          "a small wall of sandbags"
+        ],
+        [
+          "ponte",
+          "a small wooden bridge"
+        ],
+        [
+          "radio",
+          "a field radio"
+        ],
+        [
+          "binocolo",
+          "binoculars"
+        ],
+        [
+          "tenda",
+          "a field tent"
+        ],
+        [
+          "cassa",
+          "a wooden supply crate"
+        ],
+        [
+          "punto",
+          "a small olive flag without symbols"
+        ]
+      ]
+    },
+    {
+      "id": "fumetto-comico",
+      "nome": "Fumetto comico",
+      "ondata": 4,
+      "ambientazione": "Il mondo assurdo dei fumetti web: animali buffi, esplosioni comiche, situazioni senza senso.",
+      "giochi": [
+        "Exploding Kittens",
+        "Munchkin",
+        "Happy Salmon"
+      ],
+      "atmosfera": "comica, assurda, chiassosa",
+      "stile": "web comic marker drawing, thick wobbly black lines, flat bright colors",
+      "palette": "paper white, marker black, bomb red, lime green, sunny yellow, sky blue",
+      "ambiente": "a messy desk seen from above, a large flat white desk with a plain sheet of paper in the center as the play surface, markers, a coffee mug, crumpled paper balls, a rubber duck and a toy cat around the edges, all drawn in thick marker lines",
+      "plancia": "plain white drawing paper with a faint texture",
+      "dorso": "a cartoon cat face with a lit fuse on top, thick marker lines, symmetrical, no letters",
+      "terreni": [
+        [
+          "prato",
+          "a doodled grass field"
+        ],
+        [
+          "strada",
+          "a doodled road"
+        ],
+        [
+          "casa",
+          "a doodled house"
+        ],
+        [
+          "lago",
+          "a doodled pond"
+        ],
+        [
+          "nuvola",
+          "a doodled cloud"
+        ],
+        [
+          "lava",
+          "a doodled lava pool"
+        ],
+        [
+          "spazio",
+          "a doodled starry space"
+        ],
+        [
+          "deserto",
+          "a doodled desert"
+        ]
+      ],
+      "segnalini": [
+        [
+          "bomba",
+          "a cartoon bomb"
+        ],
+        [
+          "gatto",
+          "a cartoon cat"
+        ],
+        [
+          "taco",
+          "a cartoon taco"
+        ],
+        [
+          "scudo",
+          "a cartoon shield"
+        ],
+        [
+          "stella",
+          "a cartoon star"
+        ],
+        [
+          "ciambella",
+          "a cartoon donut"
+        ],
+        [
+          "moneta",
+          "a cartoon coin"
+        ],
+        [
+          "punto",
+          "a cartoon heart"
+        ]
+      ]
+    },
+    {
+      "id": "pastello-carino",
+      "nome": "Pastello carino",
+      "ondata": 4,
+      "ambientazione": "Un mondo di creature tenere e colori caramella, con un filo di umorismo nero.",
+      "giochi": [
+        "Unstable Unicorns",
+        "Here to Slay",
+        "Sushi Go!"
+      ],
+      "atmosfera": "dolce, buffa, un po' cattiva",
+      "stile": "cute vector cartoon, soft rounded outlines, pastel candy colors",
+      "palette": "cotton candy pink, lilac, mint, peach, baby blue, plum outline",
+      "ambiente": "a pastel playroom table seen from above, a large flat white table with a plain pastel pink mat in the center as the play surface, candies, a rainbow plush toy, glitter stars, a cupcake and a tiny crown around the edges",
+      "plancia": "soft pastel lilac felt with fine texture",
+      "dorso": "a cute unicorn head inside a rainbow ring with tiny stars, symmetrical, no letters",
+      "terreni": [
+        [
+          "nuvola",
+          "fluffy pastel clouds"
+        ],
+        [
+          "prato",
+          "a pastel meadow with flowers"
+        ],
+        [
+          "caramelle",
+          "a field of candies"
+        ],
+        [
+          "arcobaleno",
+          "a rainbow over hills"
+        ],
+        [
+          "lago",
+          "a pink lake"
+        ],
+        [
+          "castello",
+          "a tiny pastel castle"
+        ],
+        [
+          "bosco",
+          "a lollipop forest"
+        ],
+        [
+          "stalla",
+          "a cute pastel stable"
+        ]
+      ],
+      "segnalini": [
+        [
+          "unicorno",
+          "a tiny cute unicorn"
+        ],
+        [
+          "cuore",
+          "a pink heart"
+        ],
+        [
+          "stella",
+          "a pastel star"
+        ],
+        [
+          "caramella",
+          "a wrapped candy"
+        ],
+        [
+          "corona",
+          "a tiny crown"
+        ],
+        [
+          "ciuccio",
+          "a cupcake"
+        ],
+        [
+          "gemma",
+          "a heart-shaped gem with a dark outline"
+        ],
+        [
+          "punto",
+          "a rainbow ribbon"
+        ]
+      ]
+    },
+    {
+      "id": "noir-casino",
+      "nome": "Noir e casinò",
+      "ondata": 4,
+      "ambientazione": "Banditi eleganti, tavoli da poker, caveaux e luci basse da film di rapine.",
+      "giochi": [
+        "The Gang",
+        "Cash 'n Guns",
+        "Coup"
+      ],
+      "atmosfera": "silenziosa, tesa, elegante",
+      "stile": "noir heist movie illustration, dramatic low light, strong shadows, gold highlights",
+      "palette": "felt green, noir black, gold, smoke grey, chip red",
+      "ambiente": "a poker table in a dark backroom seen from above, a large flat table with plain green felt in the center as the play surface, poker chips, a whisky glass, a fedora, a vault key and a cigar in an ashtray around the edges, warm light from a hanging lamp",
+      "plancia": "dark green poker felt with fine texture",
+      "dorso": "an art deco vault dial inside a gold geometric border, symmetrical, no letters",
+      "terreni": [
+        [
+          "casino",
+          "a casino floor with tables"
+        ],
+        [
+          "banca",
+          "a marble bank hall"
+        ],
+        [
+          "caveau",
+          "an open vault with gold bars"
+        ],
+        [
+          "vicolo",
+          "a rainy alley at night"
+        ],
+        [
+          "tetto",
+          "a city rooftop at night"
+        ],
+        [
+          "garage",
+          "a garage with a getaway car"
+        ],
+        [
+          "hotel",
+          "a luxury hotel lobby"
+        ],
+        [
+          "porto",
+          "a foggy night harbor"
+        ]
+      ],
+      "segnalini": [
+        [
+          "fiche",
+          "a red poker chip with a star"
+        ],
+        [
+          "lingotto",
+          "a gold bar"
+        ],
+        [
+          "diamante",
+          "a diamond with a dark outline"
+        ],
+        [
+          "chiave",
+          "a vault key"
+        ],
+        [
+          "cappello",
+          "a fedora hat"
+        ],
+        [
+          "dado",
+          "a red die"
+        ],
+        [
+          "banconote",
+          "a stack of banknotes without text"
+        ],
+        [
+          "punto",
+          "a gold star chip"
+        ]
+      ]
+    },
+    {
+      "id": "onirico",
+      "nome": "Onirico",
+      "ondata": 4,
+      "ambientazione": "Scene di sogno dal significato aperto: oggetti fuori scala, cieli impossibili, fiabe surreali.",
+      "giochi": [
+        "Dixit",
+        "Mysterium",
+        "Stella"
+      ],
+      "atmosfera": "sognante, poetica, ambigua",
+      "stile": "dreamlike surreal hand-painted illustration, soft brushwork, gentle glow",
+      "palette": "warm peach, lavender, soft turquoise, honey gold, evening blue",
+      "ambiente": "a storyteller table at dusk seen from above, a large flat table with a plain soft blue velvet cloth in the center as the play surface, a paper moon, a feather quill, a small hourglass, scattered stars of paper, a sleeping cat and a candle around the edges",
+      "plancia": "soft hand-painted watercolor paper in pale lavender",
+      "dorso": "a crescent moon with a small ladder leaning on it inside a ring of stars, symmetrical, no letters",
+      "terreni": [
+        [
+          "nuvole",
+          "a sea of clouds at sunset"
+        ],
+        [
+          "isola",
+          "a tiny floating island"
+        ],
+        [
+          "bosco",
+          "a forest of giant flowers"
+        ],
+        [
+          "mare",
+          "a calm sea reflecting the moon"
+        ],
+        [
+          "scala",
+          "a staircase climbing into the sky"
+        ],
+        [
+          "citta",
+          "a small town on the back of a whale"
+        ],
+        [
+          "deserto",
+          "a desert of clocks"
+        ],
+        [
+          "notte",
+          "a starry night meadow"
+        ]
+      ],
+      "segnalini": [
+        [
+          "coniglio",
+          "a small wooden rabbit"
+        ],
+        [
+          "luna",
+          "a golden crescent moon"
+        ],
+        [
+          "stella",
+          "a glowing star"
+        ],
+        [
+          "chiave",
+          "an ornate dream key"
+        ],
+        [
+          "piuma",
+          "a white feather with a dark outline"
+        ],
+        [
+          "tazza",
+          "a floating teacup"
+        ],
+        [
+          "clessidra",
+          "a small hourglass"
+        ],
+        [
+          "punto",
+          "a round voting token"
+        ]
+      ]
+    }
+  ]
+}

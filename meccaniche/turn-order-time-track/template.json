@@ -1,0 +1,29 @@
+{
+  "id": "turn-order-time-track",
+  "nome": "Tracciato del tempo",
+  "nome_en": "Turn Order: Time Track",
+  "nome_bgg": "Turn Order: Time Track",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Ogni azione costa tempo su un tracciato comune: gioca sempre chi è più indietro.",
+  "descrizione_en": "Each action costs time on a shared track: whoever is furthest behind always plays.",
+  "come_funziona": "Le pedine avanzano sul tracciato del costo dell'azione; tocca a chi è ultimo.",
+  "giochi": [
+    "Patchwork",
+    "Tokaido",
+    "Thebes"
+  ],
+  "pregi": "Le azioni forti costano più tempo: equilibrio naturale.",
+  "rischi": "Un giocatore può fare più turni di fila.",
+  "domande": [
+    "Quanto costa in tempo ogni azione?"
+  ],
+  "collegate": [
+    "Action Points"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-time-track.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 7,
+  "avvio": false
+}

@@ -1,0 +1,83 @@
+{
+  "id": "agora",
+  "nome": "Agorà",
+  "fonte": "ShuffleKit «Amphora» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Agorà 1",
+      "modello": "agora",
+      "variante": "porpora",
+      "rif": "pacchetti/amphora-01.jpg",
+      "esempio": {
+        "nome": "Colonnato dell'alba",
+        "tipo": "Rione del santuario",
+        "costo": "3",
+        "testo": "3 punti per ogni santuario sul livello più alto della tua città, e 1 in più per ogni rione che tocca il suo lato a est.",
+        "tratti": "Marmo · Civico"
+      }
+    },
+    {
+      "nome": "Agorà 2",
+      "modello": "agora",
+      "variante": "mare",
+      "rif": "pacchetti/amphora-02.jpg",
+      "esempio": {
+        "nome": "Terrazze a gradoni",
+        "tipo": "Rione delle terrazze",
+        "costo": "3",
+        "testo": "1 punto per ogni terrazza nella fila più lunga della tua città; il doppio se la fila sale di un livello.",
+        "tratti": "Legno · Fitto"
+      }
+    },
+    {
+      "nome": "Agorà 3",
+      "modello": "agora",
+      "variante": "ocra",
+      "rif": "pacchetti/amphora-03.jpg",
+      "esempio": {
+        "nome": "Portico della seta",
+        "tipo": "Rione del bazar",
+        "costo": "3",
+        "testo": "4 punti per ogni bazar dal terzo livello in su, e 1 per ogni moneta rimasta quando si posa l'ultimo rione.",
+        "tratti": "Commercio · Tende"
+      }
+    },
+    {
+      "nome": "Agorà 4",
+      "modello": "agora",
+      "variante": "ulivo",
+      "rif": "pacchetti/amphora-04.jpg",
+      "esempio": {
+        "nome": "Viale degli ulivi",
+        "tipo": "Rione del boschetto",
+        "costo": "3",
+        "testo": "2 punti per ogni boschetto che tocca un solo santuario, e 5 in più se nessun boschetto è coperto.",
+        "tratti": "Verde · Ombra"
+      }
+    },
+    {
+      "nome": "Agorà 5",
+      "modello": "agora",
+      "variante": "mattone",
+      "rif": "pacchetti/amphora-05.jpg",
+      "esempio": {
+        "nome": "Il muro lungo",
+        "tipo": "Rione del bastione",
+        "costo": "3",
+        "testo": "2 punti per ogni bastione in fila da tre o più, e 6 in più se la fila va da un bordo all'altro della città.",
+        "tratti": "Pietra · Difesa"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "agora-dorso",
+      "variante": "pergamena",
+      "rif": null,
+      "dorso": true
+    }
+  ]
+}

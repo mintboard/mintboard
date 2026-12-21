@@ -1,0 +1,29 @@
+{
+  "id": "melding-and-splaying",
+  "nome": "Calare combinazioni e allargare pile",
+  "nome_en": "Melding and Splaying",
+  "nome_bgg": "Melding and Splaying",
+  "famiglia": "Carte e mano",
+  "descrizione": "Si calano combinazioni di carte (melding) o si allargano pile per mostrare simboli (splaying).",
+  "descrizione_en": "Lay down card combinations (melding) or spread piles to show symbols (splaying).",
+  "come_funziona": "Si calano tris e scale come a ramino; oppure si spostano carte per scoprire simboli.",
+  "giochi": [
+    "Burraco",
+    "Ramino",
+    "Innovation"
+  ],
+  "pregi": "Familiare a chi gioca a carte.",
+  "rischi": "Calcoli di punteggio lunghi.",
+  "domande": [
+    "Quali combinazioni valgono?"
+  ],
+  "collegate": [
+    "Set Collection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/melding-and-splaying.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 44,
+  "avvio": false
+}

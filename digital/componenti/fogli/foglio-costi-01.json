@@ -1,0 +1,129 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "luce",
+        "giorno"
+      ]
+    },
+    {
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ]
+    },
+    {
+      "id": "fuoco",
+      "nome": "Fuoco",
+      "sinonimi": [
+        "fiamma",
+        "incendio"
+      ]
+    },
+    {
+      "id": "acqua",
+      "nome": "Acqua",
+      "sinonimi": [
+        "goccia"
+      ]
+    },
+    {
+      "id": "foglia",
+      "nome": "Foglia",
+      "sinonimi": [
+        "pianta"
+      ]
+    },
+    {
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ]
+    },
+    {
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronco"
+      ]
+    },
+    {
+      "id": "mare",
+      "nome": "Mare",
+      "sinonimi": [
+        "onda",
+        "oceano"
+      ]
+    },
+    {
+      "id": "fulmine",
+      "nome": "Fulmine",
+      "sinonimi": [
+        "elettricità",
+        "tuono"
+      ]
+    },
+    {
+      "id": "vento",
+      "nome": "Vento",
+      "sinonimi": [
+        "aria"
+      ]
+    },
+    {
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama"
+      ]
+    },
+    {
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "amore"
+      ]
+    },
+    {
+      "id": "fantasma",
+      "nome": "Fantasma",
+      "sinonimi": [
+        "teschio",
+        "morte",
+        "spirito"
+      ]
+    },
+    {
+      "id": "ingranaggio",
+      "nome": "Ingranaggio",
+      "sinonimi": [
+        "macchina",
+        "tecnologia"
+      ]
+    },
+    {
+      "id": "energia",
+      "nome": "Energia",
+      "sinonimi": [
+        "scintilla"
+      ]
+    },
+    {
+      "id": "bosco",
+      "nome": "Bosco",
+      "sinonimi": [
+        "pino",
+        "albero",
+        "natura"
+      ]
+    }
+  ]
+}

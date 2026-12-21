@@ -1,0 +1,32 @@
+{
+  "id": "area-majority-influence",
+  "nome": "Maggioranza nelle aree",
+  "nome_en": "Area Majority / Influence",
+  "nome_bgg": "Area Majority / Influence",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Chi ha più presenza in un'area la controlla o prende i punti.",
+  "descrizione_en": "Whoever has the most presence in an area controls it or scores it.",
+  "come_funziona": "Si piazzano pezzi nelle aree; a un certo momento si contano le maggioranze.",
+  "giochi": [
+    "El Grande",
+    "Small World",
+    "Inis",
+    "Blood Rage"
+  ],
+  "pregi": "Interazione forte e leggibile.",
+  "rischi": "Chi è in testa viene preso di mira.",
+  "domande": [
+    "Quando si contano le maggioranze?",
+    "Cosa prende il secondo?"
+  ],
+  "collegate": [
+    "Area Movement",
+    "King of the Hill"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/area-majority-influence.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 106,
+  "avvio": true
+}

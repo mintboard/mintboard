@@ -1,0 +1,76 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 3,
+    "max": 4,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Esagono foresta",
+      "x": -12,
+      "z": -8
+    },
+    {
+      "voce": "Esagono collina",
+      "x": -4,
+      "z": -8
+    },
+    {
+      "voce": "Esagono montagna",
+      "x": 4,
+      "z": -8
+    },
+    {
+      "voce": "Esagono campo di grano",
+      "x": -8,
+      "z": -1
+    },
+    {
+      "voce": "Esagono prato",
+      "x": 0,
+      "z": -1
+    },
+    {
+      "voce": "Esagono deserto",
+      "x": 8,
+      "z": -1
+    },
+    {
+      "voce": "Dado d6 (puntini)",
+      "x": 50,
+      "z": 20,
+      "quantita": 2
+    },
+    {
+      "voce": "Legno",
+      "x": -60,
+      "z": 20,
+      "quantita": 8
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Casa",
+      "davanti": 6,
+      "lato": -14,
+      "quantita": 5,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Strada",
+      "davanti": 6,
+      "lato": 6,
+      "quantita": 10,
+      "colore_giocatore": true,
+      "per_riga": 5
+    },
+    {
+      "voce": "Citta",
+      "davanti": 14,
+      "lato": -14,
+      "quantita": 3,
+      "colore_giocatore": true
+    }
+  ]
+}

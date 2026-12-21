@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2A2F45" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "sacchetto", "tipo": "sacchetto", "dati": "sacco", "x": 0.1, "y": 0.2, "colore": "#5A4A7A", "etichetta": "Vetri" },
+    { "id": "mercato", "tipo": "pezzi", "dati": "mercato", "da": "sacchetto", "x": 0.42, "y": 0.13, "dimensione": 0.035, "per_riga": 10, "etichetta": "Mercato: trascina un vetro nella tua vetrata" },
+    { "id": "vetrata", "tipo": "griglia", "dati": "mia_vetrata", "colonne": 5, "righe": 4, "x": 0.42, "y": 0.6, "larghezza": 0.5, "altezza": 0.6, "colore": "#E8EEF5", "colore_alterno": "#DCE4EE", "cornice": "#1B1B1F", "etichetta": "La tua vetrata" },
+    { "id": "round", "tipo": "contatore", "dati": "round_di", "x": 0.86, "y": 0.06, "etichetta": "Round" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.12, "larghezza": 0.24, "altezza": 0.12 }
+  ]
+}

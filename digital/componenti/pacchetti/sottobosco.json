@@ -1,0 +1,70 @@
+{
+  "id": "sottobosco",
+  "nome": "Sottobosco",
+  "fonte": "ShuffleKit «Thicket» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Sottobosco 1",
+      "modello": "sottobosco",
+      "variante": "foglia",
+      "rif": "pacchetti/thicket-01.jpg",
+      "esempio": {
+        "nome": "Ondina",
+        "tipo": "Guardiana dei canneti",
+        "costo": "3",
+        "tratti": "Guado · Vigile",
+        "testo": "Attraversa uno spazio allagato senza spendere azioni e porta con te un guardiano che ti sta accanto."
+      }
+    },
+    {
+      "nome": "Sottobosco 2",
+      "modello": "sottobosco",
+      "variante": "muschio",
+      "rif": "pacchetti/thicket-02.jpg",
+      "esempio": {
+        "nome": "Radicchio",
+        "tipo": "Custode del bosco",
+        "costo": "4",
+        "tratti": "Radicato · Ostinato",
+        "testo": "Spendi un'azione per far crescere un muro di rovi accanto a te. Nessuno può entrare o uscire da lì fino al tuo turno."
+      }
+    },
+    {
+      "nome": "Sottobosco 3",
+      "modello": "sottobosco",
+      "variante": "rosa",
+      "rif": "pacchetti/thicket-03.jpg",
+      "esempio": {
+        "nome": "Corvina",
+        "tipo": "Vedetta del cielo",
+        "costo": "5",
+        "tratti": "Alata · Lungimirante",
+        "testo": "Spendi un'azione per guardare un segnalino minaccia a due spazi da te, poi rimettilo in cima o in fondo."
+      }
+    },
+    {
+      "nome": "Sottobosco 4",
+      "modello": "sottobosco",
+      "variante": "ambra",
+      "rif": "pacchetti/thicket-04.jpg",
+      "esempio": {
+        "nome": "Vasco",
+        "tipo": "Guida delle carovane",
+        "costo": "3",
+        "tratti": "Instancabile · Battistrada",
+        "testo": "Una volta per turno muovi gratis lungo una strada per cinque spazi; chi ti segue fa lo stesso."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "sottobosco-dorso",
+      "variante": "carta",
+      "rif": "pacchetti/thicket-05.jpg",
+      "dorso": true
+    }
+  ]
+}

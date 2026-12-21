@@ -1,0 +1,86 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 68,
+    "y": 52,
+    "w": 440,
+    "h": 50,
+    "font": "Alegreya Sans",
+    "corpo": 34,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 516,
+    "y": 55,
+    "w": 176,
+    "h": 44,
+    "ripeti": "costo",
+    "simbolo": "simboli/gettone.svg",
+    "allinea": "destra",
+    "nota": "tanti gettoni quanto il costo"
+  },
+  "illustrazione": {
+    "x": 60,
+    "y": 116,
+    "w": 634,
+    "h": 467
+  },
+  "tipo": {
+    "x": 70,
+    "y": 596,
+    "w": 610,
+    "h": 46,
+    "font": "Alegreya Sans",
+    "corpo": 25,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "secondario"
+  },
+  "testo": {
+    "x": 82,
+    "y": 680,
+    "w": 588,
+    "h": 180,
+    "font": "Alegreya Sans",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 82,
+    "y": 876,
+    "w": 496,
+    "h": 66,
+    "font": "Alegreya",
+    "corpo": 19,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "sinistra",
+    "colore": "secondario"
+  },
+  "attacco": {
+    "x": 609,
+    "y": 906,
+    "w": 96,
+    "h": 88,
+    "font": "Alegreya",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "simbolo": {
+      "file": "simboli/borchia.svg",
+      "x": 589,
+      "y": 882,
+      "w": 136,
+      "h": 136
+    }
+  }
+}

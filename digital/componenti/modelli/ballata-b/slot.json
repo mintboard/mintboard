@@ -1,0 +1,80 @@
+{
+  "fonte": "disposizione da ShuffleKit «Talefolk» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 75,
+    "y": 72,
+    "w": 600,
+    "h": 476
+  },
+  "costo": {
+    "x": 64,
+    "y": 64,
+    "w": 100,
+    "h": 70,
+    "font": "Montserrat",
+    "corpo": 56,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tratti": {
+    "x": 66,
+    "y": 132,
+    "w": 96,
+    "h": 20,
+    "font": "Montserrat",
+    "corpo": 15,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Fama"
+  },
+  "badge": {
+    "x": 601,
+    "y": 77,
+    "w": 70,
+    "h": 70
+  },
+  "nome": {
+    "x": 36,
+    "y": 646,
+    "w": 678,
+    "h": 58,
+    "font": "Montserrat",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "ambientazione": {
+    "x": 70,
+    "y": 706,
+    "w": 610,
+    "h": 66,
+    "font": "Lora",
+    "corpo": 24,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "stile": "corsivo"
+  },
+  "testo": {
+    "x": 58,
+    "y": 806,
+    "w": 634,
+    "h": 200,
+    "font": "Montserrat",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

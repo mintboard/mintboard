@@ -1,0 +1,47 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Pesca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca una tessera dal sacchetto",
+          "tipo": "obbligatoria",
+          "comando": "pesca(sacchetto, 1)"
+        }
+      ]
+    },
+    {
+      "nome": "Piazza",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Attaccala alla mappa: i lati devono combaciare",
+          "tipo": "obbligatoria",
+          "comando": "piazza(tessera, mappa)"
+        },
+        {
+          "testo": "Puoi mettere un tuo segnalino su un elemento della tessera",
+          "tipo": "facoltativa",
+          "comando": "piazza(meeple, tessera)"
+        }
+      ]
+    },
+    {
+      "nome": "Punti",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Se un elemento si chiude, contalo e riprendi i segnalini",
+          "tipo": "obbligatoria",
+          "comando": "punteggio(chiusi)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando finiscono le tessere: punti per gli elementi incompleti."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "elapsed-real-time-ending",
+  "nome": "Fine a tempo",
+  "nome_en": "Elapsed Real Time Ending",
+  "nome_bgg": "Elapsed Real Time Ending",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "La partita finisce dopo un tempo reale.",
+  "descrizione_en": "The game ends after a set amount of real time.",
+  "come_funziona": "Un timer o una colonna sonora segna la fine.",
+  "giochi": [
+    "Escape: The Curse of the Temple",
+    "Space Alert",
+    "Magic Maze"
+  ],
+  "pregi": "Ritmo serrato.",
+  "rischi": "Stress.",
+  "domande": [
+    "Quanto dura?"
+  ],
+  "collegate": [
+    "Real-Time",
+    "Action Timer"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/elapsed-real-time-ending.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 190,
+  "avvio": false
+}

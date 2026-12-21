@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Lodestar» (autorizzato); grafica originale Reiner",
+  "formato": [
+    1050,
+    750
+  ],
+  "marchio": {
+    "x": 303,
+    "y": 614,
+    "w": 444,
+    "h": 76,
+    "font": "Rye",
+    "corpo": 50,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Sestante"
+  }
+}

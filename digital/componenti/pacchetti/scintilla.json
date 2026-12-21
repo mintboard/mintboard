@@ -1,0 +1,38 @@
+{
+  "id": "scintilla",
+  "nome": "Scintilla",
+  "fonte": "ShuffleKit «Kindling» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Scintilla 1",
+      "modello": "scintilla",
+      "variante": "tiepido",
+      "rif": "pacchetti/kindling-01.jpg",
+      "esempio": {
+        "tipo": "Per scaldarsi",
+        "testo": "Qual è la cosa più buona che hai mangiato questa settimana?"
+      }
+    },
+    {
+      "nome": "Scintilla 2",
+      "modello": "scintilla-b",
+      "variante": "regole",
+      "rif": "pacchetti/kindling-02.jpg",
+      "esempio": {
+        "nome": "Come si gioca",
+        "testo": "1. Mescola il mazzo, o dividilo per colore e parti da «Per scaldarsi».\n2. A turno pescate una carta e leggetela ad alta voce.\n3. Rispondi tu, o chiedi a qualcuno al tavolo.\n4. Salta le carte che vuoi. Nessuno deve dire perché."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "scintilla-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/kindling-03.jpg",
+      "dorso": true
+    }
+  ]
+}

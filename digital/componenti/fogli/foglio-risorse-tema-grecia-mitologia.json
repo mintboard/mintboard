@@ -1,0 +1,15 @@
+{
+  "tipo": "risorse",
+  "stile": "grecia-mitologia",
+  "voci": [
+    {"id": "anfora", "nome": "Anfora", "sinonimi": ["vaso", "ceramica"]},
+    {"id": "alloro", "nome": "Alloro", "sinonimi": ["ramo", "gloria"]},
+    {"id": "elmo", "nome": "Elmo", "sinonimi": ["oplita", "guerriero"]},
+    {"id": "tempio", "nome": "Tempio", "sinonimi": ["santuario", "edificio"]},
+    {"id": "lira", "nome": "Lira", "sinonimi": ["musica", "arte"]},
+    {"id": "trireme", "nome": "Trireme", "sinonimi": ["nave", "flotta"]},
+    {"id": "olive", "nome": "Olive", "sinonimi": ["oliva", "cibo"]},
+    {"id": "marmo", "nome": "Marmo", "sinonimi": ["pietra", "blocco"]},
+    {"id": "grano", "nome": "Grano", "sinonimi": ["spighe", "cibo"]}
+  ]
+}

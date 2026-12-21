@@ -1,0 +1,30 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Azione",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca 2 carte (scoperte o dal mazzo)",
+          "tipo": "una a scelta",
+          "comando": "pesca(mercato, 2)"
+        },
+        {
+          "testo": "Occupa una tratta pagando carte del colore giusto",
+          "tipo": "una a scelta",
+          "comando": "occupa(tratta)"
+        },
+        {
+          "testo": "Pesca nuovi biglietti obiettivo",
+          "tipo": "una a scelta",
+          "comando": "pesca(biglietti, 3)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando qualcuno ha pochi vagoni: un ultimo giro, poi si rivelano i biglietti."
+}

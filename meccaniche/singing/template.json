@@ -1,0 +1,27 @@
+{
+  "id": "singing",
+  "nome": "Canto",
+  "nome_en": "Singing",
+  "nome_bgg": "Singing",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si canta o si fischietta.",
+  "descrizione_en": "Players sing or whistle.",
+  "come_funziona": "Si canticchia una canzone per farla indovinare.",
+  "giochi": [
+    "Sing It!"
+  ],
+  "pregi": "Party.",
+  "rischi": "Imbarazzo.",
+  "domande": [
+    "Cosa si canta?"
+  ],
+  "collegate": [
+    "Acting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/singing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 178,
+  "avvio": false
+}

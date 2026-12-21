@@ -1,0 +1,29 @@
+{
+  "id": "worker-placement-different-worker-types",
+  "nome": "Lavoratori di tipi diversi",
+  "nome_en": "Worker Placement, Different Worker Types",
+  "nome_bgg": "Worker Placement, Different Worker Types",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "I lavoratori hanno abilità, costi o restrizioni diversi.",
+  "descrizione_en": "Workers have different abilities, costs or restrictions.",
+  "come_funziona": "Alcuni spazi accettano solo certi lavoratori, o un lavoratore speciale vale di più.",
+  "giochi": [
+    "Viticulture (lavoratore grande)",
+    "Russian Railroads",
+    "Lorenzo il Magnifico"
+  ],
+  "pregi": "Più profondità nelle scelte.",
+  "rischi": "Più regole da ricordare.",
+  "domande": [
+    "Che cosa distingue i tipi di lavoratore?"
+  ],
+  "collegate": [
+    "Worker Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/worker-placement-different-worker-types.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 18,
+  "avvio": false
+}

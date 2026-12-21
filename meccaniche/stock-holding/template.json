@@ -1,0 +1,29 @@
+{
+  "id": "stock-holding",
+  "nome": "Azioni di compagnie",
+  "nome_en": "Stock Holding",
+  "nome_bgg": "Stock Holding",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si comprano azioni di compagnie e si guadagna dal loro successo.",
+  "descrizione_en": "Buy shares in companies and profit from their success.",
+  "come_funziona": "Chi ha più azioni controlla o incassa i dividendi.",
+  "giochi": [
+    "Acquire",
+    "1830 e la serie 18xx",
+    "Chicago Express"
+  ],
+  "pregi": "Alleanze implicite.",
+  "rischi": "Regole economiche pesanti.",
+  "domande": [
+    "Come si pagano i dividendi?"
+  ],
+  "collegate": [
+    "Investment"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/stock-holding.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 120,
+  "avvio": false
+}

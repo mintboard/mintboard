@@ -1,0 +1,45 @@
+{
+  "base": "salotto",
+  "varianti": {
+    "monumento": {
+      "primario": "#7A4E2C",
+      "secondario": "#3E2412",
+      "fondo": "#F1ECE4",
+      "testo": "#FFFFFF",
+      "accento": "#E7B53C",
+      "metallo": "#3A2A10"
+    },
+    "svago": {
+      "primario": "#B3322C",
+      "secondario": "#5E1210",
+      "fondo": "#F1ECE4",
+      "testo": "#FFFFFF",
+      "accento": "#E7B53C",
+      "metallo": "#3A2A10"
+    },
+    "commercio": {
+      "primario": "#B07D14",
+      "secondario": "#5A3E06",
+      "fondo": "#F1ECE4",
+      "testo": "#FFFFFF",
+      "accento": "#E7B53C",
+      "metallo": "#3A2A10"
+    },
+    "salotto": {
+      "primario": "#6B3F8E",
+      "secondario": "#33184A",
+      "fondo": "#F1ECE4",
+      "testo": "#FFFFFF",
+      "accento": "#E7B53C",
+      "metallo": "#3A2A10"
+    },
+    "industria": {
+      "primario": "#2C6E78",
+      "secondario": "#0F363C",
+      "fondo": "#F1ECE4",
+      "testo": "#FFFFFF",
+      "accento": "#E7B53C",
+      "metallo": "#3A2A10"
+    }
+  }
+}

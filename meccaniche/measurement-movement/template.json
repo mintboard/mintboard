@@ -1,0 +1,29 @@
+{
+  "id": "measurement-movement",
+  "nome": "Movimento a misura",
+  "nome_en": "Measurement Movement",
+  "nome_bgg": "Measurement Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Il movimento si misura con un righello, senza caselle.",
+  "descrizione_en": "Movement is measured with a ruler, without spaces.",
+  "come_funziona": "Ogni unità si muove fino a N centimetri o pollici.",
+  "giochi": [
+    "Warhammer 40,000",
+    "Star Wars: Legion"
+  ],
+  "pregi": "Libertà totale.",
+  "rischi": "Discussioni sui millimetri.",
+  "domande": [
+    "Unità di misura e precisione?"
+  ],
+  "collegate": [
+    "Movement Template",
+    "Line of Sight"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/measurement-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 77,
+  "avvio": false
+}

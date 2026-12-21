@@ -1,0 +1,30 @@
+{
+  "id": "score-and-reset-game",
+  "nome": "Mani che si sommano",
+  "nome_en": "Score-and-Reset Game",
+  "nome_bgg": "Score-and-Reset Game",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "Si gioca a mani o round che si sommano.",
+  "descrizione_en": "Play in hands or rounds whose scores add up.",
+  "come_funziona": "Ogni mano finisce, si contano i punti, si rimescola.",
+  "giochi": [
+    "Scopa",
+    "Briscola a 11",
+    "Hearts",
+    "Lost Cities"
+  ],
+  "pregi": "Ogni mano una piccola partita.",
+  "rischi": "Il totale finale può trascinarsi.",
+  "domande": [
+    "A quanti punti si arriva?"
+  ],
+  "collegate": [
+    "Trick-taking"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/score-and-reset-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 192,
+  "avvio": false
+}

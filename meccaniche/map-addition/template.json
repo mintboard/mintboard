@@ -1,0 +1,29 @@
+{
+  "id": "map-addition",
+  "nome": "Mappa che cresce",
+  "nome_en": "Map Addition",
+  "nome_bgg": "Map Addition",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "La mappa cresce durante la partita.",
+  "descrizione_en": "The map grows during the game.",
+  "come_funziona": "Si aggiungono tessere esplorando.",
+  "giochi": [
+    "Carcassonne",
+    "Betrayal at House on the Hill",
+    "Mage Knight"
+  ],
+  "pregi": "Esplorazione.",
+  "rischi": "La mappa occupa spazio imprevedibile.",
+  "domande": [
+    "Chi aggiunge le tessere?"
+  ],
+  "collegate": [
+    "Tile Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/map-addition.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 93,
+  "avvio": false
+}

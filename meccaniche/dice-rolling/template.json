@@ -1,0 +1,32 @@
+{
+  "id": "dice-rolling",
+  "nome": "Lancio di dadi",
+  "nome_en": "Dice Rolling",
+  "nome_bgg": "Dice Rolling",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "I dadi decidono risultati, produzione o movimento.",
+  "descrizione_en": "Dice decide outcomes, production or movement.",
+  "come_funziona": "Si tirano uno o più dadi e si applica il risultato.",
+  "giochi": [
+    "Catan",
+    "Yahtzee",
+    "Risiko",
+    "King of Tokyo"
+  ],
+  "pregi": "Emozione e semplicità.",
+  "rischi": "Il caso può decidere troppo: servono modi per mitigarlo.",
+  "domande": [
+    "Quanto deve contare la fortuna?",
+    "Come si mitiga un tiro sfortunato?"
+  ],
+  "collegate": [
+    "Re-rolling and Locking",
+    "Die Icon Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/dice-rolling.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 51,
+  "avvio": false
+}

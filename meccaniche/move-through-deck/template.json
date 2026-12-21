@@ -1,0 +1,29 @@
+{
+  "id": "move-through-deck",
+  "nome": "Attraversare il mazzo",
+  "nome_en": "Move Through Deck",
+  "nome_bgg": "Move Through Deck",
+  "famiglia": "Carte e mano",
+  "descrizione": "Lo scopo o la durata è legata ad arrivare in fondo al mazzo.",
+  "descrizione_en": "The goal or length of the game is tied to reaching the bottom of the deck.",
+  "come_funziona": "Il mazzo fa da orologio: si avanza fino all'ultima carta.",
+  "giochi": [
+    "Friday",
+    "Mysterium (in parte)",
+    "alcune avventure solitarie"
+  ],
+  "pregi": "Misura naturale del tempo di gioco.",
+  "rischi": "Prevedibile se il mazzo è fisso.",
+  "domande": [
+    "Cosa succede quando il mazzo finisce?"
+  ],
+  "collegate": [
+    "Solo / Solitaire Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/move-through-deck.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 47,
+  "avvio": false
+}

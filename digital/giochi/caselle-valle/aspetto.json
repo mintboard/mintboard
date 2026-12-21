@@ -1,0 +1,21 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#35502A" },
+  "mostra_punti": true,
+  "partita": { "tipo": "lavoratori", "nome": "Valle delle caselle", "descrizione": "Un worker placement fatto solo di caselle disegnate: meeple sulla casella, risorse in plancia.", "lavoratori": 2, "round": 4, "risorse": { "legna": 0, "pietra": 0, "oro": 1 } },
+  "risorse": {
+    "legna": { "colore": "#A0652E", "forma": "tronco", "etichetta": "Legna" },
+    "pietra": { "colore": "#A7AFB5", "forma": "gemma", "etichetta": "Pietra" },
+    "oro": { "colore": "#E2B84A", "forma": "moneta", "etichetta": "Oro" }
+  },
+  "caselle": [
+    { "id": "bosco", "forma": "cerchio", "x": 0.14, "y": 0.28, "l": 0.2, "h": 0.36, "nome": "Bosco", "azione": { "prendi": { "legna": 3 } }, "posti": 1, "colore": "#CFE3B4" },
+    { "id": "radura", "forma": "quadrato", "x": 0.38, "y": 0.28, "l": 0.2, "h": 0.36, "nome": "Radura", "azione": { "prendi": { "legna": 1 } }, "illimitato": true, "colore": "#E2EDCF" },
+    { "id": "cava", "forma": "quadrato", "x": 0.62, "y": 0.28, "l": 0.2, "h": 0.36, "nome": "Cava", "azione": { "prendi": { "pietra": 2 } }, "posti": 1, "colore": "#D9DCDF" },
+    { "id": "miniera", "forma": "triangolo", "x": 0.86, "y": 0.28, "l": 0.2, "h": 0.36, "nome": "Miniera", "azione": { "prendi": { "oro": 1 } }, "posti": 2, "colore": "#F2E2B0" },
+    { "id": "mercato", "forma": "rettangolo", "x": 0.25, "y": 0.75, "l": 0.36, "h": 0.34, "nome": "Mercato", "azione": { "paga": { "legna": 2 }, "prendi": { "oro": 1 } }, "posti": 2, "colore": "#F2E6C8", "collegamenti": ["bosco"] },
+    { "id": "tempio", "forma": "cerchio", "x": 0.55, "y": 0.75, "l": 0.2, "h": 0.36, "nome": "Tempio", "azione": { "paga": { "pietra": 2, "oro": 1 }, "punti": 5 }, "posti": 1, "colore": "#E9D8F0" },
+    { "id": "statua", "forma": "quadrato", "x": 0.82, "y": 0.75, "l": 0.2, "h": 0.36, "nome": "Statua", "azione": { "paga": { "legna": 3 }, "punti": 3 }, "posti": 1, "colore": "#F0DCC8", "collegamenti": ["cava"] },
+    { "id": "laboratorio", "forma": "quadrato", "contenitore": "plancia", "x": 0.5, "y": 0.5, "l": 0.5, "h": 0.7, "nome": "Laboratorio", "azione": { "paga": { "oro": 2 }, "punti": 4 }, "posti": 1, "colore": "#E6E0F2" }
+  ]
+}

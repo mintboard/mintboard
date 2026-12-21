@@ -1,0 +1,30 @@
+{
+  "id": "grid-coverage",
+  "nome": "Copertura della griglia",
+  "nome_en": "Grid Coverage",
+  "nome_bgg": "Grid Coverage",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Bisogna coprire una griglia con forme.",
+  "descrizione_en": "A grid must be covered with shapes.",
+  "come_funziona": "Si piazzano poliomini o forme su una griglia personale.",
+  "giochi": [
+    "Patchwork",
+    "Cartographers",
+    "Tetris (videogioco)"
+  ],
+  "pregi": "Puzzle soddisfacente.",
+  "rischi": "Analisi lunga.",
+  "domande": [
+    "Che forme ci sono?"
+  ],
+  "collegate": [
+    "Pattern Building",
+    "Paper-and-Pencil"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/grid-coverage.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 98,
+  "avvio": false
+}

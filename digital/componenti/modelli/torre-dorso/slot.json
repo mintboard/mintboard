@@ -1,0 +1,34 @@
+{
+  "fonte": "disposizione da ShuffleKit «Quillspire» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 600,
+    "w": 590,
+    "h": 90,
+    "font": "Cinzel",
+    "corpo": 70,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "spaziatura": 4,
+    "testo": "Torre"
+  },
+  "tipo": {
+    "x": 80,
+    "y": 680,
+    "w": 590,
+    "h": 30,
+    "font": "Poppins",
+    "corpo": 16,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Gioco di carte da collezione"
+  }
+}

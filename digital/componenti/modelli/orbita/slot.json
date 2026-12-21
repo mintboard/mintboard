@@ -1,0 +1,126 @@
+{
+  "fonte": "disposizione da ShuffleKit «Aphelion» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 38,
+    "y": 38,
+    "w": 80,
+    "h": 88,
+    "font": "Saira Condensed",
+    "corpo": 72,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 302,
+    "y": 37,
+    "w": 374,
+    "h": 26,
+    "font": "Barlow Semi Condensed",
+    "corpo": 20,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "nome": {
+    "x": 160,
+    "y": 74,
+    "w": 538,
+    "h": 54,
+    "font": "Saira Condensed",
+    "corpo": 48,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "illustrazione": {
+    "x": 26,
+    "y": 138,
+    "w": 698,
+    "h": 552
+  },
+  "tratti": {
+    "x": 148,
+    "y": 644,
+    "w": 454,
+    "h": 42,
+    "font": "Barlow Semi Condensed",
+    "corpo": 24,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "stile": "corsivo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 54,
+    "y": 722,
+    "w": 642,
+    "h": 208,
+    "font": "Barlow Semi Condensed",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "fissi": [
+    {
+      "x": 76,
+      "y": 974,
+      "w": 220,
+      "h": 26,
+      "font": "Barlow Semi Condensed",
+      "corpo": 16,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 4,
+      "testo": "ORBITA"
+    },
+    {
+      "x": 456,
+      "y": 974,
+      "w": 250,
+      "h": 26,
+      "font": "Barlow Semi Condensed",
+      "corpo": 16,
+      "peso": 700,
+      "allinea": "destra",
+      "colore": "metallo",
+      "spaziatura": 2,
+      "testo": "ORB • IT"
+    }
+  ],
+  "attacco": {
+    "x": 38,
+    "y": 612,
+    "w": 76,
+    "h": 80,
+    "font": "Saira Condensed",
+    "corpo": 64,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "difesa": {
+    "x": 636,
+    "y": 612,
+    "w": 76,
+    "h": 80,
+    "font": "Saira Condensed",
+    "corpo": 64,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  }
+}

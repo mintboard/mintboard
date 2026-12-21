@@ -1,0 +1,13 @@
+{
+  "base": "unico",
+  "varianti": {
+    "unico": {
+      "primario": "#F59A1C",
+      "secondario": "#D9640E",
+      "fondo": "#FFF6E4",
+      "testo": "#231A52",
+      "accento": "#FFF6E4",
+      "metallo": "#231A52"
+    }
+  }
+}

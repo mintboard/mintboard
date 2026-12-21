@@ -1,0 +1,37 @@
+{
+  "base": "lavanda",
+  "varianti": {
+    "lavanda": {
+      "primario": "#5E6A9E",
+      "secondario": "#2E3866",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    },
+    "rosa": {
+      "primario": "#B8486E",
+      "secondario": "#6E1E3C",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    },
+    "rosso": {
+      "primario": "#C83A3A",
+      "secondario": "#6E1616",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    },
+    "blu": {
+      "primario": "#2F66B8",
+      "secondario": "#14336A",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

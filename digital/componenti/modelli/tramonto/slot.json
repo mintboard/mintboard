@@ -1,0 +1,86 @@
+{
+  "fonte": "disposizione da ShuffleKit «Afterglow» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 24,
+    "y": 24,
+    "w": 702,
+    "h": 676
+  },
+  "costo": {
+    "x": 24,
+    "y": 124,
+    "w": 92,
+    "h": 120,
+    "font": "Oswald",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tipo": {
+    "x": -30,
+    "y": 356,
+    "w": 200,
+    "h": 64,
+    "font": "Oswald",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3,
+    "rotazione": -90
+  },
+  "attacco": {
+    "x": 621,
+    "y": 660,
+    "w": 70,
+    "h": 56,
+    "font": "Oswald",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "nome": {
+    "x": 56,
+    "y": 748,
+    "w": 638,
+    "h": 62,
+    "font": "Oswald",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 56,
+    "y": 818,
+    "w": 638,
+    "h": 148,
+    "font": "Nunito Sans",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 56,
+    "y": 974,
+    "w": 638,
+    "h": 28,
+    "font": "Oswald",
+    "corpo": 17,
+    "peso": 600,
+    "allinea": "destra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 3
+  }
+}

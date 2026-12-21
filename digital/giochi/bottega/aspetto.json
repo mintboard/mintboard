@@ -1,0 +1,16 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3B2E4A" },
+  "nascosto": true,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.5, "y": 0.1 },
+    { "id": "mercato", "tipo": "fila", "dati": "mercato_carte", "scala": 0.72, "x": 0.5, "y": 0.36, "etichetta": "Mercato" },
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mio_mazzo", "x": 0.1, "y": 0.8, "etichetta": "Il tuo mazzo" },
+    { "id": "in_gioco", "tipo": "fila", "dati": "in_gioco", "scala": 0.6, "x": 0.5, "y": 0.58, "etichetta": "Giocate in questo turno" },
+    { "id": "monete", "tipo": "contatore", "dati": "monete", "x": 0.88, "y": 0.62, "etichetta": "Monete" },
+    { "id": "acquisti", "tipo": "contatore", "dati": "acquisti", "x": 0.88, "y": 0.68, "etichetta": "Acquisti" },
+    { "id": "scarti", "tipo": "pila", "dati": "scarti", "di": "io", "x": 0.9, "y": 0.82, "etichetta": "Scarti" },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.5, "y": 0.83 }
+  ]
+}

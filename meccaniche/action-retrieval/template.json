@@ -1,0 +1,29 @@
+{
+  "id": "action-retrieval",
+  "nome": "Recupero delle azioni",
+  "nome_en": "Action Retrieval",
+  "nome_bgg": "Action Retrieval",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le azioni usate si esauriscono; un'azione apposita le recupera tutte.",
+  "descrizione_en": "Used actions are exhausted; a dedicated action recovers them all.",
+  "come_funziona": "Le carte giocate vanno negli scarti personali; un'azione «recupera» le riporta in mano.",
+  "giochi": [
+    "Concordia",
+    "Orléans (in parte)",
+    "Lewis & Clark"
+  ],
+  "pregi": "Ritmo e tempismo.",
+  "rischi": "Recuperare troppo spesso è noioso.",
+  "domande": [
+    "Cosa si perde quando si recupera?"
+  ],
+  "collegate": [
+    "Hand Management"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-retrieval.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 23,
+  "avvio": false
+}

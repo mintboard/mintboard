@@ -1,0 +1,68 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sundial» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "icona_tipo": {
+    "x": 376.5,
+    "y": 62,
+    "w": 72,
+    "h": 72,
+    "valori": [
+      "Valori",
+      "Relazioni",
+      "Lavoro",
+      "Futuro"
+    ]
+  },
+  "tipo": {
+    "x": 120,
+    "y": 156,
+    "w": 585,
+    "h": 48,
+    "font": "Poppins",
+    "corpo": 26,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "testo": {
+    "x": 92,
+    "y": 320,
+    "w": 641,
+    "h": 620,
+    "font": "Lora",
+    "corpo": 66,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 112,
+    "y": 1036,
+    "w": 601,
+    "h": 190,
+    "font": "Lora",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "marchio": {
+    "x": 262.5,
+    "y": 1300,
+    "w": 300,
+    "h": 36,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Alba"
+  }
+}

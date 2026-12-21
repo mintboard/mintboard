@@ -1,0 +1,76 @@
+{
+  "id": "orbita",
+  "nome": "Orbita",
+  "fonte": "ShuffleKit «Aphelion» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Orbita 1",
+      "modello": "orbita",
+      "variante": "cielo",
+      "rif": "pacchetti/aphelion-01.jpg",
+      "esempio": {
+        "nome": "Sentinella Vara",
+        "tipo": "Unità di terra",
+        "tratti": "Fante • Lega • Veterana",
+        "testo": "Baluardo. Finché Vara è pronta, le unità nemiche in quest'arena devono attaccare lei.\nIn gioco: dai uno Scudo a ogni altra unità alleata della Lega.",
+        "costo": "5",
+        "attacco": "4",
+        "difesa": "6"
+      }
+    },
+    {
+      "nome": "Orbita 2",
+      "modello": "orbita",
+      "variante": "viola",
+      "rif": "pacchetti/aphelion-02.jpg",
+      "esempio": {
+        "nome": "Freccia di Kestrel",
+        "tipo": "Unità spaziale",
+        "tratti": "Caccia • Lega • Squadriglia",
+        "testo": "Sorvolo. Può attaccare nel turno in cui entra.\nIn gioco: un'altra Freccia alleata ha +2/+0 fino a fine round.",
+        "costo": "4",
+        "attacco": "3",
+        "difesa": "4"
+      }
+    },
+    {
+      "nome": "Orbita 3",
+      "modello": "orbita-b",
+      "variante": "arancio",
+      "rif": "pacchetti/aphelion-03.jpg",
+      "esempio": {
+        "nome": "Colpo orbitale",
+        "tipo": "Evento",
+        "tratti": "Tattica • Bombardamento",
+        "testo": "Infliggi 5 danni a un'unità di terra e 2 a ogni altra unità di terra nemica.\nSe controlli un'Ammiraglia, costa 2 in meno.",
+        "costo": "5"
+      }
+    },
+    {
+      "nome": "Orbita 4",
+      "modello": "orbita",
+      "variante": "verde",
+      "rif": "pacchetti/aphelion-04.jpg",
+      "esempio": {
+        "nome": "Ripetitore ionico",
+        "tipo": "Potenziamento",
+        "tratti": "Arma • Modifica",
+        "testo": "Assegnalo a un'unità senza Arma.\nL'unità ottiene: «In attacco: esaurisci un'unità nemica di costo 3 o meno».",
+        "costo": "2",
+        "attacco": "+2",
+        "difesa": "+1"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "orbita-dorso",
+      "variante": "cielo",
+      "rif": "pacchetti/aphelion-05.jpg",
+      "dorso": true
+    }
+  ]
+}

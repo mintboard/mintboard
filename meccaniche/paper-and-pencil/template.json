@@ -1,0 +1,31 @@
+{
+  "id": "paper-and-pencil",
+  "nome": "Carta e matita",
+  "nome_en": "Paper-and-Pencil",
+  "nome_bgg": "Paper-and-Pencil",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si gioca scrivendo o disegnando su fogli.",
+  "descrizione_en": "Played by writing or drawing on sheets.",
+  "come_funziona": "Ognuno segna risultati sul proprio foglio.",
+  "giochi": [
+    "Yahtzee",
+    "Qwixx",
+    "Cartographers",
+    "Railroad Ink"
+  ],
+  "pregi": "Costi bassi, tanti giocatori insieme.",
+  "rischi": "Poca interazione.",
+  "domande": [
+    "Cosa si segna sul foglio?"
+  ],
+  "collegate": [
+    "Grid Coverage",
+    "Dice Rolling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/paper-and-pencil.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 184,
+  "avvio": true
+}

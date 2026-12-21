@@ -1,0 +1,29 @@
+{
+  "id": "variable-player-powers",
+  "nome": "Poteri diversi",
+  "nome_en": "Variable Player Powers",
+  "nome_bgg": "Variable Player Powers",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Ogni giocatore ha un potere o un'abilità diversa.",
+  "descrizione_en": "Each player has a different power or ability.",
+  "come_funziona": "All'inizio si sceglie o si pesca un personaggio, una fazione o una razza con regole proprie.",
+  "giochi": [
+    "Cosmic Encounter",
+    "Root",
+    "Small World"
+  ],
+  "pregi": "Identità e rigiocabilità.",
+  "rischi": "Bilanciamento difficile.",
+  "domande": [
+    "Quanto sono asimmetrici i poteri?"
+  ],
+  "collegate": [
+    "Once-Per-Game Abilities"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/variable-player-powers.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 29,
+  "avvio": false
+}

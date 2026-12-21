@@ -1,0 +1,29 @@
+{
+  "id": "multi-use-cards",
+  "nome": "Carte a più usi",
+  "nome_en": "Multi-Use Cards",
+  "nome_bgg": "Multi-Use Cards",
+  "famiglia": "Carte e mano",
+  "descrizione": "Ogni carta si può usare in più modi diversi.",
+  "descrizione_en": "Each card can be used in several different ways.",
+  "come_funziona": "La stessa carta è risorsa, azione o costruzione a seconda di come la si gioca.",
+  "giochi": [
+    "Race for the Galaxy",
+    "Glory to Rome",
+    "Twilight Struggle"
+  ],
+  "pregi": "Scelte dense con poche carte.",
+  "rischi": "Iconografia e regole più complesse.",
+  "domande": [
+    "Quali usi ha ogni carta?"
+  ],
+  "collegate": [
+    "Action / Event"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/multi-use-cards.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 41,
+  "avvio": false
+}

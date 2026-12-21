@@ -1,0 +1,73 @@
+{
+  "id": "belvedere",
+  "nome": "Belvedere",
+  "fonte": "ShuffleKit «Boulevard» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Belvedere 1",
+      "modello": "belvedere-arco",
+      "variante": "monumento",
+      "rif": "pacchetti/boulevard-01.jpg",
+      "esempio": {
+        "nome": "Arco della memoria",
+        "costo": "6",
+        "testo": "Quando lo costruisci, guadagni 1 Prestigio per ogni Monumento che possiedi. I visitatori qui non possono essere spostati né rimandati a casa."
+      }
+    },
+    {
+      "nome": "Belvedere 2",
+      "modello": "belvedere-forzuto",
+      "variante": "svago",
+      "rif": "pacchetti/boulevard-02.jpg",
+      "esempio": {
+        "nome": "Forzuto mascherato",
+        "costo": "2",
+        "testo": "Scarta 1 Pietra: ogni altro giocatore paga 1 Oro alla banca. Chi non ha più Oro ti dà invece 1 Legname."
+      }
+    },
+    {
+      "nome": "Belvedere 3",
+      "modello": "belvedere-mercato",
+      "variante": "commercio",
+      "rif": "pacchetti/boulevard-03.jpg",
+      "esempio": {
+        "nome": "Mercato coperto",
+        "costo": "3",
+        "testo": "Una volta per round puoi cambiare con la banca due tue risorse uguali con una a scelta, oppure tre qualsiasi con due."
+      }
+    },
+    {
+      "nome": "Belvedere 4",
+      "modello": "belvedere-teatro",
+      "variante": "salotto",
+      "rif": "pacchetti/boulevard-04.jpg",
+      "esempio": {
+        "nome": "Teatro dell'opera",
+        "costo": "5",
+        "testo": "A fine partita fai 1 punto per ogni carta Salotto che possiedi, questa compresa, e altri 2 se possiedi una carta di ogni quartiere."
+      }
+    },
+    {
+      "nome": "Belvedere 5",
+      "modello": "belvedere-fonderia",
+      "variante": "industria",
+      "rif": "pacchetti/boulevard-05.jpg",
+      "esempio": {
+        "nome": "Fonderia del ferro",
+        "costo": "2",
+        "testo": "A inizio round prendi 1 Pietra. Da ora ogni carta che costruisci ti costa 1 Mattone in meno, fino a nessuno."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "belvedere-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/boulevard-06.jpg",
+      "dorso": true
+    }
+  ]
+}

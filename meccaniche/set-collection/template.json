@@ -1,0 +1,31 @@
+{
+  "id": "set-collection",
+  "nome": "Collezione di set",
+  "nome_en": "Set Collection",
+  "nome_bgg": "Set Collection",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si raccolgono gruppi di oggetti dello stesso tipo o di tipi diversi per fare punti.",
+  "descrizione_en": "Collect groups of items of the same or different kinds to score points.",
+  "come_funziona": "Più set completi o più grandi valgono di più.",
+  "giochi": [
+    "Ticket to Ride",
+    "Sushi Go!",
+    "Lost Cities",
+    "Splendor"
+  ],
+  "pregi": "Immediata da capire.",
+  "rischi": "Chi è sfortunato non completa i set.",
+  "domande": [
+    "Che set valgono e quanto?"
+  ],
+  "collegate": [
+    "Open Drafting",
+    "Closed Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/set-collection.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 130,
+  "avvio": false
+}

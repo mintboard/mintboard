@@ -1,0 +1,52 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Gioca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Gioca carte azione dalla mano",
+          "tipo": "facoltativa",
+          "comando": "gioca(carta)"
+        },
+        {
+          "testo": "Gioca carte moneta per avere potere d'acquisto",
+          "tipo": "facoltativa",
+          "comando": "gioca(moneta)"
+        }
+      ]
+    },
+    {
+      "nome": "Compra",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Compra 1 carta dal mercato e mettila negli scarti",
+          "tipo": "una a scelta",
+          "comando": "compra(mercato, 1)"
+        }
+      ]
+    },
+    {
+      "nome": "Pulizia",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Scarta mano e carte giocate",
+          "tipo": "obbligatoria",
+          "comando": "scarta(tutto)"
+        },
+        {
+          "testo": "Pesca 5 carte (rimescola gli scarti se il mazzo finisce)",
+          "tipo": "obbligatoria",
+          "comando": "pesca(mazzo, 5)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando finiscono 2 pile del mercato: vince chi ha più punti vittoria nel mazzo."
+}

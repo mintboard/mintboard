@@ -1,0 +1,70 @@
+{
+  "id": "arcano",
+  "nome": "Arcano",
+  "fonte": "ShuffleKit «Orrery» (autorizzato)",
+  "formato": [
+    825,
+    1425
+  ],
+  "design": [
+    {
+      "nome": "Arcano 1",
+      "modello": "arcano",
+      "variante": "notte",
+      "rif": "pacchetti/orrery-01.jpg",
+      "esempio": {
+        "nome": "La Stella",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Arcano 2",
+      "modello": "arcano",
+      "variante": "aurora",
+      "rif": "pacchetti/orrery-02.jpg",
+      "esempio": {
+        "nome": "Sette di Coppe",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "aurora"
+      }
+    },
+    {
+      "nome": "Arcano 3",
+      "modello": "arcano",
+      "variante": "bosco",
+      "rif": "pacchetti/orrery-03.jpg",
+      "esempio": {
+        "nome": "Regina di Bastoni",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "bosco"
+      }
+    },
+    {
+      "nome": "Arcano 4",
+      "modello": "arcano",
+      "variante": "notte",
+      "rif": "pacchetti/orrery-04.jpg",
+      "esempio": {
+        "nome": "La Quiete",
+        "tratti": "Cornuto · Territoriale",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "arcano-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/orrery-05.jpg",
+      "dorso": true
+    }
+  ]
+}

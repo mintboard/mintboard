@@ -1,0 +1,29 @@
+{
+  "id": "movement-template",
+  "nome": "Sagome di movimento",
+  "nome_en": "Movement Template",
+  "nome_bgg": "Movement Template",
+  "famiglia": "Movimento",
+  "descrizione": "Il movimento si misura con sagome che si appoggiano al tavolo.",
+  "descrizione_en": "Movement is measured with templates laid on the table.",
+  "come_funziona": "Si sceglie la sagoma (curva, dritto) e si sposta il modello lungo di essa.",
+  "giochi": [
+    "X-Wing Miniatures Game",
+    "Wings of Glory",
+    "Star Wars: Armada"
+  ],
+  "pregi": "Fisico e tattico.",
+  "rischi": "Serve spazio sul tavolo.",
+  "domande": [
+    "Quante sagome?"
+  ],
+  "collegate": [
+    "Measurement Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/movement-template.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 76,
+  "avvio": false
+}

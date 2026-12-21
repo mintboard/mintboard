@@ -1,0 +1,32 @@
+{
+  "fonte": "disposizione da ShuffleKit «Gloaming» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 200,
+    "y": 646,
+    "w": 350,
+    "h": 70,
+    "font": "Alegreya",
+    "corpo": 54,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "testo": "Penombra"
+  },
+  "tipo": {
+    "x": 150,
+    "y": 740,
+    "w": 450,
+    "h": 40,
+    "font": "Alegreya",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "secondario",
+    "stile": "corsivo",
+    "testo": "Bestiario del cacciatore"
+  }
+}

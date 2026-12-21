@@ -1,0 +1,32 @@
+{
+  "fonte": "disposizione da ShuffleKit «Gritolina» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 150,
+    "y": 380,
+    "w": 450,
+    "h": 170,
+    "font": "Lora",
+    "corpo": 92,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "stile": "corsivo",
+    "testo": "Tutti in fiera!"
+  },
+  "marchio": {
+    "x": 60,
+    "y": 776,
+    "w": 630,
+    "h": 110,
+    "font": "Poppins",
+    "corpo": 84,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo",
+    "testo": "Mercante"
+  }
+}

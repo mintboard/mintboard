@@ -1,0 +1,30 @@
+{
+  "id": "grid-movement",
+  "nome": "Movimento su griglia",
+  "nome_en": "Grid Movement",
+  "nome_bgg": "Grid Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Ci si muove su una griglia di caselle.",
+  "descrizione_en": "Pieces move on a grid of squares.",
+  "come_funziona": "Le pedine si spostano di casella in casella secondo le regole di movimento.",
+  "giochi": [
+    "Scacchi",
+    "Descent",
+    "Gloomhaven"
+  ],
+  "pregi": "Preciso.",
+  "rischi": "Conteggi lunghi su griglie grandi.",
+  "domande": [
+    "Diagonali ammesse?"
+  ],
+  "collegate": [
+    "Square Grid",
+    "Hexagon Grid"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/grid-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 70,
+  "avvio": false
+}

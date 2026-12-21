@@ -1,0 +1,34 @@
+{
+  "fonte": "disposizione da ShuffleKit «Rumpus» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 200,
+    "y": 648,
+    "w": 350,
+    "h": 86,
+    "font": "Bangers",
+    "corpo": 72,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "spaziatura": 4,
+    "testo": "Fiera"
+  },
+  "tipo": {
+    "x": 160,
+    "y": 780,
+    "w": 430,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Gioco di creature"
+  }
+}

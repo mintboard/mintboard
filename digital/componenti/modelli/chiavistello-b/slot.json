@@ -1,0 +1,106 @@
+{
+  "fonte": "disposizione da ShuffleKit «Keywhistle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 60,
+    "y": 92,
+    "w": 88,
+    "h": 70,
+    "font": "Cinzel",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 172,
+    "y": 48,
+    "w": 530,
+    "h": 32,
+    "font": "Poppins",
+    "corpo": 18,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "nome": {
+    "x": 172,
+    "y": 80,
+    "w": 530,
+    "h": 76,
+    "font": "Cinzel",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo"
+  },
+  "testo": {
+    "x": 80,
+    "y": 196,
+    "w": 590,
+    "h": 386,
+    "font": "Lora",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "fissi": [
+    {
+      "x": 60,
+      "y": 628,
+      "w": 630,
+      "h": 30,
+      "font": "Poppins",
+      "corpo": 16,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Piega lungo il filo per coprire la risposta"
+    },
+    {
+      "x": 80,
+      "y": 760,
+      "w": 590,
+      "h": 34,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 4,
+      "testo": "La risposta",
+      "rotazione": 180
+    }
+  ],
+  "ambientazione": {
+    "x": 80,
+    "y": 800,
+    "w": 590,
+    "h": 150,
+    "font": "Cinzel",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "rotazione": 180
+  },
+  "risorse": {
+    "x": 80,
+    "y": 496,
+    "w": 590,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

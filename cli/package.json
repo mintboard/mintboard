@@ -1,0 +1,34 @@
+{
+  "name": "mintboard",
+  "version": "0.1.1",
+  "description": "Mintboard from the terminal and from your AI agent: CLI + local MCP for the Mintboard board game engine",
+  "type": "module",
+  "bin": {
+    "mintboard": "mintboard.mjs"
+  },
+  "files": [
+    "mintboard.mjs",
+    "mcp.mjs",
+    "operazioni.mjs",
+    "skill/SKILL.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "board games",
+    "game design",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mintboard/mintboard.git",
+    "directory": "cli"
+  },
+  "homepage": "https://mintboard.co"
+}

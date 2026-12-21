@@ -1,0 +1,50 @@
+{
+  "id": "torre",
+  "nome": "Torre",
+  "fonte": "ShuffleKit «Quillspire» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Torre 1",
+      "modello": "torre",
+      "variante": "acciaio",
+      "rif": "pacchetti/quillspire-01.jpg",
+      "esempio": {
+        "nome": "Titano della forgia",
+        "costo": "8",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Torre 2",
+      "modello": "torre",
+      "variante": "rame",
+      "rif": "pacchetti/quillspire-02.jpg",
+      "esempio": {
+        "nome": "Scossa di scintille",
+        "costo": "1",
+        "tipo": "Magia",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "torre-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/quillspire-03.jpg",
+      "dorso": true
+    }
+  ]
+}

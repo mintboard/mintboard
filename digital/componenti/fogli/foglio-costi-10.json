@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "edificio",
+      "nome": "Edificio",
+      "sinonimi": []
+    },
+    {
+      "id": "villaggio",
+      "nome": "Villaggio",
+      "sinonimi": []
+    },
+    {
+      "id": "citta",
+      "nome": "Città",
+      "sinonimi": []
+    },
+    {
+      "id": "strada",
+      "nome": "Strada",
+      "sinonimi": []
+    },
+    {
+      "id": "nave",
+      "nome": "Nave",
+      "sinonimi": []
+    },
+    {
+      "id": "secondi",
+      "nome": "Secondi",
+      "sinonimi": []
+    },
+    {
+      "id": "castello",
+      "nome": "Castello",
+      "sinonimi": []
+    },
+    {
+      "id": "ponte",
+      "nome": "Ponte",
+      "sinonimi": []
+    },
+    {
+      "id": "torre",
+      "nome": "Torre",
+      "sinonimi": []
+    }
+  ]
+}

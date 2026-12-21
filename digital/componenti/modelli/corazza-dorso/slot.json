@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hardpoint» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 210,
+    "y": 678,
+    "w": 330,
+    "h": 58,
+    "font": "Oswald",
+    "corpo": 44,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Corazza"
+  },
+  "tipo": {
+    "x": 150,
+    "y": 772,
+    "w": 450,
+    "h": 30,
+    "font": "Oswald",
+    "corpo": 18,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Combattimento meccanico"
+  }
+}

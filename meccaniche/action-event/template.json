@@ -1,0 +1,30 @@
+{
+  "id": "action-event",
+  "nome": "Azione o evento",
+  "nome_en": "Action / Event",
+  "nome_bgg": "Action / Event",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Ogni carta si può giocare come azione oppure come evento, non entrambi.",
+  "descrizione_en": "Each card can be played either as an action or as an event, not both.",
+  "come_funziona": "Si sceglie se usare il valore azione della carta o il suo testo evento.",
+  "giochi": [
+    "Twilight Struggle",
+    "1960: The Making of the President",
+    "serie COIN"
+  ],
+  "pregi": "Ogni carta è un dilemma.",
+  "rischi": "Carte cariche di testo.",
+  "domande": [
+    "Gli eventi dell'avversario si attivano comunque?"
+  ],
+  "collegate": [
+    "Multi-Use Cards",
+    "Campaign / Battle Card Driven"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-event.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 25,
+  "avvio": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "retirement",
+  "nome": "Ritiro",
+  "nome_en": "Retirement",
+  "nome_bgg": "Retirement",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "Un personaggio o un pezzo si ritira dal gioco per sempre, in cambio di vantaggi o per lasciare posto a uno nuovo.",
+  "descrizione_en": "A character or piece retires from play for good, in exchange for advantages or to make room for a new one.",
+  "come_funziona": "Raggiunto un obiettivo il personaggio esce e se ne sceglie uno nuovo.",
+  "giochi": [
+    "Gloomhaven (personaggi)",
+    "Small World (razze in declino)"
+  ],
+  "pregi": "Ricambio e progressione.",
+  "rischi": "Affezionarsi al personaggio.",
+  "domande": [
+    "Cosa si guadagna ritirandosi?"
+  ],
+  "collegate": [
+    "Scenario / Mission / Campaign Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/retirement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 199,
+  "avvio": false
+}

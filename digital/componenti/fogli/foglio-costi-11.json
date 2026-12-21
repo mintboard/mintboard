@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "mulino",
+      "nome": "Mulino",
+      "sinonimi": []
+    },
+    {
+      "id": "fiche-rossa",
+      "nome": "Fiche rossa",
+      "sinonimi": []
+    },
+    {
+      "id": "fiche-blu",
+      "nome": "Fiche blu",
+      "sinonimi": []
+    },
+    {
+      "id": "fiche-verde",
+      "nome": "Fiche verde",
+      "sinonimi": []
+    },
+    {
+      "id": "fiche-nera",
+      "nome": "Fiche nera",
+      "sinonimi": []
+    },
+    {
+      "id": "fiche-bianca",
+      "nome": "Fiche bianca",
+      "sinonimi": []
+    },
+    {
+      "id": "carte",
+      "nome": "Carte",
+      "sinonimi": []
+    },
+    {
+      "id": "dadi",
+      "nome": "Dadi",
+      "sinonimi": []
+    },
+    {
+      "id": "strumento",
+      "nome": "Strumento",
+      "sinonimi": []
+    }
+  ]
+}

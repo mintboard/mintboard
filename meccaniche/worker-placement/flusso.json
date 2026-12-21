@@ -1,0 +1,48 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Rifornimento",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Aggiungi risorse sugli spazi azione che accumulano",
+          "tipo": "obbligatoria",
+          "comando": "rifornisci(spazi)"
+        }
+      ]
+    },
+    {
+      "nome": "Lavoro",
+      "chi": "tutti a turno",
+      "regola": "si continua a giro finché tutti hanno piazzato tutti i lavoratori",
+      "azioni": [
+        {
+          "testo": "Piazza un lavoratore su uno spazio libero ed esegui l'azione",
+          "tipo": "obbligatoria",
+          "comando": "piazza(lavoratore, spazio)"
+        }
+      ]
+    },
+    {
+      "nome": "Rientro",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Riprendi i lavoratori",
+          "tipo": "obbligatoria",
+          "comando": "riprendi(lavoratori)"
+        },
+        {
+          "testo": "Nutri i lavoratori o prendi penalità",
+          "tipo": "obbligatoria",
+          "comando": "paga(cibo)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Dopo un numero fisso di round: punti per costruzioni, obiettivi e bonus."
+}

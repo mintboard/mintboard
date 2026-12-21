@@ -1,0 +1,29 @@
+{
+  "base": "cobalto",
+  "varianti": {
+    "cobalto": {
+      "primario": "#1D2A44",
+      "secondario": "#2C3D60",
+      "fondo": "#F2ECDD",
+      "testo": "#1E2230",
+      "accento": "#C8362F",
+      "metallo": "#8FA3BF"
+    },
+    "ruggine": {
+      "primario": "#3A2622",
+      "secondario": "#55362F",
+      "fondo": "#F2ECDD",
+      "testo": "#1E2230",
+      "accento": "#E08A2E",
+      "metallo": "#8FA3BF"
+    },
+    "muschio": {
+      "primario": "#1E3328",
+      "secondario": "#2D4A3A",
+      "fondo": "#F2ECDD",
+      "testo": "#1E2230",
+      "accento": "#D9B13B",
+      "metallo": "#8FA3BF"
+    }
+  }
+}

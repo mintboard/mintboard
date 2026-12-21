@@ -1,0 +1,53 @@
+{
+  "base": "geografia",
+  "varianti": {
+    "geografia": {
+      "primario": "#2F7FE0",
+      "secondario": "#1C5CB0",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "scienza": {
+      "primario": "#22A88A",
+      "secondario": "#14705C",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "storia": {
+      "primario": "#E0703A",
+      "secondario": "#A8461C",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "sport": {
+      "primario": "#D8344A",
+      "secondario": "#9A1E30",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "arte": {
+      "primario": "#9A52D0",
+      "secondario": "#6A2E9A",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "cucina": {
+      "primario": "#E8A21E",
+      "secondario": "#A86E08",
+      "fondo": "#FCF8EE",
+      "testo": "#221A44",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    }
+  }
+}

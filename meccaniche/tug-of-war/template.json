@@ -1,0 +1,28 @@
+{
+  "id": "tug-of-war",
+  "nome": "Tiro alla fune",
+  "nome_en": "Tug of War",
+  "nome_bgg": "Tug of War",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Un segnalino si sposta verso un lato o l'altro.",
+  "descrizione_en": "A marker moves toward one side or the other.",
+  "come_funziona": "Le azioni spingono il segnalino verso la propria parte; se arriva in fondo si vince.",
+  "giochi": [
+    "Twilight Struggle",
+    "7 Wonders Duel (militare)"
+  ],
+  "pregi": "Partita leggibile.",
+  "rischi": "Tipico dei giochi a due.",
+  "domande": [
+    "Cosa sposta il segnalino?"
+  ],
+  "collegate": [
+    "Area Majority / Influence"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/tug-of-war.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 155,
+  "avvio": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "commodity-speculation",
+  "nome": "Speculazione sulle merci",
+  "nome_en": "Commodity Speculation",
+  "nome_bgg": "Commodity Speculation",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si scommette sul valore futuro delle merci.",
+  "descrizione_en": "Players bet on the future value of goods.",
+  "come_funziona": "Si comprano merci quando costano poco e si vendono quando il prezzo sale.",
+  "giochi": [
+    "Stockpile"
+  ],
+  "pregi": "Previsione.",
+  "rischi": "Richiede di capire il mercato.",
+  "domande": [
+    "Come cambiano i prezzi?"
+  ],
+  "collegate": [
+    "Market",
+    "Stock Holding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/commodity-speculation.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 119,
+  "avvio": false
+}

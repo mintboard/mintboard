@@ -1,0 +1,29 @@
+{
+  "id": "kill-steal",
+  "nome": "Colpo finale",
+  "nome_en": "Kill Steal",
+  "nome_bgg": "Kill Steal",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "I punti vanno a chi infligge il colpo finale, non a chi ha fatto più danni.",
+  "descrizione_en": "Points go to whoever lands the final blow, not to whoever dealt the most damage.",
+  "come_funziona": "Il nemico è di chi lo elimina: gli altri hanno solo aiutato.",
+  "giochi": [
+    "Bang!",
+    "King of Tokyo (in parte)",
+    "Dungeon Mayhem"
+  ],
+  "pregi": "Tensione e opportunismo.",
+  "rischi": "Sembra ingiusto a chi ha «fatto il lavoro».",
+  "domande": [
+    "Chi ha contribuito riceve qualcosa?"
+  ],
+  "collegate": [
+    "Take That"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/kill-steal.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 35,
+  "avvio": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ripasso",
+  "nome": "Ripasso",
+  "fonte": "ShuffleKit «Flipwren» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Ripasso 1",
+      "modello": "ripasso",
+      "variante": "matematica",
+      "rif": "pacchetti/flipwren-01.jpg",
+      "esempio": {
+        "tipo": "Matematica",
+        "testo": "7 × 8"
+      }
+    },
+    {
+      "nome": "Retro con la risposta",
+      "modello": "ripasso-dorso",
+      "variante": "matematica",
+      "rif": "pacchetti/flipwren-02.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Matematica",
+        "nome": "56"
+      }
+    }
+  ]
+}

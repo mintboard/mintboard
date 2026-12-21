@@ -1,0 +1,29 @@
+{
+  "base": "oro",
+  "varianti": {
+    "oro": {
+      "primario": "#C79A2E",
+      "secondario": "#F3D57A",
+      "fondo": "#FBF5E4",
+      "testo": "#1E1A12",
+      "accento": "#1E1A12",
+      "metallo": "#8A6516"
+    },
+    "argento": {
+      "primario": "#8E9AAB",
+      "secondario": "#E6ECF3",
+      "fondo": "#FBF5E4",
+      "testo": "#1E1A12",
+      "accento": "#1E1A12",
+      "metallo": "#5A6577"
+    },
+    "rosa": {
+      "primario": "#C9707F",
+      "secondario": "#F7CBD2",
+      "fondo": "#FBF5E4",
+      "testo": "#1E1A12",
+      "accento": "#1E1A12",
+      "metallo": "#8A3F4C"
+    }
+  }
+}

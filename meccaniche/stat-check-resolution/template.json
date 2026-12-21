@@ -1,0 +1,29 @@
+{
+  "id": "stat-check-resolution",
+  "nome": "Prova di abilità",
+  "nome_en": "Stat Check Resolution",
+  "nome_bgg": "Stat Check Resolution",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si tira contro un valore di abilità del personaggio.",
+  "descrizione_en": "Roll against a character's skill value.",
+  "come_funziona": "Si somma o si confronta il tiro con la statistica richiesta.",
+  "giochi": [
+    "Arkham Horror",
+    "Dungeons & Dragons",
+    "Talisman"
+  ],
+  "pregi": "Le abilità contano.",
+  "rischi": "Fallimenti ripetuti frustrano.",
+  "domande": [
+    "Quali statistiche hanno i personaggi?"
+  ],
+  "collegate": [
+    "Role Playing"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/stat-check-resolution.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 59,
+  "avvio": false
+}

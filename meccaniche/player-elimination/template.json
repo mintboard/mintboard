@@ -1,0 +1,29 @@
+{
+  "id": "player-elimination",
+  "nome": "Eliminazione",
+  "nome_en": "Player Elimination",
+  "nome_bgg": "Player Elimination",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Un giocatore esce dalla partita prima della fine.",
+  "descrizione_en": "A player leaves the game before the end.",
+  "come_funziona": "Chi perde tutte le vite o i territori è fuori.",
+  "giochi": [
+    "Risiko",
+    "Poker",
+    "Lupus in tabula"
+  ],
+  "pregi": "Tensione finale.",
+  "rischi": "Chi esce aspetta: tienila breve o evitala.",
+  "domande": [
+    "Chi esce cosa fa nel frattempo?"
+  ],
+  "collegate": [
+    "Single Loser Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/player-elimination.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 149,
+  "avvio": false
+}

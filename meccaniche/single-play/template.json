@@ -1,0 +1,29 @@
+{
+  "id": "single-play",
+  "nome": "Gioco da giocare una volta",
+  "nome_en": "Single Play",
+  "nome_bgg": "Single Play",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Il gioco è pensato per una sola partita: i materiali si scoprono o si consumano.",
+  "descrizione_en": "The game is meant to be played once: components are revealed or used up.",
+  "come_funziona": "Enigmi e sorprese si rivelano giocando; finita la partita il gioco è esaurito.",
+  "giochi": [
+    "EXIT: Il gioco",
+    "Unlock!",
+    "Deckscape"
+  ],
+  "pregi": "Sorpresa totale.",
+  "rischi": "Nessuna rigiocabilità.",
+  "domande": [
+    "Il gioco si può riciclare o rigiocare in parte?"
+  ],
+  "collegate": [
+    "Legacy Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/single-play.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 16,
+  "avvio": false
+}

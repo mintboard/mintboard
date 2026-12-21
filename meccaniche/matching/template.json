@@ -1,0 +1,30 @@
+{
+  "id": "matching",
+  "nome": "Abbinamento",
+  "nome_en": "Matching",
+  "nome_bgg": "Matching",
+  "famiglia": "Carte e mano",
+  "descrizione": "Si abbinano carte o simboli uguali per colore, numero o figura.",
+  "descrizione_en": "Match cards or symbols by color, number or picture.",
+  "come_funziona": "Si gioca una carta solo se combacia con quella in cima, o si cercano coppie.",
+  "giochi": [
+    "Uno",
+    "Dobble",
+    "Memory"
+  ],
+  "pregi": "Immediato, adatto ai bambini.",
+  "rischi": "Poca profondità.",
+  "domande": [
+    "Cosa deve combaciare?"
+  ],
+  "collegate": [
+    "Speed Matching",
+    "Memory"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/matching.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 50,
+  "avvio": false
+}

@@ -1,0 +1,102 @@
+{
+  "nota": "M73.3/M73.4: prezzi e ipotesi per stimare quanto costa stampare un pezzo. Da conoscenza/stampa-3d-ai.md §3-4; stato = verificato (letto in fonte) o stima (ordine di grandezza). Si cambiano qui. Il preventivo vero su JLC3DP o Craftcloud lo chiede il proprietario.",
+  "fonte": "conoscenza/stampa-3d-ai.md",
+  "voci": {
+    "pla_kg": { "nome": "PLA",
+      "valore": 20,
+      "unita": "€/kg",
+      "stato": "stima",
+      "nota": "PLA tipico 15-20 €/kg; Prusament 28,04 €/kg verificato"
+    },
+    "resina_kg": { "nome": "resina",
+      "valore": 20,
+      "unita": "€/kg",
+      "stato": "stima",
+      "nota": "Elegoo standard 15,99-18,99 €/kg"
+    },
+    "densita_pla": { "nome": "densità PLA",
+      "valore": 1.24,
+      "unita": "g/cm³",
+      "stato": "stima",
+      "nota": "valore standard"
+    },
+    "densita_resina": { "nome": "densità resina",
+      "valore": 1.15,
+      "unita": "g/cm³",
+      "stato": "stima",
+      "nota": "1,1-1,2 g/cm³"
+    },
+    "frazione_stampata": { "nome": "quota stampata del pieno",
+      "valore": 0.8,
+      "unita": "",
+      "stato": "stima",
+      "nota": "2 perimetri e 15% di riempimento ≈ 80% del pieno sui pezzi piccoli"
+    },
+    "watt_fdm": { "nome": "consumo FDM",
+      "valore": 85,
+      "unita": "W",
+      "stato": "verificato",
+      "nota": "Bambu A1 mini 75-95 W medi"
+    },
+    "watt_resina": { "nome": "consumo resina",
+      "valore": 55,
+      "unita": "W",
+      "stato": "stima",
+      "nota": "Elegoo Mars ~50-60 W"
+    },
+    "kwh": { "nome": "energia",
+      "valore": 0.43,
+      "unita": "€/kWh",
+      "stato": "verificato",
+      "nota": "ARERA, IV trimestre 2026, 0,4343 €/kWh"
+    },
+    "grammi_ora": { "nome": "velocità",
+      "valore": 18,
+      "unita": "g/h",
+      "stato": "stima",
+      "nota": "un piatto da 30 meeple (~45 g) in ~2,5 h"
+    },
+    "servizio_pezzo_min": { "nome": "servizio, minimo a pezzo",
+      "valore": 0.3,
+      "unita": "€/pz",
+      "stato": "stima",
+      "nota": "servizio online, da 100 pezzi"
+    },
+    "servizio_pezzo_max": { "nome": "servizio, massimo a pezzo",
+      "valore": 1,
+      "unita": "€/pz",
+      "stato": "stima",
+      "nota": "servizio online, da 100 pezzi"
+    },
+    "servizio_minimo": { "nome": "servizio, ordine minimo",
+      "valore": 10,
+      "unita": "€",
+      "stato": "stima",
+      "nota": "1 pezzo = 10-25 € con spedizione e minimi"
+    },
+    "legno_serie": { "nome": "legno di serie",
+      "valore": 0.15,
+      "unita": "€/pz",
+      "stato": "stima",
+      "nota": "meeple in legno di serie, Spielematerial da 0,15 €"
+    },
+    "legno_forma": { "nome": "legno a forma propria",
+      "valore": 0.08,
+      "unita": "€/pz",
+      "stato": "stima",
+      "nota": "0,06-0,09 USD/pz, minimo 200 pezzi; cambio stimato 1 USD ≈ 0,90 €"
+    },
+    "legno_forma_minimo": { "nome": "legno a forma, minimo",
+      "valore": 200,
+      "unita": "pz",
+      "stato": "stima",
+      "nota": "minimo d'ordine Qin"
+    },
+    "soglia_legno": { "nome": "soglia del legno",
+      "valore": 500,
+      "unita": "copie",
+      "stato": "stima",
+      "nota": "da 500-1.000 copie il legno batte la stampa 3D"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "victory-points-as-a-resource",
+  "nome": "Punti come moneta",
+  "nome_en": "Victory Points as a Resource",
+  "nome_bgg": "Victory Points as a Resource",
+  "famiglia": "Economia e risorse",
+  "descrizione": "I punti vittoria si spendono come risorsa.",
+  "descrizione_en": "Victory points are spent as a resource.",
+  "come_funziona": "Si pagano punti per fare azioni forti.",
+  "giochi": [
+    "Small World (monete)"
+  ],
+  "pregi": "Dilemma: spendere o tenere.",
+  "rischi": "Confonde chi è in testa.",
+  "domande": [
+    "Cosa si compra con i punti?"
+  ],
+  "collegate": [
+    "Hidden Victory Points"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/victory-points-as-a-resource.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 129,
+  "avvio": false
+}

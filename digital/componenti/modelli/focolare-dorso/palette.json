@@ -1,0 +1,13 @@
+{
+  "base": "crema",
+  "varianti": {
+    "crema": {
+      "primario": "#5E3F22",
+      "secondario": "#E9D6B4",
+      "fondo": "#F5ECDB",
+      "testo": "#4A3018",
+      "accento": "#8A6A48",
+      "metallo": "#F5ECDB"
+    }
+  }
+}

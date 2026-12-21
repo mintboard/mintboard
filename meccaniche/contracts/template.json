@@ -1,0 +1,29 @@
+{
+  "id": "contracts",
+  "nome": "Contratti",
+  "nome_en": "Contracts",
+  "nome_bgg": "Contracts",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si completano contratti o ordini per ottenere ricompense.",
+  "descrizione_en": "Players complete contracts or orders to earn rewards.",
+  "come_funziona": "Si prende una carta obiettivo e la si consegna quando soddisfatta.",
+  "giochi": [
+    "Lords of Waterdeep",
+    "Merchants & Marauders"
+  ],
+  "pregi": "Obiettivi chiari.",
+  "rischi": "Contratti impossibili da completare.",
+  "domande": [
+    "Si possono scartare i contratti?"
+  ],
+  "collegate": [
+    "Pick-up and Deliver",
+    "End Game Bonuses"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/contracts.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 123,
+  "avvio": false
+}

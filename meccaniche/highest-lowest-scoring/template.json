@@ -1,0 +1,29 @@
+{
+  "id": "highest-lowest-scoring",
+  "nome": "Conta il più basso",
+  "nome_en": "Highest-Lowest Scoring",
+  "nome_bgg": "Highest-Lowest Scoring",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "Il punteggio è il proprio valore più basso tra più categorie.",
+  "descrizione_en": "Your score is your lowest value across several categories.",
+  "come_funziona": "Si guarda la categoria peggiore di ognuno: vince il migliore dei peggiori.",
+  "giochi": [
+    "Ingenious",
+    "Tigris & Euphrates",
+    "Samurai"
+  ],
+  "pregi": "Obbliga a bilanciare.",
+  "rischi": "Difficile da capire all'inizio.",
+  "domande": [
+    "Quante categorie?"
+  ],
+  "collegate": [
+    "Set Collection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/highest-lowest-scoring.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 191,
+  "avvio": false
+}

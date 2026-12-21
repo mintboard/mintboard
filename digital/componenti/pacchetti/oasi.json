@@ -1,0 +1,30 @@
+{
+  "id": "oasi",
+  "nome": "Oasi",
+  "fonte": "ShuffleKit «Dunewise» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Oasi 1",
+      "modello": "oasi",
+      "variante": "geografia",
+      "rif": "pacchetti/dunewise-01.jpg",
+      "esempio": {
+        "tipo": "Geografia",
+        "costo": "1",
+        "testo": "Qual è il deserto caldo più grande del mondo?",
+        "nome": "Il Sahara"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "oasi-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/dunewise-02.jpg",
+      "dorso": true
+    }
+  ]
+}

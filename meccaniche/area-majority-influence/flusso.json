@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Rinforzi",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Ricevi unità in base ai territori controllati",
+          "tipo": "obbligatoria",
+          "comando": "ricevi(unità)"
+        }
+      ]
+    },
+    {
+      "nome": "Attacco",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Attacca un territorio confinante tirando i dadi",
+          "tipo": "ripetibile",
+          "comando": "attacca(territorio)"
+        }
+      ]
+    },
+    {
+      "nome": "Spostamento",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Sposta unità tra territori collegati",
+          "tipo": "facoltativa",
+          "comando": "muovi(unità)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando un giocatore raggiunge l'obiettivo o dopo N round: conta i territori."
+}

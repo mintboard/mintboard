@@ -1,0 +1,30 @@
+{
+  "id": "roles-with-asymmetric-information",
+  "nome": "Ruoli con informazioni diverse",
+  "nome_en": "Roles with Asymmetric Information",
+  "nome_bgg": "Roles with Asymmetric Information",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Ruoli diversi sanno cose diverse.",
+  "descrizione_en": "Different roles know different things.",
+  "come_funziona": "Un giocatore vede la soluzione, gli altri devono arrivarci dai suoi indizi.",
+  "giochi": [
+    "Codenames (capitani)",
+    "Mysterium",
+    "Decrypto"
+  ],
+  "pregi": "Comunicazione al centro.",
+  "rischi": "Il ruolo che sa tutto pesa molto.",
+  "domande": [
+    "Chi sa cosa?"
+  ],
+  "collegate": [
+    "Communication Limits",
+    "Targeted Clues"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/roles-with-asymmetric-information.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 167,
+  "avvio": false
+}

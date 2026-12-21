@@ -1,0 +1,29 @@
+{
+  "id": "moving-multiple-units",
+  "nome": "Muovere più unità",
+  "nome_en": "Moving Multiple Units",
+  "nome_bgg": "Moving Multiple Units",
+  "famiglia": "Movimento",
+  "descrizione": "In un turno si muovono più unità.",
+  "descrizione_en": "Several units move in one turn.",
+  "come_funziona": "Si attivano più pedine con una sola azione.",
+  "giochi": [
+    "Risiko",
+    "Memoir '44",
+    "Diplomacy"
+  ],
+  "pregi": "Manovre ampie.",
+  "rischi": "Turni lunghi.",
+  "domande": [
+    "Quante unità per turno?"
+  ],
+  "collegate": [
+    "Area Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/moving-multiple-units.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 78,
+  "avvio": false
+}

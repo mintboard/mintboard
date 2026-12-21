@@ -1,0 +1,64 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mossmere» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 278,
+    "y": 160,
+    "w": 196,
+    "h": 190,
+    "valori": [
+      "Fortuna",
+      "Guaio"
+    ]
+  },
+  "tipo": {
+    "x": 261,
+    "y": 434,
+    "w": 228,
+    "h": 62,
+    "font": "Poppins",
+    "corpo": 38,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "nome": {
+    "x": 102,
+    "y": 594,
+    "w": 546,
+    "h": 110,
+    "font": "Poppins",
+    "corpo": 50,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "testo": {
+    "x": 102,
+    "y": 768,
+    "w": 546,
+    "h": 190,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "risorse": {
+    "x": 102,
+    "y": 872,
+    "w": 546,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

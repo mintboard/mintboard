@@ -1,0 +1,176 @@
+{
+  "fonte": "disposizione da ShuffleKit «Squintle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 86,
+    "y": 72,
+    "w": 578,
+    "h": 578
+  },
+  "nome": {
+    "x": 50,
+    "y": 690,
+    "w": 650,
+    "h": 84,
+    "font": "Poppins",
+    "corpo": 60,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "fissi": [
+    {
+      "x": 70,
+      "y": 797,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Colore"
+    },
+    {
+      "x": 285,
+      "y": 797,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Orecchie"
+    },
+    {
+      "x": 500,
+      "y": 797,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Motivo"
+    },
+    {
+      "x": 70,
+      "y": 897,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Cappello"
+    },
+    {
+      "x": 285,
+      "y": 897,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Occhiali"
+    },
+    {
+      "x": 500,
+      "y": 897,
+      "w": 180,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "secondario",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Sciarpa"
+    }
+  ],
+  "tipo": {
+    "x": 68,
+    "y": 824,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 283,
+    "y": 824,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 498,
+    "y": 824,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "attacco": {
+    "x": 68,
+    "y": 924,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "difesa": {
+    "x": 283,
+    "y": 924,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "vita": {
+    "x": 498,
+    "y": 924,
+    "w": 184,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

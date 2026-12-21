@@ -1,0 +1,13 @@
+{
+  "base": "terra",
+  "varianti": {
+    "terra": {
+      "primario": "#5D667E",
+      "secondario": "#363D4E",
+      "fondo": "#EFE9D8",
+      "testo": "#1E2230",
+      "accento": "#D9D4C4",
+      "metallo": "#EFE9D8"
+    }
+  }
+}

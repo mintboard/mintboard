@@ -1,0 +1,47 @@
+{
+  "fonte": "disposizione da ShuffleKit «Cometcaper» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 130,
+    "y": 720,
+    "w": 490,
+    "h": 64,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3,
+    "testo": "Carta cometa"
+  },
+  "marchio": {
+    "x": 50,
+    "y": 832,
+    "w": 650,
+    "h": 110,
+    "font": "Oswald",
+    "corpo": 104,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Razzo"
+  },
+  "ambientazione": {
+    "x": 70,
+    "y": 950,
+    "w": 610,
+    "h": 44,
+    "font": "Poppins",
+    "corpo": 24,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "accento",
+    "testo": "Pescane una quando ti fermi su una cometa"
+  }
+}

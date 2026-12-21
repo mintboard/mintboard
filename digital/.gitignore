@@ -1,0 +1,34 @@
+# file generati: giochi copiati dalla dashboard e gioco scelto per l esportazione
+giochi/*
+!giochi/briscola/
+!giochi/bottega/
+!giochi/galleria/
+!giochi/raccolto/
+!giochi/sacco/
+!giochi/corsa/
+!giochi/taccuino/
+!giochi/vetrate/
+!giochi/corsa-esagoni/
+!giochi/trono/
+!giochi/sorte/
+!giochi/carovane/
+!giochi/dispensa/
+!giochi/gemmario/
+!giochi/sintonia/
+!giochi/caselle-valle/
+!giochi/caselle-percorso/
+# M21: giochi d'esempio delle meccaniche R7
+!giochi/consiglio/
+!giochi/campo-minato/
+!giochi/corte/
+!giochi/terre/
+!giochi/regni/
+!giochi/sentieri/
+!giochi/trapunta/
+!giochi/duello-arcano/
+giochi/*/personas.json
+gioco_predefinito.txt
+.godot/
+!giochi/fiera/
+!giochi/vendemmia/
+!giochi/miccia/

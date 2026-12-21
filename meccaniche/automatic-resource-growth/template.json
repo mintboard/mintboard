@@ -1,0 +1,27 @@
+{
+  "id": "automatic-resource-growth",
+  "nome": "Crescita automatica",
+  "nome_en": "Automatic Resource Growth",
+  "nome_bgg": "Automatic Resource Growth",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Le risorse crescono da sole col passare del tempo.",
+  "descrizione_en": "Resources grow on their own as time passes.",
+  "come_funziona": "A ogni round si aggiungono risorse dove le condizioni lo permettono (es. animali che si riproducono).",
+  "giochi": [
+    "Agricola (animali)"
+  ],
+  "pregi": "Premia l'investimento precoce.",
+  "rischi": "Difficile da bilanciare.",
+  "domande": [
+    "Cosa cresce da solo?"
+  ],
+  "collegate": [
+    "Income"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/automatic-resource-growth.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 115,
+  "avvio": false
+}

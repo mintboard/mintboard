@@ -1,0 +1,13 @@
+{
+  "base": "pergamena",
+  "varianti": {
+    "pergamena": {
+      "primario": "#2A241B",
+      "secondario": "#D6B36A",
+      "fondo": "#E9DCB8",
+      "testo": "#3A3226",
+      "accento": "#E8D3A0",
+      "metallo": "#D6B36A"
+    }
+  }
+}

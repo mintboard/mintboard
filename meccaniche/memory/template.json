@@ -1,0 +1,28 @@
+{
+  "id": "memory",
+  "nome": "Memoria",
+  "nome_en": "Memory",
+  "nome_bgg": "Memory",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Bisogna ricordare informazioni viste prima.",
+  "descrizione_en": "You must remember information seen earlier.",
+  "come_funziona": "Carte o tessere si girano e si ricoprono.",
+  "giochi": [
+    "Memory",
+    "Hanabi"
+  ],
+  "pregi": "Semplice e adatto ai bambini.",
+  "rischi": "Chi ricorda meglio vince sempre.",
+  "domande": [
+    "Quanto c'è da ricordare?"
+  ],
+  "collegate": [
+    "Matching"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/memory.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 173,
+  "avvio": false
+}

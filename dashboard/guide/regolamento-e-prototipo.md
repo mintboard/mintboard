@@ -1,0 +1,5 @@
+# Regolamento e prototipo allineati (richiesta 24)
+
+Il regolamento lo racconta, `digital/regole.gd` lo gioca. Nella cartella del gioco `regole-brevi.json` ha le regole brevi e in `cambiato` le ultime differenze decise in chat.
+- Se il designer ti chiede di aggiornare il prototipo, porta in `regole.gd` le righe di `cambiato` (e quello che dice `regolamento.md`).
+- Il regolamento del designer è la verità: regole.gd lo segue, mai il contrario. Togli da regole.gd le regole del modello di partenza che il regolamento non ha; non aggiungerne di tue. Quello che serve solo al motore (un tetto di round per le simulazioni, come l'AI sceglie, l'ordine in cui si risolvono le cose) resta nel codice e non va nelle domande né nelle approssimazioni da chiedere al designer. Non scrivere tu `regolamento.md` né `regole-brevi.json`. Se il designer qui chiede una regola nuova, mettila in `regole.gd` e scrivi la stessa richiesta in `richiesta-regolamento.md` nella cartella del gioco: il co-designer la porta nel regolamento.

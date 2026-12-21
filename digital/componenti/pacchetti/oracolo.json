@@ -1,0 +1,83 @@
+{
+  "id": "oracolo",
+  "nome": "Oracolo",
+  "fonte": "ShuffleKit «Nightjar» (autorizzato)",
+  "formato": [
+    825,
+    1425
+  ],
+  "design": [
+    {
+      "nome": "Oracolo 1",
+      "modello": "oracolo",
+      "variante": "arcani",
+      "rif": "pacchetti/nightjar-01.jpg",
+      "esempio": {
+        "nome": "L'Eremita",
+        "fazione": "arcani",
+        "costo": "IX",
+        "tratti": "Solitudine · Luce interiore",
+        "testo": "Una lanterna portata sul monte per nessuno. Cammina da solo per un po' e ascolta la tua voce."
+      }
+    },
+    {
+      "nome": "Oracolo 2",
+      "modello": "oracolo",
+      "variante": "bastoni",
+      "rif": "pacchetti/nightjar-02.jpg",
+      "esempio": {
+        "nome": "Tre di bastoni",
+        "fazione": "bastoni",
+        "costo": "3",
+        "tratti": "Previdenza · Slancio",
+        "testo": "Tre rami fioriscono sulla scogliera davanti al mare aperto. I piani fatti in primavera sono già in viaggio."
+      }
+    },
+    {
+      "nome": "Oracolo 3",
+      "modello": "oracolo",
+      "variante": "coppe",
+      "rif": "pacchetti/nightjar-03.jpg",
+      "esempio": {
+        "nome": "Due di coppe",
+        "fazione": "coppe",
+        "costo": "2",
+        "tratti": "Unione · Attrazione",
+        "testo": "L'acqua passa da una coppa all'altra senza perderne una goccia. Un legame offerto libero torna indietro."
+      }
+    },
+    {
+      "nome": "Oracolo 4",
+      "modello": "oracolo",
+      "variante": "spade",
+      "rif": "pacchetti/nightjar-04.jpg",
+      "esempio": {
+        "nome": "Regina di spade",
+        "fazione": "spade",
+        "costo": "Q",
+        "tratti": "Chiarezza · Indipendenza",
+        "testo": "La sua corona pende dall'elsa di una lama piantata nella roccia. Vede la tempesta e la dice com'è."
+      }
+    },
+    {
+      "nome": "Oracolo 5",
+      "modello": "oracolo",
+      "variante": "denari",
+      "rif": "pacchetti/nightjar-05.jpg",
+      "esempio": {
+        "nome": "Dieci di denari",
+        "fazione": "denari",
+        "costo": "10",
+        "tratti": "Eredità · Abbondanza",
+        "testo": "Il vecchio custode del frutteto riposa sotto un albero carico d'oro. Ciò che fu piantato nutre la valle."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "oracolo-dorso",
+      "variante": "notte",
+      "rif": null,
+      "dorso": true
+    }
+  ]
+}

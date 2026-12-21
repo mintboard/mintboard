@@ -1,0 +1,29 @@
+{
+  "base": "pergamena",
+  "varianti": {
+    "pergamena": {
+      "primario": "#C9A877",
+      "secondario": "#EFE2C4",
+      "fondo": "#F6ECD5",
+      "testo": "#2B2118",
+      "accento": "#8E2F22",
+      "metallo": "#6B4A2B"
+    },
+    "muschio": {
+      "primario": "#A9A97A",
+      "secondario": "#EFE2C4",
+      "fondo": "#F6ECD5",
+      "testo": "#2B2118",
+      "accento": "#3E5E3A",
+      "metallo": "#6B4A2B"
+    },
+    "notte": {
+      "primario": "#8E8A9E",
+      "secondario": "#EFE2C4",
+      "fondo": "#F6ECD5",
+      "testo": "#2B2118",
+      "accento": "#3C3566",
+      "metallo": "#6B4A2B"
+    }
+  }
+}

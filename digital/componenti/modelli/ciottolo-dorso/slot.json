@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Tidestone» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 690,
+    "w": 630,
+    "h": 130,
+    "font": "Bungee",
+    "corpo": 96,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "testo": "Ciottolo"
+  },
+  "fissi": [
+    {
+      "x": 100,
+      "y": 822,
+      "w": 550,
+      "h": 44,
+      "font": "Josefin Sans",
+      "corpo": 26,
+      "peso": 600,
+      "allinea": "centro",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 5,
+      "testo": "Isole da contare"
+    }
+  ]
+}

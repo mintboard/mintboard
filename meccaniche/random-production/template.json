@@ -1,0 +1,30 @@
+{
+  "id": "random-production",
+  "nome": "Produzione casuale",
+  "nome_en": "Random Production",
+  "nome_bgg": "Random Production",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Le risorse prodotte dipendono dal caso.",
+  "descrizione_en": "The resources produced depend on chance.",
+  "come_funziona": "Si tira un dado: chi ha qualcosa su quel numero produce.",
+  "giochi": [
+    "Catan",
+    "Machi Koro",
+    "Space Base"
+  ],
+  "pregi": "Tutti aspettano il tiro, anche gli altri.",
+  "rischi": "Partite decise dalla sfortuna.",
+  "domande": [
+    "Chi non produce riceve un aiuto?"
+  ],
+  "collegate": [
+    "Dice Rolling",
+    "Income"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/random-production.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 55,
+  "avvio": false
+}

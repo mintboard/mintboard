@@ -1,0 +1,29 @@
+{
+  "id": "ordering",
+  "nome": "Ordinamento",
+  "nome_en": "Ordering",
+  "nome_bgg": "Ordering",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si mettono cose nell'ordine giusto.",
+  "descrizione_en": "Things are put in the right order.",
+  "come_funziona": "Si inserisce una carta nella sequenza al posto corretto.",
+  "giochi": [
+    "Timeline",
+    "Cardline",
+    "Hitster"
+  ],
+  "pregi": "Educativo e veloce.",
+  "rischi": "Conoscenze generali premiate.",
+  "domande": [
+    "Cosa si ordina?"
+  ],
+  "collegate": [
+    "Questions and Answers"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/ordering.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 185,
+  "avvio": false
+}

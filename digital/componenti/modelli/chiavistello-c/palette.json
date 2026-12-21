@@ -1,0 +1,29 @@
+{
+  "base": "vino",
+  "varianti": {
+    "notte": {
+      "primario": "#23275A",
+      "secondario": "#161A40",
+      "fondo": "#F3E7C8",
+      "testo": "#2A2118",
+      "accento": "#FFFFFF",
+      "metallo": "#D9A441"
+    },
+    "bosco": {
+      "primario": "#17483C",
+      "secondario": "#0E3029",
+      "fondo": "#F3E7C8",
+      "testo": "#2A2118",
+      "accento": "#FFFFFF",
+      "metallo": "#D9A441"
+    },
+    "vino": {
+      "primario": "#5A1C2A",
+      "secondario": "#3C111B",
+      "fondo": "#F3E7C8",
+      "testo": "#2A2118",
+      "accento": "#FFFFFF",
+      "metallo": "#D9A441"
+    }
+  }
+}

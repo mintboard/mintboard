@@ -1,0 +1,26 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Rischio",
+      "chi": "giocatore di turno",
+      "regola": "se non puoi usare il tiro sballi e perdi i progressi del turno",
+      "azioni": [
+        {
+          "testo": "Tira i dadi e avanza",
+          "tipo": "ripetibile",
+          "comando": "tira(dadi)"
+        },
+        {
+          "testo": "Fermati e metti al sicuro i progressi",
+          "tipo": "facoltativa",
+          "comando": "fermati()"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vince chi completa per primo 3 colonne."
+}

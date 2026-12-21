@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Amphora» (autorizzato); il dorso manca nel riferimento: grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 100,
+    "y": 600,
+    "w": 550,
+    "h": 110,
+    "font": "Cinzel",
+    "corpo": 88,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 10,
+    "testo": "Agorà"
+  },
+  "fissi": [
+    {
+      "x": 100,
+      "y": 700,
+      "w": 550,
+      "h": 44,
+      "font": "EB Garamond",
+      "corpo": 28,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "testo",
+      "stile": "corsivo",
+      "testo": "Un gioco di città e di rioni"
+    }
+  ]
+}

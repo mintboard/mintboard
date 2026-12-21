@@ -1,0 +1,903 @@
+[
+ {
+  "nome_bgg": "Abstract Strategy",
+  "nome": "Strategia astratta",
+  "gruppo": "Genere",
+  "descrizione": "Giochi senza tema o quasi, con informazione completa e poca fortuna: conta solo il ragionamento.",
+  "esempi": [
+   "Scacchi",
+   "Go",
+   "Azul",
+   "Santorini",
+   "Hive"
+  ]
+ },
+ {
+  "nome_bgg": "Action / Dexterity",
+  "nome": "Azione e destrezza",
+  "gruppo": "Genere",
+  "descrizione": "Giochi in cui contano la mano ferma, la mira o i riflessi.",
+  "esempi": [
+   "Jenga",
+   "Crokinole",
+   "Flick 'em Up!"
+  ]
+ },
+ {
+  "nome_bgg": "Adventure",
+  "nome": "Avventura",
+  "gruppo": "Genere",
+  "descrizione": "Esplorazione, missioni e personaggi che vivono una storia.",
+  "esempi": [
+   "HeroQuest",
+   "Gloomhaven",
+   "Talisman"
+  ]
+ },
+ {
+  "nome_bgg": "Bluffing",
+  "nome": "Bluff",
+  "gruppo": "Genere",
+  "descrizione": "Vince chi sa ingannare e leggere gli altri.",
+  "esempi": [
+   "Poker",
+   "Skull",
+   "Coup"
+  ]
+ },
+ {
+  "nome_bgg": "Card Game",
+  "nome": "Gioco di carte",
+  "gruppo": "Formato",
+  "descrizione": "Il gioco si basa principalmente su carte.",
+  "esempi": [
+   "Briscola",
+   "Dominion",
+   "The Crew"
+  ]
+ },
+ {
+  "nome_bgg": "Children's Game",
+  "nome": "Per bambini",
+  "gruppo": "Pubblico",
+  "descrizione": "Pensato per bambini: regole semplici, partite brevi.",
+  "esempi": [
+   "Il frutteto (Obstgarten)",
+   "Rhino Hero",
+   "Memory"
+  ]
+ },
+ {
+  "nome_bgg": "City Building",
+  "nome": "Costruzione di città",
+  "gruppo": "Tema",
+  "descrizione": "Si costruisce e si sviluppa una città o un insediamento.",
+  "esempi": [
+   "Suburbia",
+   "Machi Koro",
+   "Quadropolis"
+  ]
+ },
+ {
+  "nome_bgg": "Civilization",
+  "nome": "Civiltà",
+  "gruppo": "Tema",
+  "descrizione": "Si guida un popolo attraverso le epoche: tecnologia, cultura, conquiste.",
+  "esempi": [
+   "Through the Ages",
+   "Sid Meier's Civilization",
+   "Clash of Cultures"
+  ]
+ },
+ {
+  "nome_bgg": "Collectible Components",
+  "nome": "Componenti da collezione",
+  "gruppo": "Formato",
+  "descrizione": "Carte o miniature si comprano in buste e si collezionano.",
+  "esempi": [
+   "Magic: The Gathering",
+   "Pokémon (gioco di carte)",
+   "Heroclix"
+  ]
+ },
+ {
+  "nome_bgg": "Deduction",
+  "nome": "Deduzione",
+  "gruppo": "Genere",
+  "descrizione": "Si scopre un'informazione nascosta ragionando sugli indizi.",
+  "esempi": [
+   "Cluedo",
+   "Mastermind",
+   "Codenames"
+  ]
+ },
+ {
+  "nome_bgg": "Dice",
+  "nome": "Dadi",
+  "gruppo": "Formato",
+  "descrizione": "I dadi sono al centro del gioco.",
+  "esempi": [
+   "Yahtzee",
+   "King of Tokyo",
+   "Roll for the Galaxy"
+  ]
+ },
+ {
+  "nome_bgg": "Economic",
+  "nome": "Economico",
+  "gruppo": "Genere",
+  "descrizione": "Denaro, mercati, produzione e investimenti.",
+  "esempi": [
+   "Power Grid",
+   "Brass",
+   "Acquire"
+  ]
+ },
+ {
+  "nome_bgg": "Educational",
+  "nome": "Educativo",
+  "gruppo": "Pubblico",
+  "descrizione": "Insegna qualcosa mentre si gioca.",
+  "esempi": [
+   "Timeline",
+   "Wingspan (in parte)",
+   "Scarabeo"
+  ]
+ },
+ {
+  "nome_bgg": "Electronic",
+  "nome": "Elettronico",
+  "gruppo": "Formato",
+  "descrizione": "Usa componenti elettronici o un'app come parte del gioco.",
+  "esempi": [
+   "Mansions of Madness (app)",
+   "Simon",
+   "Unlock!"
+  ]
+ },
+ {
+  "nome_bgg": "Environmental",
+  "nome": "Ambiente",
+  "gruppo": "Tema",
+  "descrizione": "Natura, ecologia e cambiamento climatico.",
+  "esempi": [
+   "Wingspan",
+   "Photosynthesis",
+   "Daybreak"
+  ]
+ },
+ {
+  "nome_bgg": "Expansion for Base-game",
+  "nome": "Espansione",
+  "gruppo": "Formato",
+  "descrizione": "Un'espansione che richiede il gioco base.",
+  "esempi": [
+   "Catan: Città e Cavalieri",
+   "Carcassonne: Locande e Cattedrali"
+  ]
+ },
+ {
+  "nome_bgg": "Exploration",
+  "nome": "Esplorazione",
+  "gruppo": "Genere",
+  "descrizione": "Si scopre una mappa o un mondo durante la partita.",
+  "esempi": [
+   "Mage Knight",
+   "Lewis & Clark",
+   "Near and Far"
+  ]
+ },
+ {
+  "nome_bgg": "Fan Expansion",
+  "nome": "Espansione dei fan",
+  "gruppo": "Formato",
+  "descrizione": "Espansione non ufficiale creata dalla comunità.",
+  "esempi": [
+   "varie espansioni non ufficiali su BGG"
+  ]
+ },
+ {
+  "nome_bgg": "Fantasy",
+  "nome": "Fantasy",
+  "gruppo": "Tema",
+  "descrizione": "Magia, draghi, elfi, mondi immaginari.",
+  "esempi": [
+   "Small World",
+   "Gloomhaven",
+   "Lords of Waterdeep"
+  ]
+ },
+ {
+  "nome_bgg": "Farming",
+  "nome": "Agricoltura",
+  "gruppo": "Tema",
+  "descrizione": "Campi, animali e raccolti.",
+  "esempi": [
+   "Agricola",
+   "Caverna",
+   "Fields of Arle"
+  ]
+ },
+ {
+  "nome_bgg": "Fighting",
+  "nome": "Combattimento",
+  "gruppo": "Genere",
+  "descrizione": "Lo scontro diretto tra personaggi o eserciti è al centro.",
+  "esempi": [
+   "King of Tokyo",
+   "Unmatched",
+   "Super Fantasy Brawl"
+  ]
+ },
+ {
+  "nome_bgg": "Game System",
+  "nome": "Sistema di gioco",
+  "gruppo": "Formato",
+  "descrizione": "Un insieme di regole che regge molti giochi diversi.",
+  "esempi": [
+   "Mazzo francese",
+   "Piecepack",
+   "Looney Pyramids"
+  ]
+ },
+ {
+  "nome_bgg": "Horror",
+  "nome": "Horror",
+  "gruppo": "Tema",
+  "descrizione": "Paura, mostri, atmosfere cupe.",
+  "esempi": [
+   "Arkham Horror",
+   "Betrayal at House on the Hill",
+   "Mansions of Madness"
+  ]
+ },
+ {
+  "nome_bgg": "Humor",
+  "nome": "Umorismo",
+  "gruppo": "Tema",
+  "descrizione": "Il gioco punta a far ridere.",
+  "esempi": [
+   "Munchkin",
+   "Exploding Kittens",
+   "Cards Against Humanity"
+  ]
+ },
+ {
+  "nome_bgg": "Industry / Manufacturing",
+  "nome": "Industria e produzione",
+  "gruppo": "Tema",
+  "descrizione": "Fabbriche, catene produttive, rivoluzione industriale.",
+  "esempi": [
+   "Brass",
+   "Age of Steam (in parte)",
+   "Food Chain Magnate"
+  ]
+ },
+ {
+  "nome_bgg": "Maze",
+  "nome": "Labirinto",
+  "gruppo": "Genere",
+  "descrizione": "Ci si muove in un labirinto, spesso che cambia.",
+  "esempi": [
+   "Labirinto Magico",
+   "Magic Maze",
+   "Ricochet Robots"
+  ]
+ },
+ {
+  "nome_bgg": "Math",
+  "nome": "Matematica",
+  "gruppo": "Genere",
+  "descrizione": "Calcoli e numeri sono parte del divertimento.",
+  "esempi": [
+   "Numbers League",
+   "Sum Swamp",
+   "Prime Climb"
+  ]
+ },
+ {
+  "nome_bgg": "Mature / Adult",
+  "nome": "Per adulti",
+  "gruppo": "Pubblico",
+  "descrizione": "Contenuti per adulti.",
+  "esempi": [
+   "Cards Against Humanity",
+   "Joking Hazard"
+  ]
+ },
+ {
+  "nome_bgg": "Medical",
+  "nome": "Medicina",
+  "gruppo": "Tema",
+  "descrizione": "Malattie, ospedali e cure.",
+  "esempi": [
+   "Pandemic",
+   "Operation (Allegro chirurgo)",
+   "Doctor Panic"
+  ]
+ },
+ {
+  "nome_bgg": "Memory",
+  "nome": "Memoria",
+  "gruppo": "Genere",
+  "descrizione": "Ricordare è la chiave per vincere.",
+  "esempi": [
+   "Memory",
+   "Hanabi"
+  ]
+ },
+ {
+  "nome_bgg": "Miniatures",
+  "nome": "Miniature",
+  "gruppo": "Formato",
+  "descrizione": "Miniature dipinte o da dipingere come pezzi principali.",
+  "esempi": [
+   "Warhammer 40,000",
+   "Descent",
+   "Zombicide"
+  ]
+ },
+ {
+  "nome_bgg": "Murder / Mystery",
+  "nome": "Giallo",
+  "gruppo": "Tema",
+  "descrizione": "Omicidi e misteri da risolvere.",
+  "esempi": [
+   "Cluedo",
+   "Sherlock Holmes Consulting Detective",
+   "Mysterium"
+  ]
+ },
+ {
+  "nome_bgg": "Music",
+  "nome": "Musica",
+  "gruppo": "Tema",
+  "descrizione": "Musica, band e canzoni.",
+  "esempi": [
+   "Hitster"
+  ]
+ },
+ {
+  "nome_bgg": "Mythology",
+  "nome": "Mitologia",
+  "gruppo": "Tema",
+  "descrizione": "Dèi ed eroi delle mitologie antiche.",
+  "esempi": [
+   "Cyclades",
+   "Santorini",
+   "Blood Rage"
+  ]
+ },
+ {
+  "nome_bgg": "Nautical",
+  "nome": "Mare e navigazione",
+  "gruppo": "Tema",
+  "descrizione": "Navi, porti, viaggi per mare.",
+  "esempi": [
+   "Merchants & Marauders",
+   "Navegador",
+   "Survive: Escape from Atlantis"
+  ]
+ },
+ {
+  "nome_bgg": "Negotiation",
+  "nome": "Trattativa",
+  "gruppo": "Genere",
+  "descrizione": "Si tratta e si stringono accordi.",
+  "esempi": [
+   "Diplomacy",
+   "Catan",
+   "Chinatown"
+  ]
+ },
+ {
+  "nome_bgg": "Novel-based",
+  "nome": "Dai romanzi",
+  "gruppo": "Tema",
+  "descrizione": "Ispirato a un romanzo o a una saga letteraria.",
+  "esempi": [
+   "Il Trono di Spade",
+   "Dune",
+   "Il Signore degli Anelli: La Compagnia dell'Anello"
+  ]
+ },
+ {
+  "nome_bgg": "Number",
+  "nome": "Numeri",
+  "gruppo": "Genere",
+  "descrizione": "I numeri sono il cuore delle carte o delle scelte.",
+  "esempi": [
+   "The Mind",
+   "6 nimmt!",
+   "Lost Cities"
+  ]
+ },
+ {
+  "nome_bgg": "Party Game",
+  "nome": "Party game",
+  "gruppo": "Genere",
+  "descrizione": "Per gruppi numerosi: regole brevi, interazione e risate.",
+  "esempi": [
+   "Dixit",
+   "Codenames",
+   "Just One"
+  ]
+ },
+ {
+  "nome_bgg": "Pirates",
+  "nome": "Pirati",
+  "gruppo": "Tema",
+  "descrizione": "Pirati, tesori e abbordaggi.",
+  "esempi": [
+   "Libertalia",
+   "Merchants & Marauders"
+  ]
+ },
+ {
+  "nome_bgg": "Political",
+  "nome": "Politica",
+  "gruppo": "Tema",
+  "descrizione": "Elezioni, governi, potere.",
+  "esempi": [
+   "Twilight Struggle",
+   "Secret Hitler",
+   "1960: The Making of the President"
+  ]
+ },
+ {
+  "nome_bgg": "Prehistoric",
+  "nome": "Preistoria",
+  "gruppo": "Tema",
+  "descrizione": "Cavernicoli, dinosauri, l'alba dell'umanità.",
+  "esempi": [
+   "Stone Age",
+   "Evolution",
+   "Dominant Species"
+  ]
+ },
+ {
+  "nome_bgg": "Print & Play",
+  "nome": "Stampa e gioca",
+  "gruppo": "Formato",
+  "descrizione": "Si scarica, si stampa e si gioca con materiali propri.",
+  "esempi": [
+   "Love Letter (versioni gratuite)",
+   "molti giochi indipendenti"
+  ]
+ },
+ {
+  "nome_bgg": "Puzzle",
+  "nome": "Rompicapo",
+  "gruppo": "Genere",
+  "descrizione": "Si risolve un rompicapo, da soli o in competizione.",
+  "esempi": [
+   "Ubongo",
+   "Patchwork",
+   "Azul"
+  ]
+ },
+ {
+  "nome_bgg": "Racing",
+  "nome": "Corse",
+  "gruppo": "Genere",
+  "descrizione": "Vince chi arriva prima.",
+  "esempi": [
+   "Formula D",
+   "Camel Up",
+   "Flamme Rouge"
+  ]
+ },
+ {
+  "nome_bgg": "Real-time",
+  "nome": "Tempo reale",
+  "gruppo": "Genere",
+  "descrizione": "Si gioca tutti insieme senza turni.",
+  "esempi": [
+   "Galaxy Trucker",
+   "Captain Sonar",
+   "Magic Maze"
+  ]
+ },
+ {
+  "nome_bgg": "Religious",
+  "nome": "Religione",
+  "gruppo": "Tema",
+  "descrizione": "Temi o storie religiose.",
+  "esempi": [
+   "Kemet (divinità, in parte)"
+  ]
+ },
+ {
+  "nome_bgg": "Science Fiction",
+  "nome": "Fantascienza",
+  "gruppo": "Tema",
+  "descrizione": "Futuro, robot, alieni, tecnologia.",
+  "esempi": [
+   "Terraforming Mars",
+   "Twilight Imperium",
+   "Galaxy Trucker"
+  ]
+ },
+ {
+  "nome_bgg": "Space Exploration",
+  "nome": "Esplorazione spaziale",
+  "gruppo": "Tema",
+  "descrizione": "Viaggi nello spazio e nuovi pianeti.",
+  "esempi": [
+   "Eclipse",
+   "Twilight Imperium",
+   "The Crew"
+  ]
+ },
+ {
+  "nome_bgg": "Spies / Secret Agents",
+  "nome": "Spie",
+  "gruppo": "Tema",
+  "descrizione": "Agenti segreti, codici e missioni nascoste.",
+  "esempi": [
+   "Codenames",
+   "Spyfall",
+   "Decrypto"
+  ]
+ },
+ {
+  "nome_bgg": "Sports",
+  "nome": "Sport",
+  "gruppo": "Tema",
+  "descrizione": "Calcio, ciclismo, basket e altri sport.",
+  "esempi": [
+   "Flamme Rouge",
+   "Subbuteo",
+   "Blood Bowl"
+  ]
+ },
+ {
+  "nome_bgg": "Territory Building",
+  "nome": "Costruzione del territorio",
+  "gruppo": "Genere",
+  "descrizione": "Si allarga e si sviluppa il proprio territorio.",
+  "esempi": [
+   "Carcassonne",
+   "Kingdomino",
+   "Terra Mystica"
+  ]
+ },
+ {
+  "nome_bgg": "Trains",
+  "nome": "Treni",
+  "gruppo": "Tema",
+  "descrizione": "Ferrovie, linee e locomotive.",
+  "esempi": [
+   "Ticket to Ride",
+   "1830",
+   "Russian Railroads"
+  ]
+ },
+ {
+  "nome_bgg": "Transportation",
+  "nome": "Trasporti",
+  "gruppo": "Tema",
+  "descrizione": "Spostare merci e persone con mezzi diversi.",
+  "esempi": [
+   "Steam",
+   "Merchants & Marauders"
+  ]
+ },
+ {
+  "nome_bgg": "Travel",
+  "nome": "Viaggi",
+  "gruppo": "Tema",
+  "descrizione": "Viaggiare e visitare luoghi.",
+  "esempi": [
+   "Tokaido",
+   "Ticket to Ride",
+   "Around the World in 80 Days"
+  ]
+ },
+ {
+  "nome_bgg": "Trivia",
+  "nome": "Quiz",
+  "gruppo": "Genere",
+  "descrizione": "Domande di cultura generale.",
+  "esempi": [
+   "Trivial Pursuit",
+   "Wits & Wagers",
+   "Timeline"
+  ]
+ },
+ {
+  "nome_bgg": "Video Game Theme",
+  "nome": "Tema da videogioco",
+  "gruppo": "Tema",
+  "descrizione": "Ispirato a un videogioco.",
+  "esempi": [
+   "Sid Meier's Civilization",
+   "Doom",
+   "The Witcher: Old World"
+  ]
+ },
+ {
+  "nome_bgg": "Wargame",
+  "nome": "Wargame",
+  "gruppo": "Genere",
+  "descrizione": "Simulazione di conflitti militari.",
+  "esempi": [
+   "Twilight Struggle",
+   "Memoir '44",
+   "Paths of Glory"
+  ]
+ },
+ {
+  "nome_bgg": "Word Game",
+  "nome": "Parole",
+  "gruppo": "Genere",
+  "descrizione": "Le parole sono il cuore del gioco.",
+  "esempi": [
+   "Scarabeo",
+   "Codenames",
+   "Just One"
+  ]
+ },
+ {
+  "nome_bgg": "Zombies",
+  "nome": "Zombie",
+  "gruppo": "Tema",
+  "descrizione": "Sopravvivere ai morti viventi.",
+  "esempi": [
+   "Zombicide",
+   "Dead of Winter",
+   "Last Night on Earth"
+  ]
+ },
+ {
+  "nome_bgg": "Animals",
+  "nome": "Animali",
+  "gruppo": "Tema",
+  "descrizione": "Animali come protagonisti.",
+  "esempi": [
+   "Wingspan",
+   "Cascadia",
+   "Evolution"
+  ]
+ },
+ {
+  "nome_bgg": "Arabian",
+  "nome": "Arabo",
+  "gruppo": "Tema",
+  "descrizione": "Ambientazioni arabe, deserti, mercati e mille e una notte.",
+  "esempi": [
+   "Five Tribes",
+   "Istanbul",
+   "Tales of the Arabian Nights"
+  ]
+ },
+ {
+  "nome_bgg": "Aviation / Flight",
+  "nome": "Aviazione",
+  "gruppo": "Tema",
+  "descrizione": "Aerei e volo.",
+  "esempi": [
+   "Wings of Glory",
+   "Sky Team"
+  ]
+ },
+ {
+  "nome_bgg": "Book",
+  "nome": "Libro",
+  "gruppo": "Formato",
+  "descrizione": "Il gioco è un libro o si gioca dentro un libro.",
+  "esempi": [
+   "librogame"
+  ]
+ },
+ {
+  "nome_bgg": "Comic Book / Strip",
+  "nome": "Fumetto",
+  "gruppo": "Tema",
+  "descrizione": "Ispirato ai fumetti o con struttura a vignette.",
+  "esempi": [
+   "Marvel Champions",
+   "Legendary",
+   "Joking Hazard"
+  ]
+ },
+ {
+  "nome_bgg": "Mafia",
+  "nome": "Mafia",
+  "gruppo": "Tema",
+  "descrizione": "Criminalità organizzata e boss.",
+  "esempi": [
+   "Mafia de Cuba",
+   "Lupus in tabula (Mafia)"
+  ]
+ },
+ {
+  "nome_bgg": "Medieval",
+  "nome": "Medioevo",
+  "gruppo": "Tema",
+  "descrizione": "Cavalieri, castelli e feudi.",
+  "esempi": [
+   "Carcassonne",
+   "Caylus"
+  ]
+ },
+ {
+  "nome_bgg": "Movies / TV / Radio theme",
+  "nome": "Film, TV e radio",
+  "gruppo": "Tema",
+  "descrizione": "Ispirato a film, serie o programmi.",
+  "esempi": [
+   "Star Wars: Rebellion",
+   "Jaws",
+   "Battlestar Galactica"
+  ]
+ },
+ {
+  "nome_bgg": "Renaissance",
+  "nome": "Rinascimento",
+  "gruppo": "Tema",
+  "descrizione": "L'Europa del Rinascimento.",
+  "esempi": [
+   "Lorenzo il Magnifico",
+   "Florenza",
+   "Medici"
+  ]
+ },
+ {
+  "nome_bgg": "Ancient",
+  "nome": "Antichità",
+  "gruppo": "Tema",
+  "descrizione": "Egizi, greci, romani e altre civiltà antiche.",
+  "esempi": [
+   "Concordia",
+   "Cyclades",
+   "7 Wonders"
+  ]
+ },
+ {
+  "nome_bgg": "Age of Reason",
+  "nome": "Età dei lumi",
+  "gruppo": "Tema",
+  "descrizione": "Il Settecento, l'Illuminismo e le sue guerre.",
+  "esempi": [
+   "Struggle of Empires",
+   "Pax Renaissance (in parte)"
+  ]
+ },
+ {
+  "nome_bgg": "American Civil War",
+  "nome": "Guerra civile americana",
+  "gruppo": "Storia militare",
+  "descrizione": "La guerra di secessione americana (1861-1865).",
+  "esempi": [
+   "For the People",
+   "Battle Cry"
+  ]
+ },
+ {
+  "nome_bgg": "American Indian Wars",
+  "nome": "Guerre indiane",
+  "gruppo": "Storia militare",
+  "descrizione": "I conflitti tra i nativi americani e i coloni.",
+  "esempi": [
+   "Pochi titoli: cerca su BGG prima di usarla come riferimento"
+  ]
+ },
+ {
+  "nome_bgg": "American Revolutionary War",
+  "nome": "Guerra d'indipendenza americana",
+  "gruppo": "Storia militare",
+  "descrizione": "La rivoluzione americana (1775-1783).",
+  "esempi": [
+   "1775: Rebellion",
+   "Washington's War"
+  ]
+ },
+ {
+  "nome_bgg": "American West",
+  "nome": "Far West",
+  "gruppo": "Tema",
+  "descrizione": "Cowboy, frontiera e corsa all'oro.",
+  "esempi": [
+   "Colt Express",
+   "Great Western Trail",
+   "Bang!"
+  ]
+ },
+ {
+  "nome_bgg": "Civil War",
+  "nome": "Guerra civile",
+  "gruppo": "Storia militare",
+  "descrizione": "Guerre civili in generale.",
+  "esempi": [
+   "For the People",
+   "Guerra civile spagnola (vari titoli)"
+  ]
+ },
+ {
+  "nome_bgg": "Korean War",
+  "nome": "Guerra di Corea",
+  "gruppo": "Storia militare",
+  "descrizione": "La guerra di Corea (1950-1953).",
+  "esempi": [
+   "Pochi titoli: cerca su BGG"
+  ]
+ },
+ {
+  "nome_bgg": "Modern Warfare",
+  "nome": "Guerra moderna",
+  "gruppo": "Storia militare",
+  "descrizione": "Conflitti dalla seconda metà del Novecento a oggi.",
+  "esempi": [
+   "Labyrinth: The War on Terror",
+   "Next War (serie)"
+  ]
+ },
+ {
+  "nome_bgg": "Napoleonic",
+  "nome": "Età napoleonica",
+  "gruppo": "Storia militare",
+  "descrizione": "Le guerre napoleoniche.",
+  "esempi": [
+   "Napoleon's Triumph",
+   "Commands & Colors: Napoleonics"
+  ]
+ },
+ {
+  "nome_bgg": "Pike and Shot",
+  "nome": "Picche e archibugi",
+  "gruppo": "Storia militare",
+  "descrizione": "Il Cinquecento-Seicento militare: picchieri e archibugieri.",
+  "esempi": [
+   "Pochi titoli: cerca su BGG"
+  ]
+ },
+ {
+  "nome_bgg": "Post-Napoleonic",
+  "nome": "Dopo Napoleone",
+  "gruppo": "Storia militare",
+  "descrizione": "Dall'Ottocento dopo Napoleone fino a fine secolo.",
+  "esempi": [
+   "Pochi titoli: cerca su BGG"
+  ]
+ },
+ {
+  "nome_bgg": "Vietnam War",
+  "nome": "Guerra del Vietnam",
+  "gruppo": "Storia militare",
+  "descrizione": "La guerra del Vietnam.",
+  "esempi": [
+   "Fire in the Lake"
+  ]
+ },
+ {
+  "nome_bgg": "World War I",
+  "nome": "Prima guerra mondiale",
+  "gruppo": "Storia militare",
+  "descrizione": "La Grande Guerra (1914-1918).",
+  "esempi": [
+   "Paths of Glory",
+   "Wings of Glory"
+  ]
+ },
+ {
+  "nome_bgg": "World War II",
+  "nome": "Seconda guerra mondiale",
+  "gruppo": "Storia militare",
+  "descrizione": "Il secondo conflitto mondiale (1939-1945).",
+  "esempi": [
+   "Memoir '44",
+   "Axis & Allies",
+   "Advanced Squad Leader"
+  ]
+ },
+ {
+  "nome_bgg": "Third-party Expansion",
+  "nome": "Espansione di terzi",
+  "gruppo": "Formato",
+  "descrizione": "Espansione pubblicata da un editore diverso da quello del gioco base.",
+  "esempi": [
+   "varie espansioni su BGG"
+  ]
+ }
+]

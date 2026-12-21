@@ -1,0 +1,28 @@
+{
+  "id": "zone-of-control",
+  "nome": "Zona di controllo",
+  "nome_en": "Zone of Control",
+  "nome_bgg": "Zone of Control",
+  "famiglia": "Movimento",
+  "descrizione": "I pezzi controllano le caselle vicine e rallentano i nemici.",
+  "descrizione_en": "Pieces control adjacent spaces and slow down enemies.",
+  "come_funziona": "Entrare in una zona nemica ferma il movimento.",
+  "giochi": [
+    "molti wargame esagonali",
+    "Hammer of the Scots"
+  ],
+  "pregi": "Fronti credibili.",
+  "rischi": "Regole tecniche.",
+  "domande": [
+    "Cosa succede entrando nella zona?"
+  ],
+  "collegate": [
+    "Hexagon Grid"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/zone-of-control.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 89,
+  "avvio": false
+}

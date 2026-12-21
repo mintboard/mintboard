@@ -1,0 +1,30 @@
+{
+  "id": "investment",
+  "nome": "Investimento",
+  "nome_en": "Investment",
+  "nome_bgg": "Investment",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si investe ora per avere rendimenti futuri.",
+  "descrizione_en": "You invest now for future returns.",
+  "come_funziona": "Si paga subito qualcosa che renderà nei round successivi.",
+  "giochi": [
+    "Brass",
+    "Acquire",
+    "Splendor"
+  ],
+  "pregi": "Pianificazione.",
+  "rischi": "Investimenti sbagliati difficili da recuperare.",
+  "domande": [
+    "Quanto tempo prima del rendimento?"
+  ],
+  "collegate": [
+    "Income",
+    "Loans"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/investment.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 121,
+  "avvio": false
+}

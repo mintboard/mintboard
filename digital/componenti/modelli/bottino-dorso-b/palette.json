@@ -1,0 +1,13 @@
+{
+  "base": "tesoro",
+  "varianti": {
+    "tesoro": {
+      "primario": "#5E6A9E",
+      "secondario": "#7A1E44",
+      "fondo": "#FFFFFF",
+      "testo": "#24263A",
+      "accento": "#E8B23A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

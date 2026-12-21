@@ -1,0 +1,37 @@
+{
+  "base": "terra",
+  "varianti": {
+    "terra": {
+      "primario": "#5D667E",
+      "secondario": "#363D4E",
+      "fondo": "#EFE9D8",
+      "testo": "#1E2230",
+      "accento": "#D9D4C4",
+      "metallo": "#EFE9D8"
+    },
+    "fuoco": {
+      "primario": "#C4632B",
+      "secondario": "#7A3612",
+      "fondo": "#EFE9D8",
+      "testo": "#1E2230",
+      "accento": "#D9D4C4",
+      "metallo": "#EFE9D8"
+    },
+    "acqua": {
+      "primario": "#3170BC",
+      "secondario": "#1C4682",
+      "fondo": "#EFE9D8",
+      "testo": "#1E2230",
+      "accento": "#D9D4C4",
+      "metallo": "#EFE9D8"
+    },
+    "vita": {
+      "primario": "#4F9C3B",
+      "secondario": "#2C6322",
+      "fondo": "#EFE9D8",
+      "testo": "#1E2230",
+      "accento": "#D9D4C4",
+      "metallo": "#EFE9D8"
+    }
+  }
+}

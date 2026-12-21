@@ -1,0 +1,57 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 4,
+    "predefiniti": 2
+  },
+  "comuni": [
+    {
+      "voce": "Sacchetto delle tessere",
+      "x": 0,
+      "z": -20
+    },
+    {
+      "voce": "Tessera primo giocatore",
+      "x": 15,
+      "z": -20
+    },
+    {
+      "voce": "Tessera decorata blu",
+      "x": -30,
+      "z": -5,
+      "quantita": 4
+    },
+    {
+      "voce": "Tessera decorata rossa",
+      "x": -10,
+      "z": -5,
+      "quantita": 4
+    },
+    {
+      "voce": "Tessera decorata gialla",
+      "x": 10,
+      "z": -5,
+      "quantita": 4
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Plancia giocatore",
+      "davanti": 14,
+      "lato": 0,
+      "titolo_giocatore": true,
+      "colore_giocatore": true,
+      "p": {
+        "slot_colonne": 5,
+        "slot_righe": 5
+      }
+    },
+    {
+      "voce": "Segnapunti",
+      "davanti": 6,
+      "lato": 22,
+      "colore_giocatore": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "fonte": "disposizione da ShuffleKit «Custom Minimal» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 60,
+    "y": 500,
+    "w": 630,
+    "h": 120,
+    "font": "Poppins",
+    "corpo": 64,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

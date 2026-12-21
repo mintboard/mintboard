@@ -1,0 +1,14 @@
+{"voci":[
+{"id":"pesca","nome":"Pesca","sinonimi":["pescare","draw"]},
+{"id":"scarta","nome":"Scarta","sinonimi":["scartare","discard"]},
+{"id":"gira","nome":"Gira","sinonimi":["girare","flip"]},
+{"id":"scambia","nome":"Scambia","sinonimi":["scambiare","swap"]},
+{"id":"ruota","nome":"Ruota","sinonimi":["ruotare","tap","esaurisci"]},
+{"id":"ripeti","nome":"Ripeti","sinonimi":["ripetere","di nuovo"]},
+{"id":"blocca","nome":"Blocca","sinonimi":["bloccare","lucchetto"]},
+{"id":"sblocca","nome":"Sblocca","sinonimi":["sbloccare"]},
+{"id":"guarda","nome":"Guarda","sinonimi":["guardare","rivela","occhio"]},
+{"id":"mescola","nome":"Mescola","sinonimi":["mescolare","shuffle"]},
+{"id":"aggiungi","nome":"Aggiungi","sinonimi":["più","+1"]},
+{"id":"rimuovi","nome":"Rimuovi","sinonimi":["meno","-1"]}
+]}

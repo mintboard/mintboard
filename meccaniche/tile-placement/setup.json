@@ -1,0 +1,36 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 5,
+    "predefiniti": 3
+  },
+  "comuni": [
+    {
+      "voce": "Esagono prato",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "voce": "Sacchetto delle tessere",
+      "x": 50,
+      "z": -20
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Meeple",
+      "davanti": 6,
+      "lato": -10,
+      "quantita": 7,
+      "colore_giocatore": true,
+      "per_riga": 7
+    },
+    {
+      "voce": "Segnapunti",
+      "davanti": 6,
+      "lato": 20,
+      "colore_giocatore": true
+    }
+  ]
+}

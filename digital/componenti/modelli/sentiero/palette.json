@@ -1,0 +1,21 @@
+{
+  "base": "evento",
+  "varianti": {
+    "evento": {
+      "primario": "#9E3A30",
+      "secondario": "#5E1C16",
+      "fondo": "#EBDDB8",
+      "testo": "#2A2622",
+      "accento": "#EDE6D6",
+      "metallo": "#4A5560"
+    },
+    "oggetto": {
+      "primario": "#2F6A6E",
+      "secondario": "#123A3E",
+      "fondo": "#EBDDB8",
+      "testo": "#2A2622",
+      "accento": "#EDE6D6",
+      "metallo": "#4A5560"
+    }
+  }
+}

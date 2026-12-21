@@ -1,0 +1,29 @@
+{
+  "id": "trading",
+  "nome": "Scambi",
+  "nome_en": "Trading",
+  "nome_bgg": "Trading",
+  "famiglia": "Economia e risorse",
+  "descrizione": "I giocatori si scambiano risorse o carte.",
+  "descrizione_en": "Players trade resources or cards.",
+  "come_funziona": "Nel proprio turno si propongono scambi agli altri o alla banca.",
+  "giochi": [
+    "Catan",
+    "Bohnanza",
+    "Chinatown"
+  ],
+  "pregi": "Interazione e chiacchiere.",
+  "rischi": "Chi è in testa non trova scambi.",
+  "domande": [
+    "Con chi si può scambiare?"
+  ],
+  "collegate": [
+    "Negotiation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/trading.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 118,
+  "avvio": true
+}

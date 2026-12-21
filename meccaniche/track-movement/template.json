@@ -1,0 +1,30 @@
+{
+  "id": "track-movement",
+  "nome": "Movimento su percorso",
+  "nome_en": "Track Movement",
+  "nome_bgg": "Track Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Ci si muove lungo un percorso a caselle.",
+  "descrizione_en": "Pieces move along a track of spaces.",
+  "come_funziona": "Le pedine avanzano o arretrano sullo stesso tracciato.",
+  "giochi": [
+    "Gioco dell'oca",
+    "Camel Up",
+    "Formula D"
+  ],
+  "pregi": "Immediato.",
+  "rischi": "Poca strategia se il movimento è solo a dadi.",
+  "domande": [
+    "Il percorso ha incroci o scorciatoie?"
+  ],
+  "collegate": [
+    "Race",
+    "Roll / Spin and Move"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/track-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 74,
+  "avvio": false
+}

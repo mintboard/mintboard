@@ -1,0 +1,27 @@
+{
+  "id": "auction-dutch",
+  "nome": "Asta olandese",
+  "nome_en": "Auction: Dutch",
+  "nome_bgg": "Auction: Dutch",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Il prezzo parte alto e scende finché qualcuno compra.",
+  "descrizione_en": "The price starts high and drops until someone buys.",
+  "come_funziona": "Si abbassa il prezzo a intervalli; il primo che accetta compra.",
+  "giochi": [
+    "Merchants of Amsterdam"
+  ],
+  "pregi": "Rapida e tesa.",
+  "rischi": "Serve un meccanismo per far scendere il prezzo.",
+  "domande": [
+    "Ogni quanto scende il prezzo?"
+  ],
+  "collegate": [
+    "Auction / Bidding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-dutch.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 133,
+  "avvio": false
+}

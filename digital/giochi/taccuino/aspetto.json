@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2F4A5E" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "foglio", "tipo": "griglia", "dati": "mio_foglio", "colonne": 4, "righe": 4, "x": 0.3, "y": 0.48, "larghezza": 0.36, "altezza": 0.68, "colore": "#F4EFE6", "colore_alterno": "#E9E2D2", "cornice": "#1E3446", "etichetta": "Il tuo foglio" },
+    { "id": "dadi", "tipo": "dadi", "dati": "dadi", "x": 0.62, "y": 0.3, "dimensione": 0.1, "etichetta": "Trascina un dado su una casella" },
+    { "id": "round", "tipo": "contatore", "dati": "round_di", "x": 0.62, "y": 0.08, "etichetta": "Round" },
+    { "id": "appunti", "tipo": "blocco", "x": 0.62, "y": 0.72, "larghezza": 0.26, "altezza": 0.36, "righe": true, "etichetta": "Appunti" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.89, "y": 0.05, "larghezza": 0.19, "altezza": 0.1 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "fonte": "disposizione da ShuffleKit «Rabble» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 185,
+    "y": 262,
+    "w": 380,
+    "h": 507
+  },
+  "nome": {
+    "x": 185,
+    "y": 780,
+    "w": 380,
+    "h": 46,
+    "font": "Nunito",
+    "corpo": 26,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "costo": {
+    "x": 566,
+    "y": 44,
+    "w": 146,
+    "h": 168,
+    "font": "Anton",
+    "corpo": 140,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "specchio": {
+      "x": 38,
+      "y": 838,
+      "w": 146,
+      "h": 168,
+      "rotazione": 180
+    }
+  }
+}

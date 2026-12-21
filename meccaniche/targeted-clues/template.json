@@ -1,0 +1,29 @@
+{
+  "id": "targeted-clues",
+  "nome": "Indizi mirati",
+  "nome_en": "Targeted Clues",
+  "nome_bgg": "Targeted Clues",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si danno indizi rivolti a giocatori precisi.",
+  "descrizione_en": "Clues are given to specific players.",
+  "come_funziona": "Si sceglie a chi dare l'indizio e cosa rivelare.",
+  "giochi": [
+    "Hanabi",
+    "Codenames",
+    "Just One"
+  ],
+  "pregi": "Comunicazione precisa.",
+  "rischi": "Indizi ambigui.",
+  "domande": [
+    "Gli indizi sono limitati?"
+  ],
+  "collegate": [
+    "Communication Limits"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/targeted-clues.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 169,
+  "avvio": false
+}

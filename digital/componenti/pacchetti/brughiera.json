@@ -1,0 +1,96 @@
+{
+  "id": "brughiera",
+  "nome": "Brughiera",
+  "fonte": "ShuffleKit «Hushwood» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Brughiera 1",
+      "modello": "brughiera",
+      "variante": "ferro",
+      "rif": "pacchetti/hushwood-01.jpg",
+      "esempio": {
+        "nome": "Automa",
+        "tipo": "Pedina artefatto — Automa",
+        "attacco": "2",
+        "difesa": "2",
+        "testo": "Ottiene +1/+1 finché controlli un altro artefatto."
+      }
+    },
+    {
+      "nome": "Brughiera 2",
+      "modello": "brughiera",
+      "variante": "spirito",
+      "rif": "pacchetti/hushwood-02.jpg",
+      "esempio": {
+        "nome": "Fuoco fatuo",
+        "tipo": "Pedina creatura — Spirito",
+        "attacco": "1",
+        "difesa": "1",
+        "testo": "Volare."
+      }
+    },
+    {
+      "nome": "Brughiera 3",
+      "modello": "brughiera",
+      "variante": "drago",
+      "rif": "pacchetti/hushwood-03.jpg",
+      "esempio": {
+        "nome": "Draghetto",
+        "tipo": "Pedina creatura — Drago",
+        "attacco": "2",
+        "difesa": "2",
+        "testo": "Volare. Quando questa pedina muore, pesca una carta."
+      }
+    },
+    {
+      "nome": "Brughiera 4",
+      "modello": "brughiera",
+      "variante": "ombra",
+      "rif": "pacchetti/hushwood-04.jpg",
+      "esempio": {
+        "nome": "Ombra",
+        "tipo": "Pedina creatura — Ombra",
+        "attacco": "2",
+        "difesa": "1",
+        "testo": "Non può bloccare. Quando muore, ogni avversario perde 1 vita e tu ne guadagni 1."
+      }
+    },
+    {
+      "nome": "Brughiera 5",
+      "modello": "brughiera",
+      "variante": "fuoco",
+      "rif": "pacchetti/hushwood-05.jpg",
+      "esempio": {
+        "nome": "Favilla",
+        "tipo": "Pedina creatura — Elementale",
+        "attacco": "3",
+        "difesa": "1",
+        "testo": "Rapidità. Sacrificala alla fine del turno."
+      }
+    },
+    {
+      "nome": "Brughiera 6",
+      "modello": "brughiera",
+      "variante": "bestia",
+      "rif": "pacchetti/hushwood-06.jpg",
+      "esempio": {
+        "nome": "Cinghiale",
+        "tipo": "Pedina creatura — Bestia",
+        "attacco": "3",
+        "difesa": "3",
+        "testo": "Travolgere."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "brughiera-dorso",
+      "variante": "bosco",
+      "rif": "pacchetti/hushwood-07.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "pecora",
+      "nome": "Pecora",
+      "sinonimi": []
+    },
+    {
+      "id": "bacca",
+      "nome": "Bacca",
+      "sinonimi": []
+    },
+    {
+      "id": "resina",
+      "nome": "Resina",
+      "sinonimi": []
+    },
+    {
+      "id": "insetto",
+      "nome": "Insetto",
+      "sinonimi": []
+    },
+    {
+      "id": "pesce",
+      "nome": "Pesce",
+      "sinonimi": []
+    },
+    {
+      "id": "topo",
+      "nome": "Topo",
+      "sinonimi": []
+    },
+    {
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": []
+    },
+    {
+      "id": "argento",
+      "nome": "Argento",
+      "sinonimi": []
+    },
+    {
+      "id": "rame",
+      "nome": "Rame",
+      "sinonimi": []
+    }
+  ]
+}

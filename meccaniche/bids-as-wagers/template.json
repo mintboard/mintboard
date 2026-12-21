@@ -1,0 +1,28 @@
+{
+  "id": "bids-as-wagers",
+  "nome": "Offerte come scommesse",
+  "nome_en": "Bids As Wagers",
+  "nome_bgg": "Bids As Wagers",
+  "famiglia": "Aste e offerte",
+  "descrizione": "L'offerta è una scommessa: si perde se si sbaglia.",
+  "descrizione_en": "A bid is a wager: you lose it if you are wrong.",
+  "come_funziona": "Si punta su un esito e si perde la puntata se non avviene.",
+  "giochi": [
+    "Skull",
+    "Camel Up (scommesse)"
+  ],
+  "pregi": "Bluff e rischio.",
+  "rischi": "Chi perde presto resta indietro.",
+  "domande": [
+    "Cosa si perde sbagliando?"
+  ],
+  "collegate": [
+    "Betting and Bluffing"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/bids-as-wagers.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 144,
+  "avvio": false
+}

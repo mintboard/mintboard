@@ -1,0 +1,128 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "gemma-bianca",
+      "nome": "Gemma bianca",
+      "sinonimi": [
+        "perla",
+        "mana bianco"
+      ]
+    },
+    {
+      "id": "gemma-blu",
+      "nome": "Gemma blu",
+      "sinonimi": [
+        "zaffiro",
+        "mana blu"
+      ]
+    },
+    {
+      "id": "gemma-nera",
+      "nome": "Gemma nera",
+      "sinonimi": [
+        "ossidiana",
+        "mana nero"
+      ]
+    },
+    {
+      "id": "gemma-rossa",
+      "nome": "Gemma rossa",
+      "sinonimi": [
+        "rubino",
+        "mana rosso"
+      ]
+    },
+    {
+      "id": "gemma-verde",
+      "nome": "Gemma verde",
+      "sinonimi": [
+        "smeraldo",
+        "mana verde"
+      ]
+    },
+    {
+      "id": "gemma-gialla",
+      "nome": "Gemma gialla",
+      "sinonimi": [
+        "topazio"
+      ]
+    },
+    {
+      "id": "gemma-viola",
+      "nome": "Gemma viola",
+      "sinonimi": [
+        "ametista"
+      ]
+    },
+    {
+      "id": "gemma-incolore",
+      "nome": "Gemma incolore",
+      "sinonimi": [
+        "cristallo",
+        "generico"
+      ]
+    },
+    {
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ]
+    },
+    {
+      "id": "clessidra",
+      "nome": "Clessidra",
+      "sinonimi": [
+        "tempo"
+      ]
+    },
+    {
+      "id": "occhio",
+      "nome": "Occhio",
+      "sinonimi": [
+        "vista",
+        "spia"
+      ]
+    },
+    {
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco"
+      ]
+    },
+    {
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ]
+    },
+    {
+      "id": "ghiaccio",
+      "nome": "Ghiaccio",
+      "sinonimi": [
+        "neve",
+        "fiocco"
+      ]
+    },
+    {
+      "id": "nuvola",
+      "nome": "Nuvola",
+      "sinonimi": [
+        "cielo"
+      ]
+    },
+    {
+      "id": "montagna",
+      "nome": "Montagna",
+      "sinonimi": [
+        "monte",
+        "vetta"
+      ]
+    }
+  ]
+}

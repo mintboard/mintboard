@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Marigold» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 696,
+    "w": 590,
+    "h": 88,
+    "font": "Grenze",
+    "corpo": 80,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Ranuncolo"
+  },
+  "fissi": [
+    {
+      "x": 104,
+      "y": 806,
+      "w": 542,
+      "h": 46,
+      "font": "Alegreya",
+      "corpo": 27,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "accento",
+      "stile": "corsivo",
+      "testo": "Piccoli aiutanti, disegnati a mano"
+    }
+  ]
+}

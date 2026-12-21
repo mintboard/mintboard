@@ -1,0 +1,70 @@
+{
+  "id": "fiera",
+  "nome": "Fiera",
+  "fonte": "ShuffleKit «Rumpus» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Fiera 1",
+      "modello": "fiera",
+      "variante": "circo",
+      "rif": "pacchetti/rumpus-01.jpg",
+      "esempio": {
+        "nome": "Saltastagno",
+        "tipo": "Creatura · Costrutto",
+        "costo": "2",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Fiera 2",
+      "modello": "fiera",
+      "variante": "menta",
+      "rif": "pacchetti/rumpus-02.jpg",
+      "esempio": {
+        "nome": "Piuma di tempesta",
+        "tipo": "Creatura · Costrutto",
+        "costo": "3",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Fiera 3",
+      "modello": "fiera",
+      "variante": "viola",
+      "rif": "pacchetti/rumpus-03.jpg",
+      "esempio": {
+        "nome": "Sgangherato",
+        "tipo": "Creatura · Costrutto",
+        "costo": "4",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Fiera 4",
+      "modello": "fiera",
+      "variante": "circo",
+      "rif": "pacchetti/rumpus-04.jpg",
+      "esempio": {
+        "nome": "Verme dorato",
+        "tipo": "Creatura · Costrutto",
+        "costo": "7",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "fiera-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/rumpus-05.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sugarhaunt» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 300,
+    "w": 590,
+    "h": 380,
+    "font": "Bungee",
+    "corpo": 70,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario",
+    "testo": "Dolcetto o scherzetto"
+  },
+  "tipo": {
+    "x": 210,
+    "y": 773,
+    "w": 330,
+    "h": 50,
+    "font": "Poppins",
+    "corpo": 28,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Porta a porta"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "base": "uno",
+  "varianti": {
+    "uno": {
+      "primario": "#2E8A3E",
+      "secondario": "#E6F2E4",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#2E8A3E"
+    },
+    "cinque": {
+      "primario": "#2E6EC0",
+      "secondario": "#E4ECF8",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#2E6EC0"
+    },
+    "dieci": {
+      "primario": "#D8702A",
+      "secondario": "#FBEDE2",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#D8702A"
+    },
+    "venti": {
+      "primario": "#7E4EB8",
+      "secondario": "#EFE8F7",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#7E4EB8"
+    },
+    "cinquanta": {
+      "primario": "#C23A3A",
+      "secondario": "#F9E6E4",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#C23A3A"
+    },
+    "cento": {
+      "primario": "#1E8A8A",
+      "secondario": "#E2F3F2",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#1E8A8A"
+    },
+    "cinquecento": {
+      "primario": "#B8901E",
+      "secondario": "#F7F0DC",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A2A",
+      "accento": "#FFFFFF",
+      "metallo": "#B8901E"
+    }
+  }
+}

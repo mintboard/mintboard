@@ -1,0 +1,80 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 32,
+    "y": 32,
+    "w": 686,
+    "h": 986
+  },
+  "nome": {
+    "x": 118,
+    "y": 66,
+    "w": 514,
+    "h": 74,
+    "font": "Bebas Neue",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "spaziatura": 2
+  },
+  "tipo": {
+    "x": 16,
+    "y": 192,
+    "w": 160,
+    "h": 46,
+    "font": "Bebas Neue",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo",
+    "spaziatura": 2
+  },
+  "costo": {
+    "x": 250,
+    "y": 576,
+    "w": 250,
+    "h": 78,
+    "font": "Bebas Neue",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 84,
+    "y": 676,
+    "w": 582,
+    "h": 176,
+    "font": "EB Garamond",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "attacco": {
+    "x": 335,
+    "y": 900,
+    "w": 80,
+    "h": 60,
+    "font": "Bebas Neue",
+    "corpo": 52,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "risorse": {
+    "x": 120,
+    "y": 486,
+    "w": 510,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

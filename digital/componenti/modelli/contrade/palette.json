@@ -1,0 +1,45 @@
+{
+  "base": "costa",
+  "varianti": {
+    "costa": {
+      "primario": "#2F6EAF",
+      "secondario": "#8DBDE8",
+      "fondo": "#E6F0F9",
+      "testo": "#1E2A33",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    },
+    "bosco": {
+      "primario": "#2F6B35",
+      "secondario": "#9CCB8E",
+      "fondo": "#E7F2E2",
+      "testo": "#1E2A33",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    },
+    "altura": {
+      "primario": "#8E3E22",
+      "secondario": "#EFA27E",
+      "fondo": "#F8E7DD",
+      "testo": "#1E2A33",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    },
+    "palude": {
+      "primario": "#4E3D8C",
+      "secondario": "#B3A6E2",
+      "fondo": "#ECE7F7",
+      "testo": "#1E2A33",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    },
+    "prato": {
+      "primario": "#9A6E12",
+      "secondario": "#EBC764",
+      "fondo": "#FBF2D8",
+      "testo": "#1E2A33",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

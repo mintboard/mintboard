@@ -1,0 +1,60 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 1,
+    "max": 4,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Tabellone vuoto",
+      "x": 0,
+      "z": -10,
+      "p": {
+        "titolo": "Il mondo"
+      }
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 60,
+      "z": -25,
+      "nome": "Eventi"
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 60,
+      "z": 5,
+      "nome": "Carte giocatore"
+    },
+    {
+      "voce": "Cubetto rosso",
+      "x": -60,
+      "z": 20,
+      "quantita": 12,
+      "per_riga": 6
+    },
+    {
+      "voce": "Tracciato lineare",
+      "x": 0,
+      "z": 30,
+      "p": {
+        "titolo": "Minaccia"
+      }
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Pedone",
+      "davanti": 6,
+      "lato": 0,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Carta grande",
+      "davanti": 10,
+      "lato": 18,
+      "nome": "Ruolo",
+      "colore_giocatore": true
+    }
+  ]
+}

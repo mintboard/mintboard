@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Pinwheel» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 40,
+    "y": 34,
+    "w": 240,
+    "h": 140,
+    "font": "Lilita One",
+    "corpo": 104,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "specchio": {
+      "x": 470,
+      "y": 876,
+      "w": 240,
+      "h": 140,
+      "rotazione": 180
+    }
+  },
+  "nome": {
+    "x": 195,
+    "y": 365,
+    "w": 360,
+    "h": 320,
+    "font": "Lilita One",
+    "corpo": 240,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario"
+  }
+}

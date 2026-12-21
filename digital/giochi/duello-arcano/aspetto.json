@@ -1,0 +1,15 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2A2433" },
+  "nascosto": true,
+  "mostra_punti": false,
+  "risorse": { "vite": { "colore": "#B8392E", "forma": "goccia", "etichetta": "Vite" } },
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.4, "y": 0.08 },
+    { "id": "campo_altro", "tipo": "fila", "dati": "campo_altro", "scala": 0.7, "x": 0.4, "y": 0.3, "etichetta": "In gioco, avversario" },
+    { "id": "campo_mio", "tipo": "fila", "dati": "campo_mio", "scala": 0.7, "x": 0.4, "y": 0.6, "etichetta": "In gioco, tu" },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.4, "y": 0.88, "etichetta": "La tua mano" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.06, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.87, "y": 0.84, "larghezza": 0.22, "altezza": 0.14 }
+  ]
+}

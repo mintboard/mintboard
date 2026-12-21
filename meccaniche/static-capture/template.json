@@ -1,0 +1,29 @@
+{
+  "id": "static-capture",
+  "nome": "Cattura per accerchiamento",
+  "nome_en": "Static Capture",
+  "nome_bgg": "Static Capture",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si catturano pezzi circondandoli o raggiungendoli, senza muovere chi cattura.",
+  "descrizione_en": "Pieces are captured by surrounding or reaching them, without moving the capturing piece.",
+  "come_funziona": "Un pezzo circondato da pezzi avversari è catturato.",
+  "giochi": [
+    "Go",
+    "Othello",
+    "Hnefatafl"
+  ],
+  "pregi": "Astratti eleganti.",
+  "rischi": "Lettura difficile per i nuovi.",
+  "domande": [
+    "Cosa conta come accerchiamento?"
+  ],
+  "collegate": [
+    "Enclosure"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/static-capture.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 108,
+  "avvio": false
+}

@@ -1,0 +1,29 @@
+{
+  "base": "circo",
+  "varianti": {
+    "circo": {
+      "primario": "#D9453B",
+      "secondario": "#F6E3B4",
+      "fondo": "#FFF6E0",
+      "testo": "#2A1B12",
+      "accento": "#2E6DB4",
+      "metallo": "#F2C14E"
+    },
+    "menta": {
+      "primario": "#2F9C7E",
+      "secondario": "#F6E3B4",
+      "fondo": "#FFF6E0",
+      "testo": "#2A1B12",
+      "accento": "#D9453B",
+      "metallo": "#F2C14E"
+    },
+    "viola": {
+      "primario": "#7A4FB8",
+      "secondario": "#F6E3B4",
+      "fondo": "#FFF6E0",
+      "testo": "#2A1B12",
+      "accento": "#F2C14E",
+      "metallo": "#F28C38"
+    }
+  }
+}

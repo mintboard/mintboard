@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Slatemoor» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 217,
+    "y": 728,
+    "w": 316,
+    "h": 68,
+    "font": "Cinzel",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Oggetti"
+  }
+}

@@ -1,0 +1,19 @@
+# Security
+
+## Reporting a vulnerability
+
+Please do not open a public issue. Use GitHub's private reporting ("Report a vulnerability" in the Security tab) or write to info@mintboard.co. We reply within 7 days.
+
+## How the local dashboard protects you
+
+- It listens on `127.0.0.1:4747` only and answers only requests whose `Host` is this computer: other websites open in your browser cannot drive it (no CSRF, no DNS rebinding).
+- With `HOST=0.0.0.0` other computers on your network can only play (`/gioca/`, `/motore/`, `/api/stanze`); the editor, the AI chat and the files stay on your PC.
+- Files you upload are served with `X-Content-Type-Options: nosniff`, and HTML/SVG/XML ones with `Content-Security-Policy: sandbox`, so they cannot run scripts as the dashboard.
+- The dashboard never writes hidden folders of a game (`.claude`, `.git`…), and Claude Code runs with hooks disabled and only the Read, Write, Edit, Glob and Grep tools.
+- The MCP tool `regolamento.importa` reads only `.md`, `.txt`, `.pdf` and `.docx` files outside hidden folders.
+
+---
+
+# Sicurezza
+
+Per segnalare una vulnerabilità non aprire una issue pubblica: usa la segnalazione privata di GitHub (scheda Security, "Report a vulnerability") o scrivi a info@mintboard.co. Rispondiamo entro 7 giorni.

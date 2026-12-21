@@ -1,0 +1,30 @@
+{
+  "id": "algorithmic-resolution",
+  "nome": "Risoluzione automatica",
+  "nome_en": "Algorithmic Resolution",
+  "nome_bgg": "Algorithmic Resolution",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Un algoritmo, non un giocatore, decide le azioni di nemici o di un avversario automatico.",
+  "descrizione_en": "An algorithm, not a player, decides the actions of enemies or an automated opponent.",
+  "come_funziona": "Carte o regole fisse dicono come si muovono e attaccano i nemici.",
+  "giochi": [
+    "Gloomhaven (mostri)",
+    "Spirit Island",
+    "automi dei giochi solitari"
+  ],
+  "pregi": "Nemici senza un giocatore che li muova.",
+  "rischi": "Regole dell'automa da tenere semplici.",
+  "domande": [
+    "Come decide il gioco cosa fanno i nemici?"
+  ],
+  "collegate": [
+    "Cooperative Game",
+    "Solo / Solitaire Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/algorithmic-resolution.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 60,
+  "avvio": false
+}

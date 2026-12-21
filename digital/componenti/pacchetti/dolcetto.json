@@ -1,0 +1,59 @@
+{
+  "id": "dolcetto",
+  "nome": "Dolcetto",
+  "fonte": "ShuffleKit «Sugarhaunt» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Dolcetto 1",
+      "modello": "dolcetto",
+      "variante": "dolcetto",
+      "rif": "pacchetti/sugarhaunt-01.jpg",
+      "esempio": {
+        "costo": "2",
+        "tipo": "Lecca-lecca",
+        "nome": "Girandola",
+        "ambientazione": "Leccala piano e dura fino a giovedì."
+      }
+    },
+    {
+      "nome": "Dolcetto 2",
+      "modello": "dolcetto-b",
+      "variante": "scherzetto",
+      "rif": "pacchetti/sugarhaunt-02.jpg",
+      "esempio": {
+        "costo": "-2",
+        "tipo": "Tiro mancino",
+        "nome": "Ragno a sorpresa",
+        "testo": "Quando la prendi, dai uno dei tuoi dolcetti al giocatore alla tua sinistra."
+      }
+    },
+    {
+      "nome": "Dolcetto 3",
+      "modello": "dolcetto-c",
+      "variante": "travestimento",
+      "rif": "pacchetti/sugarhaunt-03.jpg",
+      "esempio": {
+        "costo": "1",
+        "nome": "Spettro di zucchero"
+      }
+    },
+    {
+      "nome": "Dorso Porta a porta",
+      "modello": "dolcetto-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/sugarhaunt-04.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Travestimenti",
+      "modello": "dolcetto-dorso-b",
+      "variante": "unico",
+      "rif": "pacchetti/sugarhaunt-05.jpg",
+      "dorso": true
+    }
+  ]
+}

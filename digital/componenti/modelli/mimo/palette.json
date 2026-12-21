@@ -1,0 +1,13 @@
+{
+  "base": "sipario",
+  "varianti": {
+    "sipario": {
+      "primario": "#D8413A",
+      "secondario": "#A82A26",
+      "fondo": "#F7EBD8",
+      "testo": "#231B3E",
+      "accento": "#FFFFFF",
+      "metallo": "#F5B82A"
+    }
+  }
+}

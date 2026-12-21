@@ -1,0 +1,28 @@
+{
+  "id": "mercante",
+  "nome": "Mercante",
+  "fonte": "ShuffleKit «Gritolina» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Mercante 1",
+      "modello": "mercante",
+      "variante": "turchese",
+      "rif": "pacchetti/gritolina-01.jpg",
+      "esempio": {
+        "costo": "1",
+        "nome": "La Lucciola"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "mercante-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/gritolina-02.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tipo": "costi",
+  "stile": "fantasy-avventura",
+  "voci": [
+    {"id": "moneta", "nome": "Moneta", "sinonimi": ["drago", "oro"]},
+    {"id": "punti-vittoria", "nome": "Punti vittoria", "sinonimi": ["coppa", "trofeo"]},
+    null,
+    {"id": "tempo", "nome": "Tempo", "sinonimi": ["candela"]},
+    {"id": "forza", "nome": "Forza", "sinonimi": ["pugno", "guanto d'arme"]},
+    {"id": "magia", "nome": "Magia", "sinonimi": ["bastone", "incantesimo"]},
+    {"id": "salute", "nome": "Salute", "sinonimi": ["pozione", "cura"]},
+    null,
+    {"id": "influenza", "nome": "Influenza", "sinonimi": ["stendardo", "regno"]}
+  ]
+}

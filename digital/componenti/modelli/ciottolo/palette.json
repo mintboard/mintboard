@@ -1,0 +1,37 @@
+{
+  "base": "mare",
+  "varianti": {
+    "mare": {
+      "primario": "#8EC3EC",
+      "secondario": "#2C5C8A",
+      "fondo": "#FBF8F2",
+      "testo": "#3B4650",
+      "accento": "#2C5C8A",
+      "metallo": "#FFFFFF"
+    },
+    "corallo": {
+      "primario": "#F4A08A",
+      "secondario": "#B4472F",
+      "fondo": "#FBF8F2",
+      "testo": "#3B4650",
+      "accento": "#C85A40",
+      "metallo": "#FFFFFF"
+    },
+    "alga": {
+      "primario": "#9ED39A",
+      "secondario": "#3F8442",
+      "fondo": "#FBF8F2",
+      "testo": "#3B4650",
+      "accento": "#3F8442",
+      "metallo": "#FFFFFF"
+    },
+    "sabbia": {
+      "primario": "#F3CF7A",
+      "secondario": "#A8781E",
+      "fondo": "#FBF8F2",
+      "testo": "#3B4650",
+      "accento": "#A8781E",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

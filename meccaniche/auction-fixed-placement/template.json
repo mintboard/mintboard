@@ -1,0 +1,28 @@
+{
+  "id": "auction-fixed-placement",
+  "nome": "Asta su posizioni fisse",
+  "nome_en": "Auction: Fixed Placement",
+  "nome_bgg": "Auction: Fixed Placement",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si offre piazzando segnalini su posizioni con valori prefissati.",
+  "descrizione_en": "Players bid by placing tokens on positions with preset values.",
+  "come_funziona": "Chi è scalzato da una posizione deve spostarsi altrove.",
+  "giochi": [
+    "Amun-Re",
+    "Evo"
+  ],
+  "pregi": "Visiva.",
+  "rischi": "Pochi esempi.",
+  "domande": [
+    "Quante posizioni e quanto valgono?"
+  ],
+  "collegate": [
+    "Worker Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-fixed-placement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 137,
+  "avvio": false
+}

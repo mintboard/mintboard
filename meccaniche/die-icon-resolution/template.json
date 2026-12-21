@@ -1,0 +1,29 @@
+{
+  "id": "die-icon-resolution",
+  "nome": "Dadi con simboli",
+  "nome_en": "Die Icon Resolution",
+  "nome_bgg": "Die Icon Resolution",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "I dadi hanno simboli invece di numeri, che si leggono direttamente.",
+  "descrizione_en": "Dice show symbols instead of numbers, read directly.",
+  "come_funziona": "Si tira e si applicano le icone uscite (attacchi, risorse, scudi).",
+  "giochi": [
+    "King of Tokyo",
+    "Elder Sign",
+    "Roll for the Galaxy"
+  ],
+  "pregi": "Leggibile e tematico.",
+  "rischi": "Dadi personalizzati costano.",
+  "domande": [
+    "Che simboli ci sono sulle facce?"
+  ],
+  "collegate": [
+    "Dice Rolling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/die-icon-resolution.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 52,
+  "avvio": false
+}

@@ -1,0 +1,14 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2F4A3A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": { "caselle": { "colore": "#8FC25A", "forma": "cubo", "etichetta": "Caselle" } },
+  "zone": [
+    { "id": "fila", "tipo": "tessere_fila", "dati": "fila_v", "x": 0.12, "y": 0.5, "altezza": 0.6, "etichetta": "Questo giro" },
+    { "id": "prossima", "tipo": "tessere_fila", "dati": "prossima_v", "x": 0.3, "y": 0.5, "altezza": 0.6, "etichetta": "Prossimo giro" },
+    { "id": "regno", "tipo": "griglia", "dati": "regno_p", "colori": "regno_c", "colonne": 5, "righe": 5, "x": 0.57, "y": 0.5, "larghezza": 0.32, "altezza": 0.62, "etichetta": "Il tuo regno" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.89, "y": 0.06, "larghezza": 0.2, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.89, "y": 0.86, "larghezza": 0.2, "altezza": 0.12 }
+  ]
+}

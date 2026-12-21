@@ -1,0 +1,47 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 4,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Cubetto rosso",
+      "x": -20,
+      "z": -20,
+      "quantita": 10
+    },
+    {
+      "voce": "Cubetto blu",
+      "x": 0,
+      "z": -20,
+      "quantita": 10
+    },
+    {
+      "voce": "Cubetto verde",
+      "x": 20,
+      "z": -20,
+      "quantita": 10
+    },
+    {
+      "voce": "Tracciato punti 0-50",
+      "x": 0,
+      "z": 10
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Sacchetto di cubetti",
+      "davanti": 8,
+      "lato": -12,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Segnapunti",
+      "davanti": 6,
+      "lato": 14,
+      "colore_giocatore": true
+    }
+  ]
+}

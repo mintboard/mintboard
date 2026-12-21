@@ -1,0 +1,114 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 172,
+    "y": 8,
+    "w": 406,
+    "h": 72,
+    "font": "Archivo",
+    "corpo": 36,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "illustrazione": {
+    "x": 46,
+    "y": 46,
+    "w": 658,
+    "h": 844
+  },
+  "rarita": {
+    "x": 46,
+    "y": 801,
+    "w": 140,
+    "h": 26,
+    "font": "Archivo",
+    "corpo": 13,
+    "peso": 600,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "marchio": {
+    "x": 52,
+    "y": 836,
+    "w": 76,
+    "h": 48,
+    "font": "Archivo",
+    "corpo": 15,
+    "peso": 500,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1,
+    "testo": "Tipo:"
+  },
+  "tipo": {
+    "x": 124,
+    "y": 836,
+    "w": 290,
+    "h": 48,
+    "font": "Archivo",
+    "corpo": 17,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 52,
+    "y": 924,
+    "w": 432,
+    "h": 96,
+    "font": "Archivo",
+    "corpo": 17,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "fondo",
+    "maiuscolo": true
+  },
+  "attacco": {
+    "x": 514,
+    "y": 876,
+    "w": 84,
+    "h": 120,
+    "font": "Archivo",
+    "corpo": 76,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "difesa": {
+    "x": 628,
+    "y": 876,
+    "w": 84,
+    "h": 120,
+    "font": "Archivo",
+    "corpo": 76,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "set": {
+    "x": 520,
+    "y": 1020,
+    "w": 196,
+    "h": 22,
+    "font": "Archivo",
+    "corpo": 12,
+    "peso": 600,
+    "allinea": "destra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Officina // RE1"
+  }
+}

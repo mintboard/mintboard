@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Burrowby» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 676,
+    "w": 630,
+    "h": 110,
+    "font": "Lora",
+    "corpo": 92,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "testo": "Parentele"
+  },
+  "tipo": {
+    "x": 60,
+    "y": 796,
+    "w": 630,
+    "h": 44,
+    "font": "Poppins",
+    "corpo": 24,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Famiglie da riunire"
+  }
+}

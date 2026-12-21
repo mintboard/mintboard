@@ -1,0 +1,29 @@
+{
+  "id": "once-per-game-abilities",
+  "nome": "Abilità una volta a partita",
+  "nome_en": "Once-Per-Game Abilities",
+  "nome_bgg": "Once-Per-Game Abilities",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Un'abilità forte si può usare una sola volta.",
+  "descrizione_en": "A powerful ability can be used only once.",
+  "come_funziona": "Si gira o si scarta il segnalino dopo l'uso.",
+  "giochi": [
+    "Bang! (alcuni personaggi)",
+    "Pandemic (eventi)",
+    "Cosmic Encounter"
+  ],
+  "pregi": "Momento decisivo da scegliere.",
+  "rischi": "Facile da dimenticare.",
+  "domande": [
+    "Come si ricorda che è stata usata?"
+  ],
+  "collegate": [
+    "Variable Player Powers"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/once-per-game-abilities.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 30,
+  "avvio": false
+}

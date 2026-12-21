@@ -1,0 +1,29 @@
+{
+  "id": "critical-hits-and-failures",
+  "nome": "Colpi critici",
+  "nome_en": "Critical Hits and Failures",
+  "nome_bgg": "Critical Hits and Failures",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Risultati estremi danno effetti speciali, positivi o negativi.",
+  "descrizione_en": "Extreme results trigger special effects, good or bad.",
+  "come_funziona": "Il tiro massimo o minimo attiva un bonus o un disastro.",
+  "giochi": [
+    "Gloomhaven (carte modificatore)",
+    "Dungeons & Dragons",
+    "Descent"
+  ],
+  "pregi": "Momenti memorabili.",
+  "rischi": "Aumenta la varianza.",
+  "domande": [
+    "Cosa succede con un critico?"
+  ],
+  "collegate": [
+    "Stat Check Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/critical-hits-and-failures.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 54,
+  "avvio": false
+}

@@ -1,0 +1,45 @@
+{
+  "base": "porpora",
+  "varianti": {
+    "porpora": {
+      "primario": "#5E3F8F",
+      "secondario": "#2B2520",
+      "fondo": "#F1E6CC",
+      "testo": "#2B2520",
+      "accento": "#8C8172",
+      "metallo": "#FFFFFF"
+    },
+    "mare": {
+      "primario": "#2F7FA3",
+      "secondario": "#2B2520",
+      "fondo": "#F1E6CC",
+      "testo": "#2B2520",
+      "accento": "#8C8172",
+      "metallo": "#FFFFFF"
+    },
+    "ocra": {
+      "primario": "#A8741C",
+      "secondario": "#2B2520",
+      "fondo": "#F1E6CC",
+      "testo": "#2B2520",
+      "accento": "#8C8172",
+      "metallo": "#FFFFFF"
+    },
+    "ulivo": {
+      "primario": "#3F7F3A",
+      "secondario": "#2B2520",
+      "fondo": "#F1E6CC",
+      "testo": "#2B2520",
+      "accento": "#8C8172",
+      "metallo": "#FFFFFF"
+    },
+    "mattone": {
+      "primario": "#B23A34",
+      "secondario": "#2B2520",
+      "fondo": "#F1E6CC",
+      "testo": "#2B2520",
+      "accento": "#8C8172",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

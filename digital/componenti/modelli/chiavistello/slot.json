@@ -1,0 +1,59 @@
+{
+  "fonte": "disposizione da ShuffleKit «Keywhistle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 52,
+    "y": 176,
+    "w": 646,
+    "h": 364
+  },
+  "costo": {
+    "x": 60,
+    "y": 92,
+    "w": 88,
+    "h": 70,
+    "font": "Cinzel",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 172,
+    "y": 48,
+    "w": 530,
+    "h": 32,
+    "font": "Poppins",
+    "corpo": 18,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "nome": {
+    "x": 172,
+    "y": 80,
+    "w": 530,
+    "h": 76,
+    "font": "Cinzel",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo"
+  },
+  "testo": {
+    "x": 72,
+    "y": 588,
+    "w": 606,
+    "h": 400,
+    "font": "Lora",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

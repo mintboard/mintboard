@@ -1,0 +1,29 @@
+{
+  "id": "take-that",
+  "nome": "Attacchi diretti",
+  "nome_en": "Take That",
+  "nome_bgg": "Take That",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Si danneggiano direttamente gli altri giocatori.",
+  "descrizione_en": "Players directly harm other players.",
+  "come_funziona": "Carte o azioni tolgono risorse, punti o pezzi agli avversari.",
+  "giochi": [
+    "Munchkin",
+    "Exploding Kittens",
+    "Unstable Unicorns"
+  ],
+  "pregi": "Risate e colpi di scena.",
+  "rischi": "Chi è preso di mira si arrabbia.",
+  "domande": [
+    "Si può scegliere il bersaglio?"
+  ],
+  "collegate": [
+    "Interrupts"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/take-that.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 148,
+  "avvio": false
+}

@@ -1,0 +1,15 @@
+{
+  "tipo": "risorse",
+  "stile": "spazio",
+  "voci": [
+    {"id": "artefatto-alieno", "nome": "Artefatto alieno", "sinonimi": ["reliquia", "cristallo"]},
+    {"id": "pezzo-robot", "nome": "Pezzo di robot", "sinonimi": ["robot", "ricambio"]},
+    {"id": "satellite", "nome": "Satellite", "sinonimi": ["orbita", "sonda"]},
+    {"id": "razzo", "nome": "Razzo", "sinonimi": ["lancio", "nave"]},
+    {"id": "microchip", "nome": "Microchip", "sinonimi": ["chip", "tecnologia"]},
+    {"id": "ossigeno", "nome": "Ossigeno", "sinonimi": ["bombola", "aria"]},
+    {"id": "astronauta", "nome": "Astronauta", "sinonimi": ["casco", "equipaggio"]},
+    {"id": "pianeta", "nome": "Pianeta", "sinonimi": ["mondo", "colonia"]},
+    null
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "auction-english",
+  "nome": "Asta all'inglese",
+  "nome_en": "Auction: English",
+  "nome_bgg": "Auction: English",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Asta aperta in cui si rilancia finché nessuno offre di più.",
+  "descrizione_en": "An open auction where players raise until no one bids higher.",
+  "come_funziona": "Chiunque può rilanciare; vince l'ultimo offerente.",
+  "giochi": [
+    "Modern Art (un tipo di asta)",
+    "Power Grid"
+  ],
+  "pregi": "Classica e intuitiva.",
+  "rischi": "Può durare a lungo.",
+  "domande": [
+    "C'è un rilancio minimo?"
+  ],
+  "collegate": [
+    "Auction / Bidding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-english.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 132,
+  "avvio": false
+}

@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Azione",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Prendi risorse",
+          "tipo": "una a scelta",
+          "comando": "prendi(risorse)"
+        },
+        {
+          "testo": "Compra una carta dal mercato",
+          "tipo": "una a scelta",
+          "comando": "compra(carta)"
+        },
+        {
+          "testo": "Attiva una riga del tuo motore",
+          "tipo": "una a scelta",
+          "comando": "attiva(riga)"
+        }
+      ]
+    },
+    {
+      "nome": "Rendita",
+      "chi": "tutti insieme",
+      "regola": "a fine round",
+      "azioni": [
+        {
+          "testo": "Incassa la rendita delle carte possedute",
+          "tipo": "obbligatoria",
+          "comando": "incassa()"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando qualcuno arriva a 15 punti o dopo N round."
+}

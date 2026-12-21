@@ -1,0 +1,70 @@
+{
+  "id": "cappelluna",
+  "nome": "Cappelluna",
+  "fonte": "ShuffleKit «Mooncap» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Cappelluna 1",
+      "modello": "cappelluna",
+      "variante": "zucca",
+      "rif": "pacchetti/mooncap-01.jpg",
+      "esempio": {
+        "nome": "Pimpa",
+        "costo": "1",
+        "attacco": "3",
+        "difesa": "1",
+        "vita": "2"
+      }
+    },
+    {
+      "nome": "Cappelluna 2",
+      "modello": "cappelluna",
+      "variante": "lavanda",
+      "rif": "pacchetti/mooncap-02.jpg",
+      "esempio": {
+        "nome": "Vespina",
+        "costo": "2",
+        "attacco": "4",
+        "difesa": "3",
+        "vita": "1"
+      }
+    },
+    {
+      "nome": "Cappelluna 3",
+      "modello": "cappelluna",
+      "variante": "ruggine",
+      "rif": "pacchetti/mooncap-03.jpg",
+      "esempio": {
+        "nome": "Ruzzolo",
+        "costo": "3",
+        "attacco": "5",
+        "difesa": "6",
+        "vita": "3"
+      }
+    },
+    {
+      "nome": "Cappelluna 4",
+      "modello": "cappelluna",
+      "variante": "notte",
+      "rif": "pacchetti/mooncap-04.jpg",
+      "esempio": {
+        "nome": "Corvino",
+        "costo": "5",
+        "attacco": "8",
+        "difesa": "3",
+        "vita": "5"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "cappelluna-dorso",
+      "variante": "paglia",
+      "rif": "pacchetti/mooncap-05.jpg",
+      "dorso": true
+    }
+  ]
+}

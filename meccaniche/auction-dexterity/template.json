@@ -1,0 +1,27 @@
+{
+  "id": "auction-dexterity",
+  "nome": "Asta di abilità",
+  "nome_en": "Auction: Dexterity",
+  "nome_bgg": "Auction: Dexterity",
+  "famiglia": "Aste e offerte",
+  "descrizione": "L'offerta richiede un'abilità fisica.",
+  "descrizione_en": "Bidding requires a physical skill.",
+  "come_funziona": "Si offre lanciando, impilando o con una prova di destrezza.",
+  "giochi": [
+    "Pochi esempi noti, soprattutto nei party game"
+  ],
+  "pregi": "Risate.",
+  "rischi": "Poca strategia.",
+  "domande": [
+    "Che abilità serve?"
+  ],
+  "collegate": [
+    "Flicking"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-dexterity.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 140,
+  "avvio": false
+}

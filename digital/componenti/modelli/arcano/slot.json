@@ -1,0 +1,82 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "marchio": {
+    "x": 78,
+    "y": 92,
+    "w": 669,
+    "h": 30,
+    "font": "Cinzel",
+    "corpo": 16,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Reiner · Tarocchi"
+  },
+  "badge": {
+    "x": 382.5,
+    "y": 218,
+    "w": 60,
+    "h": 60
+  },
+  "illustrazione": {
+    "x": 78,
+    "y": 322,
+    "w": 669,
+    "h": 596
+  },
+  "nome": {
+    "x": 78,
+    "y": 952,
+    "w": 669,
+    "h": 86,
+    "font": "Cinzel",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "tratti": {
+    "x": 78,
+    "y": 1046,
+    "w": 669,
+    "h": 32,
+    "font": "Cinzel",
+    "corpo": 17,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "testo": {
+    "x": 98,
+    "y": 1120,
+    "w": 629,
+    "h": 166,
+    "font": "EB Garamond",
+    "corpo": 26,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 98,
+    "y": 1298,
+    "w": 629,
+    "h": 62,
+    "font": "EB Garamond",
+    "corpo": 20,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "centro",
+    "colore": "secondario"
+  }
+}

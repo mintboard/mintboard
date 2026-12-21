@@ -1,0 +1,45 @@
+{
+  "base": "rosso",
+  "varianti": {
+    "rosso": {
+      "primario": "#E2483A",
+      "secondario": "#A82A1E",
+      "fondo": "#FFF6E2",
+      "testo": "#1B2340",
+      "accento": "#1B2340",
+      "metallo": "#FFFFFF"
+    },
+    "giallo": {
+      "primario": "#F0A21E",
+      "secondario": "#C27A08",
+      "fondo": "#FFF6E2",
+      "testo": "#1B2340",
+      "accento": "#1B2340",
+      "metallo": "#FFFFFF"
+    },
+    "verde": {
+      "primario": "#3A9A55",
+      "secondario": "#1F6E36",
+      "fondo": "#FFF6E2",
+      "testo": "#1B2340",
+      "accento": "#1B2340",
+      "metallo": "#FFFFFF"
+    },
+    "blu": {
+      "primario": "#2E6FC4",
+      "secondario": "#184C92",
+      "fondo": "#FFF6E2",
+      "testo": "#1B2340",
+      "accento": "#1B2340",
+      "metallo": "#FFFFFF"
+    },
+    "notte": {
+      "primario": "#1E2A52",
+      "secondario": "#121A36",
+      "fondo": "#FFF6E2",
+      "testo": "#1B2340",
+      "accento": "#1B2340",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

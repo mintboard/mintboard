@@ -1,0 +1,59 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 1,
+    "max": 4,
+    "predefiniti": 3
+  },
+  "comuni": [
+    {
+      "voce": "Tabellone a griglia",
+      "x": 0,
+      "z": -10,
+      "p": {
+        "titolo": "Dungeon"
+      }
+    },
+    {
+      "voce": "Dado d20",
+      "x": 60,
+      "z": 20
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 60,
+      "z": -20,
+      "nome": "Incontri",
+      "mescola": true
+    },
+    {
+      "voce": "Teschio",
+      "x": -60,
+      "z": -20,
+      "quantita": 6,
+      "nome": "Mostro"
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Persona con cappello",
+      "davanti": 6,
+      "lato": -14,
+      "colore_giocatore": true,
+      "nome": "Eroe"
+    },
+    {
+      "voce": "Plancia giocatore",
+      "davanti": 14,
+      "lato": 6,
+      "titolo_giocatore": true,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Contatore",
+      "davanti": 6,
+      "lato": 24,
+      "nome": "Vita"
+    }
+  ]
+}

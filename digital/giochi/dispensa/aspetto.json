@@ -1,0 +1,18 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#4E5A2A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "legna": { "colore": "#A0652E", "forma": "tronco", "etichetta": "Legna" },
+    "grano": { "colore": "#E2B84A", "forma": "goccia", "etichetta": "Grano" },
+    "pecore": { "colore": "#F4EFE6", "forma": "disco", "etichetta": "Pecore" },
+    "cibo": { "colore": "#C0392B", "forma": "gemma", "etichetta": "Cibo" }
+  },
+  "zone": [
+    { "id": "luoghi", "tipo": "luoghi", "dati": "mappa", "colonne": 4, "x": 0.36, "y": 0.28, "larghezza": 0.68, "altezza": 0.46 },
+    { "id": "round", "tipo": "contatore", "dati": "round_di", "x": 0.85, "y": 0.06, "etichetta": "Round" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance_v", "di": "altri", "x": 0.85, "y": 0.12, "larghezza": 0.26, "altezza": 0.14 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance_v", "di": "io", "x": 0.36, "y": 0.8, "larghezza": 0.68, "altezza": 0.24 }
+  ]
+}

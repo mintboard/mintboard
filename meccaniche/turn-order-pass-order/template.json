@@ -1,0 +1,29 @@
+{
+  "id": "turn-order-pass-order",
+  "nome": "Ordine di chi passa",
+  "nome_en": "Turn Order: Pass Order",
+  "nome_bgg": "Turn Order: Pass Order",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "L'ordine del round successivo segue l'ordine in cui i giocatori hanno passato.",
+  "descrizione_en": "The next round's order follows the order in which players passed.",
+  "come_funziona": "Chi passa per primo sceglie la posizione migliore o gioca primo nel round dopo.",
+  "giochi": [
+    "Terra Mystica",
+    "Caylus",
+    "Gaia Project"
+  ],
+  "pregi": "Passare presto diventa una scelta tattica.",
+  "rischi": "Va spiegato bene e tracciato con segnalini.",
+  "domande": [
+    "Conviene passare presto? Cosa si guadagna?"
+  ],
+  "collegate": [
+    "Turn Order: Claim Action"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-pass-order.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 2,
+  "avvio": false
+}

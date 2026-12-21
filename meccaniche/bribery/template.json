@@ -1,0 +1,29 @@
+{
+  "id": "bribery",
+  "nome": "Corruzione",
+  "nome_en": "Bribery",
+  "nome_bgg": "Bribery",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Si pagano altri giocatori per ottenere qualcosa.",
+  "descrizione_en": "Players pay other players to obtain something.",
+  "come_funziona": "Si offrono risorse in cambio di un voto o di un aiuto.",
+  "giochi": [
+    "Cosmic Encounter",
+    "Chinatown",
+    "Dune"
+  ],
+  "pregi": "Economia sociale.",
+  "rischi": "Chi è ricco compra tutto.",
+  "domande": [
+    "Cosa si può comprare dagli altri?"
+  ],
+  "collegate": [
+    "Negotiation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/bribery.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 153,
+  "avvio": false
+}

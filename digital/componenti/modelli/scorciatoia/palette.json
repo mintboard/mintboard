@@ -1,0 +1,37 @@
+{
+  "base": "sfida",
+  "varianti": {
+    "sfida": {
+      "primario": "#1F6B4A",
+      "secondario": "#1F6B4A",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A22",
+      "accento": "#F5C71E",
+      "metallo": "#1F6B4A"
+    },
+    "oggetto": {
+      "primario": "#F2C21A",
+      "secondario": "#1F5A3E",
+      "fondo": "#1F5A3E",
+      "testo": "#1E2A22",
+      "accento": "#1F5A3E",
+      "metallo": "#FFFFFF"
+    },
+    "magia": {
+      "primario": "#C8233A",
+      "secondario": "#C8233A",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A22",
+      "accento": "#F5C71E",
+      "metallo": "#C8233A"
+    },
+    "guaio": {
+      "primario": "#8E9196",
+      "secondario": "#3E4248",
+      "fondo": "#FFFFFF",
+      "testo": "#1E2A22",
+      "accento": "#3E4248",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

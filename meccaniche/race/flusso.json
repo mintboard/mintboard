@@ -1,0 +1,25 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Movimento",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Tira i dadi e muovi la pedina",
+          "tipo": "obbligatoria",
+          "comando": "tira(dadi); muovi(pedina)"
+        },
+        {
+          "testo": "Applica l'effetto della casella",
+          "tipo": "obbligatoria",
+          "comando": "casella()"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vince chi arriva per primo all'ultima casella."
+}

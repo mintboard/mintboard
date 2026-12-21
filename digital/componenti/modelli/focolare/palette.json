@@ -1,0 +1,37 @@
+{
+  "base": "prato",
+  "varianti": {
+    "prato": {
+      "primario": "#2E9A46",
+      "secondario": "#5A3A1E",
+      "fondo": "#F7F0E2",
+      "testo": "#4A3018",
+      "accento": "#B9612E",
+      "metallo": "#FFFFFF"
+    },
+    "mattone": {
+      "primario": "#C9412E",
+      "secondario": "#5A3A1E",
+      "fondo": "#F7F0E2",
+      "testo": "#4A3018",
+      "accento": "#B9612E",
+      "metallo": "#FFFFFF"
+    },
+    "laguna": {
+      "primario": "#1AA3B2",
+      "secondario": "#5A3A1E",
+      "fondo": "#F7F0E2",
+      "testo": "#4A3018",
+      "accento": "#B9612E",
+      "metallo": "#FFFFFF"
+    },
+    "notte": {
+      "primario": "#2D4FA2",
+      "secondario": "#5A3A1E",
+      "fondo": "#F7F0E2",
+      "testo": "#4A3018",
+      "accento": "#B9612E",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

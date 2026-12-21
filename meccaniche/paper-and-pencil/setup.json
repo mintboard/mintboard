@@ -1,0 +1,23 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 1,
+    "max": 6,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Dado d6 (numeri)",
+      "x": 0,
+      "z": 0,
+      "quantita": 5
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Scheda dei punteggi",
+      "davanti": 12,
+      "lato": 0
+    }
+  ]
+}

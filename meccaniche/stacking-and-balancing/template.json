@@ -1,0 +1,29 @@
+{
+  "id": "stacking-and-balancing",
+  "nome": "Impilare in equilibrio",
+  "nome_en": "Stacking and Balancing",
+  "nome_bgg": "Stacking and Balancing",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si impilano pezzi senza far cadere la pila.",
+  "descrizione_en": "Pieces are stacked without toppling the pile.",
+  "come_funziona": "A turno si aggiunge un pezzo; chi fa cadere tutto perde.",
+  "giochi": [
+    "Jenga",
+    "Animal upon Animal",
+    "Rhino Hero"
+  ],
+  "pregi": "Tensione fisica, adatto ai bambini.",
+  "rischi": "Fortuna dell'abilità manuale.",
+  "domande": [
+    "Chi perde quando cade?"
+  ],
+  "collegate": [
+    "Physical Removal"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/stacking-and-balancing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 112,
+  "avvio": false
+}

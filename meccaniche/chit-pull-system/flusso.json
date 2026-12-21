@@ -1,0 +1,37 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "simultaneo",
+  "fasi": [
+    {
+      "nome": "Pesca",
+      "chi": "tutti insieme",
+      "regola": "se la somma dei gettoni pericolosi supera il limite si sballa",
+      "azioni": [
+        {
+          "testo": "Pesca un gettone dal tuo sacchetto e piazzalo",
+          "tipo": "ripetibile",
+          "comando": "pesca(sacchetto, 1)"
+        },
+        {
+          "testo": "Fermati quando vuoi",
+          "tipo": "facoltativa",
+          "comando": "fermati()"
+        }
+      ]
+    },
+    {
+      "nome": "Punti e acquisti",
+      "chi": "tutti a turno",
+      "azioni": [
+        {
+          "testo": "Prendi punti o compra gettoni nuovi (chi ha sballato sceglie solo uno dei due)",
+          "tipo": "una a scelta",
+          "comando": "compra(gettone)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Dopo 9 round: vince chi ha più punti."
+}

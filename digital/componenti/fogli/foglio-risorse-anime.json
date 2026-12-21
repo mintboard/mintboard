@@ -1,0 +1,129 @@
+{
+  "tipo": "risorse",
+  "stile": "anime",
+  "voci": [
+    {
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ]
+    },
+    {
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ]
+    },
+    {
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ]
+    },
+    {
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ]
+    },
+    {
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ]
+    },
+    {
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ]
+    },
+    {
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ]
+    },
+    {
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ]
+    },
+    {
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": []
+    },
+    {
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ]
+    },
+    {
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ]
+    },
+    {
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ]
+    },
+    {
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ]
+    },
+    {
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ]
+    },
+    {
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ]
+    },
+    {
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 4,
+    "max": 10,
+    "predefiniti": 6
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 0,
+      "z": -10,
+      "nome": "Parole",
+      "mescola": true
+    },
+    {
+      "voce": "Clessidra 60 s",
+      "x": 30,
+      "z": -10
+    },
+    {
+      "voce": "Blocco di post-it",
+      "x": -30,
+      "z": -10
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Blocco note",
+      "davanti": 10,
+      "lato": 0
+    }
+  ]
+}

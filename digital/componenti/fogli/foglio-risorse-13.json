@@ -1,0 +1,35 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    null,
+    null,
+    null,
+    null,
+    {
+      "id": "stato-scudo",
+      "nome": "Scudo attivo",
+      "sinonimi": []
+    },
+    {
+      "id": "stato-rapidita",
+      "nome": "Rapidità",
+      "sinonimi": []
+    },
+    {
+      "id": "carro",
+      "nome": "Carro",
+      "sinonimi": []
+    },
+    {
+      "id": "carrozza",
+      "nome": "Carrozza",
+      "sinonimi": []
+    },
+    {
+      "id": "dirigibile",
+      "nome": "Dirigibile",
+      "sinonimi": []
+    }
+  ]
+}

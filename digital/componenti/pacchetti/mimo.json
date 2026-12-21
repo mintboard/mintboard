@@ -1,0 +1,34 @@
+{
+  "id": "mimo",
+  "nome": "Mimo",
+  "fonte": "ShuffleKit «Mumfox» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Mimo 1",
+      "modello": "mimo",
+      "variante": "sipario",
+      "rif": "pacchetti/mumfox-01.jpg",
+      "esempio": {
+        "tipo": "Azioni",
+        "testo": "Lavarsi i denti",
+        "costo": "1",
+        "tratti": "Facile",
+        "ambientazione": "1 punto"
+      }
+    },
+    {
+      "nome": "Retro con la categoria",
+      "modello": "mimo-dorso",
+      "variante": "sipario",
+      "rif": "pacchetti/mumfox-02.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Azioni"
+      }
+    }
+  ]
+}

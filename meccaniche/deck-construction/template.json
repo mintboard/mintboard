@@ -1,0 +1,29 @@
+{
+  "id": "deck-construction",
+  "nome": "Costruzione del mazzo prima della partita",
+  "nome_en": "Deck Construction",
+  "nome_bgg": "Deck Construction",
+  "famiglia": "Carte e mano",
+  "descrizione": "Il mazzo si costruisce prima di giocare, scegliendo da una collezione.",
+  "descrizione_en": "The deck is built before play, choosing from a collection.",
+  "come_funziona": "Ogni giocatore prepara il suo mazzo secondo regole di composizione.",
+  "giochi": [
+    "Magic: The Gathering",
+    "Android: Netrunner",
+    "Arkham Horror LCG"
+  ],
+  "pregi": "Profondità fuori dal tavolo.",
+  "rischi": "Barriera per i nuovi.",
+  "domande": [
+    "Mazzi pronti per chi inizia?"
+  ],
+  "collegate": [
+    "Card Play Conflict Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/deck-construction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 38,
+  "avvio": false
+}

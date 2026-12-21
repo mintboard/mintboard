@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Banneret» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 90,
+    "y": 742,
+    "w": 570,
+    "h": 92,
+    "font": "Libre Baskerville",
+    "corpo": 68,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 10,
+    "testo": "Casate"
+  },
+  "fissi": [
+    {
+      "x": 110,
+      "y": 872,
+      "w": 530,
+      "h": 52,
+      "font": "Lato",
+      "corpo": 19,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "accento",
+      "maiuscolo": true,
+      "spaziatura": 5,
+      "testo": "Un gioco di casate e stendardi"
+    }
+  ]
+}

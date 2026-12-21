@@ -1,0 +1,252 @@
+{
+ "template-01.png": [
+  "acting",
+  "drawing",
+  "narrative-choice-paragraph",
+  "ordering",
+  "paper-and-pencil",
+  "role-playing",
+  "singing",
+  "speed-matching"
+ ],
+ "template-02.png": [
+  "spelling",
+  "storytelling",
+  "action-drafting",
+  "action-event",
+  "action-points",
+  "action-queue",
+  "action-retrieval",
+  "advantage-token"
+ ],
+ "template-03.png": [
+  "chaining",
+  "command-cards",
+  "expiring-actions",
+  "force-commitment",
+  "kill-steal",
+  "once-per-game-abilities",
+  "order-counters",
+  "rondel"
+ ],
+ "template-04.png": [
+  "tags",
+  "variable-player-powers",
+  "worker-placement",
+  "worker-placement-different-worker-types",
+  "worker-placement-with-dice-workers",
+  "action-timer",
+  "follow",
+  "interrupts"
+ ],
+ "template-05.png": [
+  "lose-a-turn",
+  "passed-action-token",
+  "real-time",
+  "simultaneous-action-selection",
+  "single-play",
+  "turn-order-auction",
+  "turn-order-claim-action",
+  "turn-order-pass-order"
+ ],
+ "template-06.png": [
+  "turn-order-progressive",
+  "turn-order-random",
+  "turn-order-role-order",
+  "turn-order-stat-based",
+  "turn-order-time-track",
+  "variable-phase-order",
+  "algorithmic-resolution",
+  "betting-and-bluffing"
+ ],
+ "template-07.png": [
+  "bias",
+  "bingo",
+  "chit-pull-system",
+  "critical-hits-and-failures",
+  "cube-tower",
+  "dice-rolling",
+  "die-icon-resolution",
+  "different-dice-movement"
+ ],
+ "template-08.png": [
+  "minimap-resolution",
+  "push-your-luck",
+  "random-production",
+  "ratio-combat-results-table",
+  "re-rolling-and-locking",
+  "roll-spin-and-move",
+  "stat-check-resolution",
+  "alliances"
+ ],
+ "template-09.png": [
+  "bribery",
+  "catch-the-leader",
+  "handicaps",
+  "lane-battler",
+  "negotiation",
+  "player-elimination",
+  "player-judge",
+  "prisoner-s-dilemma"
+ ],
+ "template-10.png": [
+  "rock-paper-scissors",
+  "take-that",
+  "tug-of-war",
+  "voting",
+  "area-impulse",
+  "area-movement",
+  "facing",
+  "flicking"
+ ],
+ "template-11.png": [
+  "grid-movement",
+  "hexagon-grid",
+  "hidden-movement",
+  "impulse-movement",
+  "line-of-sight",
+  "measurement-movement",
+  "movement-points",
+  "movement-template"
+ ],
+ "template-12.png": [
+  "moving-multiple-units",
+  "pattern-movement",
+  "point-to-point-movement",
+  "programmed-movement",
+  "relative-movement",
+  "resource-to-move",
+  "slide-push",
+  "square-grid"
+ ],
+ "template-13.png": [
+  "three-dimensional-movement",
+  "track-movement",
+  "zone-of-control",
+  "area-majority-influence",
+  "connections",
+  "crayon-rail-system",
+  "enclosure",
+  "grid-coverage"
+ ],
+ "template-14.png": [
+  "king-of-the-hill",
+  "line-drawing",
+  "mancala",
+  "map-addition",
+  "map-deformation",
+  "map-reduction",
+  "modular-board",
+  "multiple-maps"
+ ],
+ "template-15.png": [
+  "neighbor-scope",
+  "network-and-route-building",
+  "pattern-building",
+  "pattern-recognition",
+  "physical-removal",
+  "pieces-as-map",
+  "secret-unit-deployment",
+  "stacking-and-balancing"
+ ],
+ "template-16.png": [
+  "static-capture",
+  "tile-placement",
+  "auction-bidding",
+  "auction-compensation",
+  "auction-dexterity",
+  "auction-dutch",
+  "auction-dutch-priority",
+  "auction-english"
+ ],
+ "template-17.png": [
+  "auction-fixed-placement",
+  "auction-multiple-lot",
+  "auction-once-around",
+  "auction-sealed-bid",
+  "auction-turn-order-until-pass",
+  "bids-as-wagers",
+  "closed-economy-auction",
+  "constrained-bidding"
+ ],
+ "template-18.png": [
+  "i-cut-you-choose",
+  "predictive-bid",
+  "selection-order-bid",
+  "automatic-resource-growth",
+  "commodity-speculation",
+  "contracts",
+  "delayed-purchase",
+  "income"
+ ],
+ "template-19.png": [
+  "increase-value-of-unchosen-resources",
+  "investment",
+  "loans",
+  "market",
+  "ownership",
+  "pick-up-and-deliver",
+  "resource-queue",
+  "set-collection"
+ ],
+ "template-20.png": [
+  "stock-holding",
+  "tech-trees-tech-tracks",
+  "trading",
+  "victory-points-as-a-resource",
+  "campaign-battle-card-driven",
+  "card-play-conflict-resolution",
+  "closed-drafting",
+  "deck-bag-and-pool-building"
+ ],
+ "template-21.png": [
+  "deck-construction",
+  "hand-management",
+  "hot-potato",
+  "ladder-climbing",
+  "layering",
+  "matching",
+  "melding-and-splaying",
+  "move-through-deck"
+ ],
+ "template-22.png": [
+  "multi-use-cards",
+  "open-drafting",
+  "trick-taking",
+  "communication-limits",
+  "cooperative-game",
+  "deduction",
+  "hidden-roles",
+  "hidden-victory-points"
+ ],
+ "template-23.png": [
+  "induction",
+  "memory",
+  "questions-and-answers",
+  "roles-with-asymmetric-information",
+  "semi-cooperative-game",
+  "solo-solitaire-game",
+  "targeted-clues",
+  "team-based-game"
+ ],
+ "template-24.png": [
+  "traitor-game",
+  "visual-restriction",
+  "elapsed-real-time-ending",
+  "end-game-bonuses",
+  "finale-ending",
+  "highest-lowest-scoring",
+  "race",
+  "score-and-reset-game"
+ ],
+ "template-25.png": [
+  "single-loser-game",
+  "sudden-death-ending",
+  "events",
+  "legacy-game",
+  "retirement",
+  "scenario-mission-campaign-game",
+  "simulation",
+  "variable-set-up"
+ ]
+}

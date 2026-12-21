@@ -1,0 +1,31 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 3,
+    "max": 6,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 0,
+      "z": -15,
+      "nome": "Lotti",
+      "mescola": true
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Banconota 10",
+      "davanti": 6,
+      "lato": -8,
+      "quantita": 3
+    },
+    {
+      "voce": "Banconota 1",
+      "davanti": 6,
+      "lato": 10,
+      "quantita": 5
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mooncap» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 64,
+    "y": 56,
+    "w": 622,
+    "h": 938
+  },
+  "costo": {
+    "x": 68,
+    "y": 54,
+    "w": 150,
+    "h": 180,
+    "font": "Outfit",
+    "corpo": 150,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "specchio": {
+      "x": 532,
+      "y": 816,
+      "w": 150,
+      "h": 180,
+      "rotazione": 180
+    }
+  },
+  "nome": {
+    "x": 262,
+    "y": 106,
+    "w": 384,
+    "h": 76,
+    "font": "Outfit",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "attacco": {
+    "x": 98,
+    "y": 850,
+    "w": 72,
+    "h": 96,
+    "font": "Outfit",
+    "corpo": 58,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "difesa": {
+    "x": 237,
+    "y": 850,
+    "w": 72,
+    "h": 96,
+    "font": "Outfit",
+    "corpo": 58,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "vita": {
+    "x": 376,
+    "y": 850,
+    "w": 72,
+    "h": 96,
+    "font": "Outfit",
+    "corpo": 58,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo"
+  }
+}

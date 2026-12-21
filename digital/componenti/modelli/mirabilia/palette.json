@@ -1,0 +1,61 @@
+{
+  "base": "rubino",
+  "varianti": {
+    "rubino": {
+      "primario": "#C0392B",
+      "secondario": "#6E1A12",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "arancio": {
+      "primario": "#D86A1E",
+      "secondario": "#7A340A",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "oro": {
+      "primario": "#C9A021",
+      "secondario": "#6E540A",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "smeraldo": {
+      "primario": "#3E8E3A",
+      "secondario": "#1A4A18",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "zaffiro": {
+      "primario": "#2E74C4",
+      "secondario": "#123E70",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "indaco": {
+      "primario": "#4B3FA0",
+      "secondario": "#221A5A",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    },
+    "ametista": {
+      "primario": "#8E44AD",
+      "secondario": "#4A1A60",
+      "fondo": "#F1E7D2",
+      "testo": "#2E2418",
+      "accento": "#8A6A3A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

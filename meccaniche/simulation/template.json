@@ -1,0 +1,29 @@
+{
+  "id": "simulation",
+  "nome": "Simulazione",
+  "nome_en": "Simulation",
+  "nome_bgg": "Simulation",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "Il gioco imita un sistema reale con fedeltà.",
+  "descrizione_en": "The game faithfully imitates a real-world system.",
+  "come_funziona": "Regole dettagliate riproducono storia, economia o fisica.",
+  "giochi": [
+    "Twilight Struggle",
+    "1830",
+    "Advanced Squad Leader"
+  ],
+  "pregi": "Coerenza tematica.",
+  "rischi": "Regole pesanti.",
+  "domande": [
+    "Quanto deve essere realistico?"
+  ],
+  "collegate": [
+    "Ratio / Combat Results Table"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/simulation.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 198,
+  "avvio": false
+}

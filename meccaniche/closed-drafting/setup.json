@@ -1,0 +1,32 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 7,
+    "predefiniti": 4
+  },
+  "comuni": [
+    {
+      "voce": "Scheda dei punteggi",
+      "x": 0,
+      "z": 0
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Mazzo 20 carte",
+      "davanti": 10,
+      "lato": -12,
+      "nome": "Mano",
+      "colore_giocatore": true,
+      "mescola": true
+    },
+    {
+      "voce": "Plancia giocatore",
+      "davanti": 14,
+      "lato": 14,
+      "titolo_giocatore": true,
+      "colore_giocatore": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "network-and-route-building",
+  "nome": "Reti e rotte",
+  "nome_en": "Network and Route Building",
+  "nome_bgg": "Network and Route Building",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si costruiscono reti di percorsi sulla mappa.",
+  "descrizione_en": "Networks of routes are built on the map.",
+  "come_funziona": "Si occupano tratte tra città per collegare obiettivi o incassare.",
+  "giochi": [
+    "Ticket to Ride",
+    "Brass",
+    "Power Grid"
+  ],
+  "pregi": "Obiettivi a lungo termine.",
+  "rischi": "Blocchi ostili.",
+  "domande": [
+    "Le tratte si possono condividere?"
+  ],
+  "collegate": [
+    "Point to Point Movement",
+    "Connections"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/network-and-route-building.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 101,
+  "avvio": true
+}

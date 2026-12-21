@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hueborough» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 175,
+    "y": 802,
+    "w": 400,
+    "h": 64,
+    "font": "Oswald",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Atti"
+  }
+}

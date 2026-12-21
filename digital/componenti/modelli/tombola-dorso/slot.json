@@ -1,0 +1,34 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hollerbee» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 664,
+    "w": 590,
+    "h": 120,
+    "font": "Lora",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "stile": "corsivo",
+    "testo": "Tombola"
+  },
+  "tipo": {
+    "x": 80,
+    "y": 790,
+    "w": 590,
+    "h": 56,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 7,
+    "testo": "Estrazioni"
+  }
+}

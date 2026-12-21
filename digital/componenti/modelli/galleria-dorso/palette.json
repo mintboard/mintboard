@@ -1,0 +1,13 @@
+{
+  "base": "azzurro",
+  "varianti": {
+    "azzurro": {
+      "primario": "#1E6A86",
+      "secondario": "#0E2A35",
+      "fondo": "#EBD9AE",
+      "testo": "#2B1E12",
+      "accento": "#9B6BE8",
+      "metallo": "#E2A93B"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "tile-placement",
+  "nome": "Piazzamento di tessere",
+  "nome_en": "Tile Placement",
+  "nome_bgg": "Tile Placement",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si piazzano tessere per costruire una mappa o una composizione.",
+  "descrizione_en": "Tiles are placed to build a map or a layout.",
+  "come_funziona": "Si pesca o si sceglie una tessera e la si attacca dove i lati combaciano.",
+  "giochi": [
+    "Carcassonne",
+    "Kingdomino",
+    "Cascadia"
+  ],
+  "pregi": "Ogni partita una mappa diversa.",
+  "rischi": "Tessere sfortunate da gestire.",
+  "domande": [
+    "Mappa comune o personale?",
+    "Esagoni o quadrati?"
+  ],
+  "collegate": [
+    "Map Addition",
+    "Pattern Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/tile-placement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 91,
+  "avvio": true
+}

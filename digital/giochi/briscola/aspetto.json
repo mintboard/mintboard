@@ -1,0 +1,16 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#1E5A3C", "panno": true },
+  "nascosto": true,
+  "mostra_punti": false,
+  "carte": { "stile": "napoletane" },
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.5, "y": 0.13, "etichetta": "" },
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mazzo", "x": 0.16, "y": 0.47, "etichetta": "Mazzo" },
+    { "id": "briscola", "tipo": "carta", "dati": "briscola", "x": 0.25, "y": 0.47, "etichetta": "Briscola" },
+    { "id": "tavola", "tipo": "fila", "dati": "in_tavola", "x": 0.5, "y": 0.47, "etichetta": "" },
+    { "id": "prese_altri", "tipo": "pila", "dati": "prese", "di": "altri", "x": 0.84, "y": 0.22, "etichetta": "Prese" },
+    { "id": "prese", "tipo": "pila", "dati": "prese", "di": "io", "x": 0.84, "y": 0.72, "etichetta": "Le tue prese" },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.5, "y": 0.8, "etichetta": "" }
+  ]
+}

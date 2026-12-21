@@ -1,0 +1,29 @@
+{
+  "id": "passed-action-token",
+  "nome": "Segnalino che passa",
+  "nome_en": "Passed Action Token",
+  "nome_bgg": "Passed Action Token",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Un segnalino dà un privilegio a chi lo tiene, poi passa ad altri.",
+  "descrizione_en": "A token grants a privilege to whoever holds it, then passes to others.",
+  "come_funziona": "Chi usa il privilegio cede il segnalino al giocatore indicato dalla regola.",
+  "giochi": [
+    "Concordia (prefetto)",
+    "Bohnanza (varianti)",
+    "Trajan"
+  ],
+  "pregi": "Il vantaggio circola e si contende.",
+  "rischi": "Il passaggio va spiegato bene.",
+  "domande": [
+    "Chi riceve il segnalino dopo averlo usato?"
+  ],
+  "collegate": [
+    "Advantage Token"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/passed-action-token.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 11,
+  "avvio": false
+}

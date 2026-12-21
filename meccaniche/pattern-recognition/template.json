@@ -1,0 +1,29 @@
+{
+  "id": "pattern-recognition",
+  "nome": "Riconoscere schemi",
+  "nome_en": "Pattern Recognition",
+  "nome_bgg": "Pattern Recognition",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Bisogna riconoscere schemi o figure più in fretta degli altri.",
+  "descrizione_en": "You must spot patterns or shapes faster than the others.",
+  "come_funziona": "Si cerca tra le carte un insieme che rispetta una regola.",
+  "giochi": [
+    "Set",
+    "Dobble",
+    "Ubongo"
+  ],
+  "pregi": "Rapidità.",
+  "rischi": "Chi è veloce vince sempre.",
+  "domande": [
+    "Il tempo conta?"
+  ],
+  "collegate": [
+    "Speed Matching"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/pattern-recognition.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 105,
+  "avvio": false
+}

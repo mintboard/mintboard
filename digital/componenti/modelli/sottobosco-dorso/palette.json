@@ -1,0 +1,13 @@
+{
+  "base": "carta",
+  "varianti": {
+    "carta": {
+      "primario": "#2D7A73",
+      "secondario": "#2A2119",
+      "fondo": "#F1E5C8",
+      "testo": "#2A2119",
+      "accento": "#E2BD7A",
+      "metallo": "#FFF6E2"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "fonte": "disposizione da ShuffleKit «Lodestar» (autorizzato); grafica originale Reiner",
+  "formato": [
+    1050,
+    750
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 600,
+    "h": 750
+  },
+  "nome": {
+    "x": 560,
+    "y": 36,
+    "w": 464,
+    "h": 92,
+    "font": "Luckiest Guy",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "spaziatura": 1
+  },
+  "tipo": {
+    "x": 560,
+    "y": 132,
+    "w": 464,
+    "h": 52,
+    "font": "Rye",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "testo": {
+    "x": 96,
+    "y": 566,
+    "w": 650,
+    "h": 140,
+    "font": "Crimson Text",
+    "corpo": 29,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "badge": {
+    "x": 762,
+    "y": 608,
+    "w": 68,
+    "h": 68
+  }
+}

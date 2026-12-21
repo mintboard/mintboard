@@ -1,0 +1,29 @@
+{
+  "id": "bias",
+  "nome": "Preferenze dei giocatori",
+  "nome_en": "Bias",
+  "nome_bgg": "Bias",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Il risultato dipende da giudizi o preferenze soggettive dei giocatori.",
+  "descrizione_en": "The outcome depends on players' subjective judgments or preferences.",
+  "come_funziona": "Si indovina o si confronta ciò che pensano gli altri.",
+  "giochi": [
+    "Wavelength",
+    "Dixit (in parte)"
+  ],
+  "pregi": "Conversazioni e risate.",
+  "rischi": "Risultati discutibili.",
+  "domande": [
+    "Cosa devono indovinare i giocatori?"
+  ],
+  "collegate": [
+    "Voting",
+    "Player Judge"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/bias.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 64,
+  "avvio": false
+}

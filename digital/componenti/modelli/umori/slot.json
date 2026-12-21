@@ -1,0 +1,54 @@
+{
+  "fonte": "disposizione da ShuffleKit «Moodwhorl» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 34,
+    "y": 34,
+    "w": 682,
+    "h": 800
+  },
+  "tipo": {
+    "x": 206,
+    "y": 54,
+    "w": 338,
+    "h": 58,
+    "font": "Cinzel",
+    "corpo": 34,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "costo": {
+    "x": 608,
+    "y": 72,
+    "w": 92,
+    "h": 66,
+    "font": "Cinzel",
+    "corpo": 56,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "badge": {
+    "x": 50,
+    "y": 140,
+    "w": 92,
+    "h": 92
+  },
+  "testo": {
+    "x": 86,
+    "y": 836,
+    "w": 578,
+    "h": 142,
+    "font": "EB Garamond",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

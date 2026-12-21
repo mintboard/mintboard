@@ -1,0 +1,29 @@
+{
+  "base": "inchiostro",
+  "varianti": {
+    "inchiostro": {
+      "primario": "#1F2433",
+      "secondario": "#5A5F6E",
+      "fondo": "#F2ECDB",
+      "testo": "#1F2433",
+      "accento": "#FFFFFF",
+      "metallo": "#C9A23E"
+    },
+    "bosco": {
+      "primario": "#24453A",
+      "secondario": "#5A5F6E",
+      "fondo": "#F2ECDB",
+      "testo": "#24453A",
+      "accento": "#FFFFFF",
+      "metallo": "#C9A23E"
+    },
+    "mattone": {
+      "primario": "#7A2E24",
+      "secondario": "#5A5F6E",
+      "fondo": "#F2ECDB",
+      "testo": "#7A2E24",
+      "accento": "#FFFFFF",
+      "metallo": "#D8B25A"
+    }
+  }
+}

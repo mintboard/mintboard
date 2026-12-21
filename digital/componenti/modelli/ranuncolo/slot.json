@@ -1,0 +1,135 @@
+{
+  "fonte": "disposizione da ShuffleKit «Marigold» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 14,
+    "y": 14,
+    "w": 722,
+    "h": 752
+  },
+  "nome": {
+    "x": 78,
+    "y": 40,
+    "w": 594,
+    "h": 78,
+    "font": "Grenze",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "tipo": {
+    "x": 76,
+    "y": 702,
+    "w": 556,
+    "h": 66,
+    "font": "Grenze",
+    "corpo": 32,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo"
+  },
+  "icona_tipo": {
+    "x": 652,
+    "y": 715,
+    "w": 40,
+    "h": 40,
+    "valori": [
+      "Pedina creatura — Bue",
+      "Pedina terra — Prato",
+      "Pedina manufatto — Tesoro",
+      "Pedina incanto — Aura"
+    ]
+  },
+  "testo": {
+    "x": 56,
+    "y": 778,
+    "w": 638,
+    "h": 112,
+    "font": "Alegreya",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 56,
+    "y": 906,
+    "w": 516,
+    "h": 68,
+    "font": "Alegreya",
+    "corpo": 21,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "stile": "corsivo"
+  },
+  "attacco": {
+    "x": 600,
+    "y": 904,
+    "w": 52,
+    "h": 66,
+    "font": "Grenze",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "difesa": {
+    "x": 666,
+    "y": 904,
+    "w": 52,
+    "h": 66,
+    "font": "Grenze",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "set": {
+    "x": 52,
+    "y": 986,
+    "w": 320,
+    "h": 30,
+    "font": "Alegreya",
+    "corpo": 16,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "RNC 001"
+  },
+  "fissi": [
+    {
+      "x": 648,
+      "y": 904,
+      "w": 22,
+      "h": 66,
+      "font": "Grenze",
+      "corpo": 46,
+      "peso": 700,
+      "allinea": "centro",
+      "colore": "secondario",
+      "testo": "/"
+    },
+    {
+      "x": 386,
+      "y": 986,
+      "w": 300,
+      "h": 30,
+      "font": "Alegreya",
+      "corpo": 16,
+      "peso": 400,
+      "allinea": "destra",
+      "colore": "accento",
+      "stile": "corsivo",
+      "testo": "Pedine del Ranuncolo"
+    }
+  ]
+}

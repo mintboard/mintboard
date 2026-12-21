@@ -1,0 +1,27 @@
+{
+  "id": "auction-dutch-priority",
+  "nome": "Asta olandese con priorità",
+  "nome_en": "Auction: Dutch Priority",
+  "nome_bgg": "Auction: Dutch Priority",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Il prezzo scende e chi compra prima sceglie per primo.",
+  "descrizione_en": "The price drops and whoever buys first picks first.",
+  "come_funziona": "Comprare presto costa di più ma dà la prima scelta.",
+  "giochi": [
+    "Pochi esempi noti: cerca su BGG prima di proporla"
+  ],
+  "pregi": "Ordine e prezzo insieme.",
+  "rischi": "Poco diffusa.",
+  "domande": [
+    "Cosa si ottiene comprando per primi?"
+  ],
+  "collegate": [
+    "Auction: Dutch"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-dutch-priority.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 134,
+  "avvio": false
+}

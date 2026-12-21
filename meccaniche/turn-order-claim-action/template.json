@@ -1,0 +1,30 @@
+{
+  "id": "turn-order-claim-action",
+  "nome": "Azione per il primo posto",
+  "nome_en": "Turn Order: Claim Action",
+  "nome_bgg": "Turn Order: Claim Action",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Un'azione o uno spazio del tabellone dà il diritto di giocare per primi.",
+  "descrizione_en": "An action or a board space grants the right to play first.",
+  "come_funziona": "Chi prende quell'azione diventa primo giocatore, rinunciando a un'altra azione.",
+  "giochi": [
+    "Agricola",
+    "Lords of Waterdeep",
+    "Le Havre"
+  ],
+  "pregi": "La precedenza ha un costo deciso dai giocatori.",
+  "rischi": "Se l'azione vale poco, nessuno la prende.",
+  "domande": [
+    "Cosa dà, oltre alla precedenza, l'azione «primo giocatore»?"
+  ],
+  "collegate": [
+    "Worker Placement",
+    "Turn Order: Progressive"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-claim-action.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 3,
+  "avvio": false
+}

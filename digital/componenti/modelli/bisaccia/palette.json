@@ -1,0 +1,53 @@
+{
+  "base": "comune",
+  "varianti": {
+    "comune": {
+      "primario": "#7D7F84",
+      "secondario": "#3E4046",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    },
+    "non-comune": {
+      "primario": "#2E8B3E",
+      "secondario": "#145020",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    },
+    "raro": {
+      "primario": "#2F5FAF",
+      "secondario": "#132E66",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    },
+    "molto-raro": {
+      "primario": "#7A3FB0",
+      "secondario": "#3A1660",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    },
+    "leggendario": {
+      "primario": "#D9791E",
+      "secondario": "#7A3A08",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    },
+    "artefatto": {
+      "primario": "#B3262C",
+      "secondario": "#5E0E12",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    }
+  }
+}

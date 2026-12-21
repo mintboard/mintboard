@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Aphelion» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 150,
+    "y": 715,
+    "w": 450,
+    "h": 100,
+    "font": "Saira Condensed",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 10,
+    "testo": "ORBITA"
+  },
+  "fissi": [
+    {
+      "x": 150,
+      "y": 832,
+      "w": 450,
+      "h": 30,
+      "font": "Barlow Semi Condensed",
+      "corpo": 20,
+      "peso": 600,
+      "allinea": "centro",
+      "colore": "metallo",
+      "maiuscolo": true,
+      "spaziatura": 6,
+      "testo": "Gioco di carte spaziale"
+    }
+  ]
+}

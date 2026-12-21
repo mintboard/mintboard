@@ -1,0 +1,53 @@
+{
+  "base": "ferro",
+  "varianti": {
+    "ferro": {
+      "primario": "#D5D9DD",
+      "secondario": "#7D858C",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    },
+    "spirito": {
+      "primario": "#F1E6C4",
+      "secondario": "#A8915A",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    },
+    "drago": {
+      "primario": "#BCD7EE",
+      "secondario": "#4F7CA3",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    },
+    "ombra": {
+      "primario": "#363A42",
+      "secondario": "#8A919C",
+      "fondo": "#0B0C0D",
+      "testo": "#FFFFFF",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    },
+    "fuoco": {
+      "primario": "#F2B9A0",
+      "secondario": "#B4553A",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    },
+    "bestia": {
+      "primario": "#C9E4B8",
+      "secondario": "#4F8A3C",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#E4E7EA"
+    }
+  }
+}

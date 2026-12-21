@@ -1,0 +1,20 @@
+{
+  "fonte": "disposizione da ShuffleKit «Leadlight» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 183,
+    "y": 808,
+    "w": 384,
+    "h": 60,
+    "font": "Marcellus SC",
+    "corpo": 50,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "spaziatura": 8,
+    "testo": "Rosone"
+  }
+}

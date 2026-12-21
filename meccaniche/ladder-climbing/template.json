@@ -1,0 +1,29 @@
+{
+  "id": "ladder-climbing",
+  "nome": "Scalata",
+  "nome_en": "Ladder Climbing",
+  "nome_bgg": "Ladder Climbing",
+  "famiglia": "Carte e mano",
+  "descrizione": "Bisogna giocare una combinazione più alta di quella sul tavolo oppure passare.",
+  "descrizione_en": "You must play a higher combination than the one on the table, or pass.",
+  "come_funziona": "Si rilancia finché tutti passano; chi ha giocato per ultimo apre il giro dopo.",
+  "giochi": [
+    "Tichu",
+    "The Great Dalmuti",
+    "Haggis"
+  ],
+  "pregi": "Semplice e teso.",
+  "rischi": "Mani deboli restano bloccate.",
+  "domande": [
+    "Quali combinazioni sono ammesse?"
+  ],
+  "collegate": [
+    "Trick-taking"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/ladder-climbing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 45,
+  "avvio": false
+}

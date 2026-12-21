@@ -1,0 +1,29 @@
+{
+  "id": "predictive-bid",
+  "nome": "Dichiarazione delle prese",
+  "nome_en": "Predictive Bid",
+  "nome_bgg": "Predictive Bid",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si dichiara in anticipo quanto si farà (prese, punti).",
+  "descrizione_en": "You declare in advance how much you will make (tricks, points).",
+  "come_funziona": "Si fanno punti solo se si rispetta esattamente la dichiarazione.",
+  "giochi": [
+    "Wizard",
+    "Oh Hell!",
+    "Bridge"
+  ],
+  "pregi": "Trick-taking più fine.",
+  "rischi": "Errori costosi.",
+  "domande": [
+    "Si deve fare esattamente o almeno?"
+  ],
+  "collegate": [
+    "Trick-taking"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/predictive-bid.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 145,
+  "avvio": false
+}

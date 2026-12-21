@@ -1,0 +1,29 @@
+{
+  "id": "force-commitment",
+  "nome": "Impegno delle forze",
+  "nome_en": "Force Commitment",
+  "nome_bgg": "Force Commitment",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Prima di un conflitto si impegnano forze o risorse in anticipo, spesso di nascosto.",
+  "descrizione_en": "Before a conflict, forces or resources are committed in advance, often secretly.",
+  "come_funziona": "Si dichiarano o si piazzano le forze, poi si rivela e si risolve.",
+  "giochi": [
+    "Dune",
+    "Il Trono di Spade",
+    "Blood Rage"
+  ],
+  "pregi": "Bluff e calcolo.",
+  "rischi": "Chi perde spreca tutto.",
+  "domande": [
+    "Le forze impegnate si perdono comunque?"
+  ],
+  "collegate": [
+    "Card Play Conflict Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/force-commitment.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 32,
+  "avvio": false
+}

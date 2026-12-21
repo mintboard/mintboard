@@ -1,0 +1,74 @@
+{
+  "id": "tramonto",
+  "nome": "Tramonto",
+  "fonte": "ShuffleKit «Afterglow» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Tramonto 1",
+      "modello": "tramonto",
+      "variante": "magenta",
+      "rif": "pacchetti/afterglow-01.jpg",
+      "esempio": {
+        "nome": "Zannastrega",
+        "costo": "7",
+        "tipo": "Assalto",
+        "attacco": "3",
+        "testo": "NELLO SCONTRO: scarta la prima carta del mazzo e aggiungi il suo Attacco a questa. Se era un Assalto, il rivale ti cede una Carica.",
+        "tratti": "Predatore · Notte"
+      }
+    },
+    {
+      "nome": "Tramonto 2",
+      "modello": "tramonto",
+      "variante": "ciano",
+      "rif": "pacchetti/afterglow-02.jpg",
+      "esempio": {
+        "nome": "Natovolt",
+        "costo": "5",
+        "tipo": "Guardia",
+        "attacco": "2",
+        "testo": "FINCHÉ È IN GIOCO: ogni carta Statica costa una Carica in meno. NELLO SCONTRO: spendi una Carica per scambiare questa con una tua carta coperta.",
+        "tratti": "Costrutto · Bobina"
+      }
+    },
+    {
+      "nome": "Tramonto 3",
+      "modello": "tramonto",
+      "variante": "viola",
+      "rif": "pacchetti/afterglow-03.jpg",
+      "esempio": {
+        "nome": "Velonotte",
+        "costo": "6",
+        "tipo": "Guardia",
+        "attacco": "3",
+        "testo": "IN DIFESA: non succede niente. RIVELAZIONE: guarda la mano del rivale e rimetti in fondo una sua carta.",
+        "tratti": "Spirito · Velo"
+      }
+    },
+    {
+      "nome": "Tramonto 4",
+      "modello": "tramonto",
+      "variante": "lime",
+      "rif": "pacchetti/afterglow-04.jpg",
+      "esempio": {
+        "nome": "Fauci di spora",
+        "costo": "8",
+        "tipo": "Assalto",
+        "attacco": "5",
+        "testo": "NELLO SCONTRO: il rivale scarta una carta a caso prima del confronto. MARCIUME: ogni carta scartata così toglie 1 al suo Attacco.",
+        "tratti": "Fungo · Sciame"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "tramonto-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/afterglow-05.jpg",
+      "dorso": true
+    }
+  ]
+}

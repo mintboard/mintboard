@@ -1,0 +1,28 @@
+{
+  "id": "tombola",
+  "nome": "Tombola",
+  "fonte": "ShuffleKit «Hollerbee» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Tombola 1",
+      "modello": "tombola",
+      "variante": "blu",
+      "rif": "pacchetti/hollerbee-01.jpg",
+      "esempio": {
+        "tipo": "T",
+        "costo": "7"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "tombola-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/hollerbee-02.jpg",
+      "dorso": true
+    }
+  ]
+}

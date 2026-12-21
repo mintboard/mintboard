@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Delve» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 156,
+    "y": 618,
+    "w": 438,
+    "h": 66,
+    "font": "Silkscreen",
+    "corpo": 48,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3,
+    "testo": "GALLERIA"
+  },
+  "fissi": [
+    {
+      "x": 214,
+      "y": 730,
+      "w": 322,
+      "h": 34,
+      "font": "Silkscreen",
+      "corpo": 15,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "fondo",
+      "spaziatura": 1,
+      "testo": "GIOCO DA SOTTERRANEO"
+    }
+  ]
+}

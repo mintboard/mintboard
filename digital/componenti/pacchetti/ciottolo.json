@@ -1,0 +1,58 @@
+{
+  "id": "ciottolo",
+  "nome": "Ciottolo",
+  "fonte": "ShuffleKit «Tidestone» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Ciottolo 1",
+      "modello": "ciottolo",
+      "variante": "mare",
+      "rif": "pacchetti/tidestone-01.jpg",
+      "esempio": {
+        "nome": "Scoglio delle reti",
+        "costo": "10"
+      }
+    },
+    {
+      "nome": "Ciottolo 2",
+      "modello": "ciottolo",
+      "variante": "corallo",
+      "rif": "pacchetti/tidestone-02.jpg",
+      "esempio": {
+        "nome": "Arco di corallo",
+        "costo": "7"
+      }
+    },
+    {
+      "nome": "Ciottolo 3",
+      "modello": "ciottolo",
+      "variante": "alga",
+      "rif": "pacchetti/tidestone-03.jpg",
+      "esempio": {
+        "nome": "Casa sulle palafitte",
+        "costo": "4"
+      }
+    },
+    {
+      "nome": "Ciottolo 4",
+      "modello": "ciottolo",
+      "variante": "sabbia",
+      "rif": "pacchetti/tidestone-04.jpg",
+      "esempio": {
+        "nome": "Isolotto delle palme",
+        "costo": "1"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "ciottolo-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/tidestone-05.jpg",
+      "dorso": true
+    }
+  ]
+}

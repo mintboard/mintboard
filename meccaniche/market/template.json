@@ -1,0 +1,30 @@
+{
+  "id": "market",
+  "nome": "Mercato",
+  "nome_en": "Market",
+  "nome_bgg": "Market",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si compra e vende a un mercato con prezzi che possono variare.",
+  "descrizione_en": "Buy and sell at a market whose prices can change.",
+  "come_funziona": "Il prezzo sale quando si compra e scende quando si vende.",
+  "giochi": [
+    "Power Grid",
+    "Splendor",
+    "Through the Ages"
+  ],
+  "pregi": "Economia leggibile.",
+  "rischi": "Calcoli in più.",
+  "domande": [
+    "I prezzi cambiano?"
+  ],
+  "collegate": [
+    "Trading",
+    "Commodity Speculation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/market.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 117,
+  "avvio": false
+}

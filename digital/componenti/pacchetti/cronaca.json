@@ -1,0 +1,73 @@
+{
+  "id": "cronaca",
+  "nome": "Cronaca",
+  "fonte": "ShuffleKit «Broadsheet» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Cronaca 1",
+      "modello": "cronaca",
+      "variante": "v1",
+      "rif": "pacchetti/broadsheet-01.jpg",
+      "esempio": {
+        "nome": "Chiamata a raccolta",
+        "tipo": "Evento — Risposta",
+        "testo": "Giocala quando un rivale reclama un quartiere. Sposta fino a due tuoi lavoranti lì da qualunque punto della plancia, poi prendi il segnalino primo giocatore.",
+        "ambientazione": "Prima la campana. Le domande dopo.",
+        "set": "Cronaca · Evento"
+      }
+    },
+    {
+      "nome": "Cronaca 2",
+      "modello": "cronaca-b",
+      "variante": "v1",
+      "rif": "pacchetti/broadsheet-02.jpg",
+      "esempio": {
+        "nome": "Lanterna di ferro",
+        "tipo": "Equipaggiamento — Luce",
+        "testo": "Finché la porti, entri in un tunnel senza tirare. Passala a un vicino quando vuoi; scartala se lasci la mappa.",
+        "attacco": "1",
+        "ambientazione": "Costa meno di una torcia e non discute mai.",
+        "set": "Cronaca · Oggetto"
+      }
+    },
+    {
+      "nome": "Cronaca 3",
+      "modello": "cronaca-c",
+      "variante": "v1",
+      "rif": "pacchetti/broadsheet-03.jpg",
+      "esempio": {
+        "nome": "Il gabelliere",
+        "tipo": "Incontro — Guardia",
+        "testo": "Blocca il ponte. Paga due monete per passare, oppure battilo in una prova di forza e prendi tu il pedaggio.",
+        "costo": "05",
+        "attacco": "4",
+        "difesa": "3",
+        "set": "Cronaca · Incontro"
+      }
+    },
+    {
+      "nome": "Cronaca 4",
+      "modello": "cronaca-d",
+      "variante": "v1",
+      "rif": "pacchetti/broadsheet-04.jpg",
+      "esempio": {
+        "nome": "Preparazione",
+        "tipo": "Riferimento — Da due a quattro",
+        "testo": "1. Disponi i quattro quartieri in fila, mercato a faccia in su.\n2. Ogni giocatore riceve tre carte oggetto e un incontro.\n3. Metti le monete sulla banca.\n4. Chi ha letto il giornale per ultimo inizia.",
+        "ambientazione": "In due, lasciate fuori il quarto quartiere.",
+        "set": "Cronaca · Riferimento"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "cronaca-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/broadsheet-05.jpg",
+      "dorso": true
+    }
+  ]
+}

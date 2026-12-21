@@ -1,0 +1,107 @@
+{
+  "fonte": "disposizione da ShuffleKit «Broadsheet» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 58,
+    "y": 46,
+    "w": 560,
+    "h": 96,
+    "font": "Barlow Condensed",
+    "corpo": 51,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 58,
+    "y": 190,
+    "w": 500,
+    "h": 32,
+    "font": "Barlow Condensed",
+    "corpo": 18,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1.5
+  },
+  "testo": {
+    "x": 58,
+    "y": 262,
+    "w": 634,
+    "h": 540,
+    "font": "Source Sans 3",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 78,
+    "y": 882,
+    "w": 594,
+    "h": 74,
+    "font": "Source Sans 3",
+    "corpo": 20,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "secondario",
+    "stile": "corsivo"
+  },
+  "set": {
+    "x": 58,
+    "y": 984,
+    "w": 380,
+    "h": 24,
+    "font": "Barlow Condensed",
+    "corpo": 13,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1.5,
+    "testo": "CRONACA"
+  },
+  "fissi": [
+    {
+      "x": 78,
+      "y": 856,
+      "w": 200,
+      "h": 22,
+      "font": "Barlow Condensed",
+      "corpo": 16,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "accento",
+      "maiuscolo": true,
+      "spaziatura": 1.5,
+      "testo": "NOTA"
+    },
+    {
+      "x": 492,
+      "y": 984,
+      "w": 200,
+      "h": 24,
+      "font": "Source Sans 3",
+      "corpo": 12,
+      "peso": 600,
+      "allinea": "destra",
+      "colore": "accento",
+      "testo": "N. 06"
+    }
+  ],
+  "risorse": {
+    "x": 58,
+    "y": 716,
+    "w": 634,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

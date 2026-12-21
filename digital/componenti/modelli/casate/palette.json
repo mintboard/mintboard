@@ -1,0 +1,37 @@
+{
+  "base": "rovospina",
+  "varianti": {
+    "rovospina": {
+      "primario": "#B4532A",
+      "secondario": "#1C1A17",
+      "fondo": "#F3EBDA",
+      "testo": "#1C1A17",
+      "accento": "#E9DFC8",
+      "metallo": "#F3EBDA"
+    },
+    "pennalago": {
+      "primario": "#2E7F77",
+      "secondario": "#1C1A17",
+      "fondo": "#F3EBDA",
+      "testo": "#1C1A17",
+      "accento": "#E9DFC8",
+      "metallo": "#F3EBDA"
+    },
+    "fosconotte": {
+      "primario": "#6A4290",
+      "secondario": "#1C1A17",
+      "fondo": "#F3EBDA",
+      "testo": "#1C1A17",
+      "accento": "#E9DFC8",
+      "metallo": "#F3EBDA"
+    },
+    "solmarca": {
+      "primario": "#C9932A",
+      "secondario": "#1C1A17",
+      "fondo": "#F3EBDA",
+      "testo": "#1C1A17",
+      "accento": "#E9DFC8",
+      "metallo": "#F3EBDA"
+    }
+  }
+}

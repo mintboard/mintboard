@@ -1,0 +1,37 @@
+{
+  "base": "cielo",
+  "varianti": {
+    "cielo": {
+      "primario": "#2456C7",
+      "secondario": "#FFD23F",
+      "fondo": "#FFFDF5",
+      "testo": "#14161F",
+      "accento": "#E23B3B",
+      "metallo": "#FFFFFF"
+    },
+    "notte": {
+      "primario": "#3A2A6E",
+      "secondario": "#F2A93B",
+      "fondo": "#FFFDF5",
+      "testo": "#14161F",
+      "accento": "#E23B3B",
+      "metallo": "#FFFFFF"
+    },
+    "fiamma": {
+      "primario": "#C93A2B",
+      "secondario": "#FFE15C",
+      "fondo": "#FFFDF5",
+      "testo": "#14161F",
+      "accento": "#E23B3B",
+      "metallo": "#FFFFFF"
+    },
+    "giada": {
+      "primario": "#178A6A",
+      "secondario": "#FFD23F",
+      "fondo": "#FFFDF5",
+      "testo": "#14161F",
+      "accento": "#E23B3B",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

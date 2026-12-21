@@ -1,0 +1,33 @@
+{
+  "id": "indizio",
+  "nome": "Indizio",
+  "fonte": "ShuffleKit «Squintle» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Indizio 1",
+      "modello": "indizio",
+      "variante": "lilla",
+      "rif": "pacchetti/squintle-01.jpg",
+      "esempio": {
+        "nome": "Felce",
+        "tipo": "Arancio",
+        "tratti": "A punta",
+        "ambientazione": "Liscio",
+        "attacco": "Sì",
+        "difesa": "No",
+        "vita": "No"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "indizio-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/squintle-02.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sugarhaunt» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 52,
+    "y": 52,
+    "w": 646,
+    "h": 806
+  },
+  "costo": {
+    "x": 53,
+    "y": 58,
+    "w": 110,
+    "h": 100,
+    "font": "Bungee",
+    "corpo": 70,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo",
+    "specchio": {
+      "x": 587,
+      "y": 892,
+      "w": 110,
+      "h": 100,
+      "rotazione": 180
+    }
+  },
+  "nome": {
+    "x": 74,
+    "y": 892,
+    "w": 442,
+    "h": 88,
+    "font": "Bungee",
+    "corpo": 42,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "line-drawing",
+  "nome": "Disegnare linee",
+  "nome_en": "Line Drawing",
+  "nome_bgg": "Line Drawing",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si tracciano linee su un foglio o una mappa.",
+  "descrizione_en": "Lines are drawn on a sheet or a map.",
+  "come_funziona": "Si uniscono punti con linee per chiudere figure o collegare luoghi.",
+  "giochi": [
+    "Railroad Ink",
+    "Punti e quadrati"
+  ],
+  "pregi": "Carta e matita.",
+  "rischi": "Leggibilità del foglio.",
+  "domande": [
+    "Che linee sono ammesse?"
+  ],
+  "collegate": [
+    "Paper-and-Pencil"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/line-drawing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 103,
+  "avvio": false
+}

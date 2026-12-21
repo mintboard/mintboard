@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Moodwhorl» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 55,
+    "y": 715,
+    "w": 640,
+    "h": 90,
+    "font": "Cinzel",
+    "corpo": 78,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Umori"
+  }
+}

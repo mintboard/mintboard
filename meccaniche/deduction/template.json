@@ -1,0 +1,30 @@
+{
+  "id": "deduction",
+  "nome": "Deduzione",
+  "nome_en": "Deduction",
+  "nome_bgg": "Deduction",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si deduce un'informazione nascosta dagli indizi.",
+  "descrizione_en": "Hidden information is deduced from clues.",
+  "come_funziona": "Si fanno ipotesi, si raccolgono risposte, si escludono possibilità.",
+  "giochi": [
+    "Cluedo",
+    "Mastermind",
+    "Sherlock Holmes Consulting Detective"
+  ],
+  "pregi": "Soddisfazione della scoperta.",
+  "rischi": "Chi sbaglia una deduzione non ha più speranze.",
+  "domande": [
+    "Come si raccolgono gli indizi?"
+  ],
+  "collegate": [
+    "Induction",
+    "Questions and Answers"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/deduction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 171,
+  "avvio": false
+}

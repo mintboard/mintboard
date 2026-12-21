@@ -1,0 +1,133 @@
+{
+  "fonte": "disposizione da ShuffleKit «Delve» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 156,
+    "y": 36,
+    "w": 438,
+    "h": 54,
+    "font": "Silkscreen",
+    "corpo": 44,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "illustrazione": {
+    "x": 165,
+    "y": 147,
+    "w": 420,
+    "h": 420
+  },
+  "tipo": {
+    "x": 174,
+    "y": 624,
+    "w": 456,
+    "h": 30,
+    "font": "Space Mono",
+    "corpo": 21,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo",
+    "maiuscolo": true
+  },
+  "testo": {
+    "x": 96,
+    "y": 708,
+    "w": 558,
+    "h": 168,
+    "font": "Space Mono",
+    "corpo": 20,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "rarita": {
+    "x": 202,
+    "y": 884,
+    "w": 200,
+    "h": 24,
+    "font": "Space Mono",
+    "corpo": 17,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true
+  },
+  "attacco": {
+    "x": 54,
+    "y": 962,
+    "w": 66,
+    "h": 48,
+    "font": "Silkscreen",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "difesa": {
+    "x": 630,
+    "y": 962,
+    "w": 66,
+    "h": 48,
+    "font": "Silkscreen",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "fissi": [
+    {
+      "x": 70,
+      "y": 624,
+      "w": 104,
+      "h": 30,
+      "font": "Silkscreen",
+      "corpo": 24,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "metallo",
+      "testo": "TIPO:"
+    },
+    {
+      "x": 96,
+      "y": 884,
+      "w": 112,
+      "h": 24,
+      "font": "Space Mono",
+      "corpo": 17,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "testo",
+      "testo": "RARITÀ:"
+    },
+    {
+      "x": 54,
+      "y": 940,
+      "w": 66,
+      "h": 22,
+      "font": "Silkscreen",
+      "corpo": 16,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "fondo",
+      "testo": "ATT:"
+    },
+    {
+      "x": 630,
+      "y": 940,
+      "w": 66,
+      "h": 22,
+      "font": "Silkscreen",
+      "corpo": 16,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "fondo",
+      "testo": "DIF:"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "sortilegio",
+  "nome": "Sortilegio",
+  "fonte": "ShuffleKit «Cantrip» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Sortilegio 1",
+      "modello": "sortilegio",
+      "variante": "fuoco",
+      "rif": "pacchetti/cantrip-01.jpg",
+      "esempio": {
+        "nome": "Pioggia di cenere",
+        "fazione": "fuoco",
+        "costo": "3",
+        "testo": "Infliggi tre danni a ogni creatura dell'avversario. All'inizio del tuo prossimo turno la cenere si posa e infligge un danno in più a quelle ancora in piedi.",
+        "tratti": "Brace",
+        "ambientazione": "Nessuno spazza dopo un mago."
+      }
+    },
+    {
+      "nome": "Sortilegio 2",
+      "modello": "sortilegio",
+      "variante": "luce",
+      "rif": "pacchetti/cantrip-02.jpg",
+      "esempio": {
+        "nome": "Lume di candela",
+        "fazione": "luce",
+        "costo": "2",
+        "testo": "Guarda le prime tre carte del tuo mazzo. Mettine una in mano e le altre in fondo in qualsiasi ordine. Tutti vedono la carta presa.",
+        "tratti": "Bagliore",
+        "ambientazione": "Luce piccola, ombra lunga."
+      }
+    },
+    {
+      "nome": "Sortilegio 3",
+      "modello": "sortilegio",
+      "variante": "natura",
+      "rif": "pacchetti/cantrip-03.jpg",
+      "esempio": {
+        "nome": "Morsa di rovi",
+        "fazione": "natura",
+        "costo": "2",
+        "testo": "Lega una creatura: non può attaccare, bloccare né lasciare il campo finché chi la controlla non spende tre scintille a inizio turno.",
+        "tratti": "Spina",
+        "ambientazione": "Dibattersi stringe e basta."
+      }
+    },
+    {
+      "nome": "Sortilegio 4",
+      "modello": "sortilegio",
+      "variante": "acqua",
+      "rif": "pacchetti/cantrip-04.jpg",
+      "esempio": {
+        "nome": "Tempesta in bottiglia",
+        "fazione": "acqua",
+        "costo": "4",
+        "testo": "Rimanda in mano ogni creatura di costo tre o meno. Ogni giocatore pesca una carta per ogni creatura ripresa così.",
+        "tratti": "Salmastro",
+        "ambientazione": "Non aprire sottocoperta."
+      }
+    },
+    {
+      "nome": "Sortilegio 5",
+      "modello": "sortilegio",
+      "variante": "ombra",
+      "rif": "pacchetti/cantrip-05.jpg",
+      "esempio": {
+        "nome": "Specchio fedele",
+        "fazione": "ombra",
+        "costo": "2",
+        "testo": "Copia l'effetto di una magia già lanciata in questo turno, senza pagarla e con nuovi bersagli. Non puoi copiare una copia.",
+        "tratti": "Malia",
+        "ambientazione": "Lusinga, con gli interessi."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "sortilegio-dorso",
+      "variante": "pergamena",
+      "rif": null,
+      "dorso": true
+    }
+  ]
+}

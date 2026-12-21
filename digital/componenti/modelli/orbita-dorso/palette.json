@@ -1,0 +1,13 @@
+{
+  "base": "cielo",
+  "varianti": {
+    "cielo": {
+      "primario": "#2E9BE0",
+      "secondario": "#0A0D13",
+      "fondo": "#F5F8FB",
+      "testo": "#121722",
+      "accento": "#E9B23C",
+      "metallo": "#CFE9FB"
+    }
+  }
+}

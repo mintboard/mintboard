@@ -1,0 +1,21 @@
+{
+  "base": "aiuto",
+  "varianti": {
+    "aiuto": {
+      "primario": "#2E7BC4",
+      "secondario": "#1D5C99",
+      "fondo": "#FFF6DC",
+      "testo": "#1D5C99",
+      "accento": "#FFFFFF",
+      "metallo": "#FFFFFF"
+    },
+    "guaio": {
+      "primario": "#7E44B4",
+      "secondario": "#55268A",
+      "fondo": "#FFF6DC",
+      "testo": "#55268A",
+      "accento": "#FFFFFF",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

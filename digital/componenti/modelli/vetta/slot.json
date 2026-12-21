@@ -1,0 +1,113 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 40,
+    "y": 42,
+    "w": 88,
+    "h": 74,
+    "font": "Archivo",
+    "corpo": 58,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "badge": {
+    "x": 60,
+    "y": 126,
+    "w": 48,
+    "h": 48
+  },
+  "nome": {
+    "x": 152,
+    "y": 42,
+    "w": 546,
+    "h": 50,
+    "font": "Archivo",
+    "corpo": 32,
+    "peso": 800,
+    "stile": "corsivo",
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 160,
+    "y": 102,
+    "w": 536,
+    "h": 31,
+    "font": "Archivo",
+    "corpo": 19,
+    "peso": 700,
+    "stile": "corsivo",
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "illustrazione": {
+    "x": 38,
+    "y": 140,
+    "w": 674,
+    "h": 486
+  },
+  "tipo": {
+    "x": 56,
+    "y": 635,
+    "w": 300,
+    "h": 32,
+    "font": "Archivo",
+    "corpo": 21,
+    "peso": 800,
+    "stile": "corsivo",
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 62,
+    "y": 688,
+    "w": 620,
+    "h": 164,
+    "font": "Archivo",
+    "corpo": 22,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 72,
+    "y": 868,
+    "w": 600,
+    "h": 52,
+    "font": "Archivo",
+    "corpo": 17,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "sinistra",
+    "colore": "metallo"
+  },
+  "attacco": {
+    "x": 44,
+    "y": 933,
+    "w": 194,
+    "h": 76,
+    "font": "Archivo",
+    "corpo": 54,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "rarita": {
+    "x": 532,
+    "y": 962,
+    "w": 156,
+    "h": 30,
+    "font": "Archivo",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  }
+}

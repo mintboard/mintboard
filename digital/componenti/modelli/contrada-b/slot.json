@@ -1,0 +1,70 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hueborough» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 165,
+    "y": 127,
+    "w": 420,
+    "h": 40,
+    "font": "Oswald",
+    "corpo": 22,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Atto di proprietà"
+  },
+  "nome": {
+    "x": 95,
+    "y": 182,
+    "w": 560,
+    "h": 96,
+    "font": "Oswald",
+    "corpo": 56,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 75,
+    "y": 370,
+    "w": 600,
+    "h": 490,
+    "font": "Oswald",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 225,
+    "y": 896,
+    "w": 300,
+    "h": 40,
+    "font": "Oswald",
+    "corpo": 22,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Prezzo"
+  },
+  "costo": {
+    "x": 225,
+    "y": 937,
+    "w": 300,
+    "h": 70,
+    "font": "Oswald",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

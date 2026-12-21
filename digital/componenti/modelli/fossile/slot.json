@@ -1,0 +1,108 @@
+{
+  "fonte": "disposizione da ShuffleKit «Rumblenest» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 44,
+    "y": 146,
+    "w": 662,
+    "h": 438
+  },
+  "nome": {
+    "x": 98,
+    "y": 38,
+    "w": 554,
+    "h": 76,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 231,
+    "y": 564,
+    "w": 288,
+    "h": 50,
+    "font": "Poppins",
+    "corpo": 30,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "icona_tipo": {
+    "x": 79,
+    "y": 697,
+    "w": 54,
+    "h": 54,
+    "valori": [
+      "Erbivoro",
+      "Carnivoro"
+    ]
+  },
+  "tipo": {
+    "x": 148,
+    "y": 684,
+    "w": 198,
+    "h": 76,
+    "font": "Poppins",
+    "corpo": 30,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "accento"
+  },
+  "attacco": {
+    "x": 478,
+    "y": 702,
+    "w": 128,
+    "h": 62,
+    "font": "Oswald",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "destra",
+    "colore": "testo"
+  },
+  "fissi": [
+    {
+      "x": 482,
+      "y": 682,
+      "w": 200,
+      "h": 26,
+      "font": "Poppins",
+      "corpo": 18,
+      "peso": 800,
+      "allinea": "destra",
+      "colore": "testo",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Lunghezza"
+    },
+    {
+      "x": 612,
+      "y": 702,
+      "w": 68,
+      "h": 62,
+      "font": "Oswald",
+      "corpo": 52,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "testo",
+      "testo": "m"
+    }
+  ],
+  "testo": {
+    "x": 64,
+    "y": 790,
+    "w": 622,
+    "h": 220,
+    "font": "Poppins",
+    "corpo": 39,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

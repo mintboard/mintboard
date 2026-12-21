@@ -1,0 +1,53 @@
+{
+ "fonte": "Natural Earth (naturalearthdata.com), pubblico dominio",
+ "mappe": [
+  {
+   "id": "scozia-irlanda",
+   "nome": "Scozia e Irlanda",
+   "livello": "Regioni",
+   "regioni": 92,
+   "cerca": [
+    "scozia",
+    "irlanda",
+    "scotland",
+    "ireland",
+    "rebirth"
+   ]
+  },
+  {
+   "id": "italia-province",
+   "nome": "Italia",
+   "livello": "Province",
+   "regioni": 110,
+   "cerca": [
+    "italia",
+    "italy"
+   ],
+   "livelli": [
+    "Province",
+    "Regioni"
+   ]
+  },
+  {
+   "id": "europa",
+   "nome": "Europa",
+   "livello": "Nazioni",
+   "regioni": 50,
+   "cerca": [
+    "europa",
+    "europe"
+   ]
+  },
+  {
+   "id": "mondo",
+   "nome": "Mondo",
+   "livello": "Nazioni",
+   "regioni": 176,
+   "cerca": [
+    "mondo",
+    "world",
+    "risiko"
+   ]
+  }
+ ]
+}

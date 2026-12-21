@@ -1,0 +1,78 @@
+{
+  "id": "quiete",
+  "nome": "Quiete",
+  "fonte": "ShuffleKit «Halcyon» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Quiete 1",
+      "modello": "quiete",
+      "variante": "salvia",
+      "rif": "pacchetti/halcyon-01.jpg",
+      "esempio": {
+        "nome": "Bosco d'acqua ferma",
+        "costo": "4",
+        "tipo": "Aura rara — Santuario",
+        "testo": "Le terre colpite danno un mana in più di ogni loro elemento. All'inizio del tuo turno guadagni 1 vita.",
+        "ambientazione": "Gli aironi custodiscono questo posto da prima dei re.",
+        "attacco": "—",
+        "difesa": "—"
+      }
+    },
+    {
+      "nome": "Quiete 2",
+      "modello": "quiete",
+      "variante": "rubino",
+      "rif": "pacchetti/halcyon-02.jpg",
+      "esempio": {
+        "nome": "Drago d'ala di brace",
+        "costo": "6",
+        "tipo": "Servitore raro — Drago",
+        "testo": "Volare. Quando entra in gioco, 2 danni a ogni altro servitore nella sua terra.",
+        "ambientazione": "Non caccia nella valle. Ci atterra e aspetta che bruci.",
+        "attacco": "5",
+        "difesa": "4"
+      }
+    },
+    {
+      "nome": "Quiete 3",
+      "modello": "quiete",
+      "variante": "oliva",
+      "rif": "pacchetti/halcyon-03.jpg",
+      "esempio": {
+        "nome": "Guardiano del tumulo",
+        "costo": "3",
+        "tipo": "Servitore non comune — Cavaliere",
+        "testo": "Guardia. Non può tornare in mano per effetti nemici. Finché resta nella Terra, i tuoi servitori hanno +0/+2.",
+        "ambientazione": "Il tumulo è vuoto da secoli. Lui no.",
+        "attacco": "2",
+        "difesa": "5"
+      }
+    },
+    {
+      "nome": "Quiete 4",
+      "modello": "quiete",
+      "variante": "ametista",
+      "rif": "pacchetti/halcyon-04.jpg",
+      "esempio": {
+        "nome": "Messo dello Zefiro",
+        "costo": "1",
+        "tipo": "Magia comune — Vento",
+        "testo": "Sposta un servitore in una terra adiacente e pesca una carta. Se ha Volare, ottiene anche +1/+0.",
+        "ambientazione": "Il vento non porta notizie. Le sparge.",
+        "attacco": "—",
+        "difesa": "—"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "quiete-dorso",
+      "variante": "lago",
+      "rif": "pacchetti/halcyon-05.jpg",
+      "dorso": true
+    }
+  ]
+}

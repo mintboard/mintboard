@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mooncap» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 85,
+    "y": 618,
+    "w": 580,
+    "h": 100,
+    "font": "Outfit",
+    "corpo": 76,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Cappelluna"
+  }
+}

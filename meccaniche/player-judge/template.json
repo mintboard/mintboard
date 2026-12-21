@@ -1,0 +1,29 @@
+{
+  "id": "player-judge",
+  "nome": "Giudice di turno",
+  "nome_en": "Player Judge",
+  "nome_bgg": "Player Judge",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Un giocatore giudica le proposte degli altri.",
+  "descrizione_en": "One player judges the others' proposals.",
+  "come_funziona": "A turno uno fa da giudice e sceglie la risposta migliore.",
+  "giochi": [
+    "Apples to Apples",
+    "Cards Against Humanity"
+  ],
+  "pregi": "Party immediato.",
+  "rischi": "Il giudice decide in modo soggettivo.",
+  "domande": [
+    "Come ruota il ruolo di giudice?"
+  ],
+  "collegate": [
+    "Voting",
+    "Bias"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/player-judge.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 158,
+  "avvio": false
+}

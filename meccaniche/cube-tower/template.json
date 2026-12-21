@@ -1,0 +1,29 @@
+{
+  "id": "cube-tower",
+  "nome": "Torre dei cubetti",
+  "nome_en": "Cube Tower",
+  "nome_bgg": "Cube Tower",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "I cubetti si buttano in una torre: alcuni restano dentro e usciranno dopo.",
+  "descrizione_en": "Cubes are dropped into a tower: some stay inside and come out later.",
+  "come_funziona": "Si lanciano i cubetti degli eserciti; quelli che escono combattono.",
+  "giochi": [
+    "Wallenstein",
+    "Shogun",
+    "Amerigo"
+  ],
+  "pregi": "Caso fisico e trasparente.",
+  "rischi": "Serve la torre come componente.",
+  "domande": [
+    "Cosa rappresentano i cubetti?"
+  ],
+  "collegate": [
+    "Dice Rolling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/cube-tower.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 57,
+  "avvio": false
+}

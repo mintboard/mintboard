@@ -1,0 +1,146 @@
+{
+  "id": "rosone",
+  "nome": "Rosone",
+  "fonte": "ShuffleKit «Leadlight» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Rosone 1",
+      "modello": "rosone",
+      "variante": "ferro",
+      "rif": "pacchetti/leadlight-01.jpg",
+      "esempio": {
+        "nome": "Sentinella d'ottone",
+        "costo": "3",
+        "fazione": "ferro",
+        "tipo": "Creatura artefatto — Costrutto",
+        "testo": "Salda: può bloccare un numero qualsiasi di attaccanti. Quando entra in gioco, ottieni 2 schegge di un solo colore.",
+        "ambientazione": "Caricata all'alba, tiene il cancello fino a primavera.",
+        "attacco": "2",
+        "difesa": "4"
+      }
+    },
+    {
+      "nome": "Rosone 2",
+      "modello": "rosone",
+      "variante": "ambra",
+      "rif": "pacchetti/leadlight-02.jpg",
+      "esempio": {
+        "nome": "Picco delle schegge",
+        "costo": "",
+        "fazione": "ambra",
+        "tipo": "Terra — Scogliera",
+        "testo": "Entra in gioco esausta. Esauriscila: aggiungi una scheggia di qualsiasi colore.",
+        "ambientazione": "Ogni tempesta scioglie un po' del vecchio vetro.",
+        "attacco": "",
+        "difesa": ""
+      }
+    },
+    {
+      "nome": "Rosone 3",
+      "modello": "rosone",
+      "variante": "giglio",
+      "rif": "pacchetti/leadlight-03.jpg",
+      "esempio": {
+        "nome": "Brucatore quieto",
+        "costo": "2",
+        "fazione": "giglio",
+        "tipo": "Creatura — Brucatore",
+        "testo": "Quando entra in gioco, le tue altre creature prendono +0/+2 fino al tuo prossimo turno.",
+        "ambientazione": "Dove dorme lui, nel prato quella notte nessuno caccia.",
+        "attacco": "2",
+        "difesa": "4"
+      }
+    },
+    {
+      "nome": "Rosone 4",
+      "modello": "rosone",
+      "variante": "mare",
+      "rif": "pacchetti/leadlight-04.jpg",
+      "esempio": {
+        "nome": "Anguilla di cristallo",
+        "costo": "1",
+        "fazione": "mare",
+        "tipo": "Creatura — Serpente",
+        "testo": "Rapida. Quando attacca, guarda le prime due carte del tuo mazzo: una va in mano, l'altra in fondo.",
+        "ambientazione": "L'acqua è così limpida che i marinai giurano che il fondo sia cielo.",
+        "attacco": "3",
+        "difesa": "2"
+      }
+    },
+    {
+      "nome": "Rosone 5",
+      "modello": "rosone",
+      "variante": "palude",
+      "rif": "pacchetti/leadlight-05.jpg",
+      "esempio": {
+        "nome": "Strisciante del pantano",
+        "costo": "2",
+        "fazione": "palude",
+        "tipo": "Creatura — Orrore",
+        "testo": "Quando lascia il gioco, ogni avversario scarta una carta. Paga due schegge: prende +2/+0 fino a fine turno.",
+        "ambientazione": "La palude tiene ciò che prende, e ha preso parecchio.",
+        "attacco": "3",
+        "difesa": "2"
+      }
+    },
+    {
+      "nome": "Rosone 6",
+      "modello": "rosone",
+      "variante": "brace",
+      "rif": "pacchetti/leadlight-06.jpg",
+      "esempio": {
+        "nome": "Drago della fornace",
+        "costo": "3",
+        "fazione": "brace",
+        "tipo": "Creatura — Drago",
+        "testo": "Volante, rapido. Quando infligge danno a un giocatore, infligge 1 danno a ogni creatura di quel giocatore.",
+        "ambientazione": "I vetrai lasciano aperte le fornaci nella notte più lunga.",
+        "attacco": "4",
+        "difesa": "3"
+      }
+    },
+    {
+      "nome": "Rosone 7",
+      "modello": "rosone",
+      "variante": "bosco",
+      "rif": "pacchetti/leadlight-07.jpg",
+      "esempio": {
+        "nome": "Titano del tumulo",
+        "costo": "4",
+        "fazione": "bosco",
+        "tipo": "Creatura — Titano",
+        "testo": "Radicato: nulla può riportarlo in mano. A inizio turno metti un segnalino +1/+1 su ogni altra tua creatura.",
+        "ambientazione": "La collina su cui dorme cammina verso nord da secoli.",
+        "attacco": "6",
+        "difesa": "6"
+      }
+    },
+    {
+      "nome": "Rosone 8",
+      "modello": "rosone",
+      "variante": "prisma",
+      "rif": "pacchetti/leadlight-08.jpg",
+      "esempio": {
+        "nome": "Chimera iridata",
+        "costo": "1",
+        "fazione": "prisma",
+        "tipo": "Creatura — Chimera",
+        "testo": "Volante. Quando giochi un incantesimo, prende +1/+0 fino a fine turno e guardi la prima carta del mazzo.",
+        "ambientazione": "Porta addosso il colore della luce di quel giorno.",
+        "attacco": "3",
+        "difesa": "3"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "rosone-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/leadlight-09.jpg",
+      "dorso": true
+    }
+  ]
+}

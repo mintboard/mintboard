@@ -1,0 +1,116 @@
+{
+  "id": "mirabilia",
+  "nome": "Mirabilia",
+  "fonte": "ShuffleKit «Curio» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Mirabilia 1",
+      "modello": "mirabilia",
+      "variante": "rubino",
+      "rif": "pacchetti/curio-01.jpg",
+      "esempio": {
+        "tipo": "Elisir",
+        "tratti": "Elisir",
+        "fazione": "rubino",
+        "costo": "4",
+        "nome": "Sorso di brace",
+        "testo": "Gira la prima carta del mazzo. Se il suo colore è già in una delle tue colonne, tienila; altrimenti scartala."
+      }
+    },
+    {
+      "nome": "Mirabilia 2",
+      "modello": "mirabilia",
+      "variante": "arancio",
+      "rif": "pacchetti/curio-02.jpg",
+      "esempio": {
+        "tipo": "Famigli",
+        "tratti": "Famigli",
+        "fazione": "arancio",
+        "costo": "3",
+        "nome": "Tritone di fuoco",
+        "testo": "Nomina un colore. Ogni altro giocatore scarta dalla mano una carta di quel colore, oppure ti mostra la mano."
+      }
+    },
+    {
+      "nome": "Mirabilia 3",
+      "modello": "mirabilia",
+      "variante": "oro",
+      "rif": "pacchetti/curio-03.jpg",
+      "esempio": {
+        "tipo": "Reliquie",
+        "tratti": "Reliquie",
+        "fazione": "oro",
+        "costo": "2",
+        "nome": "Corona di pietrasole",
+        "testo": "A fine partita fai 1 punto in più per ogni colore diverso nella tua colonna più lunga, questa carta compresa."
+      }
+    },
+    {
+      "nome": "Mirabilia 4",
+      "modello": "mirabilia",
+      "variante": "smeraldo",
+      "rif": "pacchetti/curio-04.jpg",
+      "esempio": {
+        "tipo": "Famigli",
+        "tratti": "Famigli",
+        "fazione": "smeraldo",
+        "costo": "6",
+        "nome": "Saltamuschio",
+        "testo": "Sposta la prima carta di una tua colonna sopra un'altra tua colonna. Da ora conta come parte di quel gruppo."
+      }
+    },
+    {
+      "nome": "Mirabilia 5",
+      "modello": "mirabilia",
+      "variante": "zaffiro",
+      "rif": "pacchetti/curio-05.jpg",
+      "esempio": {
+        "tipo": "Famigli",
+        "tratti": "Famigli",
+        "fazione": "zaffiro",
+        "costo": "7",
+        "nome": "Gufo a molla",
+        "testo": "Guarda la mano di un altro giocatore e prendine una carta di un colore che non hai in nessuna delle tue colonne."
+      }
+    },
+    {
+      "nome": "Mirabilia 6",
+      "modello": "mirabilia",
+      "variante": "indaco",
+      "rif": "pacchetti/curio-06.jpg",
+      "esempio": {
+        "tipo": "Elisir",
+        "tratti": "Elisir",
+        "fazione": "indaco",
+        "costo": "5",
+        "nome": "Tonico d'acqua lunare",
+        "testo": "Scambia questa carta con una dello stesso valore nelle colonne di un altro giocatore, poi usa come tuo l'effetto di quella carta."
+      }
+    },
+    {
+      "nome": "Mirabilia 7",
+      "modello": "mirabilia",
+      "variante": "ametista",
+      "rif": "pacchetti/curio-07.jpg",
+      "esempio": {
+        "tipo": "Reliquie",
+        "tratti": "Reliquie",
+        "fazione": "ametista",
+        "costo": "6",
+        "nome": "Tomo di spine",
+        "testo": "Finché è in cima a una colonna, nessun altro giocatore può prendere carte da quella colonna né coprirla con una sua."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "mirabilia-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/curio-08.jpg",
+      "dorso": true
+    }
+  ]
+}

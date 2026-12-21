@@ -1,0 +1,52 @@
+{
+  "id": "ballata",
+  "nome": "Ballata",
+  "fonte": "ShuffleKit «Talefolk» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Ballata 1",
+      "modello": "ballata",
+      "variante": "vento",
+      "rif": "pacchetti/talefolk-01.jpg",
+      "esempio": {
+        "costo": "1",
+        "fazione": "vento",
+        "attacco": "1",
+        "nome": "Il lampionaio",
+        "ambientazione": "Mai perso, mai in ritardo, mai una volta stanco.",
+        "testo": "Quando recluti questo eroe, guarda le prime due Imprese. Rimettine una in cima e l'altra in fondo."
+      }
+    },
+    {
+      "nome": "Ballata 2",
+      "modello": "ballata-b",
+      "variante": "fuoco",
+      "rif": "pacchetti/talefolk-02.jpg",
+      "esempio": {
+        "costo": "3",
+        "fazione": "acqua",
+        "nome": "La campana sommersa",
+        "ambientazione": "Nelle notti senza vento suona una volta, per nessuno.",
+        "testo": "Ricompensa: pesca un Eroe gratis. La tua compagnia non può muoversi al prossimo turno."
+      }
+    },
+    {
+      "nome": "Dorso Eroi",
+      "modello": "ballata-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/talefolk-03.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Imprese",
+      "modello": "ballata-dorso-b",
+      "variante": "unico",
+      "rif": "pacchetti/talefolk-04.jpg",
+      "dorso": true
+    }
+  ]
+}

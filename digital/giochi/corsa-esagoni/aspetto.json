@@ -1,0 +1,10 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#24496B" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "tabellone", "tipo": "esagoni", "dati": "pezzi", "colori": "terreni", "raggio": 3, "x": 0.42, "y": 0.47, "larghezza": 0.5, "altezza": 0.8, "colore": "#D9C99A" },
+    { "id": "corsa", "tipo": "tracciato", "dati": "avanzamento", "caselle": 7, "x": 0.85, "y": 0.47, "larghezza": 0.22, "altezza": 0.1, "etichetta": "Avanzamento (6 = vittoria)" }
+  ]
+}

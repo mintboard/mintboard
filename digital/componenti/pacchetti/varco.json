@@ -1,0 +1,87 @@
+{
+  "id": "varco",
+  "nome": "Varco",
+  "fonte": "ShuffleKit «Riftcall» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Varco 1",
+      "modello": "varco",
+      "variante": "oro",
+      "rif": "pacchetti/riftcall-01.jpg",
+      "esempio": {
+        "nome": "Colosso di muschio",
+        "costo": "8",
+        "fazione": "oro",
+        "tipo": "[Golem]",
+        "testo": "Dorme cent'anni alla volta e intanto la valle gli cresce sulla schiena. I pastori ci portano le greggi senza saperlo, finché in primavera si sveglia e la collina se ne va.",
+        "attacco": "1900",
+        "difesa": "2200"
+      }
+    },
+    {
+      "nome": "Varco 2",
+      "modello": "varco",
+      "variante": "rame",
+      "rif": "pacchetti/riftcall-02.jpg",
+      "esempio": {
+        "nome": "Viverna dell'artiglio ardente",
+        "costo": "6",
+        "fazione": "rame",
+        "tipo": "[Drago / Effetto]",
+        "testo": "Quando è evocata: infliggi 500 danni all'avversario per ogni mostro Brace che controlli. Una volta per turno puoi scartare 1 carta per darle +600 ATT fino a fine turno.",
+        "attacco": "2600",
+        "difesa": "2000"
+      }
+    },
+    {
+      "nome": "Varco 3",
+      "modello": "varco",
+      "variante": "ametista",
+      "rif": "pacchetti/riftcall-03.jpg",
+      "esempio": {
+        "nome": "Chimera dalle due zanne",
+        "costo": "7",
+        "fazione": "ametista",
+        "tipo": "[Chimera / Fusione / Effetto]",
+        "testo": "1 mostro Drago + 1 mostro Bestia. Può attaccare due volte i mostri in ogni fase di battaglia. Se è distrutta, riprendi in mano 1 suo materiale di fusione dagli scarti.",
+        "attacco": "2800",
+        "difesa": "2300"
+      }
+    },
+    {
+      "nome": "Varco 4",
+      "modello": "varco-b",
+      "variante": "smeraldo",
+      "rif": "pacchetti/riftcall-04.jpg",
+      "esempio": {
+        "nome": "Pioggia di stelle",
+        "fazione": "smeraldo",
+        "tipo": "[Magia / Rapida]",
+        "testo": "Scegli fino a 3 mostri dell'avversario con 1500 ATT o meno e distruggili. Puoi giocarla nel turno di chiunque, ma in quel turno non puoi evocare. Se ne distrugge 3, l'avversario pesca 1 carta."
+      }
+    },
+    {
+      "nome": "Varco 5",
+      "modello": "varco-b",
+      "variante": "rosa",
+      "rif": "pacchetti/riftcall-05.jpg",
+      "esempio": {
+        "nome": "Laccio dello specchio",
+        "fazione": "rosa",
+        "tipo": "[Trappola / Contro]",
+        "testo": "Quando un mostro avversario dichiara un attacco: annullalo, e l'avversario subisce danni pari all'ATT di quel mostro, che non può attaccare fino al tuo prossimo turno. Puoi giocare un solo Laccio dello specchio per turno."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "varco-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/riftcall-06.jpg",
+      "dorso": true
+    }
+  ]
+}

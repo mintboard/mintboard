@@ -1,0 +1,30 @@
+{
+  "id": "real-time",
+  "nome": "Tempo reale",
+  "nome_en": "Real-Time",
+  "nome_bgg": "Real-Time",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Non ci sono turni: tutti giocano insieme, il più velocemente possibile.",
+  "descrizione_en": "There are no turns: everyone plays at once, as fast as possible.",
+  "come_funziona": "Si agisce in contemporanea fino a un segnale o allo scadere del tempo.",
+  "giochi": [
+    "Galaxy Trucker",
+    "Captain Sonar",
+    "Space Alert"
+  ],
+  "pregi": "Adrenalina e risate.",
+  "rischi": "Caos, regole difficili da far rispettare.",
+  "domande": [
+    "Cosa ferma la fase in tempo reale?"
+  ],
+  "collegate": [
+    "Action Timer",
+    "Speed Matching"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/real-time.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 14,
+  "avvio": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "induction",
+  "nome": "Induzione",
+  "nome_en": "Induction",
+  "nome_bgg": "Induction",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si scopre una regola nascosta provando e sbagliando.",
+  "descrizione_en": "A hidden rule is discovered by trial and error.",
+  "come_funziona": "Si propongono esempi; il gioco dice se rispettano la regola segreta.",
+  "giochi": [
+    "Zendo",
+    "Eleusis"
+  ],
+  "pregi": "Scoperta scientifica.",
+  "rischi": "Può essere frustrante.",
+  "domande": [
+    "Chi conosce la regola?"
+  ],
+  "collegate": [
+    "Deduction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/induction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 172,
+  "avvio": false
+}

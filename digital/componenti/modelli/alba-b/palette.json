@@ -1,0 +1,37 @@
+{
+  "base": "indaco",
+  "varianti": {
+    "indaco": {
+      "primario": "#5E6A8E",
+      "secondario": "#6E6A62",
+      "fondo": "#FBF6EC",
+      "testo": "#2E3350",
+      "accento": "#FFFFFF",
+      "metallo": "#E8B04A"
+    },
+    "salvia": {
+      "primario": "#5F8A6E",
+      "secondario": "#6E6A62",
+      "fondo": "#FBF6EC",
+      "testo": "#2E3350",
+      "accento": "#FFFFFF",
+      "metallo": "#E8B04A"
+    },
+    "ocra": {
+      "primario": "#C08A2E",
+      "secondario": "#6E6A62",
+      "fondo": "#FBF6EC",
+      "testo": "#2E3350",
+      "accento": "#FFFFFF",
+      "metallo": "#E8B04A"
+    },
+    "rosa": {
+      "primario": "#B85E6E",
+      "secondario": "#6E6A62",
+      "fondo": "#FBF6EC",
+      "testo": "#2E3350",
+      "accento": "#FFFFFF",
+      "metallo": "#E8B04A"
+    }
+  }
+}

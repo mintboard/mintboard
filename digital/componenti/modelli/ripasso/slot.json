@@ -1,0 +1,68 @@
+{
+  "fonte": "disposizione da ShuffleKit «Flipwren» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 78,
+    "y": 58,
+    "w": 76,
+    "h": 76,
+    "valori": [
+      "Matematica",
+      "Scienze",
+      "Lingue",
+      "Storia"
+    ]
+  },
+  "tipo": {
+    "x": 196,
+    "y": 52,
+    "w": 498,
+    "h": 88,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 56,
+    "y": 432,
+    "w": 638,
+    "h": 220,
+    "font": "Poppins",
+    "corpo": 96,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "marchio": {
+    "x": 152,
+    "y": 926,
+    "w": 240,
+    "h": 50,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "testo": "Ripasso"
+  },
+  "ambientazione": {
+    "x": 400,
+    "y": 924,
+    "w": 244,
+    "h": 50,
+    "font": "Lora",
+    "corpo": 26,
+    "peso": 400,
+    "allinea": "destra",
+    "colore": "testo",
+    "stile": "corsivo",
+    "testo": "gira per la risposta"
+  }
+}

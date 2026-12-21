@@ -1,0 +1,114 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ]
+    },
+    {
+      "id": "cavallo",
+      "nome": "Cavallo",
+      "sinonimi": []
+    },
+    {
+      "id": "lavoro",
+      "nome": "Lavoro",
+      "sinonimi": [
+        "operaio",
+        "manodopera"
+      ]
+    },
+    {
+      "id": "fiche-rossa",
+      "nome": "Fiche rossa",
+      "sinonimi": [
+        "gettone rosso"
+      ]
+    },
+    {
+      "id": "fiche-blu",
+      "nome": "Fiche blu",
+      "sinonimi": [
+        "gettone blu"
+      ]
+    },
+    {
+      "id": "fiche-verde",
+      "nome": "Fiche verde",
+      "sinonimi": [
+        "gettone verde"
+      ]
+    },
+    {
+      "id": "fiche-nera",
+      "nome": "Fiche nera",
+      "sinonimi": [
+        "gettone nero"
+      ]
+    },
+    {
+      "id": "fiche-bianca",
+      "nome": "Fiche bianca",
+      "sinonimi": [
+        "gettone bianco"
+      ]
+    },
+    {
+      "id": "pesca-carte",
+      "nome": "Pesca carte",
+      "sinonimi": [
+        "pesca N"
+      ]
+    },
+    {
+      "id": "scarta-carte",
+      "nome": "Scarta carte",
+      "sinonimi": [
+        "scarta N"
+      ]
+    },
+    {
+      "id": "uva",
+      "nome": "Uva",
+      "sinonimi": [
+        "vino"
+      ]
+    },
+    {
+      "id": "latte",
+      "nome": "Latte",
+      "sinonimi": []
+    },
+    {
+      "id": "uovo",
+      "nome": "Uovo",
+      "sinonimi": [
+        "uova"
+      ]
+    },
+    {
+      "id": "lana",
+      "nome": "Lana",
+      "sinonimi": [
+        "gomitolo"
+      ]
+    },
+    {
+      "id": "sale",
+      "nome": "Sale",
+      "sinonimi": []
+    },
+    {
+      "id": "vetro",
+      "nome": "Vetro",
+      "sinonimi": [
+        "lastra"
+      ]
+    }
+  ]
+}

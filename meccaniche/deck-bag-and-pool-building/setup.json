@@ -1,0 +1,52 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 2,
+    "max": 4,
+    "predefiniti": 3
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo 20 carte",
+      "x": -30,
+      "z": -15,
+      "nome": "Mercato",
+      "p": {
+        "nome_mazzo": "Mercato"
+      },
+      "coperto": false
+    },
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 0,
+      "z": -15,
+      "nome": "Punti vittoria",
+      "p": {
+        "nome_mazzo": "Punti"
+      },
+      "coperto": false
+    },
+    {
+      "voce": "Mazzo vuoto",
+      "x": 30,
+      "z": -15,
+      "nome": "Carte eliminate"
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Mazzo 20 carte",
+      "davanti": 8,
+      "lato": -10,
+      "nome": "Mazzo iniziale",
+      "colore_giocatore": true,
+      "mescola": true
+    },
+    {
+      "voce": "Segnapunti",
+      "davanti": 8,
+      "lato": 15,
+      "colore_giocatore": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "narrative-choice-paragraph",
+  "nome": "Scelte narrative",
+  "nome_en": "Narrative Choice / Paragraph",
+  "nome_bgg": "Narrative Choice / Paragraph",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si sceglie tra paragrafi di un libro di storia.",
+  "descrizione_en": "You choose between paragraphs of a storybook.",
+  "come_funziona": "Si legge un paragrafo e si sceglie dove andare; la storia si ramifica.",
+  "giochi": [
+    "Tales of the Arabian Nights",
+    "Sherlock Holmes Consulting Detective",
+    "Near and Far"
+  ],
+  "pregi": "Racconto ramificato.",
+  "rischi": "Testi lunghi, traduzione costosa.",
+  "domande": [
+    "Quanto testo serve?"
+  ],
+  "collegate": [
+    "Storytelling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/narrative-choice-paragraph.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 182,
+  "avvio": false
+}

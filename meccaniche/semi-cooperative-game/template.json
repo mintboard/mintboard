@@ -1,0 +1,29 @@
+{
+  "id": "semi-cooperative-game",
+  "nome": "Semi-cooperativo",
+  "nome_en": "Semi-Cooperative Game",
+  "nome_bgg": "Semi-Cooperative Game",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si collabora contro il gioco, ma alla fine vince uno solo (o perdono tutti).",
+  "descrizione_en": "Players cooperate against the game, but in the end only one wins (or everyone loses).",
+  "come_funziona": "Se il gioco vince, tutti perdono; altrimenti vince chi ha fatto più punti.",
+  "giochi": [
+    "Dead of Winter",
+    "Archipelago"
+  ],
+  "pregi": "Tensione morale.",
+  "rischi": "Difficile da bilanciare.",
+  "domande": [
+    "Cosa succede se il gioco vince?"
+  ],
+  "collegate": [
+    "Cooperative Game",
+    "Traitor Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/semi-cooperative-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 162,
+  "avvio": false
+}

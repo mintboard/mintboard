@@ -1,0 +1,46 @@
+{
+  "fonte": "disposizione da ShuffleKit «Fernmint» (autorizzato); grafica originale Reiner",
+  "formato": [
+    1050,
+    750
+  ],
+  "marchio": {
+    "x": 100,
+    "y": 58,
+    "w": 850,
+    "h": 110,
+    "font": "Poppins",
+    "corpo": 66,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Moneta da gioco"
+  },
+  "costo": {
+    "x": 397,
+    "y": 274,
+    "w": 256,
+    "h": 220,
+    "font": "Poppins",
+    "corpo": 150,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 200,
+    "y": 610,
+    "w": 650,
+    "h": 70,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Solo per gioco"
+  }
+}

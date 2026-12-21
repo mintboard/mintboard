@@ -1,0 +1,12 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#5A3E2B" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "round", "tipo": "contatore", "dati": "round", "x": 0.42, "y": 0.08, "etichetta": "Round" },
+    { "id": "banco", "tipo": "fila", "dati": "banco", "x": 0.42, "y": 0.32, "etichetta": "Il banco" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.1, "larghezza": 0.24, "altezza": 0.22 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.42, "y": 0.76, "larghezza": 0.62, "altezza": 0.34 }
+  ]
+}

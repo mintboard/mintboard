@@ -1,0 +1,39 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 1,
+    "max": 5,
+    "predefiniti": 3
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo 20 carte",
+      "x": -30,
+      "z": -20,
+      "nome": "Mercato",
+      "coperto": false
+    },
+    {
+      "voce": "Gemma",
+      "x": 20,
+      "z": -20,
+      "quantita": 15,
+      "per_riga": 5
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Plancia giocatore",
+      "davanti": 14,
+      "lato": 0,
+      "titolo_giocatore": true,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Moneta 1",
+      "davanti": 6,
+      "lato": 22,
+      "quantita": 3
+    }
+  ]
+}

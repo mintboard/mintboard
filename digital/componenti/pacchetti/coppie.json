@@ -1,0 +1,29 @@
+{
+  "id": "coppie",
+  "nome": "Coppie",
+  "fonte": "ShuffleKit «Pairwick» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Coppie 1",
+      "modello": "coppie",
+      "variante": "arancio",
+      "rif": "pacchetti/pairwick-01.jpg",
+      "esempio": {
+        "testo": "Elefante",
+        "nome": "Elefante",
+        "costo": "2"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "coppie-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/pairwick-02.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "fonte": "disposizione da ShuffleKit «Leadlight» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 44,
+    "y": 124,
+    "w": 662,
+    "h": 470
+  },
+  "nome": {
+    "x": 64,
+    "y": 50,
+    "w": 466,
+    "h": 56,
+    "font": "Marcellus SC",
+    "corpo": 40,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 528,
+    "y": 57,
+    "w": 44,
+    "h": 42,
+    "font": "Marcellus SC",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "badge": {
+    "x": 578,
+    "y": 56,
+    "w": 120,
+    "h": 44
+  },
+  "tipo": {
+    "x": 64,
+    "y": 612,
+    "w": 622,
+    "h": 42,
+    "font": "Marcellus SC",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 66,
+    "y": 688,
+    "w": 618,
+    "h": 182,
+    "font": "Crimson Pro",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 66,
+    "y": 894,
+    "w": 490,
+    "h": 64,
+    "font": "Crimson Pro",
+    "corpo": 24,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "stile": "corsivo"
+  },
+  "attacco": {
+    "x": 568,
+    "y": 966,
+    "w": 56,
+    "h": 52,
+    "font": "Marcellus SC",
+    "corpo": 38,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "difesa": {
+    "x": 644,
+    "y": 966,
+    "w": 56,
+    "h": 52,
+    "font": "Marcellus SC",
+    "corpo": 38,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "interrupts",
+  "nome": "Interruzioni",
+  "nome_en": "Interrupts",
+  "nome_bgg": "Interrupts",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Un giocatore può intervenire durante il turno di un altro.",
+  "descrizione_en": "A player can act during another player's turn.",
+  "come_funziona": "Carte o abilità «istantanee» si giocano in risposta a un'azione altrui.",
+  "giochi": [
+    "Magic: The Gathering",
+    "Cosmic Encounter",
+    "Sentinels of the Multiverse"
+  ],
+  "pregi": "Attenzione costante al tavolo.",
+  "rischi": "Discussioni su quando si può intervenire.",
+  "domande": [
+    "Quando esattamente si può interrompere?"
+  ],
+  "collegate": [
+    "Take That"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/interrupts.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 12,
+  "avvio": false
+}

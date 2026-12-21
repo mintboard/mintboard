@@ -1,0 +1,30 @@
+{
+  "id": "negotiation",
+  "nome": "Trattativa",
+  "nome_en": "Negotiation",
+  "nome_bgg": "Negotiation",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Si tratta, si promette, si contratta.",
+  "descrizione_en": "Players negotiate, promise and bargain.",
+  "come_funziona": "Si discutono accordi prima di agire.",
+  "giochi": [
+    "Diplomacy",
+    "Catan (scambi)",
+    "Sidereal Confluence"
+  ],
+  "pregi": "Chiacchiere e strategia sociale.",
+  "rischi": "Lunga e conflittuale.",
+  "domande": [
+    "Le promesse sono vincolanti?"
+  ],
+  "collegate": [
+    "Trading",
+    "Bribery"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/negotiation.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 152,
+  "avvio": false
+}

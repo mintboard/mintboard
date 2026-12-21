@@ -1,0 +1,30 @@
+{
+  "id": "order-counters",
+  "nome": "Segnalini ordine",
+  "nome_en": "Order Counters",
+  "nome_bgg": "Order Counters",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Si piazzano segnalini ordine coperti sulla mappa, poi si rivelano ed eseguono.",
+  "descrizione_en": "Face-down order tokens are placed on the map, then revealed and carried out.",
+  "come_funziona": "Tutti dispongono gli ordini, si rivelano e si risolvono in sequenza.",
+  "giochi": [
+    "Il Trono di Spade",
+    "StarCraft",
+    "Forbidden Stars"
+  ],
+  "pregi": "Bluff e pianificazione.",
+  "rischi": "Lento con molti giocatori.",
+  "domande": [
+    "Quanti ordini per tipo?"
+  ],
+  "collegate": [
+    "Simultaneous Action Selection",
+    "Secret Unit Deployment"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/order-counters.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 27,
+  "avvio": false
+}

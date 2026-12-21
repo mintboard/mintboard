@@ -1,0 +1,30 @@
+{
+  "id": "scenario-mission-campaign-game",
+  "nome": "Scenari e campagna",
+  "nome_en": "Scenario / Mission / Campaign Game",
+  "nome_bgg": "Scenario / Mission / Campaign Game",
+  "famiglia": "Struttura e formato della partita",
+  "descrizione": "Partite con obiettivi diversi, spesso collegate in una campagna.",
+  "descrizione_en": "Games with different goals, often linked in a campaign.",
+  "come_funziona": "Si sceglie lo scenario; i risultati influenzano le partite successive.",
+  "giochi": [
+    "Gloomhaven",
+    "Descent",
+    "Memoir '44"
+  ],
+  "pregi": "Progressione e varietà.",
+  "rischi": "Impegno lungo.",
+  "domande": [
+    "Partite singole o campagna?"
+  ],
+  "collegate": [
+    "Legacy Game",
+    "Role Playing"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/scenario-mission-campaign-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 196,
+  "avvio": true
+}

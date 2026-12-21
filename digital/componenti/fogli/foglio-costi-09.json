@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "vetro",
+      "nome": "Vetro",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple",
+      "nome": "Meeple",
+      "sinonimi": []
+    },
+    {
+      "id": "lavoratori",
+      "nome": "Lavoratori",
+      "sinonimi": []
+    },
+    {
+      "id": "mucca",
+      "nome": "Mucca",
+      "sinonimi": []
+    },
+    {
+      "id": "maiale",
+      "nome": "Maiale",
+      "sinonimi": []
+    },
+    {
+      "id": "capra",
+      "nome": "Capra",
+      "sinonimi": []
+    },
+    {
+      "id": "gallina",
+      "nome": "Gallina",
+      "sinonimi": []
+    },
+    {
+      "id": "treno",
+      "nome": "Treno",
+      "sinonimi": []
+    },
+    {
+      "id": "binari",
+      "nome": "Binari",
+      "sinonimi": []
+    }
+  ]
+}

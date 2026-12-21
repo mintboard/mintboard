@@ -1,0 +1,86 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "giocatore-1",
+      "nome": "Primo giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "giocatore-2",
+      "nome": "Secondo giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "giocatore-3",
+      "nome": "Terzo giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "giocatore-4",
+      "nome": "Quarto giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "giocatore-5",
+      "nome": "Quinto giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "giocatore-6",
+      "nome": "Sesto giocatore",
+      "sinonimi": []
+    },
+    {
+      "id": "libro",
+      "nome": "Libro",
+      "sinonimi": []
+    },
+    {
+      "id": "clessidra",
+      "nome": "Clessidra",
+      "sinonimi": []
+    },
+    {
+      "id": "banconote",
+      "nome": "Banconote",
+      "sinonimi": []
+    },
+    {
+      "id": "mazzetta",
+      "nome": "Mazzetta",
+      "sinonimi": []
+    },
+    {
+      "id": "sacco-monete",
+      "nome": "Sacco di monete",
+      "sinonimi": []
+    },
+    {
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": []
+    },
+    {
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": []
+    },
+    {
+      "id": "gemma-grezza",
+      "nome": "Gemma grezza",
+      "sinonimi": []
+    },
+    {
+      "id": "vino",
+      "nome": "Vino",
+      "sinonimi": []
+    },
+    {
+      "id": "birra",
+      "nome": "Birra",
+      "sinonimi": []
+    }
+  ]
+}

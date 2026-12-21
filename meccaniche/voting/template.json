@@ -1,0 +1,30 @@
+{
+  "id": "voting",
+  "nome": "Votazioni",
+  "nome_en": "Voting",
+  "nome_bgg": "Voting",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "I giocatori votano per decidere qualcosa.",
+  "descrizione_en": "Players vote to decide something.",
+  "come_funziona": "Si vota a mano alzata o con carte segrete.",
+  "giochi": [
+    "Dixit",
+    "Lupus in tabula",
+    "Secret Hitler"
+  ],
+  "pregi": "Sociale.",
+  "rischi": "Gruppi possono coalizzarsi.",
+  "domande": [
+    "Il voto è segreto o palese?"
+  ],
+  "collegate": [
+    "Hidden Roles",
+    "Player Judge"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/voting.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 157,
+  "avvio": false
+}

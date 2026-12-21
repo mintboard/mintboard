@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hearthwick» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 70,
+    "y": 548,
+    "w": 610,
+    "h": 86,
+    "font": "Fraunces",
+    "corpo": 62,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 3,
+    "testo": "Focolare"
+  },
+  "fissi": [
+    {
+      "x": 100,
+      "y": 636,
+      "w": 550,
+      "h": 46,
+      "font": "Lora",
+      "corpo": 28,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "accento",
+      "stile": "corsivo",
+      "testo": "Un borgo di piccole botteghe"
+    }
+  ]
+}

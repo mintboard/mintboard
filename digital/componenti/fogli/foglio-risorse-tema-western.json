@@ -1,0 +1,15 @@
+{
+  "tipo": "risorse",
+  "stile": "western",
+  "voci": [
+    {"id": "cavallo", "nome": "Cavallo", "sinonimi": ["destriero", "mustang"]},
+    {"id": "carro", "nome": "Carro", "sinonimi": ["carovana", "diligenza"]},
+    null,
+    {"id": "cactus", "nome": "Cactus", "sinonimi": ["deserto", "pianta"]},
+    {"id": "lazo", "nome": "Lazo", "sinonimi": ["corda"]},
+    {"id": "ferro-di-cavallo", "nome": "Ferro di cavallo", "sinonimi": ["fortuna", "ferro"]},
+    {"id": "whisky", "nome": "Whisky", "sinonimi": ["liquore", "saloon"]},
+    {"id": "borraccia", "nome": "Borraccia", "sinonimi": ["acqua"]},
+    {"id": "revolver", "nome": "Revolver", "sinonimi": ["pistola", "colt"]}
+  ]
+}

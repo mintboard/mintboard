@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Paragon» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 150,
+    "y": 712,
+    "w": 450,
+    "h": 96,
+    "font": "Bangers",
+    "corpo": 84,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "spaziatura": 4,
+    "testo": "Araldo",
+    "rotazione": -3
+  },
+  "tipo": {
+    "x": 100,
+    "y": 860,
+    "w": 550,
+    "h": 34,
+    "font": "Oswald",
+    "corpo": 20,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Carte di supereroi"
+  }
+}

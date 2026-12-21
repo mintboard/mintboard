@@ -1,0 +1,30 @@
+{
+  "id": "campaign-battle-card-driven",
+  "nome": "Guidato dalle carte di campagna",
+  "nome_en": "Campaign / Battle Card Driven",
+  "nome_bgg": "Campaign / Battle Card Driven",
+  "famiglia": "Carte e mano",
+  "descrizione": "Le carte guidano eventi e operazioni di una campagna storica.",
+  "descrizione_en": "Cards drive the events and operations of a historical campaign.",
+  "come_funziona": "Ogni turno si gioca una carta per i suoi punti operazione o per il suo evento storico.",
+  "giochi": [
+    "Twilight Struggle",
+    "Paths of Glory",
+    "Hannibal"
+  ],
+  "pregi": "Narrazione storica forte.",
+  "rischi": "Regole e testi lunghi.",
+  "domande": [
+    "Quanto deve essere storico?"
+  ],
+  "collegate": [
+    "Action / Event",
+    "Simulation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/campaign-battle-card-driven.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 43,
+  "avvio": false
+}

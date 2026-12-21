@@ -1,0 +1,27 @@
+{
+  "id": "resource-queue",
+  "nome": "Coda di risorse",
+  "nome_en": "Resource Queue",
+  "nome_bgg": "Resource Queue",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Le risorse entrano in una fila e si usano nell'ordine in cui sono arrivate.",
+  "descrizione_en": "Resources enter a queue and are used in the order they arrived.",
+  "come_funziona": "Le nuove risorse si aggiungono in fondo; si spendono dalla testa.",
+  "giochi": [
+    "Pochi esempi noti: cerca su BGG prima di proporla"
+  ],
+  "pregi": "Pianificazione dell'ordine.",
+  "rischi": "Poco intuitivo.",
+  "domande": [
+    "Quanto è lunga la fila?"
+  ],
+  "collegate": [
+    "Action Queue"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/resource-queue.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 127,
+  "avvio": false
+}

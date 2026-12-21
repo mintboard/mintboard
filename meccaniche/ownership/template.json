@@ -1,0 +1,29 @@
+{
+  "id": "ownership",
+  "nome": "Proprietà",
+  "nome_en": "Ownership",
+  "nome_bgg": "Ownership",
+  "famiglia": "Economia e risorse",
+  "descrizione": "I giocatori possiedono luoghi o beni che gli altri usano pagando.",
+  "descrizione_en": "Players own places or goods that others pay to use.",
+  "come_funziona": "Chi usa la proprietà di un altro gli paga un pedaggio.",
+  "giochi": [
+    "Monopoly",
+    "Caylus",
+    "Brass"
+  ],
+  "pregi": "Interazione economica.",
+  "rischi": "Chi è senza proprietà resta indietro.",
+  "domande": [
+    "Cosa si paga al proprietario?"
+  ],
+  "collegate": [
+    "Worker Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/ownership.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 126,
+  "avvio": false
+}

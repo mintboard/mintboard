@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Velada» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 225,
+    "y": 630,
+    "w": 300,
+    "h": 60,
+    "font": "Oswald",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Teschi"
+  },
+  "marchio": {
+    "x": 110,
+    "y": 892,
+    "w": 530,
+    "h": 96,
+    "font": "Poppins",
+    "corpo": 32,
+    "peso": 500,
+    "allinea": "centro",
+    "colore": "accento",
+    "testo": "Pescane una se il tiro finisce su un teschio"
+  }
+}

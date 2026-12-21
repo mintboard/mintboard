@@ -1,0 +1,15 @@
+{
+  "tipo": "costi",
+  "stile": "grecia-mitologia",
+  "voci": [
+    {"id": "moneta", "nome": "Moneta", "sinonimi": ["dracma", "civetta"]},
+    {"id": "punti-vittoria", "nome": "Punti vittoria", "sinonimi": ["alloro", "gloria"]},
+    {"id": "azione", "nome": "Azione", "sinonimi": ["mano"]},
+    {"id": "tempo", "nome": "Tempo", "sinonimi": ["clessidra"]},
+    {"id": "forza", "nome": "Forza", "sinonimi": ["braccio"]},
+    {"id": "magia", "nome": "Magia", "sinonimi": ["fulmine", "favore divino"]},
+    {"id": "salute", "nome": "Salute", "sinonimi": ["cuore", "vita"]},
+    {"id": "conoscenza", "nome": "Conoscenza", "sinonimi": ["pergamena", "sapere"]},
+    {"id": "influenza", "nome": "Influenza", "sinonimi": ["elmo", "potere"]}
+  ]
+}

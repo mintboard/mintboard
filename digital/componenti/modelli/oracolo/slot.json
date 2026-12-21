@@ -1,0 +1,66 @@
+{
+  "fonte": "disposizione da ShuffleKit «Nightjar» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 825,
+    "h": 1425
+  },
+  "costo": {
+    "x": 100,
+    "y": 84,
+    "w": 182,
+    "h": 168,
+    "font": "Cinzel",
+    "corpo": 112,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "badge": {
+    "x": 131,
+    "y": 380,
+    "w": 120,
+    "h": 120
+  },
+  "nome": {
+    "x": 160,
+    "y": 985,
+    "w": 505,
+    "h": 72,
+    "font": "Cinzel",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "tratti": {
+    "x": 150,
+    "y": 1057,
+    "w": 525,
+    "h": 55,
+    "font": "Cormorant Garamond",
+    "corpo": 26,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "testo": {
+    "x": 170,
+    "y": 1120,
+    "w": 485,
+    "h": 140,
+    "font": "Cormorant Garamond",
+    "corpo": 31,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "stile": "corsivo"
+  }
+}

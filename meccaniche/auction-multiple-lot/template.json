@@ -1,0 +1,28 @@
+{
+  "id": "auction-multiple-lot",
+  "nome": "Asta a più lotti",
+  "nome_en": "Auction: Multiple Lot",
+  "nome_bgg": "Auction: Multiple Lot",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Più lotti sono all'asta insieme.",
+  "descrizione_en": "Several lots are auctioned together.",
+  "come_funziona": "Si offre su uno dei lotti disponibili; chi è superato cambia lotto.",
+  "giochi": [
+    "Amun-Re",
+    "Vegas Showdown"
+  ],
+  "pregi": "Scelta del lotto.",
+  "rischi": "Più complicata da gestire.",
+  "domande": [
+    "Quanti lotti per round?"
+  ],
+  "collegate": [
+    "Auction: Fixed Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-multiple-lot.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 138,
+  "avvio": false
+}

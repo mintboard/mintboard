@@ -1,0 +1,91 @@
+{
+  "fonte": "disposizione da ShuffleKit «Curio» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 40,
+    "y": 176,
+    "w": 670,
+    "h": 670
+  },
+  "costo": {
+    "x": 34,
+    "y": 36,
+    "w": 116,
+    "h": 104,
+    "font": "Cinzel",
+    "corpo": 72,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "badge": {
+    "x": 58,
+    "y": 164,
+    "w": 68,
+    "h": 68
+  },
+  "tipo": {
+    "x": 168,
+    "y": 30,
+    "w": 548,
+    "h": 64,
+    "font": "Cormorant SC",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "nome": {
+    "x": 170,
+    "y": 106,
+    "w": 546,
+    "h": 48,
+    "font": "Cormorant Garamond",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "stile": "corsivo"
+  },
+  "tratti": {
+    "x": -37,
+    "y": 925,
+    "w": 170,
+    "h": 30,
+    "font": "Cormorant SC",
+    "corpo": 20,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "rotazione": -90
+  },
+  "icona_tipo": {
+    "x": 98,
+    "y": 910,
+    "w": 60,
+    "h": 60,
+    "valori": [
+      "Elisir",
+      "Famigli",
+      "Reliquie"
+    ]
+  },
+  "testo": {
+    "x": 196,
+    "y": 862,
+    "w": 518,
+    "h": 160,
+    "font": "EB Garamond",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

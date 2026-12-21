@@ -1,0 +1,70 @@
+{
+  "id": "adunata",
+  "nome": "Adunata",
+  "fonte": "ShuffleKit «Klaxon» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Adunata 1",
+      "modello": "adunata",
+      "variante": "rosso",
+      "rif": "pacchetti/klaxon-01.jpg",
+      "esempio": {
+        "nome": "Sfondamento",
+        "tipo": "Azione d'assalto",
+        "costo": "3",
+        "testo": "Scegli una posizione nemica e spostaci ogni tua unità del settore accanto. Chi finisce l'avanzata lì dentro ci resta fino al prossimo round.",
+        "ambientazione": "Il muro è spesso quanto la sua porta"
+      }
+    },
+    {
+      "nome": "Adunata 2",
+      "modello": "adunata",
+      "variante": "blu",
+      "rif": "pacchetti/klaxon-02.jpg",
+      "esempio": {
+        "nome": "In trincea",
+        "tipo": "Ordine permanente",
+        "costo": "2",
+        "testo": "Le tue unità in un settore non possono essere respinte per il resto della partita, ma neanche avanzare, finché non spendi un turno intero a revocare l'ordine.",
+        "ambientazione": "Una vanga oggi, un muro domani"
+      }
+    },
+    {
+      "nome": "Adunata 3",
+      "modello": "adunata",
+      "variante": "ocra",
+      "rif": "pacchetti/klaxon-03.jpg",
+      "esempio": {
+        "nome": "Rifornimenti persi",
+        "tipo": "Evento avverso",
+        "costo": "0",
+        "testo": "Rivelala appena la peschi. Ogni giocatore rimette nella riserva un segnalino rifornimento a sua scelta e nessuno ne pesca altri fino al suo turno.",
+        "ambientazione": "Un'ora fa la strada era libera"
+      }
+    },
+    {
+      "nome": "Adunata 4",
+      "modello": "adunata",
+      "variante": "verde",
+      "rif": "pacchetti/klaxon-04.jpg",
+      "esempio": {
+        "nome": "Cessate il fuoco",
+        "tipo": "Azione di tregua",
+        "costo": "2",
+        "testo": "Per un round nessuno può attaccarti e tu non puoi attaccare. Chi rompe la tregua ti dà due rifornimenti e scopre la prima carta degli eventi avversi.",
+        "ambientazione": "Ogni arma si può posare insieme"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "adunata-dorso",
+      "variante": "sirena",
+      "rif": "pacchetti/klaxon-05.jpg",
+      "dorso": true
+    }
+  ]
+}

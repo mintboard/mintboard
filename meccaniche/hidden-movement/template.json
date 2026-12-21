@@ -1,0 +1,29 @@
+{
+  "id": "hidden-movement",
+  "nome": "Movimento nascosto",
+  "nome_en": "Hidden Movement",
+  "nome_bgg": "Hidden Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Un giocatore si muove senza che gli altri lo vedano.",
+  "descrizione_en": "One player moves without the others seeing.",
+  "come_funziona": "Annota le posizioni di nascosto e le rivela solo in certi momenti.",
+  "giochi": [
+    "Scotland Yard",
+    "Letters from Whitechapel",
+    "Fury of Dracula"
+  ],
+  "pregi": "Caccia e deduzione.",
+  "rischi": "Errori di annotazione.",
+  "domande": [
+    "Quando si rivela la posizione?"
+  ],
+  "collegate": [
+    "Deduction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hidden-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 85,
+  "avvio": false
+}

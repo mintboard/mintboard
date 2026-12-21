@@ -1,0 +1,13 @@
+{
+  "base": "bosco",
+  "varianti": {
+    "bosco": {
+      "primario": "#D5D9DD",
+      "secondario": "#7D858C",
+      "fondo": "#0B0C0D",
+      "testo": "#1C2024",
+      "accento": "#FFFFFF",
+      "metallo": "#9FC9B8"
+    }
+  }
+}

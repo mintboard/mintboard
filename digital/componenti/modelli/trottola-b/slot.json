@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Pinwheel» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 66,
+    "y": 170,
+    "w": 618,
+    "h": 510
+  },
+  "nome": {
+    "x": 170,
+    "y": 62,
+    "w": 410,
+    "h": 80,
+    "font": "Lilita One",
+    "corpo": 44,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "testo": {
+    "x": 96,
+    "y": 712,
+    "w": 558,
+    "h": 250,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  }
+}

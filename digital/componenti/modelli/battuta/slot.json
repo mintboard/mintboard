@@ -1,0 +1,40 @@
+{
+  "fonte": "disposizione da ShuffleKit «Deadpan» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "testo": {
+    "x": 68,
+    "y": 72,
+    "w": 614,
+    "h": 700,
+    "font": "Archivo",
+    "corpo": 56,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "marchio": {
+    "x": 130,
+    "y": 946,
+    "w": 360,
+    "h": 44,
+    "font": "Archivo",
+    "corpo": 26,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "testo": "Battuta"
+  },
+  "risorse": {
+    "x": 68,
+    "y": 686,
+    "w": 614,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

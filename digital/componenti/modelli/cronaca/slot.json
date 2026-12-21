@@ -1,0 +1,83 @@
+{
+  "fonte": "disposizione da ShuffleKit «Broadsheet» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 58,
+    "y": 46,
+    "w": 452,
+    "h": 96,
+    "font": "Barlow Condensed",
+    "corpo": 49,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "primario",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 58,
+    "y": 186,
+    "w": 400,
+    "h": 32,
+    "font": "Barlow Condensed",
+    "corpo": 18,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1.5
+  },
+  "testo": {
+    "x": 58,
+    "y": 584,
+    "w": 634,
+    "h": 252,
+    "font": "Source Sans 3",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 58,
+    "y": 872,
+    "w": 600,
+    "h": 86,
+    "font": "Source Sans 3",
+    "corpo": 21,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "secondario",
+    "stile": "corsivo"
+  },
+  "set": {
+    "x": 58,
+    "y": 984,
+    "w": 380,
+    "h": 24,
+    "font": "Barlow Condensed",
+    "corpo": 13,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 1.5,
+    "testo": "CRONACA"
+  },
+  "fissi": [
+    {
+      "x": 492,
+      "y": 984,
+      "w": 200,
+      "h": 24,
+      "font": "Source Sans 3",
+      "corpo": 12,
+      "peso": 600,
+      "allinea": "destra",
+      "colore": "metallo",
+      "testo": "N. 01"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "torre",
+      "nome": "Torre",
+      "sinonimi": []
+    },
+    {
+      "id": "fattoria",
+      "nome": "Fattoria",
+      "sinonimi": []
+    },
+    {
+      "id": "miniera",
+      "nome": "Miniera",
+      "sinonimi": []
+    },
+    {
+      "id": "mercato",
+      "nome": "Mercato",
+      "sinonimi": []
+    },
+    {
+      "id": "porto",
+      "nome": "Porto",
+      "sinonimi": []
+    },
+    {
+      "id": "ponte",
+      "nome": "Ponte",
+      "sinonimi": []
+    },
+    {
+      "id": "tenda",
+      "nome": "Tenda",
+      "sinonimi": []
+    },
+    {
+      "id": "mulino",
+      "nome": "Mulino",
+      "sinonimi": []
+    },
+    {
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": []
+    }
+  ]
+}

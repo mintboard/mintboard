@@ -1,0 +1,28 @@
+{
+  "id": "three-dimensional-movement",
+  "nome": "Movimento in tre dimensioni",
+  "nome_en": "Three Dimensional Movement",
+  "nome_bgg": "Three Dimensional Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Il movimento conta anche l'altezza o i livelli.",
+  "descrizione_en": "Movement also takes height or levels into account.",
+  "come_funziona": "Si sale e si scende tra piani o livelli della mappa.",
+  "giochi": [
+    "Santorini",
+    "giochi con livelli"
+  ],
+  "pregi": "Visivo.",
+  "rischi": "Componenti complessi.",
+  "domande": [
+    "Che vantaggi dà l'altezza?"
+  ],
+  "collegate": [
+    "Grid Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/three-dimensional-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 84,
+  "avvio": false
+}

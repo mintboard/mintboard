@@ -1,0 +1,83 @@
+{
+  "fonte": "disposizione da ShuffleKit «Riftcall» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 75,
+    "y": 170,
+    "w": 600,
+    "h": 600
+  },
+  "nome": {
+    "x": 62,
+    "y": 34,
+    "w": 538,
+    "h": 72,
+    "font": "Saira Condensed",
+    "corpo": 46,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo"
+  },
+  "badge": {
+    "x": 627,
+    "y": 45,
+    "w": 50,
+    "h": 50
+  },
+  "costo": {
+    "x": 236,
+    "y": 114,
+    "w": 458,
+    "h": 37,
+    "ripeti": true,
+    "simbolo": "simboli/stella.svg",
+    "allinea": "destra"
+  },
+  "tipo": {
+    "x": 62,
+    "y": 797,
+    "w": 626,
+    "h": 36,
+    "font": "Saira Condensed",
+    "corpo": 26,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 62,
+    "y": 834,
+    "w": 626,
+    "h": 132,
+    "font": "Mulish",
+    "corpo": 23,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "attacco": {
+    "x": 418,
+    "y": 973,
+    "w": 100,
+    "h": 38,
+    "font": "Saira Condensed",
+    "corpo": 29,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "difesa": {
+    "x": 588,
+    "y": 973,
+    "w": 100,
+    "h": 38,
+    "font": "Saira Condensed",
+    "corpo": 29,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

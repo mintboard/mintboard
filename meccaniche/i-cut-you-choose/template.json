@@ -1,0 +1,29 @@
+{
+  "id": "i-cut-you-choose",
+  "nome": "Io divido, tu scegli",
+  "nome_en": "I Cut, You Choose",
+  "nome_bgg": "I Cut, You Choose",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Un giocatore divide, gli altri scelgono per primi.",
+  "descrizione_en": "One player splits, the others choose first.",
+  "come_funziona": "Chi divide crea gruppi; gli altri prendono quello che preferiscono.",
+  "giochi": [
+    "Piece o' Cake",
+    "San Marco",
+    "Biblios (in parte)"
+  ],
+  "pregi": "Giusto per costruzione.",
+  "rischi": "Difficile con molti giocatori.",
+  "domande": [
+    "Chi divide e chi sceglie?"
+  ],
+  "collegate": [
+    "Open Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/i-cut-you-choose.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 147,
+  "avvio": false
+}

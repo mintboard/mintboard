@@ -1,0 +1,78 @@
+{
+  "fonte": "disposizione da ShuffleKit «Banneret» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 152,
+    "y": 22,
+    "w": 576,
+    "h": 708
+  },
+  "nome": {
+    "x": -234,
+    "y": 322,
+    "w": 640,
+    "h": 108,
+    "font": "Libre Baskerville",
+    "corpo": 54,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "rotazione": -90
+  },
+  "costo": {
+    "x": 630,
+    "y": 60,
+    "w": 68,
+    "h": 64,
+    "font": "Libre Baskerville",
+    "corpo": 44,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "badge": {
+    "x": 172,
+    "y": 679,
+    "w": 40,
+    "h": 40
+  },
+  "tipo": {
+    "x": 222,
+    "y": 680,
+    "w": 254,
+    "h": 38,
+    "font": "Libre Baskerville",
+    "corpo": 16,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "testo": {
+    "x": 146,
+    "y": 762,
+    "w": 574,
+    "h": 186,
+    "font": "Lato",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "icona_tipo": {
+    "x": 300,
+    "y": 952,
+    "w": 150,
+    "h": 56,
+    "valori": [
+      "Casata Rovospina",
+      "Casata Pennalago",
+      "Casata Fosconotte",
+      "Casata Solmarca"
+    ]
+  }
+}

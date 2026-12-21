@@ -1,0 +1,29 @@
+{
+  "id": "sudden-death-ending",
+  "nome": "Fine improvvisa",
+  "nome_en": "Sudden Death Ending",
+  "nome_bgg": "Sudden Death Ending",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "La partita può finire all'improvviso se succede qualcosa.",
+  "descrizione_en": "The game can end suddenly if something happens.",
+  "come_funziona": "Una condizione (mazzo vuoto, minaccia al massimo) chiude subito la partita.",
+  "giochi": [
+    "Pandemic",
+    "King of Tokyo",
+    "Twilight Struggle (DEFCON)"
+  ],
+  "pregi": "Tensione.",
+  "rischi": "Fine improvvisa frustrante.",
+  "domande": [
+    "Quali condizioni chiudono la partita?"
+  ],
+  "collegate": [
+    "Finale Ending"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/sudden-death-ending.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 189,
+  "avvio": false
+}

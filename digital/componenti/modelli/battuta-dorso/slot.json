@@ -1,0 +1,19 @@
+{
+  "fonte": "disposizione da ShuffleKit «Deadpan» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 50,
+    "w": 640,
+    "h": 160,
+    "font": "Archivo",
+    "corpo": 118,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "testo": "Battuta."
+  }
+}

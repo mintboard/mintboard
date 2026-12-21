@@ -1,0 +1,74 @@
+{
+  "id": "pietraviva",
+  "nome": "Pietraviva",
+  "fonte": "ShuffleKit «Stonewake» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Pietraviva 1",
+      "modello": "pietraviva",
+      "variante": "terra",
+      "rif": "pacchetti/stonewake-01.jpg",
+      "esempio": {
+        "nome": "Golem di macerie",
+        "fazione": "terra",
+        "tipo": "Pedina — Golem",
+        "testo": "Non attacca mai da solo. Finché un'altra tua pedina gli sta accanto, nessuno può passare oltre a nessuno dei due.",
+        "attacco": "2",
+        "difesa": "5"
+      }
+    },
+    {
+      "nome": "Pietraviva 2",
+      "modello": "pietraviva",
+      "variante": "fuoco",
+      "rif": "pacchetti/stonewake-02.jpg",
+      "esempio": {
+        "nome": "Tizzoncino",
+        "fazione": "fuoco",
+        "tipo": "Pedina — Elementale",
+        "testo": "Può attaccare nel turno in cui entra. Alla fine del tuo turno si consuma e lascia il campo.",
+        "attacco": "1",
+        "difesa": "1"
+      }
+    },
+    {
+      "nome": "Pietraviva 3",
+      "modello": "pietraviva",
+      "variante": "acqua",
+      "rif": "pacchetti/stonewake-03.jpg",
+      "esempio": {
+        "nome": "Alamarea",
+        "fazione": "acqua",
+        "tipo": "Pedina — Uccello",
+        "testo": "Vola: solo una pedina che vola può bloccarla. Attraversa ogni spazio allagato senza fermarsi.",
+        "attacco": "1",
+        "difesa": "1"
+      }
+    },
+    {
+      "nome": "Pietraviva 4",
+      "modello": "pietraviva",
+      "variante": "vita",
+      "rif": "pacchetti/stonewake-04.jpg",
+      "esempio": {
+        "nome": "Dorsomuschio",
+        "fazione": "vita",
+        "tipo": "Pedina — Bestia",
+        "testo": "Ha un attacco in più per ogni altra tua pedina di Vita. I danni su di lei spariscono a fine turno.",
+        "attacco": "3",
+        "difesa": "3"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "pietraviva-dorso",
+      "variante": "terra",
+      "rif": "pacchetti/stonewake-05.jpg",
+      "dorso": true
+    }
+  ]
+}

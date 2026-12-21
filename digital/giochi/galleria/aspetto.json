@@ -1,0 +1,23 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#4A2E2E" },
+  "nascosto": true,
+  "mostra_punti": true,
+  "risorse": {
+    "monete": { "colore": "#D9B44A", "forma": "moneta", "etichetta": "Soldi" },
+    "Ocra": { "colore": "#C98A2B", "forma": "cubo" },
+    "Indaco": { "colore": "#3E4FA0", "forma": "cubo" },
+    "Cinabro": { "colore": "#C0392B", "forma": "cubo" },
+    "Salvia": { "colore": "#6E9A5A", "forma": "cubo" }
+  },
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.4, "y": 0.1 },
+    { "id": "asta", "tipo": "carta", "dati": "all_asta", "x": 0.4, "y": 0.42, "etichetta": "All'asta" },
+    { "id": "offerta", "tipo": "contatore", "dati": "offerta", "x": 0.4, "y": 0.6, "etichetta": "Offerta" },
+    { "id": "usciti", "tipo": "risorse", "dati": "usciti", "x": 0.06, "y": 0.36, "etichetta": "Usciti in questa stagione" },
+    { "id": "valori", "tipo": "risorse", "dati": "valori", "x": 0.06, "y": 0.5, "etichetta": "Valore dei pittori" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.84, "y": 0.05, "larghezza": 0.28, "altezza": 0.15 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.84, "y": 0.66, "larghezza": 0.3, "altezza": 0.24 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.36, "y": 0.84 }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "simultaneo",
+  "fasi": [
+    {
+      "nome": "Tiro",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Il giocatore attivo tira i dadi",
+          "tipo": "obbligatoria",
+          "comando": "tira(dadi)"
+        }
+      ]
+    },
+    {
+      "nome": "Scrivi",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Ognuno segna una combinazione sul proprio foglio",
+          "tipo": "obbligatoria",
+          "comando": "segna(foglio)"
+        },
+        {
+          "testo": "Il giocatore attivo può usare anche i dadi colorati",
+          "tipo": "facoltativa",
+          "comando": ""
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando un foglio è completo o dopo N round: somma dei punti sul foglio."
+}

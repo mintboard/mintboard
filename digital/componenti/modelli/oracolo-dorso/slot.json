@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Nightjar» (autorizzato); il dorso manca nel riferimento: grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 820,
+    "w": 705,
+    "h": 130,
+    "font": "Cinzel",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 10,
+    "testo": "Oracolo"
+  },
+  "fissi": [
+    {
+      "x": 110,
+      "y": 940,
+      "w": 605,
+      "h": 50,
+      "font": "Cormorant Garamond",
+      "corpo": 32,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "fondo",
+      "stile": "corsivo",
+      "testo": "Un mazzo per leggere la notte"
+    }
+  ]
+}

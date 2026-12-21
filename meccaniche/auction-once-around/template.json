@@ -1,0 +1,27 @@
+{
+  "id": "auction-once-around",
+  "nome": "Asta a un giro",
+  "nome_en": "Auction: Once Around",
+  "nome_bgg": "Auction: Once Around",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Ognuno può offrire una sola volta, a giro.",
+  "descrizione_en": "Each player may bid only once, going around the table.",
+  "come_funziona": "Si parte dal venditore; ognuno offre o passa una volta.",
+  "giochi": [
+    "Modern Art (un tipo di asta)"
+  ],
+  "pregi": "Breve.",
+  "rischi": "Chi parla per ultimo è avvantaggiato.",
+  "domande": [
+    "Chi offre per ultimo?"
+  ],
+  "collegate": [
+    "Auction / Bidding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-once-around.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 136,
+  "avvio": false
+}

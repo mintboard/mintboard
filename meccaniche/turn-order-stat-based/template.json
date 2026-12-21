@@ -1,0 +1,29 @@
+{
+  "id": "turn-order-stat-based",
+  "nome": "Ordine in base alla classifica",
+  "nome_en": "Turn Order: Stat-Based",
+  "nome_bgg": "Turn Order: Stat-Based",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Gioca prima chi ha meno (o più) punti, soldi o iniziativa.",
+  "descrizione_en": "Whoever has the fewest (or most) points, money or initiative plays first.",
+  "come_funziona": "A inizio round si riordinano i giocatori secondo un valore.",
+  "giochi": [
+    "Power Grid",
+    "Through the Ages (varianti)",
+    "molti wargame"
+  ],
+  "pregi": "Frena chi è in testa in modo automatico.",
+  "rischi": "Può punire chi gioca bene.",
+  "domande": [
+    "Chi è indietro deve giocare prima o dopo?"
+  ],
+  "collegate": [
+    "Catch the Leader"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-stat-based.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 6,
+  "avvio": false
+}

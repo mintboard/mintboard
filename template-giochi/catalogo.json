@@ -1,0 +1,34 @@
+{
+  "_nota": "Template di gioco, come i template di Summer Engine: un punto di partenza 'in stile <gioco>' che unisce meccaniche, tema, stile delle carte, plancia, tavolo, guida grafica e, se c'è, un modello digitale giocabile. Ogni template ha la cartella template-giochi/<id>/ con guida.md e copertina.png. github e download restano null finché non si pubblica.",
+  "categorie": [
+    "Controllo del territorio",
+    "Costruzione del motore",
+    "Piazzamento lavoratori",
+    "Rete e logistica",
+    "Corse",
+    "Astratti e tessere",
+    "Cooperativi",
+    "Avventura e campagna",
+    "Mercato e collezione",
+    "Prese e carte",
+    "Party e bluff",
+    "Duelli a due",
+    "Economia e borsa"
+  ],
+  "template": [],
+  "categorie_en": [
+    "Area control",
+    "Engine building",
+    "Worker placement",
+    "Networks and logistics",
+    "Racing",
+    "Abstracts and tiles",
+    "Cooperative",
+    "Adventure and campaign",
+    "Market and collection",
+    "Trick-taking and cards",
+    "Party and bluffing",
+    "Two-player duels",
+    "Economy and stocks"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "delayed-purchase",
+  "nome": "Acquisto differito",
+  "nome_en": "Delayed Purchase",
+  "nome_bgg": "Delayed Purchase",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si prenota o si paga ora qualcosa che si riceve più tardi.",
+  "descrizione_en": "You reserve or pay now for something you receive later.",
+  "come_funziona": "Si mette una carta in riserva o si paga un anticipo.",
+  "giochi": [
+    "Splendor (riserva)"
+  ],
+  "pregi": "Pianificazione.",
+  "rischi": "Risorse bloccate.",
+  "domande": [
+    "Quante prenotazioni si possono tenere?"
+  ],
+  "collegate": [
+    "Investment"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/delayed-purchase.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 125,
+  "avvio": false
+}

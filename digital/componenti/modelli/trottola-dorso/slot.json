@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Pinwheel» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 100,
+    "y": 900,
+    "w": 550,
+    "h": 90,
+    "font": "Lilita One",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Trottola"
+  }
+}

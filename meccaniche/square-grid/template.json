@@ -1,0 +1,29 @@
+{
+  "id": "square-grid",
+  "nome": "Griglia quadrata",
+  "nome_en": "Square Grid",
+  "nome_bgg": "Square Grid",
+  "famiglia": "Movimento",
+  "descrizione": "La mappa è una griglia di quadrati.",
+  "descrizione_en": "The map is a grid of squares.",
+  "come_funziona": "Si conta in caselle quadrate; vanno decise le diagonali.",
+  "giochi": [
+    "Scacchi",
+    "Dama",
+    "Blokus"
+  ],
+  "pregi": "Facile da contare.",
+  "rischi": "Le diagonali creano distanze strane.",
+  "domande": [
+    "Le diagonali contano come 1?"
+  ],
+  "collegate": [
+    "Grid Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/square-grid.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 71,
+  "avvio": false
+}

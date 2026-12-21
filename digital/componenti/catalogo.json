@@ -1,0 +1,2373 @@
+{
+ "pezzi": [
+  {
+   "categoria": "Meeple e personaggi",
+   "voci": [
+    {
+     "id": "meeple_classico",
+     "nome": "Meeple classico",
+     "uso": "il segnaposto universale: lavoratori, seguaci, esploratori (Carcassonne, Agricola, Stone Age)",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_classico",
+     "digitale": {
+      "modello": "meeple_classico"
+     }
+    },
+    {
+     "id": "meeple_lavoratore",
+     "nome": "Lavoratore",
+     "uso": "piazzamento lavoratori, operai, contadini",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_lavoratore",
+     "digitale": {
+      "modello": "meeple_lavoratore"
+     }
+    },
+    {
+     "id": "meeple_uomo",
+     "nome": "Uomo",
+     "uso": "membri della famiglia, cittadini, personaggi (Agricola, Viticulture)",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_uomo",
+     "digitale": {
+      "modello": "meeple_uomo"
+     }
+    },
+    {
+     "id": "meeple_donna",
+     "nome": "Donna",
+     "uso": "membri della famiglia, personaggi",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_donna",
+     "digitale": {
+      "modello": "meeple_donna"
+     }
+    },
+    {
+     "id": "meeple_cappello",
+     "nome": "Con cappello",
+     "uso": "mercanti, viaggiatori, maghi, personaggi speciali",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_cappello",
+     "digitale": {
+      "modello": "meeple_cappello"
+     }
+    },
+    {
+     "id": "meeple_abate",
+     "nome": "Abate",
+     "uso": "monaci, religiosi, personaggi con potere speciale (l'abate di Carcassonne)",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_abate",
+     "digitale": {
+      "modello": "meeple_abate"
+     }
+    },
+    {
+     "id": "meeple_re",
+     "nome": "Re",
+     "uso": "il leader, il pezzo grande, il segnalino del primo giocatore (The King is Dead)",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_re",
+     "digitale": {
+      "modello": "meeple_re"
+     }
+    },
+    {
+     "id": "meeple_grande",
+     "nome": "Meeple grande",
+     "uso": "il meeple che vale doppio (Carcassonne), il capo della fazione",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_grande",
+     "digitale": {
+      "modello": "meeple_grande"
+     }
+    },
+    {
+     "id": "meeple_costruttore",
+     "nome": "Costruttore",
+     "uso": "alto e snello: il costruttore di Carcassonne, chi fa un turno in più",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_costruttore",
+     "digitale": {
+      "modello": "meeple_costruttore"
+     }
+    },
+    {
+     "id": "meeple_sindaco",
+     "nome": "Sindaco",
+     "uso": "tozzo e largo: il sindaco di Carcassonne, chi vale secondo quanto è grande la città",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_sindaco",
+     "digitale": {
+      "modello": "meeple_sindaco"
+     }
+    },
+    {
+     "id": "meeple_messaggero",
+     "nome": "Messaggera",
+     "uso": "con la gonna: la messaggera di Carcassonne, personaggi femminili",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_messaggero",
+     "digitale": {
+      "modello": "meeple_messaggero"
+     }
+    },
+    {
+     "id": "meeple_brigante",
+     "nome": "Brigante",
+     "uso": "cappello a tesa larga: il brigante di Carcassonne, ladri e fuorilegge",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_brigante",
+     "digitale": {
+      "modello": "meeple_brigante"
+     }
+    },
+    {
+     "id": "meeple_domatore",
+     "nome": "Domatore",
+     "uso": "cilindro: il domatore del circo di Carcassonne, presentatori, nobili",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_domatore",
+     "digitale": {
+      "modello": "meeple_domatore"
+     }
+    },
+    {
+     "id": "meeple_mago",
+     "nome": "Mago",
+     "uso": "cappello a punta: maghi, stregoni, incantatori",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_mago",
+     "digitale": {
+      "modello": "meeple_mago"
+     }
+    },
+    {
+     "id": "meeple_principessa",
+     "nome": "Principessa",
+     "uso": "abito lungo e corona: principesse, regine, nobili",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_principessa",
+     "digitale": {
+      "modello": "meeple_principessa"
+     }
+    },
+    {
+     "id": "meeple_cavaliere",
+     "nome": "Cavaliere",
+     "uso": "elmo con cresta: cavalieri, soldati, guardie",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_cavaliere",
+     "digitale": {
+      "modello": "meeple_cavaliere"
+     }
+    },
+    {
+     "id": "meeple_elfo",
+     "nome": "Elfo",
+     "uso": "snello con le orecchie a punta: elfi, cacciatori, esploratori",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_elfo",
+     "digitale": {
+      "modello": "meeple_elfo"
+     }
+    },
+    {
+     "id": "meeple_nano",
+     "nome": "Nano",
+     "uso": "basso e largo con le corna: nani, minatori, guerrieri",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_nano",
+     "digitale": {
+      "modello": "meeple_nano"
+     }
+    },
+    {
+     "id": "meeple_goblin",
+     "nome": "Goblin",
+     "uso": "piccolo con orecchie grandi: goblin, servitori, nemici deboli",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_goblin",
+     "digitale": {
+      "modello": "meeple_goblin"
+     }
+    },
+    {
+     "id": "meeple_barbaro",
+     "nome": "Barbaro",
+     "uso": "spalle larghe ed elmo a corna: barbari, vichinghi, guerrieri",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_barbaro",
+     "digitale": {
+      "modello": "meeple_barbaro"
+     }
+    },
+    {
+     "id": "meeple_ladro",
+     "nome": "Ladro",
+     "uso": "cappuccio a punta: ladri, assassini, spie",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_ladro",
+     "digitale": {
+      "modello": "meeple_ladro"
+     }
+    },
+    {
+     "id": "meeple_chierico",
+     "nome": "Chierico",
+     "uso": "mitra: chierici, sacerdoti, guaritori",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_chierico",
+     "digitale": {
+      "modello": "meeple_chierico"
+     }
+    },
+    {
+     "id": "meeple_signore_oscuro",
+     "nome": "Signore oscuro",
+     "uso": "mantello e corona a punte: il cattivo finale, re malvagi",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_signore_oscuro",
+     "digitale": {
+      "modello": "meeple_signore_oscuro"
+     }
+    },
+    {
+     "id": "meeple_demone",
+     "nome": "Demone",
+     "uso": "ali e corna: demoni, mostri, nemici speciali",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_demone",
+     "digitale": {
+      "modello": "meeple_demone"
+     }
+    },
+    {
+     "id": "meeple_titano",
+     "nome": "Titano",
+     "uso": "enorme con la testa piccola: giganti, titani, boss",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_titano",
+     "digitale": {
+      "modello": "meeple_titano"
+     }
+    },
+    {
+     "id": "meeple_drago",
+     "nome": "Drago",
+     "uso": "ali aperte: draghi, il mostro da battere",
+     "categoria": "Meeple e personaggi",
+     "immagine": "componente:pezzi/meeple_drago",
+     "digitale": {
+      "modello": "meeple_drago"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Animali (animeeple)",
+   "voci": [
+    {
+     "id": "animale_pecora",
+     "nome": "Pecora",
+     "uso": "allevamento, risorse vive (Agricola)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_pecora",
+     "digitale": {
+      "modello": "animale_pecora"
+     }
+    },
+    {
+     "id": "animale_mucca",
+     "nome": "Mucca",
+     "uso": "allevamento",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_mucca",
+     "digitale": {
+      "modello": "animale_mucca"
+     }
+    },
+    {
+     "id": "animale_maiale",
+     "nome": "Maiale",
+     "uso": "allevamento",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_maiale",
+     "digitale": {
+      "modello": "animale_maiale"
+     }
+    },
+    {
+     "id": "animale_gallo",
+     "nome": "Gallo",
+     "uso": "fattoria",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_gallo",
+     "digitale": {
+      "modello": "animale_gallo"
+     }
+    },
+    {
+     "id": "animale_anatra",
+     "nome": "Anatra",
+     "uso": "fattoria, stagni",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_anatra",
+     "digitale": {
+      "modello": "animale_anatra"
+     }
+    },
+    {
+     "id": "animale_coniglio",
+     "nome": "Coniglio",
+     "uso": "bosco, creature (Everdell)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_coniglio",
+     "digitale": {
+      "modello": "animale_coniglio"
+     }
+    },
+    {
+     "id": "animale_volpe",
+     "nome": "Volpe",
+     "uso": "creature del bosco, fazioni (Root)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_volpe",
+     "digitale": {
+      "modello": "animale_volpe"
+     }
+    },
+    {
+     "id": "animale_scoiattolo",
+     "nome": "Scoiattolo",
+     "uso": "creature del bosco (Everdell)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_scoiattolo",
+     "digitale": {
+      "modello": "animale_scoiattolo"
+     }
+    },
+    {
+     "id": "animale_riccio",
+     "nome": "Riccio",
+     "uso": "creature del bosco",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_riccio",
+     "digitale": {
+      "modello": "animale_riccio"
+     }
+    },
+    {
+     "id": "animale_gufo",
+     "nome": "Gufo",
+     "uso": "saggi, notte, uccelli (Wingspan)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_gufo",
+     "digitale": {
+      "modello": "animale_gufo"
+     }
+    },
+    {
+     "id": "animale_orso",
+     "nome": "Orso",
+     "uso": "natura selvaggia (Cascadia)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_orso",
+     "digitale": {
+      "modello": "animale_orso"
+     }
+    },
+    {
+     "id": "animale_cervo",
+     "nome": "Cervo",
+     "uso": "natura, caccia",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_cervo",
+     "digitale": {
+      "modello": "animale_cervo"
+     }
+    },
+    {
+     "id": "animale_cane",
+     "nome": "Cane",
+     "uso": "compagni, guardiani",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_cane",
+     "digitale": {
+      "modello": "animale_cane"
+     }
+    },
+    {
+     "id": "animale_gatto",
+     "nome": "Gatto",
+     "uso": "compagni, giochi leggeri",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_gatto",
+     "digitale": {
+      "modello": "animale_gatto"
+     }
+    },
+    {
+     "id": "animale_rana",
+     "nome": "Rana",
+     "uso": "stagni, corse",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_rana",
+     "digitale": {
+      "modello": "animale_rana"
+     }
+    },
+    {
+     "id": "animale_elefante",
+     "nome": "Elefante",
+     "uso": "savana, pezzi grandi",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_elefante",
+     "digitale": {
+      "modello": "animale_elefante"
+     }
+    },
+    {
+     "id": "animale_balena",
+     "nome": "Balena",
+     "uso": "mare",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_balena",
+     "digitale": {
+      "modello": "animale_balena"
+     }
+    },
+    {
+     "id": "animale_delfino",
+     "nome": "Delfino",
+     "uso": "mare",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_delfino",
+     "digitale": {
+      "modello": "animale_delfino"
+     }
+    },
+    {
+     "id": "animale_polpo",
+     "nome": "Polpo",
+     "uso": "mare, mostri",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_polpo",
+     "digitale": {
+      "modello": "animale_polpo"
+     }
+    },
+    {
+     "id": "animale_granchio",
+     "nome": "Granchio",
+     "uso": "spiaggia, mare",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_granchio",
+     "digitale": {
+      "modello": "animale_granchio"
+     }
+    },
+    {
+     "id": "animale_leone",
+     "nome": "Leone",
+     "uso": "savana, regalità, fazioni",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_leone",
+     "digitale": {
+      "modello": "animale_leone"
+     }
+    },
+    {
+     "id": "animale_tartaruga",
+     "nome": "Tartaruga",
+     "uso": "lentezza, corse, mare",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_tartaruga",
+     "digitale": {
+      "modello": "animale_tartaruga"
+     }
+    },
+    {
+     "id": "legno_topo",
+     "nome": "Topo",
+     "uso": "roditori (il cibo-roditore di Wingspan), animali piccoli",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/legno_topo",
+     "digitale": {
+      "modello": "legno_topo"
+     }
+    },
+    {
+     "id": "animale_ape",
+     "nome": "Ape",
+     "uso": "api, miele, impollinazione",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_ape",
+     "digitale": {
+      "modello": "animale_ape"
+     }
+    },
+    {
+     "id": "animale_medusa",
+     "nome": "Medusa",
+     "uso": "mare, creature",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_medusa",
+     "digitale": {
+      "modello": "animale_medusa"
+     }
+    },
+    {
+     "id": "animale_cavalluccio",
+     "nome": "Cavalluccio marino",
+     "uso": "mare",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_cavalluccio",
+     "digitale": {
+      "modello": "animale_cavalluccio"
+     }
+    },
+    {
+     "id": "animale_paperella",
+     "nome": "Paperella",
+     "uso": "la paperella di gomma (pedina di Monopoly), bagno, giochi leggeri",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_paperella",
+     "digitale": {
+      "modello": "animale_paperella"
+     }
+    },
+    {
+     "id": "animale_tirannosauro",
+     "nome": "Tirannosauro",
+     "uso": "dinosauri (pedina di Monopoly)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_tirannosauro",
+     "digitale": {
+      "modello": "animale_tirannosauro"
+     }
+    },
+    {
+     "id": "animale_pinguino",
+     "nome": "Pinguino",
+     "uso": "ghiaccio, polo (pedina di Monopoly)",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_pinguino",
+     "digitale": {
+      "modello": "animale_pinguino"
+     }
+    },
+    {
+     "id": "animale_cane_seduto",
+     "nome": "Cane seduto",
+     "uso": "il cagnolino di Monopoly, compagni",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_cane_seduto",
+     "digitale": {
+      "modello": "animale_cane_seduto"
+     }
+    },
+    {
+     "id": "animale_verme",
+     "nome": "Verme",
+     "uso": "il cibo-invertebrato di Wingspan, esche, terra",
+     "categoria": "Animali (animeeple)",
+     "immagine": "componente:pezzi/animale_verme",
+     "digitale": {
+      "modello": "animale_verme"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Pedine e segnalini",
+   "voci": [
+    {
+     "id": "pedone",
+     "nome": "Pedone",
+     "uso": "percorsi, corse, roll & move (il gioco dell'oca, Monopoly)",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/pedone",
+     "digitale": {
+      "modello": "pedone"
+     }
+    },
+    {
+     "id": "cilindro",
+     "nome": "Cilindro",
+     "uso": "segnapunti, marcatori di controllo",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/cilindro",
+     "digitale": {
+      "modello": "cilindro"
+     }
+    },
+    {
+     "id": "disco",
+     "nome": "Disco",
+     "uso": "segnalini, marcatori sui tracciati",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/disco",
+     "digitale": {
+      "modello": "disco"
+     }
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubetto",
+     "uso": "unità, risorse, influenza (El Grande, i \"cubetti\" degli euro)",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/cubo",
+     "digitale": {
+      "modello": "cubo"
+     }
+    },
+    {
+     "id": "sfera",
+     "nome": "Sfera",
+     "uso": "biglie, energia",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/sfera",
+     "digitale": {
+      "modello": "sfera"
+     }
+    },
+    {
+     "id": "stella",
+     "nome": "Stella",
+     "uso": "punti, bonus, fama",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/stella",
+     "digitale": {
+      "modello": "stella"
+     }
+    },
+    {
+     "id": "legno_piolo",
+     "nome": "Piolo",
+     "uso": "segnalini da infilare, tracciati",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_piolo",
+     "digitale": {
+      "modello": "legno_piolo"
+     }
+    },
+    {
+     "id": "legno_cono",
+     "nome": "Cono",
+     "uso": "segnalini, torri piccole",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_cono",
+     "digitale": {
+      "modello": "legno_cono"
+     }
+    },
+    {
+     "id": "legno_piramide",
+     "nome": "Piramide",
+     "uso": "segnalini, monumenti",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_piramide",
+     "digitale": {
+      "modello": "legno_piramide"
+     }
+    },
+    {
+     "id": "legno_ottagono",
+     "nome": "Ottagono",
+     "uso": "gettoni speciali",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_ottagono",
+     "digitale": {
+      "modello": "legno_ottagono"
+     }
+    },
+    {
+     "id": "legno_cuboide",
+     "nome": "Mattoncino",
+     "uso": "segnalini lunghi, barre",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_cuboide",
+     "digitale": {
+      "modello": "legno_cuboide"
+     }
+    },
+    {
+     "id": "legno_carrarmatino",
+     "nome": "Carrarmatino",
+     "uso": "le armate di Risiko, unità militari",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_carrarmatino",
+     "digitale": {
+      "modello": "legno_carrarmatino"
+     }
+    },
+    {
+     "id": "legno_bandierina",
+     "nome": "Bandierina",
+     "uso": "le bandierine di Risiko (10 armate), conquiste, obiettivi",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_bandierina",
+     "digitale": {
+      "modello": "legno_bandierina"
+     }
+    },
+    {
+     "id": "legno_tappo",
+     "nome": "Tappo impilabile",
+     "uso": "segnalini da impilare (dama, giochi di pile e di altezze)",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_tappo",
+     "digitale": {
+      "modello": "legno_tappo"
+     }
+    },
+    {
+     "id": "legno_cappello_cilindro",
+     "nome": "Cilindro (cappello)",
+     "uso": "pedina classica di Monopoly",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_cappello_cilindro",
+     "digitale": {
+      "modello": "legno_cappello_cilindro"
+     }
+    },
+    {
+     "id": "legno_ditale",
+     "nome": "Ditale",
+     "uso": "pedina classica di Monopoly",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_ditale",
+     "digitale": {
+      "modello": "legno_ditale"
+     }
+    },
+    {
+     "id": "legno_ferro_da_stiro",
+     "nome": "Ferro da stiro",
+     "uso": "pedina classica di Monopoly",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_ferro_da_stiro",
+     "digitale": {
+      "modello": "legno_ferro_da_stiro"
+     }
+    },
+    {
+     "id": "legno_scarpone",
+     "nome": "Scarpone",
+     "uso": "pedina classica di Monopoly; gli stivali di Elfenland",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_scarpone",
+     "digitale": {
+      "modello": "legno_scarpone"
+     }
+    },
+    {
+     "id": "legno_sacco_monete",
+     "nome": "Sacco di monete",
+     "uso": "pedina di Monopoly, tesori, bottino",
+     "categoria": "Pedine e segnalini",
+     "immagine": "componente:pezzi/legno_sacco_monete",
+     "digitale": {
+      "modello": "legno_sacco_monete"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Risorse",
+   "voci": [
+    {
+     "id": "tronco",
+     "nome": "Tronco",
+     "uso": "legno",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/tronco",
+     "digitale": {
+      "modello": "tronco"
+     }
+    },
+    {
+     "id": "rametto",
+     "nome": "Rametto",
+     "uso": "legna minuta (Everdell)",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/rametto",
+     "digitale": {
+      "modello": "rametto"
+     }
+    },
+    {
+     "id": "mattone",
+     "nome": "Mattone",
+     "uso": "argilla, costruzioni (Catan)",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/mattone",
+     "digitale": {
+      "modello": "mattone"
+     }
+    },
+    {
+     "id": "ciottolo",
+     "nome": "Ciottolo",
+     "uso": "pietra",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/ciottolo",
+     "digitale": {
+      "modello": "ciottolo"
+     }
+    },
+    {
+     "id": "gemma",
+     "nome": "Gemma",
+     "uso": "pietre preziose (Splendor)",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/gemma",
+     "digitale": {
+      "modello": "gemma"
+     }
+    },
+    {
+     "id": "lingotto",
+     "nome": "Lingotto",
+     "uso": "oro, metalli",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/lingotto",
+     "digitale": {
+      "modello": "lingotto"
+     }
+    },
+    {
+     "id": "goccia",
+     "nome": "Goccia",
+     "uso": "acqua, resina, pozioni",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/goccia",
+     "digitale": {
+      "modello": "goccia"
+     }
+    },
+    {
+     "id": "legno_grano",
+     "nome": "Covone",
+     "uso": "grano, cibo",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_grano",
+     "digitale": {
+      "modello": "legno_grano"
+     }
+    },
+    {
+     "id": "legno_pane",
+     "nome": "Pane",
+     "uso": "cibo",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_pane",
+     "digitale": {
+      "modello": "legno_pane"
+     }
+    },
+    {
+     "id": "legno_mela",
+     "nome": "Mela",
+     "uso": "frutta, cibo",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_mela",
+     "digitale": {
+      "modello": "legno_mela"
+     }
+    },
+    {
+     "id": "legno_uva",
+     "nome": "Uva",
+     "uso": "vino, frutta (Viticulture)",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_uva",
+     "digitale": {
+      "modello": "legno_uva"
+     }
+    },
+    {
+     "id": "legno_zucca",
+     "nome": "Zucca",
+     "uso": "raccolto",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_zucca",
+     "digitale": {
+      "modello": "legno_zucca"
+     }
+    },
+    {
+     "id": "legno_pesce",
+     "nome": "Pesce",
+     "uso": "pesca, cibo",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_pesce",
+     "digitale": {
+      "modello": "legno_pesce"
+     }
+    },
+    {
+     "id": "legno_fungo",
+     "nome": "Fungo",
+     "uso": "bosco, ingredienti",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_fungo",
+     "digitale": {
+      "modello": "legno_fungo"
+     }
+    },
+    {
+     "id": "legno_foglia",
+     "nome": "Foglia",
+     "uso": "natura",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_foglia",
+     "digitale": {
+      "modello": "legno_foglia"
+     }
+    },
+    {
+     "id": "legno_anfora",
+     "nome": "Anfora",
+     "uso": "olio, commercio antico",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_anfora",
+     "digitale": {
+      "modello": "legno_anfora"
+     }
+    },
+    {
+     "id": "legno_barile",
+     "nome": "Barile",
+     "uso": "merci, birra",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_barile",
+     "digitale": {
+      "modello": "legno_barile"
+     }
+    },
+    {
+     "id": "legno_bottiglia",
+     "nome": "Bottiglia",
+     "uso": "pozioni, vino",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_bottiglia",
+     "digitale": {
+      "modello": "legno_bottiglia"
+     }
+    },
+    {
+     "id": "legno_osso",
+     "nome": "Osso",
+     "uso": "preistoria, trofei",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_osso",
+     "digitale": {
+      "modello": "legno_osso"
+     }
+    },
+    {
+     "id": "legno_uovo",
+     "nome": "Uovo",
+     "uso": "le uova di Wingspan, nidi, nascite",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_uovo",
+     "digitale": {
+      "modello": "legno_uovo"
+     }
+    },
+    {
+     "id": "legno_bacca",
+     "nome": "Bacca",
+     "uso": "il cibo-frutto di Wingspan, raccolta",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_bacca",
+     "digitale": {
+      "modello": "legno_bacca"
+     }
+    },
+    {
+     "id": "legno_ghianda",
+     "nome": "Ghianda",
+     "uso": "semi, scorte del bosco (Everdell)",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_ghianda",
+     "digitale": {
+      "modello": "legno_ghianda"
+     }
+    },
+    {
+     "id": "legno_fiore",
+     "nome": "Fiore",
+     "uso": "il nettare di Wingspan, fiori e giardini",
+     "categoria": "Risorse",
+     "immagine": "componente:pezzi/legno_fiore",
+     "digitale": {
+      "modello": "legno_fiore"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Edifici e costruzioni",
+   "voci": [
+    {
+     "id": "legno_casa",
+     "nome": "Casa",
+     "uso": "insediamenti (Catan), abitazioni",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_casa",
+     "digitale": {
+      "modello": "legno_casa"
+     }
+    },
+    {
+     "id": "legno_citta",
+     "nome": "Città",
+     "uso": "città grandi (Catan)",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_citta",
+     "digitale": {
+      "modello": "legno_citta"
+     }
+    },
+    {
+     "id": "legno_castello",
+     "nome": "Castello",
+     "uso": "castelli, roccaforti",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_castello",
+     "digitale": {
+      "modello": "legno_castello"
+     }
+    },
+    {
+     "id": "legno_cattedrale",
+     "nome": "Cattedrale",
+     "uso": "edifici speciali",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_cattedrale",
+     "digitale": {
+      "modello": "legno_cattedrale"
+     }
+    },
+    {
+     "id": "legno_torre",
+     "nome": "Torre",
+     "uso": "torri, difese",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_torre",
+     "digitale": {
+      "modello": "legno_torre"
+     }
+    },
+    {
+     "id": "legno_tenda",
+     "nome": "Tenda",
+     "uso": "accampamenti, nomadi",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_tenda",
+     "digitale": {
+      "modello": "legno_tenda"
+     }
+    },
+    {
+     "id": "legno_ponte",
+     "nome": "Ponte",
+     "uso": "collegamenti, strade",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_ponte",
+     "digitale": {
+      "modello": "legno_ponte"
+     }
+    },
+    {
+     "id": "legno_colonna",
+     "nome": "Colonna",
+     "uso": "templi, antichità",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_colonna",
+     "digitale": {
+      "modello": "legno_colonna"
+     }
+    },
+    {
+     "id": "legno_obelisco",
+     "nome": "Obelisco",
+     "uso": "monumenti",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_obelisco",
+     "digitale": {
+      "modello": "legno_obelisco"
+     }
+    },
+    {
+     "id": "legno_lapide",
+     "nome": "Lapide",
+     "uso": "temi gotici, cimiteri",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_lapide",
+     "digitale": {
+      "modello": "legno_lapide"
+     }
+    },
+    {
+     "id": "muro",
+     "nome": "Muro",
+     "uso": "mura, confini",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/muro",
+     "digitale": {
+      "modello": "muro"
+     }
+    },
+    {
+     "id": "strada",
+     "nome": "Strada",
+     "uso": "strade sui lati (Catan)",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/strada",
+     "digitale": {
+      "modello": "strada"
+     }
+    },
+    {
+     "id": "legno_fienile",
+     "nome": "Fienile",
+     "uso": "il fienile di Carcassonne, fattorie",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_fienile",
+     "digitale": {
+      "modello": "legno_fienile"
+     }
+    },
+    {
+     "id": "legno_mulino",
+     "nome": "Mulino",
+     "uso": "campagna, grano, trasformazioni",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_mulino",
+     "digitale": {
+      "modello": "legno_mulino"
+     }
+    },
+    {
+     "id": "legno_chiesa",
+     "nome": "Chiesa",
+     "uso": "villaggi, monasteri",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_chiesa",
+     "digitale": {
+      "modello": "legno_chiesa"
+     }
+    },
+    {
+     "id": "legno_tempio",
+     "nome": "Tempio",
+     "uso": "templi greci (Pantheon), monumenti",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_tempio",
+     "digitale": {
+      "modello": "legno_tempio"
+     }
+    },
+    {
+     "id": "legno_faro",
+     "nome": "Faro",
+     "uso": "coste, porti, rotte di mare",
+     "categoria": "Edifici e costruzioni",
+     "immagine": "componente:pezzi/legno_faro",
+     "digitale": {
+      "modello": "legno_faro"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Veicoli",
+   "voci": [
+    {
+     "id": "vagone",
+     "nome": "Vagone",
+     "uso": "treni sulle tratte (Ticket to Ride)",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/vagone",
+     "digitale": {
+      "modello": "vagone"
+     }
+    },
+    {
+     "id": "legno_locomotiva",
+     "nome": "Locomotiva",
+     "uso": "giochi di treni",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_locomotiva",
+     "digitale": {
+      "modello": "legno_locomotiva"
+     }
+    },
+    {
+     "id": "legno_nave",
+     "nome": "Nave",
+     "uso": "commercio marittimo, esplorazione",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_nave",
+     "digitale": {
+      "modello": "legno_nave"
+     }
+    },
+    {
+     "id": "legno_barca",
+     "nome": "Barca a vela",
+     "uso": "mari, fiumi",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_barca",
+     "digitale": {
+      "modello": "legno_barca"
+     }
+    },
+    {
+     "id": "legno_auto",
+     "nome": "Automobile",
+     "uso": "corse, città moderne",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_auto",
+     "digitale": {
+      "modello": "legno_auto"
+     }
+    },
+    {
+     "id": "legno_camion",
+     "nome": "Camion",
+     "uso": "consegne, logistica",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_camion",
+     "digitale": {
+      "modello": "legno_camion"
+     }
+    },
+    {
+     "id": "legno_razzo",
+     "nome": "Razzo",
+     "uso": "spazio, fantascienza",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_razzo",
+     "digitale": {
+      "modello": "legno_razzo"
+     }
+    },
+    {
+     "id": "legno_carro",
+     "nome": "Carro",
+     "uso": "il carro di Carcassonne, trasporti, commercio",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_carro",
+     "digitale": {
+      "modello": "legno_carro"
+     }
+    },
+    {
+     "id": "legno_carriola",
+     "nome": "Carriola",
+     "uso": "pedina classica di Monopoly, lavori",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_carriola",
+     "digitale": {
+      "modello": "legno_carriola"
+     }
+    },
+    {
+     "id": "legno_corazzata",
+     "nome": "Corazzata",
+     "uso": "pedina classica di Monopoly, battaglie navali",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_corazzata",
+     "digitale": {
+      "modello": "legno_corazzata"
+     }
+    },
+    {
+     "id": "legno_cannone",
+     "nome": "Cannone",
+     "uso": "pedina vintage di Monopoly, l'artiglieria di Risiko classico",
+     "categoria": "Veicoli",
+     "immagine": "componente:pezzi/legno_cannone",
+     "digitale": {
+      "modello": "legno_cannone"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Simboli e oggetti",
+   "voci": [
+    {
+     "id": "legno_corona",
+     "nome": "Corona",
+     "uso": "regalità, primo giocatore",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_corona",
+     "digitale": {
+      "modello": "legno_corona"
+     }
+    },
+    {
+     "id": "legno_scudo",
+     "nome": "Scudo",
+     "uso": "difesa",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_scudo",
+     "digitale": {
+      "modello": "legno_scudo"
+     }
+    },
+    {
+     "id": "legno_spada",
+     "nome": "Spada",
+     "uso": "attacco, combattimento",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_spada",
+     "digitale": {
+      "modello": "legno_spada"
+     }
+    },
+    {
+     "id": "legno_cuore",
+     "nome": "Cuore",
+     "uso": "vita, salute",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_cuore",
+     "digitale": {
+      "modello": "legno_cuore"
+     }
+    },
+    {
+     "id": "legno_teschio",
+     "nome": "Teschio",
+     "uso": "pericolo, ferite, pirati",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_teschio",
+     "digitale": {
+      "modello": "legno_teschio"
+     }
+    },
+    {
+     "id": "legno_fiamma",
+     "nome": "Fiamma",
+     "uso": "fuoco, energia",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_fiamma",
+     "digitale": {
+      "modello": "legno_fiamma"
+     }
+    },
+    {
+     "id": "legno_fulmine",
+     "nome": "Fulmine",
+     "uso": "energia, azioni rapide",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_fulmine",
+     "digitale": {
+      "modello": "legno_fulmine"
+     }
+    },
+    {
+     "id": "legno_chiave",
+     "nome": "Chiave",
+     "uso": "sblocchi, segreti",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_chiave",
+     "digitale": {
+      "modello": "legno_chiave"
+     }
+    },
+    {
+     "id": "legno_forziere",
+     "nome": "Forziere",
+     "uso": "tesori",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_forziere",
+     "digitale": {
+      "modello": "legno_forziere"
+     }
+    },
+    {
+     "id": "legno_libro",
+     "nome": "Libro",
+     "uso": "conoscenza, magia",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_libro",
+     "digitale": {
+      "modello": "legno_libro"
+     }
+    },
+    {
+     "id": "legno_ingranaggio",
+     "nome": "Ingranaggio",
+     "uso": "industria, tecnologia",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_ingranaggio",
+     "digitale": {
+      "modello": "legno_ingranaggio"
+     }
+    },
+    {
+     "id": "legno_freccia",
+     "nome": "Freccia",
+     "uso": "direzione, turno",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_freccia",
+     "digitale": {
+      "modello": "legno_freccia"
+     }
+    },
+    {
+     "id": "legno_croce",
+     "nome": "Croce",
+     "uso": "cura, ospedali",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_croce",
+     "digitale": {
+      "modello": "legno_croce"
+     }
+    },
+    {
+     "id": "legno_stella",
+     "nome": "Stella piatta",
+     "uso": "punti, bonus",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_stella",
+     "digitale": {
+      "modello": "legno_stella"
+     }
+    },
+    {
+     "id": "legno_goccia_piatta",
+     "nome": "Goccia piatta",
+     "uso": "acqua, gettoni",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_goccia_piatta",
+     "digitale": {
+      "modello": "legno_goccia_piatta"
+     }
+    },
+    {
+     "id": "legno_abete",
+     "nome": "Abete",
+     "uso": "foreste",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_abete",
+     "digitale": {
+      "modello": "legno_abete"
+     }
+    },
+    {
+     "id": "legno_albero",
+     "nome": "Albero",
+     "uso": "alberi, parchi",
+     "categoria": "Simboli e oggetti",
+     "immagine": "componente:pezzi/legno_albero",
+     "digitale": {
+      "modello": "legno_albero"
+     }
+    }
+   ]
+  },
+  {
+   "categoria": "Scacchi",
+   "voci": [
+    {
+     "id": "scacchi_pedone",
+     "nome": "Pedone degli scacchi",
+     "uso": "astratti, unità semplici",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_pedone",
+     "digitale": {
+      "modello": "scacchi_pedone"
+     }
+    },
+    {
+     "id": "scacchi_cavallo",
+     "nome": "Cavallo",
+     "uso": "cavalieri, movimento a L",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_cavallo",
+     "digitale": {
+      "modello": "scacchi_cavallo"
+     }
+    },
+    {
+     "id": "scacchi_alfiere",
+     "nome": "Alfiere",
+     "uso": "astratti",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_alfiere",
+     "digitale": {
+      "modello": "scacchi_alfiere"
+     }
+    },
+    {
+     "id": "scacchi_torre",
+     "nome": "Torre degli scacchi",
+     "uso": "astratti, roccaforti",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_torre",
+     "digitale": {
+      "modello": "scacchi_torre"
+     }
+    },
+    {
+     "id": "scacchi_regina",
+     "nome": "Regina",
+     "uso": "pezzi forti",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_regina",
+     "digitale": {
+      "modello": "scacchi_regina"
+     }
+    },
+    {
+     "id": "scacchi_re",
+     "nome": "Re degli scacchi",
+     "uso": "il pezzo da proteggere",
+     "categoria": "Scacchi",
+     "immagine": "componente:pezzi/scacchi_re",
+     "digitale": {
+      "modello": "scacchi_re"
+     }
+    }
+   ]
+  }
+ ],
+ "carte": [
+  {
+   "id": "classica",
+   "nome": "Classica",
+   "nome_en": "Classic",
+   "come": "fascia colorata col nome in alto, illustrazione, testo; costo e punti negli angoli",
+   "come_en": "colored band with the name at the top, illustration, text; cost and points in the corners",
+   "per": "giochi da tavolo euro, carte semplici",
+   "per_en": "euro board games, simple cards",
+   "immagine": "componente:carte/classica"
+  },
+  {
+   "id": "dominion",
+   "nome": "Pergamena (come Dominion)",
+   "nome_en": "Parchment (like Dominion)",
+   "come": "nome in alto al centro, grande illustrazione, testo centrato, riga del tipo in basso, costo in moneta in basso a sinistra",
+   "come_en": "name centered at the top, large illustration, centered text, type line at the bottom, coin cost at the bottom left",
+   "per": "Dominion, deck building, giochi medievali",
+   "per_en": "Dominion, deck building, medieval games",
+   "immagine": "componente:carte/dominion"
+  },
+  {
+   "id": "magic",
+   "nome": "Cornice (come Magic)",
+   "nome_en": "Frame (like Magic)",
+   "come": "cornice del colore della carta, nome con costo in alto a destra, illustrazione, riga del tipo, riquadro del testo, forza/costituzione in basso a destra",
+   "come_en": "frame in the card's color, name with cost at the top right, illustration, type line, text box, power/toughness at the bottom right",
+   "per": "giochi di carte collezionabili, duelli",
+   "per_en": "collectible card games, duels",
+   "immagine": "componente:carte/magic"
+  },
+  {
+   "id": "hearthstone",
+   "nome": "Pietra (come Hearthstone)",
+   "nome_en": "Stone (like Hearthstone)",
+   "come": "gemma del costo in alto a sinistra, illustrazione ovale, nastro col nome, attacco (spada) in basso a sinistra e difesa (scudo) in basso a destra",
+   "come_en": "cost gem at the top left, oval illustration, name ribbon, attack (sword) at the bottom left and defense (shield) at the bottom right",
+   "per": "duelli digitali, combattimenti di creature",
+   "per_en": "digital duels, creature combat",
+   "immagine": "componente:carte/hearthstone"
+  },
+  {
+   "id": "schizzo",
+   "nome": "Disegnata a mano",
+   "nome_en": "Hand-drawn",
+   "come": "foglio chiaro, bordi tremolanti a pennarello, titolo spesso: effetto prototipo fatto a mano",
+   "come_en": "light paper, wobbly marker edges, bold title: a handmade prototype look",
+   "per": "party game, giochi leggeri, prototipi",
+   "per_en": "party games, light games, prototypes",
+   "immagine": "componente:carte/schizzo"
+  },
+  {
+   "id": "minimale",
+   "nome": "Minimale",
+   "nome_en": "Minimal",
+   "come": "colore pieno, titolo grande, icona centrale, numeri agli angoli",
+   "come_en": "solid color, large title, central icon, numbers in the corners",
+   "per": "giochi moderni e veloci (Love Letter, Sushi Go)",
+   "per_en": "modern, fast games (Love Letter, Sushi Go)",
+   "immagine": "componente:carte/minimale"
+  },
+  {
+   "id": "progetto",
+   "nome": "Progetto da tableau",
+   "nome_en": "Tableau project",
+   "come": "costo in un riquadro in alto a sinistra, icone-etichetta in alto a destra, fascia del titolo, requisito, illustrazione, riquadro dell’effetto, punti in basso a destra",
+   "come_en": "cost in a box at the top left, tag icons at the top right, title band, requirement, illustration, effect box, points at the bottom right",
+   "per": "euro con tableau e combo (Ark Nova, Terraforming Mars, Everdell, Lost Ruins of Arnak)",
+   "per_en": "tableau and combo euros (Ark Nova, Terraforming Mars, Everdell, Lost Ruins of Arnak)",
+   "immagine": "componente:carte/progetto"
+  },
+  {
+   "id": "scheda",
+   "nome": "Scheda con colonna",
+   "nome_en": "Sheet with column",
+   "come": "colonna a sinistra con costo e attributi, nome e illustrazione a destra, fascia del potere colorata in basso",
+   "come_en": "left column with cost and attributes, name and illustration on the right, colored power band at the bottom",
+   "per": "carte-creatura con molte caratteristiche (Wingspan, Earth)",
+   "per_en": "creature cards with many attributes (Wingspan, Earth)",
+   "immagine": "componente:carte/scheda"
+  },
+  {
+   "id": "avventura",
+   "nome": "Azione d’avventura",
+   "nome_en": "Adventure action",
+   "come": "globo del costo in alto a sinistra, nastro col nome, finestra dell’illustrazione a forma di tipo (attacco a punta, potere ovale), etichetta del tipo, effetto",
+   "come_en": "cost orb at the top left, name ribbon, illustration window shaped by type (pointed attack, oval power), type label, effect",
+   "per": "deck building di combattimento (Slay the Spire, Radlands)",
+   "per_en": "combat deck building (Slay the Spire, Radlands)",
+   "immagine": "componente:carte/avventura"
+  },
+  {
+   "id": "fazioni",
+   "nome": "Fazioni e abilità",
+   "nome_en": "Factions and abilities",
+   "come": "segno della fazione e costo in alto, icone sul lato, illustrazione, nome, abilità impilate in riquadri con la loro icona (normale, alleato, scarto)",
+   "come_en": "faction mark and cost at the top, icons on the side, illustration, name, stacked abilities in boxes with their icon (normal, ally, scrap)",
+   "per": "deck building con fazioni e agenti (Star Realms, Star Wars Deckbuilding, Dune Imperium, Root)",
+   "per_en": "deck building with factions and agents (Star Realms, Star Wars Deckbuilding, Dune Imperium, Root)",
+   "immagine": "componente:carte/fazioni"
+  },
+  {
+   "id": "numerata",
+   "nome": "Numerata",
+   "nome_en": "Numbered",
+   "come": "numero grande al centro e negli angoli, colore del seme; con due numeri la metà bassa è capovolta (carte a doppio verso)",
+   "come_en": "large number in the center and corners, suit color; with two numbers the lower half is upside down (double-sided cards)",
+   "per": "prese, scalate e corse (The Crew, Scout, Heat, Sea Salt & Paper)",
+   "per_en": "trick-taking, climbing and racing (The Crew, Scout, Heat, Sea Salt & Paper)",
+   "immagine": "componente:carte/numerata"
+  },
+  {
+   "id": "duello",
+   "nome": "Duello a fasce",
+   "nome_en": "Banded duel",
+   "come": "fascia colorata in alto con le icone dell’effetto, costo in piccolo a sinistra, grande illustrazione, nome in basso, simbolo di catena",
+   "come_en": "colored band at the top with effect icons, small cost on the left, large illustration, name at the bottom, chain symbol",
+   "per": "duelli a due (7 Wonders Duel, Il Signore degli Anelli: Duel for Middle-earth)",
+   "per_en": "two-player duels (7 Wonders Duel, The Lord of the Rings: Duel for Middle-earth)",
+   "immagine": "componente:carte/duello"
+  },
+  {
+   "id": "due_meta",
+   "nome": "Carta a due azioni",
+   "nome_en": "Two-action card",
+   "come": "metà alta e metà bassa con un’azione ciascuna, fascia centrale con l’iniziativa grande, segno di perdita sulla metà che si scarta per sempre",
+   "come_en": "top half and bottom half with one action each, central band with a large initiative number, loss mark on the half discarded for good",
+   "per": "giochi di carte-azione a due scelte (Gloomhaven, War of the Ring)",
+   "per_en": "two-choice action card games (Gloomhaven, War of the Ring)",
+   "immagine": "componente:carte/due_meta"
+  },
+  {
+   "id": "potenziato",
+   "nome": "Effetto base e potenziato",
+   "nome_en": "Basic and powered effect",
+   "come": "illustrazione e nome in alto, riquadro dell’effetto base, sotto il riquadro dell’effetto potenziato col colore che lo attiva, valore “di lato” in basso",
+   "come_en": "illustration and name at the top, basic effect box, below it the powered effect box with the color that triggers it, sideways value at the bottom",
+   "per": "deck building con potenziamenti (Mage Knight)",
+   "per_en": "deck building with power-ups (Mage Knight)",
+   "immagine": "componente:carte/potenziato"
+  },
+  {
+   "id": "centrale",
+   "nome": "Carta quadrata a numero",
+   "nome_en": "Square numbered card",
+   "come": "quadrata; numero grande in alto a sinistra, illustrazione al centro, in basso cosa consuma e quante città alimenta (le centrali di Power Grid)",
+   "come_en": "square; large number at the top left, illustration in the center, at the bottom what it consumes and how many cities it powers (Power Grid plants)",
+   "per": "mercati di carte a numero (Power Grid)",
+   "per_en": "numbered card markets (Power Grid)",
+   "immagine": "componente:carte/centrale"
+  },
+  {
+   "id": "bordi",
+   "nome": "Icone ai bordi",
+   "nome_en": "Edge icons",
+   "come": "icone in quattro posizioni fisse (alto-sinistra, basso-sinistra, basso-centro, basso-destra) che il ventaglio scopre, età in alto (Innovation)",
+   "come_en": "icons in four fixed positions (top left, bottom left, bottom center, bottom right) revealed by splaying, age at the top (Innovation)",
+   "per": "pile a ventaglio e conteggio di icone (Innovation)",
+   "per_en": "splayed piles and icon counting (Innovation)",
+   "immagine": "componente:carte/bordi"
+  },
+  {
+   "id": "biglietto",
+   "nome": "Biglietto di destinazione",
+   "nome_en": "Destination ticket",
+   "come": "due città, la linea che le unisce, i punti",
+   "come_en": "two cities, the line joining them, the points",
+   "per": "obiettivi di percorso (Ticket to Ride)",
+   "per_en": "route objectives (Ticket to Ride)",
+   "immagine": "componente:carte/biglietto"
+  },
+  {
+   "id": "prese",
+   "nome": "Mazzo di prese (come The Crew)",
+   "nome_en": "Trick-taking deck (like The Crew)",
+   "come": "una sola base in scala di grigi tinta col colore del seme; numero enorme nel cerchio, numeri piccoli e simbolo del seme negli angoli; speciali scure",
+   "come_en": "a single grayscale base tinted with the suit color; huge number in the circle, small numbers and suit symbol in the corners; dark specials",
+   "per": "prese, scalate, Briscola, Hanabi, Lost Cities: mazzi a numeri e semi generati dai dati (componenti/mazzi/prese.json)",
+   "per_en": "trick-taking, climbing, Briscola, Hanabi, Lost Cities: number-and-suit decks generated from data (componenti/mazzi/prese.json)",
+   "immagine": "componente:carte/prese"
+  },
+  {
+   "id": "luogo",
+   "nome": "Carta luogo (come Brass)",
+   "nome_en": "Location card (like Brass)",
+   "come": "fondo pieno del colore della zona, icona del luogo in un tondo, nome grande al centro, poche righe sotto",
+   "come_en": "solid background in the zone's color, location icon in a circle, large name in the center, a few lines below",
+   "per": "carte-luogo e carte-città (Brass, giochi di rete e di territorio)",
+   "per_en": "location and city cards (Brass, network and territory games)",
+   "immagine": "componente:carte/luogo"
+  },
+  {
+   "id": "illustrata",
+   "nome": "Tutta illustrazione",
+   "nome_en": "Full illustration",
+   "come": "l'immagine riempie la carta con un bordo sottile, al più una fascia con l'artista e un'icona d'angolo (Dixit, Modern Art)",
+   "come_en": "the image fills the card with a thin border, at most a band with the artist and a corner icon (Dixit, Modern Art)",
+   "immagine": "componente:carte/illustrata",
+   "per": "giochi di immaginazione e d'arte, carte senza testo",
+   "per_en": "imagination and art games, text-free cards"
+  }
+ ],
+ "tavoli": [
+  {
+   "id": "griglia",
+   "nome": "Griglia o scacchiera",
+   "come": "caselle quadrate; tessere da piazzare (Carcassonne), scacchi, fogli dei roll & write",
+   "zona": "griglia",
+   "immagine": "componente:tavoli/griglia"
+  },
+  {
+   "id": "esagoni",
+   "nome": "Esagoni",
+   "come": "tabellone a esagoni con terreni colorati: esplorazione, guerra, astratti (Cascadia, Hive)",
+   "zona": "esagoni",
+   "immagine": "componente:tavoli/esagoni"
+  },
+  {
+   "id": "esagoni_catan",
+   "nome": "Esagoni con incroci e lati",
+   "come": "case e città sugli incroci, strade sui lati (Catan)",
+   "zona": "esagoni + incroci/lati",
+   "immagine": "componente:tavoli/esagoni_catan"
+  },
+  {
+   "id": "percorso",
+   "nome": "Percorso",
+   "come": "caselle numerate in fila o a serpentina con caselle speciali: corse e roll & move (gioco dell'oca, Magical Athlete, Monopoly)",
+   "zona": "tracciato",
+   "immagine": "componente:tavoli/percorso"
+  },
+  {
+   "id": "rete_citta",
+   "nome": "Rete di città",
+   "come": "città collegate da tratte da conquistare con i vagoni (Ticket to Ride)",
+   "zona": "mappa",
+   "immagine": "componente:tavoli/rete_citta"
+  },
+  {
+   "id": "territori",
+   "nome": "Territori collegati",
+   "come": "regioni o radure collegate da confini o sentieri, con le unità dentro: mappa del mondo (Risiko), radure nel bosco (Root). Con un'immagine di sfondo diventa la mappa disegnata",
+   "zona": "mappa con sfondo",
+   "immagine": "componente:tavoli/territori"
+  },
+  {
+   "id": "luoghi",
+   "nome": "Luoghi d'azione",
+   "come": "tessere-luogo con costo, premio e posti liberi: piazzamento lavoratori (Everdell, Raiders of the North Sea, Agricola)",
+   "zona": "luoghi",
+   "immagine": "componente:tavoli/luoghi"
+  },
+  {
+   "id": "mondo",
+   "nome": "Mappa del mondo",
+   "come": "oceano, continenti e meridiani; città colorate per regione collegate da rotte, con segnalini sopra (Pandemic)",
+   "zona": "mappa stile mondo",
+   "immagine": "componente:tavoli/mondo"
+  },
+  {
+   "id": "antica",
+   "nome": "Mappa antica",
+   "come": "pergamena con macchie, cornice e rosa dei venti; città collegate da strade di terra e rotte di mare tratteggiate (Concordia)",
+   "zona": "mappa stile antica",
+   "immagine": "componente:tavoli/antica"
+  },
+  {
+   "id": "bosco",
+   "nome": "Radure nel bosco",
+   "come": "radure nel bosco collegate da sentieri e fiumi, con i posti per costruire e il seme della radura (Root)",
+   "zona": "mappa stile bosco",
+   "immagine": "componente:tavoli/bosco"
+  },
+  {
+   "id": "percorsi",
+   "nome": "Mappa a piani generata",
+   "come": "una mappa diversa a ogni partita: percorsi che salgono verso il boss senza incrociarsi, stanze di battaglia, elite, riposo, negozio, tesoro, evento (Slay the Spire)",
+   "zona": "mappa stile percorsi + genera_mappa_a_piani",
+   "immagine": "componente:tavoli/percorsi"
+  },
+  {
+   "id": "corsa",
+   "nome": "Gioco di corsa",
+   "come": "una strada che serpeggia con le caselle in fila, caselle speciali e traguardo a scacchi (Magical Athlete, il gioco dell’oca)",
+   "zona": "tracciato forma curva",
+   "immagine": "componente:tavoli/corsa"
+  },
+  {
+   "id": "circuito",
+   "nome": "Circuito di corse",
+   "come": "pista chiusa con corsie, traguardo e cartelli del limite nelle curve; le auto si affiancano (Heat)",
+   "zona": "tracciato forma circuito",
+   "immagine": "componente:tavoli/circuito"
+  },
+  {
+   "id": "anello",
+   "nome": "Giro del tabellone",
+   "come": "caselle lungo il bordo di un tabellone quadrato, angoli speciali, proprietà con la fascia colorata, titolo al centro (Monopoly)",
+   "zona": "tracciato forma anello",
+   "immagine": "componente:tavoli/anello"
+  },
+  {
+   "id": "dungeon",
+   "nome": "Dungeon",
+   "come": "pavimento di pietra a caselle, stanze colorate, muri e porte; eroi, mostri e tesori (HeroQuest)",
+   "zona": "griglia stile dungeon + muri e porte",
+   "immagine": "componente:tavoli/dungeon"
+  },
+  {
+   "id": "citta_zombi",
+   "nome": "Città a isolati",
+   "come": "strade e palazzi a caselle con muri e porte, sopravvissuti e orde (Zombicide)",
+   "zona": "griglia stile citta + muri e porte",
+   "immagine": "componente:tavoli/citta_zombi"
+  },
+  {
+   "id": "pianeta",
+   "nome": "Pianeta a esagoni",
+   "come": "esagoni sul disco di un pianeta, oceani e aree verdi, con il termometro accanto (Terraforming Mars)",
+   "zona": "esagoni stile pianeta + tracciato",
+   "immagine": "componente:tavoli/pianeta"
+  },
+  {
+   "id": "villaggio",
+   "nome": "Villaggio e razzie",
+   "come": "in alto i luoghi del villaggio dove mandare i lavoratori, in basso la mappa delle razzie con le navi (Raiders of the North Sea)",
+   "zona": "luoghi + mappa antica",
+   "immagine": "componente:tavoli/villaggio"
+  },
+  {
+   "id": "stagioni",
+   "nome": "Luoghi per stagione",
+   "come": "i luoghi d’azione divisi in colonne per stagione e l’ordine di sveglia sotto (Viticulture)",
+   "zona": "luoghi + tracciato",
+   "immagine": "componente:tavoli/stagioni"
+  },
+  {
+   "id": "isola",
+   "nome": "Isola a regioni generata",
+   "come": "un’isola diversa a ogni partita, divisa in regioni di terreni diversi bilanciati (8 per tavola, ogni terreno lo stesso numero di volte, regioni costiere sul bordo), con i pezzi di partenza (Spirit Island)",
+   "zona": "regioni + genera_isola",
+   "immagine": "componente:tavoli/isola"
+  },
+  {
+   "id": "regioni_storiche",
+   "nome": "Regioni con confini",
+   "come": "regioni disegnate dai loro capoluoghi con i pezzi dentro e strade o eserciti sui confini (Pax Pamir)",
+   "zona": "regioni forma rettangolo + confini",
+   "immagine": "componente:tavoli/regioni_storiche"
+  },
+  {
+   "id": "galassia",
+   "nome": "Galassia",
+   "come": "cielo stellato, sistemi come pianeti (con anelli), regioni della galassia come aloni colorati, rotte iperspaziali (Star Wars Rebellion)",
+   "zona": "mappa stile galassia",
+   "immagine": "componente:tavoli/galassia"
+  },
+  {
+   "id": "spazio",
+   "nome": "Spazio a esagoni",
+   "come": "esagoni scuri nello spazio con pianeti di colori diversi e le astronavi (Gaia Project)",
+   "zona": "esagoni stile spazio + forma pianeta",
+   "immagine": "componente:tavoli/spazio"
+  },
+  {
+   "id": "nebbia",
+   "nome": "Esplorazione nella nebbia",
+   "come": "esagoni coperti dalla nebbia che si scoprono esplorando (Revive)",
+   "zona": "esagoni + scoperte",
+   "immagine": "componente:tavoli/nebbia"
+  },
+  {
+   "id": "piramide",
+   "nome": "Piramide di luoghi",
+   "come": "luoghi o comitati in livelli che salgono fino al vertice, con i seggi (Quo Vadis, Zoo Vadis, i piani di The White Castle)",
+   "zona": "mappa stile piramide + genera_piramide",
+   "immagine": "componente:tavoli/piramide"
+  },
+  {
+   "id": "labirinto",
+   "nome": "Labirinto scorrevole",
+   "come": "tessere-corridoio con le siepi, alcune fisse, una in mano da far entrare spingendo una fila (Labirinto magico)",
+   "zona": "griglia di tessere con vie + genera_labirinto, scorri_labirinto",
+   "immagine": "componente:tavoli/labirinto"
+  },
+  {
+   "id": "sentiero",
+   "nome": "Pista con biforcazioni",
+   "come": "una pista con tappe, posti per costruire, rischi e bivi che si ricongiungono fino alla città (Great Western Trail)",
+   "zona": "mappa stile sentiero + genera_pista",
+   "immagine": "componente:tavoli/sentiero"
+  },
+  {
+   "id": "valli",
+   "nome": "Valli e fiumi",
+   "come": "montagne, colline e pianura a fasce; fiumi che scendono, dighe e bacini (Barrage)",
+   "zona": "mappa stile valli",
+   "immagine": "componente:tavoli/valli"
+  },
+  {
+   "id": "ingranaggi",
+   "nome": "Ingranaggi che girano",
+   "come": "ruote dentate con le azioni sui posti, che avanzano a ogni giro portando i lavoratori (Tzolk’in)",
+   "zona": "ingranaggi",
+   "immagine": "componente:tavoli/ingranaggi"
+  },
+  {
+   "id": "spirale",
+   "nome": "Spirale",
+   "come": "caselle a spirale dentro un calderone, con valori e caselle speciali (il calderone di Quacks)",
+   "zona": "tracciato forma spirale",
+   "immagine": "componente:tavoli/spirale"
+  },
+  {
+   "id": "viaggio",
+   "nome": "Viaggio a tappe",
+   "come": "una strada di tappe di tipi diversi (locande, botteghe, terme, panorami) da percorrere scegliendo dove fermarsi (Tokaido, Parks)",
+   "zona": "tracciato forma curva + info",
+   "immagine": "componente:tavoli/viaggio"
+  },
+  {
+   "id": "fiumi",
+   "nome": "Città lungo i fiumi",
+   "come": "mappa antica di città collegate da strade e da un fiume navigabile (Orléans)",
+   "zona": "mappa stile antica + tratte fiume",
+   "immagine": "componente:tavoli/fiumi"
+  },
+  {
+   "id": "lotti",
+   "nome": "Città a lotti",
+   "come": "isolati di lotti colorati tra le strade, con edifici e rovine (Lisboa)",
+   "zona": "griglia stile citta + colori",
+   "immagine": "componente:tavoli/lotti"
+  },
+  {
+   "id": "recinti",
+   "nome": "Staccionate e recinti",
+   "come": "griglia con pezzi sui lati tra le caselle: le staccionate chiudono i pascoli (regole.gd: lati_cella, recinti)",
+   "zona": "griglia + lati",
+   "immagine": "componente:tavoli/recinti"
+  },
+  {
+   "id": "confini_esagoni",
+   "nome": "Esagoni con fiumi, muri e porte",
+   "come": "lati degli esagoni con un tipo: fiume, muro, porta chiusa o aperta, tunnel (Scythe, Gloomhaven)",
+   "zona": "esagoni + lati con tipo",
+   "immagine": "componente:tavoli/confini_esagoni"
+  },
+  {
+   "id": "mano_indizi",
+   "nome": "Mano rivolta agli altri",
+   "come": "le proprie carte coperte con gli indizi ricevuti (colore, numero, “non è…”), le carte degli altri scoperte",
+   "zona": "mano con carte coperte + indizi",
+   "immagine": "componente:tavoli/mano_indizi"
+  },
+  {
+   "id": "poliomini",
+   "nome": "Tessere a forme",
+   "come": "tessere a forma (poliomini) da ruotare e specchiare, griglia con valori stampati; scelta la tessera, la sua ombra compare dove andrebbe (Patchwork, A Feast for Odin, Cartographers)",
+   "zona": "pezzo poliomino + griglia con valori",
+   "immagine": "componente:tavoli/poliomini"
+  },
+  {
+   "id": "mappa_crescente",
+   "nome": "Mappa che cresce",
+   "come": "tessere posate e posti liberi attorno; la vista si allarga da sola (Carcassonne, Mage Knight, Dorfromantik)",
+   "zona": "griglia o esagoni crescente",
+   "immagine": "componente:tavoli/mappa_crescente"
+  },
+  {
+   "id": "dadi",
+   "nome": "Dadi",
+   "come": "d2, d3, d4, d6 (puntini o numeri), d8, d10, d100 percentuale, d12, d20, d30 di qualunque colore; dadi a simboli personalizzati (Fudge + −, spade, scudi, stelle); dado tenuto da parte (non rotola)",
+   "zona": "dadi: facce, valore, colore, simboli, tenuto",
+   "immagine": "componente:tavoli/dadi"
+  },
+  {
+   "id": "mercati",
+   "nome": "Mercati a prezzi e a due righe",
+   "come": "risorse in caselle dal prezzo crescente, si compra la più economica (Power Grid, Brass); fila di carte attuali e future; monete lasciate sulle offerte saltate (Small World)",
+   "zona": "mercato + fila con attuali e monete",
+   "immagine": "componente:tavoli/mercati"
+  },
+  {
+   "id": "espositori",
+   "nome": "Espositori in cerchio",
+   "come": "dischi in cerchio con i pezzi e un’area centrale dove finisce il resto (Azul)",
+   "zona": "espositori",
+   "immagine": "componente:tavoli/espositori"
+  },
+  {
+   "id": "rete_costi",
+   "nome": "Reti con costi e posti",
+   "come": "tratte con il costo stampato e città con posti a prezzo (Power Grid); collegamenti canale e ferrovia e città con spazi industria tipizzati (Brass)",
+   "zona": "mappa: costo, tipo canale/ferrovia, posti_citta, spazi",
+   "immagine": "componente:tavoli/rete_costi"
+  },
+  {
+   "id": "griglie_vincoli",
+   "nome": "Griglie con vincoli",
+   "come": "righe a scala e muro con un colore per casella (Azul), righe di lunghezza diversa (Welcome To), esagoni con colore e numero (The Castles of Burgundy), livelli impilati (Santorini), diagonale di rendita e bonus da circondare (A Feast for Odin)",
+   "zona": "griglia: lunghezze, allinea, valori, diagonale, bonus; esagoni: valori; livelli",
+   "immagine": "componente:tavoli/griglie_vincoli"
+  },
+  {
+   "id": "luoghi_sezioni",
+   "nome": "Luoghi a più lavoratori e plancia a sezioni",
+   "come": "luoghi che chiedono da 1 a 4 lavoratori (A Feast for Odin); plancia a sezioni con un’azione sopra e una sotto (Scythe)",
+   "zona": "luoghi: richiede; plancia: sezioni",
+   "immagine": "componente:tavoli/luoghi_sezioni"
+  },
+  {
+   "id": "carte_mappe",
+   "nome": "Luoghi-carta, soglie, ventagli",
+   "come": "luoghi come carte da scoprire collegati da simboli, atto e piano che avanzano a soglia (Arkham Horror LCG); carte quadrate a numero (Power Grid); pile a ventaglio con le icone visibili contate (Innovation)",
+   "zona": "mappa stile carte; fila: soglie; ventaglio",
+   "immagine": "componente:tavoli/carte_mappe"
+  },
+  {
+   "id": "giochi_unici",
+   "nome": "Tavoli per giochi particolari",
+   "come": "paesi con stabilità e due influenze e tiro alla fune dei punti (Twilight Struggle), quadrante con bersaglio e lancetta (Wavelength), tabella degli elementi (Gloomhaven), sistemi di pianeti con warp e cono (Cosmic Encounter)",
+   "zona": "mappa stile paesi; tracciato fune; quadrante; elementi; sistemi",
+   "immagine": "componente:tavoli/giochi_unici"
+  },
+  {
+   "id": "plancia",
+   "nome": "Plancia personale",
+   "come": "la board di ogni giocatore: risorse, lavoratori a casa, carte giocate (il villaggio di Everdell)",
+   "zona": "plancia",
+   "immagine": "componente:tavoli/plancia"
+  },
+  {
+   "id": "plancia_tracciati",
+   "nome": "Plancia con file di pezzi",
+   "come": "file di pezzi sulla plancia: quando ne togli uno si scopre la rendita o i punti sotto (le board di fazione di Root, Terra Mystica); la plancia può avere il colore della fazione",
+   "zona": "plancia + tracciati",
+   "immagine": "componente:tavoli/plancia_tracciati"
+  },
+  {
+   "id": "plancia_azioni",
+   "nome": "Plancia con fila di azioni",
+   "come": "la fila delle carte azione con la forza 1-5 sotto, più una griglia di spazi da riempire (Ark Nova)",
+   "zona": "plancia + azioni + griglia",
+   "immagine": "componente:tavoli/plancia_azioni"
+  },
+  {
+   "id": "plancia_griglia",
+   "nome": "Plancia con spazi",
+   "come": "una griglia di spazi (la cantina di Viticulture, lo zoo di Ark Nova) accanto alle carte giocate",
+   "zona": "plancia + griglia",
+   "immagine": "componente:tavoli/plancia_griglia"
+  },
+  {
+   "id": "prese",
+   "nome": "Tavolo delle prese",
+   "come": "al centro la presa, una carta per giocatore dal suo lato; davanti a ognuno le missioni e la carta di comunicazione con il gettone alta, bassa o unica (The Crew)",
+   "zona": "presa (dati: carta o null per giocatore; missioni; comunicazione)",
+   "immagine": "componente:tavoli/prese"
+  },
+  {
+   "id": "colonne",
+   "nome": "Carte giocate in colonne",
+   "come": "le carte giocate raggruppate per colore in colonne sovrapposte, di ognuna si vede il nome (7 Wonders)",
+   "zona": "colonne",
+   "immagine": "componente:tavoli/colonne"
+  },
+  {
+   "id": "cornice_bosco",
+   "nome": "Cornice dei punti",
+   "come": "il tracciato dei punti tutto attorno a un tabellone, una fila di caselle appena fuori da ogni lato (Root)",
+   "zona": "tracciato con attorno: <zona>",
+   "immagine": "componente:tavoli/cornice_bosco"
+  },
+  {
+   "id": "pianeta_parametri",
+   "nome": "Pianeta con i parametri globali",
+   "come": "il pianeta a esagoni con la cornice dei punti e le barre di temperatura, ossigeno e oceani (Terraforming Mars)",
+   "zona": "esagoni + tracciato attorno + parametri",
+   "immagine": "componente:tavoli/pianeta_parametri"
+  },
+  {
+   "id": "tracciati_speciali",
+   "nome": "Tracciati speciali",
+   "come": "due segnalini per giocatore e fasce con premio; verso contrario con i giri; ordine di turno a righe con il premio",
+   "zona": "tracciato (fasce, verso, giri, forma ordine)",
+   "immagine": "componente:tavoli/tracciati_speciali"
+  },
+  {
+   "id": "mercati_speciali",
+   "nome": "Mercati speciali",
+   "come": "fila con il costo in più per posizione (Concordia), due mercati divisi da un segnale (Arnak), coppie carta e gettone (Cascadia), mercato del lavoro a righe con eventi (Great Western Trail)",
+   "zona": "fila (costi, divisore, coppie) · mercato_righe",
+   "immagine": "componente:tavoli/mercati_speciali"
+  },
+  {
+   "id": "tessere_dadi",
+   "nome": "Tessere, dadi tenuti e ghiera",
+   "come": "tessere con città, strade e prati che devono combaciare e il seguace (Carcassonne); dadi tenuti tra un lancio e l'altro; ghiera della vita (King of Tokyo)",
+   "zona": "griglia crescente con tessere lati · dadi · tracciato forma ghiera",
+   "immagine": "componente:tavoli/tessere_dadi"
+  },
+  {
+   "id": "gruppi_rotte",
+   "nome": "Gruppi, numeri e rotte",
+   "come": "gruppi di caselle con contorno, premio e corona della maggioranza (Concordia, Rebirth); gettoni numero di Catan con i puntini; pezzi sulle tratte, tratte che escono dal bordo (Pandemic) e porti",
+   "zona": "griglia gruppi · esagoni numero_dado · mappa tratte pezzi, attraverso_bordo, nodi porto",
+   "immagine": "componente:tavoli/gruppi_rotte"
+  },
+  {
+   "id": "sentiero_battaglia",
+   "nome": "Sentiero e zona di battaglia",
+   "come": "sentiero che cresce di una tappa a stagione con i gettoni sulle tappe (Parks); zona di battaglia con truppe, tracciato della forza e premi 1°/2°/3° (Dune: Imperium)",
+   "zona": "tracciato tappe · battaglia",
+   "immagine": "componente:tavoli/sentiero_battaglia"
+  },
+  {
+   "id": "carte",
+   "nome": "Tavolo delle carte",
+   "come": "mazzo, scarti e una fila davanti a ogni giocatore (con la somma); colore attivo e verso del giro (Uno), nemico al centro (Regicide), fiche con le stelle (The Gang)",
+   "zona": "mazzo + carta + davanti + nemico + fiche",
+   "immagine": "componente:tavoli/carte"
+  },
+  {
+   "id": "cerchio",
+   "nome": "Giocatori in cerchio",
+   "come": "posti attorno al centro con la distanza da chi guarda e \"a tiro\", vita, carte in gioco e ruolo coperto (Bang!)",
+   "zona": "cerchio",
+   "immagine": "componente:tavoli/cerchio"
+  },
+  {
+   "id": "piramide_carte",
+   "nome": "Piramide di carte",
+   "come": "carte a righe sovrapposte coperte e scoperte, le libere con l'alone (7 Wonders Duel, Duel for Middle-earth); tracciato a inseguimento con la distanza tra le due pedine",
+   "zona": "piramide_carte + inseguimento",
+   "immagine": "componente:tavoli/piramide_carte"
+  },
+  {
+   "id": "tessere_corone",
+   "nome": "Tessere a due caselle e pile",
+   "come": "tessere domino con terreno e 0-3 corone, il re su quella prenotata (Kingdomino); tessere impilate con i bordi sfalsati (Hive)",
+   "zona": "tessere_fila + pezzo con pila",
+   "immagine": "componente:tavoli/tessere_corone"
+  },
+  {
+   "id": "campo_settori",
+   "nome": "Campo esagonale con settori",
+   "come": "campo rettangolare di esagoni (13×9) diviso in settori da linee tratteggiate, il settore attivo acceso (Memoir '44)",
+   "zona": "esagoni con colonne, righe, settori, attivo",
+   "immagine": "componente:tavoli/campo_settori"
+  },
+  {
+   "id": "mari_ordini",
+   "nome": "Mari, coste e ordini",
+   "come": "mari come regioni, coste doppie con la loro targhetta, frecce degli ordini dopo la risoluzione: muovi, sostieni, tieni, fallito (Diplomacy)",
+   "zona": "regioni con mare, coste, ordini",
+   "immagine": "componente:tavoli/mari_ordini"
+  },
+  {
+   "id": "borsa",
+   "nome": "Borsa e tabella dei prezzi",
+   "come": "griglia dei prezzi con un segnalino per compagnia (1830); tabella dei prezzi per taglia con la casella accesa (Acquire)",
+   "zona": "borsa + tabella",
+   "immagine": "componente:tavoli/borsa"
+  },
+  {
+   "id": "anello_tessere",
+   "nome": "Anello di tessere",
+   "come": "tessere a forma in anello con la pedina neutra e le 3 sceglibili evidenziate (Patchwork)",
+   "zona": "anello_tessere",
+   "immagine": "componente:tavoli/anello_tessere"
+  },
+  {
+   "id": "combattimento",
+   "nome": "Righe di combattimento",
+   "come": "una fila per giocatore con l'eroe e i nemici di fronte, intenti nella targhetta, il boss su tutte le righe (Slay the Spire)",
+   "zona": "combattimento",
+   "immagine": "componente:tavoli/combattimento"
+  },
+  {
+   "id": "voto_ruoli",
+   "nome": "Squadra, voto e ruoli",
+   "come": "giocatori in cerchio con la squadra scelta (alone), il voto coperto o scoperto per tutti, carte missione coperte (Avalon, Bang!)",
+   "zona": "cerchio con squadra, voti + fila coperta",
+   "immagine": "componente:tavoli/voto_ruoli"
+  },
+  {
+   "id": "schermo_taccuino",
+   "nome": "Schermo e taccuino",
+   "come": "soldi degli altri dietro un paravento nel loro colore (Modern Art, Zoo Vadis); taccuino di deduzione con le spunte (Cluedo)",
+   "zona": "plancia con schermo + taccuino",
+   "immagine": "componente:tavoli/schermo_taccuino"
+  }
+ ],
+ "plance": [
+  {
+   "id": "scura",
+   "nome": "Scura (di base)",
+   "come": "pannello scuro con la striscia del colore del giocatore",
+   "per": "qualsiasi gioco",
+   "immagine": "componente:tavoli/plancia"
+  },
+  {
+   "id": "fazione",
+   "nome": "Board di fazione",
+   "come": "cartoncino del colore della fazione con la testata e il nome; file di pezzi che scoprono i valori",
+   "per": "giochi asimmetrici a fazioni (Root)",
+   "immagine": "componente:plance/fazione"
+  },
+  {
+   "id": "pergamena",
+   "nome": "Pergamena",
+   "come": "carta antica con macchie e bordo bruno; edifici in file che liberano rendite",
+   "per": "euro classici (Terra Mystica, Concordia)",
+   "immagine": "componente:plance/pergamena"
+  },
+  {
+   "id": "vigna",
+   "nome": "Tenuta",
+   "come": "crema con testata color vino e bordo verde; spazi della cantina e carte dei campi",
+   "per": "giochi agricoli e di produzione (Viticulture)",
+   "immagine": "componente:plance/vigna"
+  },
+  {
+   "id": "colonia",
+   "nome": "Colonia spaziale",
+   "come": "pannelli di metallo scuri con rivetti e luci azzurre",
+   "per": "fantascienza (Moon Colony Bloodbath, Terraforming Mars)",
+   "immagine": "componente:plance/colonia"
+  },
+  {
+   "id": "zoo",
+   "nome": "Parco",
+   "come": "verde chiaro con testata verde scuro; fila di azioni e griglia di recinti",
+   "per": "gestione e costruzione (Ark Nova)",
+   "immagine": "componente:plance/zoo"
+  },
+  {
+   "id": "citta",
+   "nome": "Città",
+   "come": "cartoncino del bosco con una griglia di posti per le carte (5 × 3 = 15), la città che cresce",
+   "per": "costruzione del motore con un tableau a posti fissi (Everdell)",
+   "immagine": "componente:plance/citta"
+  },
+  {
+   "id": "habitat",
+   "nome": "Habitat",
+   "come": "tre file, una per habitat: l'azione colorata a sinistra e i posti per le carte a destra",
+   "per": "motori a file che si attivano da sinistra (Wingspan)",
+   "immagine": "componente:plance/habitat"
+  },
+  {
+   "id": "azul",
+   "nome": "Muro di piastrelle",
+   "come": "righe a scala da 1 a 5, il muro 5 × 5 con il colore stampato in ogni casella, la fila delle penalità",
+   "per": "draft e posa di tessere (Azul)",
+   "immagine": "componente:plance/azul"
+  },
+  {
+   "id": "cruscotto",
+   "nome": "Cruscotto",
+   "come": "metallo scuro: leva delle marce, motore con le carte calore, tachimetro",
+   "per": "corse con gestione della mano (Heat)",
+   "immagine": "componente:plance/cruscotto"
+  },
+  {
+   "id": "azioni_doppie",
+   "nome": "Azioni doppie",
+   "come": "sezioni affiancate con un'azione sopra (premio) e una sotto (costo e premio), del colore della fazione",
+   "per": "azioni sopra/sotto (Scythe)",
+   "immagine": "componente:plance/azioni_doppie"
+  },
+  {
+   "id": "spirito",
+   "nome": "Spirito",
+   "come": "tracciati della presenza che scoprono energia e carte, poteri innati con le soglie di elementi",
+   "per": "cooperativi con poteri asimmetrici (Spirit Island)",
+   "immagine": "componente:plance/spirito"
+  },
+  {
+   "id": "meraviglia",
+   "nome": "Meraviglia",
+   "come": "pietra: la risorsa prodotta in alto, gli stadi da costruire in fila in basso con costo e premio, la carta infilata sotto",
+   "per": "costruzione a stadi (7 Wonders)",
+   "immagine": "componente:plance/meraviglia"
+  }
+ ],
+ "dadi": [
+  {
+   "facce": 2,
+   "nome": "d2 (moneta a numeri)"
+  },
+  {
+   "facce": 3,
+   "nome": "d3 (cubo con 1-3 due volte)"
+  },
+  {
+   "facce": 4,
+   "nome": "d4 (piramide)"
+  },
+  {
+   "facce": 6,
+   "nome": "d6 (puntini o numeri, anche con simboli: Fudge + − vuoto, scacchi, ancora e corona)"
+  },
+  {
+   "facce": 8,
+   "nome": "d8"
+  },
+  {
+   "facce": 10,
+   "nome": "d10"
+  },
+  {
+   "facce": 100,
+   "nome": "d100 percentuale (00-90, si tira con un d10)"
+  },
+  {
+   "facce": 12,
+   "nome": "d12"
+  },
+  {
+   "facce": 20,
+   "nome": "d20"
+  },
+  {
+   "facce": 30,
+   "nome": "d30 e altri dadi grandi (tondi)"
+  }
+ ]
+}

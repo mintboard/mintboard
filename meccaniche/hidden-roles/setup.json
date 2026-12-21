@@ -1,0 +1,30 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 5,
+    "max": 10,
+    "predefiniti": 7
+  },
+  "comuni": [
+    {
+      "voce": "Mazzo 20 carte",
+      "x": 0,
+      "z": -10,
+      "nome": "Ruoli",
+      "mescola": true
+    },
+    {
+      "voce": "Clessidra 60 s",
+      "x": 30,
+      "z": -10
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Segnalino tondo",
+      "davanti": 8,
+      "lato": 10,
+      "nome": "Voto"
+    }
+  ]
+}

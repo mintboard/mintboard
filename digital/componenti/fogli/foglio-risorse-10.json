@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "mais",
+      "nome": "Mais",
+      "sinonimi": []
+    },
+    {
+      "id": "riso",
+      "nome": "Riso",
+      "sinonimi": []
+    },
+    {
+      "id": "carota",
+      "nome": "Carota",
+      "sinonimi": []
+    },
+    {
+      "id": "olive",
+      "nome": "Olive",
+      "sinonimi": []
+    },
+    {
+      "id": "bidone-latte",
+      "nome": "Bidone del latte",
+      "sinonimi": []
+    },
+    {
+      "id": "gallina",
+      "nome": "Gallina",
+      "sinonimi": []
+    },
+    {
+      "id": "capra",
+      "nome": "Capra",
+      "sinonimi": []
+    },
+    {
+      "id": "anatra",
+      "nome": "Anatra",
+      "sinonimi": []
+    },
+    {
+      "id": "cristallo-mana",
+      "nome": "Cristallo di mana",
+      "sinonimi": []
+    }
+  ]
+}

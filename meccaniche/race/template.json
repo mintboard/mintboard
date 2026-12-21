@@ -1,0 +1,30 @@
+{
+  "id": "race",
+  "nome": "Corsa",
+  "nome_en": "Race",
+  "nome_bgg": "Race",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "Vince chi arriva per primo a un traguardo.",
+  "descrizione_en": "The first to reach a goal wins.",
+  "come_funziona": "Si avanza verso l'arrivo, sul tabellone o su un tracciato punti.",
+  "giochi": [
+    "Gioco dell'oca",
+    "Camel Up",
+    "Ludo (Non t'arrabbiare)"
+  ],
+  "pregi": "Obiettivo chiaro.",
+  "rischi": "Chi è dietro sa di aver perso.",
+  "domande": [
+    "Cosa fa avanzare?"
+  ],
+  "collegate": [
+    "Track Movement",
+    "Roll / Spin and Move"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/race.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 186,
+  "avvio": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "hot-potato",
+  "nome": "Patata bollente",
+  "nome_en": "Hot Potato",
+  "nome_bgg": "Hot Potato",
+  "famiglia": "Carte e mano",
+  "descrizione": "Un oggetto passa di mano e nessuno vuole tenerlo quando succede qualcosa.",
+  "descrizione_en": "An item is passed around and no one wants to hold it when something happens.",
+  "come_funziona": "Si passa l'oggetto o la carta finché scatta l'evento: chi lo ha perde.",
+  "giochi": [
+    "Exploding Kittens (in parte)",
+    "Pass the Bomb",
+    "Hot Potato"
+  ],
+  "pregi": "Risate e tensione.",
+  "rischi": "Partite corte, poco strategiche.",
+  "domande": [
+    "Cosa fa scattare l'evento?"
+  ],
+  "collegate": [
+    "Single Loser Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hot-potato.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 49,
+  "avvio": false
+}

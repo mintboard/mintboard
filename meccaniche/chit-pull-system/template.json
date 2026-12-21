@@ -1,0 +1,28 @@
+{
+  "id": "chit-pull-system",
+  "nome": "Estrazione di segnalini",
+  "nome_en": "Chit-Pull System",
+  "nome_bgg": "Chit-Pull System",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si pescano segnalini da un contenitore per decidere chi o cosa agisce.",
+  "descrizione_en": "Tokens are drawn from a container to decide who or what acts.",
+  "come_funziona": "Ogni segnalino estratto attiva un'unità, una fazione o un effetto.",
+  "giochi": [
+    "Quacks of Quedlinburg",
+    "molti wargame"
+  ],
+  "pregi": "Incertezza su chi agisce e quando.",
+  "rischi": "Poco controllo.",
+  "domande": [
+    "Cosa c'è nel contenitore?"
+  ],
+  "collegate": [
+    "Deck, Bag, and Pool Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/chit-pull-system.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 56,
+  "avvio": true
+}

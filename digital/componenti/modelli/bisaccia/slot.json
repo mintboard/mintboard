@@ -1,0 +1,60 @@
+{
+  "fonte": "disposizione da ShuffleKit «Ironbound» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 46,
+    "y": 132,
+    "w": 658,
+    "h": 440
+  },
+  "nome": {
+    "x": 122,
+    "y": 44,
+    "w": 506,
+    "h": 70,
+    "font": "Spectral SC",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tipo": {
+    "x": 58,
+    "y": 554,
+    "w": 382,
+    "h": 44,
+    "font": "Spectral",
+    "corpo": 24,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "stile": "corsivo"
+  },
+  "rarita": {
+    "x": 440,
+    "y": 558,
+    "w": 186,
+    "h": 40,
+    "font": "Spectral SC",
+    "corpo": 19,
+    "peso": 700,
+    "allinea": "destra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 76,
+    "y": 636,
+    "w": 598,
+    "h": 360,
+    "font": "Spectral",
+    "corpo": 29,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

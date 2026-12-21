@@ -1,0 +1,78 @@
+{
+  "id": "trottola",
+  "nome": "Trottola",
+  "fonte": "ShuffleKit «Pinwheel» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Trottola 1",
+      "modello": "trottola",
+      "variante": "rosso",
+      "rif": "pacchetti/pinwheel-01.jpg",
+      "esempio": {
+        "nome": "7",
+        "costo": "7"
+      }
+    },
+    {
+      "nome": "Trottola 2",
+      "modello": "trottola-b",
+      "variante": "speciale",
+      "rif": "pacchetti/pinwheel-02.jpg",
+      "esempio": {
+        "nome": "Scambia le mani",
+        "testo": "Scambia tutta la tua mano con quella di un giocatore a scelta, poi scegli il colore che si gioca dopo."
+      }
+    },
+    {
+      "nome": "Trottola 3",
+      "modello": "trottola",
+      "variante": "giallo",
+      "rif": "pacchetti/pinwheel-03.jpg",
+      "esempio": {
+        "nome": "Gira",
+        "costo": "Gira"
+      }
+    },
+    {
+      "nome": "Trottola 4",
+      "modello": "trottola",
+      "variante": "verde",
+      "rif": "pacchetti/pinwheel-04.jpg",
+      "esempio": {
+        "nome": "Stop",
+        "costo": "Stop"
+      }
+    },
+    {
+      "nome": "Trottola 5",
+      "modello": "trottola",
+      "variante": "blu",
+      "rif": "pacchetti/pinwheel-05.jpg",
+      "esempio": {
+        "nome": "+2",
+        "costo": "+2"
+      }
+    },
+    {
+      "nome": "Trottola 6",
+      "modello": "trottola-jolly",
+      "variante": "notte",
+      "rif": "pacchetti/pinwheel-06.jpg",
+      "esempio": {
+        "nome": "+4",
+        "costo": "+4"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "trottola-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/pinwheel-07.jpg",
+      "dorso": true
+    }
+  ]
+}

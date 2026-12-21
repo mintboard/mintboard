@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "cubo-giallo",
+      "nome": "Cubo giallo",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-viola",
+      "nome": "Cubo viola",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-nero",
+      "nome": "Cubo nero",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-rosso",
+      "nome": "Meeple rosso",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-blu",
+      "nome": "Meeple blu",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-verde",
+      "nome": "Meeple verde",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-giallo",
+      "nome": "Meeple giallo",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-viola",
+      "nome": "Meeple viola",
+      "sinonimi": []
+    },
+    {
+      "id": "meeple-nero",
+      "nome": "Meeple nero",
+      "sinonimi": []
+    }
+  ]
+}

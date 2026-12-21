@@ -1,0 +1,29 @@
+{
+  "id": "traitor-game",
+  "nome": "Traditore",
+  "nome_en": "Traitor Game",
+  "nome_bgg": "Traitor Game",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Uno o più giocatori lavorano di nascosto contro il gruppo.",
+  "descrizione_en": "One or more players secretly work against the group.",
+  "come_funziona": "Il traditore sembra un alleato ma sabota la missione.",
+  "giochi": [
+    "Battlestar Galactica",
+    "Shadows over Camelot",
+    "Dead of Winter"
+  ],
+  "pregi": "Paranoia divertente.",
+  "rischi": "Il traditore scoperto presto si annoia.",
+  "domande": [
+    "Quando si scopre il traditore?"
+  ],
+  "collegate": [
+    "Hidden Roles"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/traitor-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 166,
+  "avvio": false
+}

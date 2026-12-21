@@ -1,0 +1,56 @@
+{
+  "id": "razzo",
+  "nome": "Razzo",
+  "fonte": "ShuffleKit «Cometcaper» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Razzo 1",
+      "modello": "razzo",
+      "variante": "missione",
+      "rif": "pacchetti/cometcaper-01.jpg",
+      "esempio": {
+        "nome": "Passeggiata lunare",
+        "tipo": "Missione",
+        "testo": "Due astronauti diventano le prime persone a camminare sulla Luna.",
+        "costo": "1969"
+      }
+    },
+    {
+      "nome": "Razzo 2",
+      "modello": "razzo-b",
+      "variante": "spinta",
+      "rif": "pacchetti/cometcaper-02.jpg",
+      "esempio": {
+        "nome": "Vela solare",
+        "tipo": "Spinta",
+        "testo": "Una vela più sottile di una bolla di sapone raccoglie la spinta della luce.",
+        "ambientazione": "Vai avanti",
+        "costo": "+3"
+      }
+    },
+    {
+      "nome": "Razzo 3",
+      "modello": "razzo-b",
+      "variante": "asteroide",
+      "rif": "pacchetti/cometcaper-03.jpg",
+      "esempio": {
+        "nome": "Roccione",
+        "tipo": "Asteroide",
+        "testo": "Un sasso grande come una montagna ti taglia la strada. Fai il giro lungo.",
+        "ambientazione": "Schiva indietro",
+        "costo": "-3"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "razzo-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/cometcaper-04.jpg",
+      "dorso": true
+    }
+  ]
+}

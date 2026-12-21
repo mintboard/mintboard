@@ -1,0 +1,43 @@
+{
+  "fonte": "disposizione da ShuffleKit «Bramblerun» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 24,
+    "y": 24,
+    "w": 702,
+    "h": 760
+  },
+  "badge": {
+    "x": 598,
+    "y": 44,
+    "w": 114,
+    "h": 114
+  },
+  "nome": {
+    "x": 173,
+    "y": 776,
+    "w": 404,
+    "h": 60,
+    "font": "Poppins",
+    "corpo": 36,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "testo": {
+    "x": 66,
+    "y": 866,
+    "w": 618,
+    "h": 136,
+    "font": "Poppins",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento"
+  }
+}

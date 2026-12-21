@@ -1,0 +1,13 @@
+{
+  "base": "paglia",
+  "varianti": {
+    "paglia": {
+      "primario": "#C27238",
+      "secondario": "#9A5425",
+      "fondo": "#F3E6C4",
+      "testo": "#7A5C3E",
+      "accento": "#F3E6C4",
+      "metallo": "#F3E6C4"
+    }
+  }
+}

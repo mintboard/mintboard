@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2E5A3A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": { "scatti": { "colore": "#F2C232", "forma": "stella", "etichetta": "Scatti" } },
+  "zone": [
+    { "id": "percorso", "tipo": "tracciato", "dati": "posizioni", "segni": "segni", "caselle": 31, "per_riga": 11, "x": 0.35, "y": 0.36, "larghezza": 0.64, "altezza": 0.6 },
+    { "id": "dadi", "tipo": "dadi", "dati": "dadi", "x": 0.4, "y": 0.74, "dimensione": 0.1, "etichetta": "Clicca il dado per tirare" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.06, "larghezza": 0.24, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.86, "y": 0.82, "larghezza": 0.24, "altezza": 0.12 }
+  ]
+}

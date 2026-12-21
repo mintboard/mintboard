@@ -1,0 +1,73 @@
+{
+  "id": "contrade",
+  "nome": "Contrade",
+  "fonte": "ShuffleKit «Waymark» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Contrade 1",
+      "modello": "contrade",
+      "variante": "costa",
+      "rif": "pacchetti/waymark-01.jpg",
+      "esempio": {
+        "nome": "Cala delle lanterne",
+        "tipo": "Terra di costa",
+        "testo": "Entra a riposo, a meno che un'altra costa sia già tua. Riposala per prendere una marea. Una volta per turno spendi una marea per guardare le prime due carte del mazzo e riordinarle."
+      }
+    },
+    {
+      "nome": "Contrade 2",
+      "modello": "contrade",
+      "variante": "bosco",
+      "rif": "pacchetti/waymark-02.jpg",
+      "esempio": {
+        "nome": "Conca delle felci",
+        "tipo": "Bosco",
+        "testo": "Entra a riposo. Riposala per prendere una linfa. Se una carta costa più di quattro, puoi riposare un secondo bosco invece di pagare una linfa."
+      }
+    },
+    {
+      "nome": "Contrade 3",
+      "modello": "contrade",
+      "variante": "altura",
+      "rif": "pacchetti/waymark-03.jpg",
+      "esempio": {
+        "nome": "Passo del paiolo",
+        "tipo": "Altura",
+        "testo": "Entra a riposo, a meno che un'altura sia già tua. Riposala per una pietra o una linfa. Finché è sveglia, muovere un pezzo sulla plancia costa una pietra in meno."
+      }
+    },
+    {
+      "nome": "Contrade 4",
+      "modello": "contrade",
+      "variante": "palude",
+      "rif": "pacchetti/waymark-04.jpg",
+      "esempio": {
+        "nome": "Acquitrino dei lumi",
+        "tipo": "Palude",
+        "testo": "Entra a riposo. Riposala per un'ombra. Spendi un'ombra per guardare la prima carta di un mazzo qualsiasi e lasciarla lì o metterla in fondo."
+      }
+    },
+    {
+      "nome": "Contrade 5",
+      "modello": "contrade",
+      "variante": "prato",
+      "rif": "pacchetti/waymark-05.jpg",
+      "esempio": {
+        "nome": "Campi di fieno d'oro",
+        "tipo": "Prato",
+        "testo": "Entra a riposo, a meno che un prato sia già tuo. Riposala per un sole. A inizio turno, se ogni tua terra è sveglia, prendi un altro sole."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "contrade-dorso",
+      "variante": "mappa",
+      "rif": null,
+      "dorso": true
+    }
+  ]
+}

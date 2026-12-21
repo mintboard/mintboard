@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Zenith» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 80,
+    "y": 700,
+    "w": 590,
+    "h": 100,
+    "font": "Poppins",
+    "corpo": 84,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Vetta"
+  },
+  "tipo": {
+    "x": 80,
+    "y": 800,
+    "w": 590,
+    "h": 30,
+    "font": "Poppins",
+    "corpo": 17,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Gioco di carte da collezione"
+  }
+}

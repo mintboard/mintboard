@@ -1,0 +1,43 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Lotto",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Rivela il lotto all'asta",
+          "tipo": "obbligatoria",
+          "comando": "rivela(lotto)"
+        }
+      ]
+    },
+    {
+      "nome": "Asta",
+      "chi": "tutti a turno",
+      "regola": "si va a giro finché tutti tranne uno hanno passato",
+      "azioni": [
+        {
+          "testo": "Rilancia o passa",
+          "tipo": "obbligatoria",
+          "comando": "offri() | passa()"
+        }
+      ]
+    },
+    {
+      "nome": "Pagamento",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Chi vince paga e prende il lotto",
+          "tipo": "obbligatoria",
+          "comando": "paga(); prendi(lotto)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando i lotti finiscono: si contano valore dei lotti e soldi rimasti."
+}

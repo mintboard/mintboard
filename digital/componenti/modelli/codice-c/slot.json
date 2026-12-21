@@ -1,0 +1,47 @@
+{
+  "fonte": "disposizione da ShuffleKit «Vellum» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 25,
+    "y": 84,
+    "w": 700,
+    "h": 700
+  },
+  "nome": {
+    "x": 70,
+    "y": 14,
+    "w": 610,
+    "h": 66,
+    "font": "Cinzel",
+    "corpo": 42,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": false
+  },
+  "tipo": {
+    "x": 46,
+    "y": 742,
+    "w": 404,
+    "h": 50,
+    "font": "Cinzel",
+    "corpo": 30,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "metallo"
+  },
+  "testo": {
+    "x": 50,
+    "y": 822,
+    "w": 650,
+    "h": 196,
+    "font": "EB Garamond",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

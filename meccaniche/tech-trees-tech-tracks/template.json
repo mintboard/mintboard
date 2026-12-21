@@ -1,0 +1,30 @@
+{
+  "id": "tech-trees-tech-tracks",
+  "nome": "Alberi tecnologici",
+  "nome_en": "Tech Trees / Tech Tracks",
+  "nome_bgg": "Tech Trees / Tech Tracks",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si sale lungo alberi o tracciati di sviluppo che sbloccano capacità.",
+  "descrizione_en": "Players climb development trees or tracks that unlock abilities.",
+  "come_funziona": "Si spendono risorse per avanzare; ogni livello dà un bonus permanente.",
+  "giochi": [
+    "Civilization (gioco da tavolo)",
+    "Terra Mystica",
+    "Through the Ages"
+  ],
+  "pregi": "Strade diverse per vincere.",
+  "rischi": "Analisi lunga per i nuovi.",
+  "domande": [
+    "Quanti tracciati e cosa sbloccano?"
+  ],
+  "collegate": [
+    "Income",
+    "Tags"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/tech-trees-tech-tracks.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 128,
+  "avvio": true
+}

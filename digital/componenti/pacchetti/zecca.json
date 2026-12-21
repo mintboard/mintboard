@@ -1,0 +1,31 @@
+{
+  "id": "zecca",
+  "nome": "Zecca",
+  "fonte": "ShuffleKit «Fernmint» (autorizzato)",
+  "formato": [
+    1050,
+    750
+  ],
+  "design": [
+    {
+      "nome": "Zecca 1",
+      "modello": "zecca",
+      "variante": "uno",
+      "rif": "pacchetti/fernmint-01.jpg",
+      "esempio": {
+        "costo": "1",
+        "nome": "Uno"
+      }
+    },
+    {
+      "nome": "Retro col valore",
+      "modello": "zecca-dorso",
+      "variante": "uno",
+      "rif": "pacchetti/fernmint-02.jpg",
+      "dorso": true,
+      "esempio": {
+        "costo": "1"
+      }
+    }
+  ]
+}

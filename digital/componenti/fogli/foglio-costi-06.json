@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "acciaio",
+      "nome": "Acciaio",
+      "sinonimi": []
+    },
+    {
+      "id": "ceramica",
+      "nome": "Ceramica",
+      "sinonimi": []
+    },
+    {
+      "id": "pane",
+      "nome": "Pane",
+      "sinonimi": []
+    },
+    {
+      "id": "frutta",
+      "nome": "Frutta",
+      "sinonimi": []
+    },
+    {
+      "id": "mela",
+      "nome": "Mela",
+      "sinonimi": []
+    },
+    {
+      "id": "petrolio",
+      "nome": "Petrolio",
+      "sinonimi": []
+    },
+    {
+      "id": "elettricita",
+      "nome": "Elettricità",
+      "sinonimi": []
+    },
+    {
+      "id": "sabbia",
+      "nome": "Sabbia",
+      "sinonimi": []
+    },
+    {
+      "id": "plastica",
+      "nome": "Plastica",
+      "sinonimi": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "turn-order-random",
+  "nome": "Ordine casuale",
+  "nome_en": "Turn Order: Random",
+  "nome_bgg": "Turn Order: Random",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "L'ordine di turno si estrae a caso, a ogni round o a ogni partita.",
+  "descrizione_en": "Turn order is drawn at random, each round or each game.",
+  "come_funziona": "Si pescano segnalini o si tirano dadi per stabilire chi gioca prima.",
+  "giochi": [
+    "Cosmic Encounter",
+    "Monopoly (inizio)",
+    "molti party game"
+  ],
+  "pregi": "Varietà e nessun calcolo.",
+  "rischi": "Chi è sfortunato non può rimediare.",
+  "domande": [
+    "L'ordine cambia a ogni round o resta fisso?"
+  ],
+  "collegate": [
+    "Turn Order: Progressive"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/turn-order-random.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 1,
+  "avvio": false
+}

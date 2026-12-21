@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Riftcall» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 145,
+    "y": 700,
+    "w": 460,
+    "h": 84,
+    "font": "Saira Condensed",
+    "corpo": 56,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 12,
+    "testo": "Varco"
+  }
+}

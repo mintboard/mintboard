@@ -1,0 +1,27 @@
+{
+  "id": "neighbor-scope",
+  "nome": "Solo i vicini",
+  "nome_en": "Neighbor Scope",
+  "nome_bgg": "Neighbor Scope",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si interagisce solo con i vicini di posto.",
+  "descrizione_en": "You interact only with the players seated next to you.",
+  "come_funziona": "Commercio e conflitti avvengono solo con chi siede a destra e a sinistra.",
+  "giochi": [
+    "7 Wonders"
+  ],
+  "pregi": "Funziona con molti giocatori.",
+  "rischi": "Chi siede lontano non conta.",
+  "domande": [
+    "Si interagisce con entrambi i vicini?"
+  ],
+  "collegate": [
+    "Closed Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/neighbor-scope.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 110,
+  "avvio": false
+}

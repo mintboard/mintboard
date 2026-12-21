@@ -1,0 +1,29 @@
+{
+  "id": "ratio-combat-results-table",
+  "nome": "Tabella dei risultati",
+  "nome_en": "Ratio / Combat Results Table",
+  "nome_bgg": "Ratio / Combat Results Table",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Il risultato di un combattimento viene da una tabella in base al rapporto di forze.",
+  "descrizione_en": "Combat results come from a table based on the ratio of forces.",
+  "come_funziona": "Si calcola il rapporto, si tira il dado e si legge la riga della tabella.",
+  "giochi": [
+    "Squad Leader",
+    "Afrika Korps",
+    "molti wargame classici"
+  ],
+  "pregi": "Realismo.",
+  "rischi": "Consultazioni frequenti.",
+  "domande": [
+    "Quanti risultati diversi ha la tabella?"
+  ],
+  "collegate": [
+    "Simulation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/ratio-combat-results-table.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 58,
+  "avvio": false
+}

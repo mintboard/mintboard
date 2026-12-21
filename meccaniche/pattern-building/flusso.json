@@ -1,0 +1,49 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Offerta",
+      "chi": "tutti insieme",
+      "regola": "all'inizio di ogni round",
+      "azioni": [
+        {
+          "testo": "Riempi le offerte con tessere pescate dal sacchetto",
+          "tipo": "obbligatoria",
+          "comando": "pesca(sacchetto, 4, offerta)"
+        }
+      ]
+    },
+    {
+      "nome": "Prendi",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Prendi tutte le tessere di un colore da un'offerta; le altre vanno al centro",
+          "tipo": "obbligatoria",
+          "comando": "prendi(offerta, colore)"
+        },
+        {
+          "testo": "Piazzale su una riga della tua plancia",
+          "tipo": "obbligatoria",
+          "comando": "piazza(plancia, riga)"
+        }
+      ]
+    },
+    {
+      "nome": "Decorazione",
+      "chi": "tutti insieme",
+      "regola": "quando le offerte sono vuote",
+      "azioni": [
+        {
+          "testo": "Le righe complete passano al muro e fanno punti",
+          "tipo": "obbligatoria",
+          "comando": "punteggio(righe)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Quando qualcuno completa una riga orizzontale del muro: bonus finali per righe, colonne e colori."
+}

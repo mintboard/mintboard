@@ -1,0 +1,15 @@
+{
+  "tipo": "costi",
+  "stile": "spazio",
+  "voci": [
+    {"id": "moneta", "nome": "Moneta", "sinonimi": ["credito", "chip"]},
+    {"id": "punti-vittoria", "nome": "Punti vittoria", "sinonimi": ["pianeta", "colonia"]},
+    {"id": "azione", "nome": "Azione", "sinonimi": ["razzo", "spinta"]},
+    {"id": "tempo", "nome": "Tempo", "sinonimi": ["timer", "turno"]},
+    {"id": "forza", "nome": "Forza", "sinonimi": ["braccio robotico", "industria"]},
+    {"id": "magia", "nome": "Magia", "sinonimi": ["atomo", "energia"]},
+    {"id": "salute", "nome": "Salute", "sinonimi": ["capsula", "cura"]},
+    {"id": "conoscenza", "nome": "Conoscenza", "sinonimi": ["dati", "tablet", "ricerca"]},
+    {"id": "influenza", "nome": "Influenza", "sinonimi": ["antenna", "segnale", "comunicazioni"]}
+  ]
+}

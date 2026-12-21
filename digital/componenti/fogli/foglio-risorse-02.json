@@ -1,0 +1,118 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "mela",
+      "nome": "Mela",
+      "sinonimi": []
+    },
+    {
+      "id": "petrolio",
+      "nome": "Petrolio",
+      "sinonimi": [
+        "barile",
+        "olio"
+      ]
+    },
+    {
+      "id": "elettricita",
+      "nome": "Energia elettrica",
+      "sinonimi": [
+        "batteria",
+        "corrente"
+      ]
+    },
+    {
+      "id": "vento",
+      "nome": "Vento",
+      "sinonimi": [
+        "pala eolica"
+      ]
+    },
+    {
+      "id": "carta",
+      "nome": "Carta",
+      "sinonimi": [
+        "fogli"
+      ]
+    },
+    {
+      "id": "sabbia",
+      "nome": "Sabbia",
+      "sinonimi": []
+    },
+    {
+      "id": "plastica",
+      "nome": "Plastica",
+      "sinonimi": [
+        "bottiglia"
+      ]
+    },
+    {
+      "id": "erba",
+      "nome": "Erba",
+      "sinonimi": [
+        "prato"
+      ]
+    },
+    {
+      "id": "fiori",
+      "nome": "Fiori",
+      "sinonimi": [
+        "mazzo di fiori"
+      ]
+    },
+    {
+      "id": "spezie",
+      "nome": "Spezie",
+      "sinonimi": [
+        "sacco di spezie"
+      ]
+    },
+    {
+      "id": "cemento",
+      "nome": "Cemento",
+      "sinonimi": [
+        "sacco di cemento"
+      ]
+    },
+    {
+      "id": "mattone",
+      "nome": "Mattone",
+      "sinonimi": [
+        "mattoni",
+        "argilla"
+      ]
+    },
+    {
+      "id": "fango",
+      "nome": "Fango",
+      "sinonimi": [
+        "pozzanghera"
+      ]
+    },
+    {
+      "id": "automobile",
+      "nome": "Automobile",
+      "sinonimi": [
+        "auto",
+        "macchina"
+      ]
+    },
+    {
+      "id": "moto",
+      "nome": "Moto",
+      "sinonimi": [
+        "motocicletta"
+      ]
+    },
+    {
+      "id": "contadino",
+      "nome": "Contadino",
+      "sinonimi": [
+        "agricoltore"
+      ]
+    }
+  ]
+}

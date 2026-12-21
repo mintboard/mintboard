@@ -1,0 +1,28 @@
+{
+  "id": "king-of-the-hill",
+  "nome": "Re della collina",
+  "nome_en": "King of the Hill",
+  "nome_bgg": "King of the Hill",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Stare in un punto centrale dà vantaggi, ma tutti attaccano chi c'è.",
+  "descrizione_en": "Holding a central spot gives advantages, but everyone attacks whoever is there.",
+  "come_funziona": "Chi occupa il centro guadagna punti ogni turno ed è il bersaglio di tutti.",
+  "giochi": [
+    "King of Tokyo",
+    "Kemet (templi)"
+  ],
+  "pregi": "Dinamica chiara.",
+  "rischi": "Chi è al centro può essere schiacciato.",
+  "domande": [
+    "Quanto rende stare al centro?"
+  ],
+  "collegate": [
+    "Area Majority / Influence"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/king-of-the-hill.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 107,
+  "avvio": false
+}

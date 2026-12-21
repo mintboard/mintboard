@@ -1,0 +1,29 @@
+{
+  "id": "loans",
+  "nome": "Prestiti",
+  "nome_en": "Loans",
+  "nome_bgg": "Loans",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Si prende denaro in prestito pagando interessi.",
+  "descrizione_en": "Money is borrowed and paid back with interest.",
+  "come_funziona": "Si ottiene denaro ora e si restituisce con un costo.",
+  "giochi": [
+    "Brass",
+    "Tinners' Trail",
+    "Power Grid (varianti)"
+  ],
+  "pregi": "Rischio controllato.",
+  "rischi": "Spirale di debito.",
+  "domande": [
+    "Quanto costa il prestito?"
+  ],
+  "collegate": [
+    "Investment"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/loans.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 122,
+  "avvio": false
+}

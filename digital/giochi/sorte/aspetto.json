@@ -1,0 +1,14 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#5A2A2A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "corsa", "tipo": "tracciato", "dati": "traguardi", "caselle": 21, "per_riga": 21, "x": 0.4, "y": 0.12, "larghezza": 0.76, "altezza": 0.1, "etichetta": "Banco ÷ 5 (20 = 100 punti, vittoria)" },
+    { "id": "dadi", "tipo": "dadi", "dati": "dadi", "x": 0.3, "y": 0.48, "dimensione": 0.12, "etichetta": "Clicca i dadi per tirare" },
+    { "id": "moneta", "tipo": "moneta", "dati": "moneta", "x": 0.56, "y": 0.48, "dimensione": 0.07, "etichetta": "Moneta" },
+    { "id": "ballo", "tipo": "contatore", "dati": "in_ballo", "x": 0.4, "y": 0.72, "etichetta": "In ballo" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.26, "larghezza": 0.22, "altezza": 0.1 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.4, "y": 0.87, "larghezza": 0.4, "altezza": 0.12 }
+  ]
+}

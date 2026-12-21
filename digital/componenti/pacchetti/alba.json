@@ -1,0 +1,41 @@
+{
+  "id": "alba",
+  "nome": "Alba",
+  "fonte": "ShuffleKit «Sundial» (autorizzato)",
+  "formato": [
+    825,
+    1425
+  ],
+  "design": [
+    {
+      "nome": "Alba 1",
+      "modello": "alba",
+      "variante": "indaco",
+      "rif": "pacchetti/sundial-01.jpg",
+      "esempio": {
+        "tipo": "Valori",
+        "testo": "Quando ti sei sentito davvero te stesso, l'ultima volta?",
+        "ambientazione": "Dov'eri, e con chi?"
+      }
+    },
+    {
+      "nome": "Alba 2",
+      "modello": "alba-b",
+      "variante": "indaco",
+      "rif": "pacchetti/sundial-02.jpg",
+      "esempio": {
+        "tipo": "Valori",
+        "nome": "Cinque valori",
+        "tratti": "10 minuti",
+        "testo": "1. Scrivi dieci parole che contano per te.\n2. Cancellane cinque.\n3. Metti in ordine le cinque rimaste.\n4. Chiediti quale si vede di più nella tua agenda."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "alba-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/sundial-03.jpg",
+      "dorso": true
+    }
+  ]
+}

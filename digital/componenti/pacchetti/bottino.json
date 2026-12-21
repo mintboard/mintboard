@@ -1,0 +1,73 @@
+{
+  "id": "bottino",
+  "nome": "Bottino",
+  "fonte": "ShuffleKit «Kerfuffle» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Bottino 1",
+      "modello": "bottino",
+      "variante": "lavanda",
+      "rif": "pacchetti/kerfuffle-01.jpg",
+      "esempio": {
+        "nome": "Gallo brontolone",
+        "tipo": "1 tesoro",
+        "costo": "2",
+        "tratti": "",
+        "testo": "Becca tutto ciò che luccica. Chi porta un copricapo ha −1 contro di lui. Brutta fine: ti caccia dalla stanza, perdi un livello."
+      }
+    },
+    {
+      "nome": "Bottino 2",
+      "modello": "bottino",
+      "variante": "rosa",
+      "rif": "pacchetti/kerfuffle-02.jpg",
+      "esempio": {
+        "nome": "Elmo cornuto",
+        "tipo": "Copricapo",
+        "costo": "600",
+        "tratti": "Bonus +1",
+        "testo": "Dà +3 invece di +1 se sei un Panciadura. Ottimo per sfondare le porte a testate."
+      }
+    },
+    {
+      "nome": "Bottino 3",
+      "modello": "bottino-b",
+      "variante": "rosso",
+      "rif": "pacchetti/kerfuffle-03.jpg",
+      "esempio": {
+        "nome": "Guerriero",
+        "tipo": "Classe",
+        "testo": "Furia: in uno scontro scarta fino a due carte, ognuna aggiunge +1 alla tua parte. Vinci ogni scontro finito in parità."
+      }
+    },
+    {
+      "nome": "Bottino 4",
+      "modello": "bottino-b",
+      "variante": "blu",
+      "rif": "pacchetti/kerfuffle-04.jpg",
+      "esempio": {
+        "nome": "Panciadura",
+        "tipo": "Razza",
+        "testo": "I mostri di livello 4 o meno non possono farti perdere livelli. Una volta per turno puoi mangiare un oggetto monouso per avere +1."
+      }
+    },
+    {
+      "nome": "Dorso Porta",
+      "modello": "bottino-dorso",
+      "variante": "porta",
+      "rif": "pacchetti/kerfuffle-05.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso Tesoro",
+      "modello": "bottino-dorso-b",
+      "variante": "tesoro",
+      "rif": "pacchetti/kerfuffle-06.jpg",
+      "dorso": true
+    }
+  ]
+}

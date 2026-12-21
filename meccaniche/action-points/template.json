@@ -1,0 +1,30 @@
+{
+  "id": "action-points",
+  "nome": "Punti azione",
+  "nome_en": "Action Points",
+  "nome_bgg": "Action Points",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Ogni turno si hanno N punti da spendere in azioni a scelta.",
+  "descrizione_en": "Each turn you have N points to spend on actions of your choice.",
+  "come_funziona": "Ogni azione costa punti; si possono ripetere le azioni finché ci sono punti.",
+  "giochi": [
+    "Pandemic",
+    "Tikal",
+    "Through the Ages"
+  ],
+  "pregi": "Libertà e pianificazione.",
+  "rischi": "Analisi lunga: troppe combinazioni possibili.",
+  "domande": [
+    "Quanti punti per turno?",
+    "Le azioni costano tutte uguale?"
+  ],
+  "collegate": [
+    "Turn Order: Time Track"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-points.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 20,
+  "avvio": false
+}

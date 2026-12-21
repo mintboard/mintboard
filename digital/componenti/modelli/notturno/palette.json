@@ -1,0 +1,29 @@
+{
+  "base": "notte",
+  "varianti": {
+    "notte": {
+      "primario": "#172447",
+      "secondario": "#2A3A66",
+      "fondo": "#F2E7C9",
+      "testo": "#1C2540",
+      "accento": "#B5523B",
+      "metallo": "#C9A54E"
+    },
+    "porpora": {
+      "primario": "#3E1426",
+      "secondario": "#5E2240",
+      "fondo": "#F2E7C9",
+      "testo": "#1C2540",
+      "accento": "#3E6FB0",
+      "metallo": "#C9A54E"
+    },
+    "foresta": {
+      "primario": "#13362A",
+      "secondario": "#1F4E3C",
+      "fondo": "#F2E7C9",
+      "testo": "#1C2540",
+      "accento": "#B5523B",
+      "metallo": "#C9A54E"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "finale-ending",
+  "nome": "Finale speciale",
+  "nome_en": "Finale Ending",
+  "nome_bgg": "Finale Ending",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "La partita si chiude con una fase speciale.",
+  "descrizione_en": "The game closes with a special final phase.",
+  "come_funziona": "Si attiva lo scontro finale o un ultimo round con regole proprie.",
+  "giochi": [
+    "Arkham Horror (antico)",
+    "Nemesis"
+  ],
+  "pregi": "Climax narrativo.",
+  "rischi": "Il finale può ribaltare tutto.",
+  "domande": [
+    "Cosa attiva il finale?"
+  ],
+  "collegate": [
+    "Sudden Death Ending"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/finale-ending.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 188,
+  "avvio": false
+}

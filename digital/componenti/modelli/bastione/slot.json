@@ -1,0 +1,119 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 86,
+    "y": 602,
+    "w": 578,
+    "h": 78,
+    "font": "Lexend",
+    "corpo": 40,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 648,
+    "y": 508,
+    "w": 60,
+    "h": 56,
+    "font": "Lexend",
+    "corpo": 36,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "illustrazione": {
+    "x": 96,
+    "y": 100,
+    "w": 558,
+    "h": 516
+  },
+  "testo": {
+    "x": 84,
+    "y": 712,
+    "w": 582,
+    "h": 190,
+    "font": "Lexend",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 262,
+    "y": 922,
+    "w": 226,
+    "h": 60,
+    "font": "Lexend",
+    "corpo": 30,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 1,
+    "esempio": "Guardia"
+  },
+  "set": {
+    "x": 532,
+    "y": 1002,
+    "w": 162,
+    "h": 28,
+    "font": "Lexend",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "destra",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 1,
+    "esempio": "RE1 · IT"
+  },
+  "marchio": {
+    "x": 56,
+    "y": 1002,
+    "w": 162,
+    "h": 28,
+    "font": "Lexend",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 1,
+    "esempio": "Reiner",
+    "nota": "nome del gioco, testo fisso del modello"
+  },
+  "badge": {
+    "x": 349,
+    "y": 54,
+    "w": 52,
+    "h": 52,
+    "nota": "emblema della fazione nel medaglione in alto (simbolo del campo Fazione, bianco)"
+  },
+  "icona_tipo": {
+    "x": 47,
+    "y": 511,
+    "w": 50,
+    "h": 50,
+    "valori": [
+      "attacco",
+      "difesa",
+      "magia",
+      "creatura"
+    ],
+    "nota": "simbolo del tipo nel medaglione sinistro, colore testo"
+  },
+  "risorse": {
+    "x": 150,
+    "y": 526,
+    "w": 450,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

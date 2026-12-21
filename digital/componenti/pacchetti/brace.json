@@ -1,0 +1,102 @@
+{
+  "id": "brace",
+  "nome": "Brace",
+  "fonte": "ShuffleKit «Emberwatch» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Brace 1",
+      "modello": "brace",
+      "variante": "muschio",
+      "rif": "pacchetti/emberwatch-01.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Brace 2",
+      "modello": "brace",
+      "variante": "ruggine",
+      "rif": "pacchetti/emberwatch-02.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Brace 3",
+      "modello": "brace",
+      "variante": "cenere",
+      "rif": "pacchetti/emberwatch-03.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Brace 4",
+      "modello": "brace",
+      "variante": "muschio",
+      "rif": "pacchetti/emberwatch-04.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Brace 5",
+      "modello": "brace",
+      "variante": "ruggine",
+      "rif": "pacchetti/emberwatch-05.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Brace 6",
+      "modello": "brace",
+      "variante": "cenere",
+      "rif": "pacchetti/emberwatch-06.jpg",
+      "esempio": {
+        "nome": "Sentinella della brace",
+        "costo": "6",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "brace-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/emberwatch-07.jpg",
+      "dorso": true
+    }
+  ]
+}

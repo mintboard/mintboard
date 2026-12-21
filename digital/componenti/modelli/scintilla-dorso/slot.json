@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Kindling» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 680,
+    "w": 630,
+    "h": 84,
+    "font": "Poppins",
+    "corpo": 62,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 10,
+    "testo": "Scintilla"
+  },
+  "tipo": {
+    "x": 100,
+    "y": 792,
+    "w": 550,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Carte per parlare"
+  }
+}

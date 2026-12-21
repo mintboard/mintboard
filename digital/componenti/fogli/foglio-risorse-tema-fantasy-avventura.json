@@ -1,0 +1,15 @@
+{
+  "tipo": "risorse",
+  "stile": "fantasy-avventura",
+  "voci": [
+    {"id": "arco", "nome": "Arco", "sinonimi": ["frecce", "arciere"]},
+    {"id": "bacchetta", "nome": "Bacchetta", "sinonimi": ["bastone", "magia"]},
+    {"id": "grimorio", "nome": "Grimorio", "sinonimi": ["libro", "incantesimi"]},
+    {"id": "runa", "nome": "Runa", "sinonimi": ["pietra runica", "magia"]},
+    {"id": "scaglia-drago", "nome": "Scaglia di drago", "sinonimi": ["drago", "scaglia"]},
+    {"id": "elmo", "nome": "Elmo", "sinonimi": ["cavaliere", "armatura"]},
+    {"id": "anello", "nome": "Anello", "sinonimi": ["gioiello", "rubino"]},
+    {"id": "pergamena", "nome": "Pergamena", "sinonimi": ["rotolo", "missione"]},
+    {"id": "lanterna", "nome": "Lanterna", "sinonimi": ["luce", "lume"]}
+  ]
+}

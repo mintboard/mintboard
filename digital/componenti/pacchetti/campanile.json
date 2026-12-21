@@ -1,0 +1,66 @@
+{
+  "id": "campanile",
+  "nome": "Campanile",
+  "fonte": "ShuffleKit «Rookery» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Campanile 1",
+      "modello": "campanile",
+      "variante": "v1",
+      "rif": "pacchetti/rookery-01.jpg",
+      "esempio": {
+        "nome": "Gazza ladra",
+        "tipo": "Bestia mascherata · Ladra",
+        "costo": "6",
+        "testo": "RUBA: quando reclami questa bestia, prendi un segnalino non usato del cacciatore alla tua sinistra.\nMASCHERA: se ne hai due, ottieni 1 Attacco."
+      }
+    },
+    {
+      "nome": "Campanile 2",
+      "modello": "campanile",
+      "variante": "v2",
+      "rif": "pacchetti/rookery-02.jpg",
+      "esempio": {
+        "nome": "Faina di brace",
+        "tipo": "Bestia mascherata · Imbrogliona",
+        "costo": "4",
+        "testo": "FINTA: una volta per round, gira una tua carta a faccia in giù.\nSCINTILLA: quando reclami questa bestia, accendi una Lanterna gratis."
+      }
+    },
+    {
+      "nome": "Campanile 3",
+      "modello": "campanile",
+      "variante": "v3",
+      "rif": "pacchetti/rookery-03.jpg",
+      "esempio": {
+        "nome": "Alce di brina",
+        "tipo": "Bestia mascherata · Sovrana",
+        "costo": "7",
+        "testo": "GELO: le bestie con meno Attacco di questa non possono essere reclamate mentre resta nel bosco.\nCORONA: chi la reclama sceglie il primo turno."
+      }
+    },
+    {
+      "nome": "Campanile 4",
+      "modello": "campanile",
+      "variante": "v4",
+      "rif": "pacchetti/rookery-04.jpg",
+      "esempio": {
+        "nome": "Tasso del tumulo",
+        "tipo": "Bestia mascherata · Bruto",
+        "costo": "8",
+        "testo": "SCAVA: quando reclami questa bestia, ogni rivale scarta una Preda.\nTANA: vale 2 Attacco in più alla fine della caccia."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "campanile-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/rookery-05.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "map-reduction",
+  "nome": "Mappa che si riduce",
+  "nome_en": "Map Reduction",
+  "nome_bgg": "Map Reduction",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "La mappa si riduce durante la partita.",
+  "descrizione_en": "The map shrinks during the game.",
+  "come_funziona": "Si tolgono caselle o tessere, a volte con i pezzi sopra.",
+  "giochi": [
+    "Forbidden Island",
+    "Hey, That's My Fish!",
+    "Survive: Escape from Atlantis"
+  ],
+  "pregi": "Urgenza crescente.",
+  "rischi": "Chi resta isolato si annoia.",
+  "domande": [
+    "Cosa fa sparire le caselle?"
+  ],
+  "collegate": [
+    "Sudden Death Ending"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/map-reduction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 94,
+  "avvio": false
+}

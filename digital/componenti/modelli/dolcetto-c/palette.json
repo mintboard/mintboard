@@ -1,0 +1,13 @@
+{
+  "base": "travestimento",
+  "varianti": {
+    "travestimento": {
+      "primario": "#E8418C",
+      "secondario": "#B02A68",
+      "fondo": "#FFF7E8",
+      "testo": "#2A1838",
+      "accento": "#F57C20",
+      "metallo": "#FFF7E8"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "umori",
+  "nome": "Umori",
+  "fonte": "ShuffleKit «Moodwhorl» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Umori 1",
+      "modello": "umori",
+      "variante": "luna",
+      "rif": "pacchetti/moodwhorl-01.jpg",
+      "esempio": {
+        "tipo": "Stupore",
+        "costo": "2",
+        "fazione": "luna",
+        "testo": "Lancia la Moneta degli umori. Ogni giocatore passa una carta a sinistra."
+      }
+    },
+    {
+      "nome": "Umori 2",
+      "modello": "umori-b",
+      "variante": "unico",
+      "rif": "pacchetti/moodwhorl-02.jpg",
+      "esempio": {
+        "testo": "Nel tuo turno\n1. Pesca un Umoretto.\n2. Giocalo in una mente qualsiasi e fai ciò che dice.\n3. Tre dello stesso colore in una mente? Vanno nell'Oblio e chi possiede quella mente prende una Scheggia di marea.\n\nQuando il mazzo finisce\nOgni Umoretto col segno uguale alla moneta vale i suoi cuori. Ogni Scheggia di rosa vale 2, ogni Scheggia di marea costa 1."
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "umori-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/moodwhorl-03.jpg",
+      "dorso": true
+    }
+  ]
+}

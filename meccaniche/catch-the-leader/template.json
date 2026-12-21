@@ -1,0 +1,29 @@
+{
+  "id": "catch-the-leader",
+  "nome": "Freno al leader",
+  "nome_en": "Catch the Leader",
+  "nome_bgg": "Catch the Leader",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Regole che aiutano chi è indietro o frenano chi è avanti.",
+  "descrizione_en": "Rules that help whoever is behind or slow down whoever is ahead.",
+  "come_funziona": "Chi è indietro gioca prima, riceve bonus o paga meno.",
+  "giochi": [
+    "Power Grid",
+    "Quacks of Quedlinburg (topi)",
+    "Mario Kart (videogioco)"
+  ],
+  "pregi": "Partite combattute fino alla fine.",
+  "rischi": "Chi gioca bene si sente punito.",
+  "domande": [
+    "Quanto deve contare l'aiuto?"
+  ],
+  "collegate": [
+    "Turn Order: Stat-Based"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/catch-the-leader.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 150,
+  "avvio": false
+}

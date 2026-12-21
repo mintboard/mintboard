@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "razzo",
+      "nome": "Razzo",
+      "sinonimi": []
+    },
+    {
+      "id": "bicicletta",
+      "nome": "Bicicletta",
+      "sinonimi": []
+    },
+    {
+      "id": "barca",
+      "nome": "Barca",
+      "sinonimi": []
+    },
+    {
+      "id": "cassa",
+      "nome": "Cassa",
+      "sinonimi": []
+    },
+    {
+      "id": "tesoro",
+      "nome": "Tesoro",
+      "sinonimi": []
+    },
+    {
+      "id": "scrigno",
+      "nome": "Scrigno",
+      "sinonimi": []
+    },
+    {
+      "id": "lucchetto",
+      "nome": "Lucchetto",
+      "sinonimi": []
+    },
+    {
+      "id": "trappola",
+      "nome": "Trappola",
+      "sinonimi": []
+    },
+    {
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": []
+    }
+  ]
+}

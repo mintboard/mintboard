@@ -1,0 +1,29 @@
+{
+  "id": "advantage-token",
+  "nome": "Segnalino vantaggio",
+  "nome_en": "Advantage Token",
+  "nome_bgg": "Advantage Token",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Un segnalino dà un vantaggio; chi lo usa lo cede a un altro.",
+  "descrizione_en": "A token grants an advantage; whoever uses it hands it to someone else.",
+  "come_funziona": "Si spende il segnalino per un bonus e passa all'avversario.",
+  "giochi": [
+    "Through the Desert (varianti)",
+    "Twilight Struggle (Cina)",
+    "Trajan"
+  ],
+  "pregi": "Vantaggio che circola.",
+  "rischi": "Il tempismo diventa tutto.",
+  "domande": [
+    "A chi passa dopo l'uso?"
+  ],
+  "collegate": [
+    "Passed Action Token"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/advantage-token.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 31,
+  "avvio": false
+}

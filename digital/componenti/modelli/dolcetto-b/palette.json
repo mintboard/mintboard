@@ -1,0 +1,13 @@
+{
+  "base": "scherzetto",
+  "varianti": {
+    "scherzetto": {
+      "primario": "#F57C20",
+      "secondario": "#B0500A",
+      "fondo": "#2E1A47",
+      "testo": "#FFF7E8",
+      "accento": "#F57C20",
+      "metallo": "#F57C20"
+    }
+  }
+}

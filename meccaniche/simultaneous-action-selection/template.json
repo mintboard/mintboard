@@ -1,0 +1,30 @@
+{
+  "id": "simultaneous-action-selection",
+  "nome": "Scelta simultanea",
+  "nome_en": "Simultaneous Action Selection",
+  "nome_bgg": "Simultaneous Action Selection",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Tutti scelgono di nascosto la propria azione e la rivelano insieme.",
+  "descrizione_en": "Everyone secretly chooses their action and reveals it together.",
+  "come_funziona": "Si scelgono carte o segnalini coperti, si rivelano, si risolvono in un ordine stabilito.",
+  "giochi": [
+    "7 Wonders",
+    "Colt Express",
+    "Diplomacy"
+  ],
+  "pregi": "Niente attese, tensione nella rivelazione.",
+  "rischi": "Serve una regola chiara per i conflitti e i pareggi.",
+  "domande": [
+    "In che ordine si risolvono le scelte rivelate?"
+  ],
+  "collegate": [
+    "Closed Drafting",
+    "Programmed Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/simultaneous-action-selection.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 9,
+  "avvio": false
+}

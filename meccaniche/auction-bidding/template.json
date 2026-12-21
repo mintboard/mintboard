@@ -1,0 +1,31 @@
+{
+  "id": "auction-bidding",
+  "nome": "Aste",
+  "nome_en": "Auction / Bidding",
+  "nome_bgg": "Auction / Bidding",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Si fa un'offerta per ottenere qualcosa.",
+  "descrizione_en": "Players bid to obtain something.",
+  "come_funziona": "I giocatori offrono denaro o risorse; vince l'offerta più alta secondo un tipo di asta.",
+  "giochi": [
+    "Modern Art",
+    "Power Grid",
+    "For Sale"
+  ],
+  "pregi": "I prezzi li fanno i giocatori.",
+  "rischi": "Serve saper valutare: difficile per i nuovi.",
+  "domande": [
+    "Che tipo di asta?",
+    "Dove vanno i soldi spesi?"
+  ],
+  "collegate": [
+    "Auction: English",
+    "Closed Economy Auction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-bidding.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 131,
+  "avvio": true
+}

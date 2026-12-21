@@ -1,0 +1,29 @@
+{
+  "id": "parentele",
+  "nome": "Parentele",
+  "fonte": "ShuffleKit «Burrowby» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Parentele 1",
+      "modello": "parentele",
+      "variante": "cotto",
+      "rif": "pacchetti/burrowby-01.jpg",
+      "esempio": {
+        "nome": "Tasso il fornaio",
+        "testo": "Tasso",
+        "tipo": "Famiglia Tasso"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "parentele-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/burrowby-02.jpg",
+      "dorso": true
+    }
+  ]
+}

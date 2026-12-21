@@ -1,0 +1,48 @@
+{
+  "fonte": "disposizione da ShuffleKit «Kerfuffle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 740
+  },
+  "testo": {
+    "x": 70,
+    "y": 776,
+    "w": 610,
+    "h": 226,
+    "font": "Nunito",
+    "corpo": 31,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 46,
+    "y": 24,
+    "w": 530,
+    "h": 80,
+    "font": "Macondo",
+    "corpo": 50,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true
+  },
+  "tipo": {
+    "x": 596,
+    "y": 10,
+    "w": 120,
+    "h": 50,
+    "font": "Macondo",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true
+  }
+}

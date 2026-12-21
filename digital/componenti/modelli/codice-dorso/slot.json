@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Vellum» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 158,
+    "y": 712,
+    "w": 434,
+    "h": 88,
+    "font": "Marcellus",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 6,
+    "testo": "Codice"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 826,
+      "w": 510,
+      "h": 44,
+      "font": "EB Garamond",
+      "corpo": 28,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "testo",
+      "stile": "corsivo",
+      "testo": "Un gioco di clan e di rocche"
+    }
+  ]
+}

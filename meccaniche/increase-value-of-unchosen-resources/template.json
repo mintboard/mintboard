@@ -1,0 +1,28 @@
+{
+  "id": "increase-value-of-unchosen-resources",
+  "nome": "Valore delle scelte scartate",
+  "nome_en": "Increase Value of Unchosen Resources",
+  "nome_bgg": "Increase Value of Unchosen Resources",
+  "famiglia": "Economia e risorse",
+  "descrizione": "Le opzioni non scelte si arricchiscono e diventano più appetibili.",
+  "descrizione_en": "Options not chosen grow richer and become more attractive.",
+  "come_funziona": "Su ciò che nessuno prende si mettono monete o bonus a ogni round.",
+  "giochi": [
+    "Small World (razze)",
+    "Puerto Rico (ruoli)"
+  ],
+  "pregi": "Bilanciamento automatico.",
+  "rischi": "Serve tenere traccia dei bonus.",
+  "domande": [
+    "Cosa si accumula sulle opzioni non scelte?"
+  ],
+  "collegate": [
+    "Action Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/increase-value-of-unchosen-resources.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 116,
+  "avvio": false
+}

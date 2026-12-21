@@ -1,0 +1,13 @@
+{
+  "base": "bianco",
+  "varianti": {
+    "bianco": {
+      "primario": "#FFFFFF",
+      "secondario": "#161616",
+      "fondo": "#FFFFFF",
+      "testo": "#161616",
+      "accento": "#161616",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

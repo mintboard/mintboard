@@ -1,0 +1,31 @@
+{
+  "fonte": "disposizione da ShuffleKit «Keywhistle» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 100,
+    "y": 660,
+    "w": 550,
+    "h": 96,
+    "font": "Cinzel",
+    "corpo": 80,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "tratti": {
+    "x": 100,
+    "y": 786,
+    "w": 550,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 5
+  }
+}

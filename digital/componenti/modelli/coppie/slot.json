@@ -1,0 +1,44 @@
+{
+  "fonte": "disposizione da ShuffleKit «Pairwick» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 75,
+    "y": 75,
+    "w": 600,
+    "h": 600
+  },
+  "testo": {
+    "x": 99,
+    "y": 300,
+    "w": 552,
+    "h": 150,
+    "font": "Poppins",
+    "corpo": 84,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "nome": {
+    "x": 125,
+    "y": 732,
+    "w": 500,
+    "h": 104,
+    "font": "Poppins",
+    "corpo": 70,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 275,
+    "y": 898,
+    "w": 200,
+    "h": 50,
+    "ripeti": "costo",
+    "simbolo": "simboli/stella.svg",
+    "allinea": "centro"
+  }
+}

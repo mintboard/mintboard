@@ -1,0 +1,74 @@
+{
+  "id": "ranuncolo",
+  "nome": "Ranuncolo",
+  "fonte": "ShuffleKit «Marigold» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Ranuncolo 1",
+      "modello": "ranuncolo",
+      "variante": "papavero",
+      "rif": "pacchetti/marigold-01.jpg",
+      "esempio": {
+        "nome": "Bue campanaccio",
+        "tipo": "Pedina creatura — Bue",
+        "testo": "Arriva addormentato. Finché dorme, un'altra tua pedina può essere scelta come bersaglio. Spendi due foraggi per svegliarlo.",
+        "ambientazione": "Tre giorni per riempire un campanaccio, e ogni ora ne vale la pena.",
+        "attacco": "3",
+        "difesa": "3"
+      }
+    },
+    {
+      "nome": "Ranuncolo 2",
+      "modello": "ranuncolo",
+      "variante": "prato",
+      "rif": "pacchetti/marigold-02.jpg",
+      "esempio": {
+        "nome": "Il prato lungo",
+        "tipo": "Pedina terra — Prato",
+        "testo": "Riposalo per un foraggio. Se hai già tre pedine quando lo riposi, prendine due dalla pila.",
+        "ambientazione": "Ogni steccato è caduto, e non ne ha chiesti altri.",
+        "attacco": "—",
+        "difesa": "—"
+      }
+    },
+    {
+      "nome": "Ranuncolo 3",
+      "modello": "ranuncolo",
+      "variante": "fiume",
+      "rif": "pacchetti/marigold-03.jpg",
+      "esempio": {
+        "nome": "Paiolo dell'abbondanza",
+        "tipo": "Pedina manufatto — Tesoro",
+        "testo": "Mandalo nella cenere per prendere tre foraggi, oppure per dare +2 attacco a una tua creatura fino a fine turno.",
+        "ambientazione": "Non trabocca mai. Non si svuota mai.",
+        "attacco": "—",
+        "difesa": "—"
+      }
+    },
+    {
+      "nome": "Ranuncolo 4",
+      "modello": "ranuncolo",
+      "variante": "glicine",
+      "rif": "pacchetti/marigold-04.jpg",
+      "esempio": {
+        "nome": "Veglia della lanterna",
+        "tipo": "Pedina incanto — Aura",
+        "testo": "Appendila a una tua creatura: ha +1 attacco e +1 difesa e non può più essere addormentata.",
+        "ambientazione": "Qualcuno l'ha accesa tanto tempo fa e non è più tornato a spegnerla.",
+        "attacco": "—",
+        "difesa": "—"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "ranuncolo-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/marigold-05.jpg",
+      "dorso": true
+    }
+  ]
+}

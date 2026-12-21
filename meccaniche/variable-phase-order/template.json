@@ -1,0 +1,30 @@
+{
+  "id": "variable-phase-order",
+  "nome": "Fasi in ordine variabile",
+  "nome_en": "Variable Phase Order",
+  "nome_bgg": "Variable Phase Order",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Le fasi del round non sono fisse: si scelgono o cambiano ordine.",
+  "descrizione_en": "The phases of a round are not fixed: they are chosen or change order.",
+  "come_funziona": "I giocatori scelgono quali fasi avvengono in questo round (spesso con ruoli).",
+  "giochi": [
+    "Puerto Rico",
+    "Race for the Galaxy",
+    "Twilight Imperium"
+  ],
+  "pregi": "Ogni round è diverso.",
+  "rischi": "Difficile da memorizzare per chi è nuovo.",
+  "domande": [
+    "Quali fasi esistono e chi le sceglie?"
+  ],
+  "collegate": [
+    "Turn Order: Role Order",
+    "Follow"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/variable-phase-order.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 8,
+  "avvio": false
+}

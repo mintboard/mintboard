@@ -1,0 +1,19 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#24384A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "rubino": { "colore": "#C0392B", "forma": "gemma", "etichetta": "Rubino" },
+    "zaffiro": { "colore": "#2E6FD8", "forma": "gemma", "etichetta": "Zaffiro" },
+    "smeraldo": { "colore": "#2E9E5B", "forma": "gemma", "etichetta": "Smeraldo" },
+    "ambra": { "colore": "#E2A02A", "forma": "gemma", "etichetta": "Ambra" }
+  },
+  "zone": [
+    { "id": "mercato", "tipo": "fila", "dati": "mercato", "scala": 0.95, "x": 0.38, "y": 0.27, "etichetta": "Mercato" },
+    { "id": "banca", "tipo": "risorse", "dati": "banca", "x": 0.2, "y": 0.52, "dimensione": 0.025, "etichetta": "Banca" },
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mazzo", "x": 0.06, "y": 0.27, "etichetta": "Carte" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.06, "larghezza": 0.26, "altezza": 0.15 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.38, "y": 0.81, "larghezza": 0.72, "altezza": 0.28 }
+  ]
+}

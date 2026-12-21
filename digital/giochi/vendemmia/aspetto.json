@@ -1,0 +1,19 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3E2A2E" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "uva": { "colore": "#6B3A6E", "forma": "goccia", "etichetta": "Uva" },
+    "vino": { "colore": "#8E1F2F", "forma": "goccia", "etichetta": "Vino" },
+    "lire": { "colore": "#D2A83A", "forma": "moneta", "etichetta": "Lire" },
+    "lavoratori": { "colore": "#9A9A9A", "forma": "meeple", "etichetta": "Lavoratori" }
+  },
+  "zone": [
+    { "id": "anno", "tipo": "contatore", "dati": "anno", "x": 0.14, "y": 0.07, "etichetta": "Anno" },
+    { "id": "risveglio", "tipo": "luoghi", "dati": "tracciato_risveglio", "colonne": 1, "x": 0.14, "y": 0.5, "larghezza": 0.22, "altezza": 0.74, "etichetta": "Tracciato del risveglio" },
+    { "id": "azioni", "tipo": "luoghi", "dati": "tabellone_azioni", "colonne": 3, "x": 0.52, "y": 0.35, "larghezza": 0.48, "altezza": 0.5, "etichetta": "Azioni" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.08, "larghezza": 0.22, "altezza": 0.3 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.52, "y": 0.83, "larghezza": 0.48, "altezza": 0.2 }
+  ]
+}

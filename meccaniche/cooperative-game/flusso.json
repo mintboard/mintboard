@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Azioni",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Fai fino a 4 azioni: muoviti, cura, costruisci, scambia",
+          "tipo": "ripetibile",
+          "comando": "azione(4)"
+        }
+      ]
+    },
+    {
+      "nome": "Pesca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca 2 carte giocatore (attento alle epidemie)",
+          "tipo": "obbligatoria",
+          "comando": "pesca(giocatore, 2)"
+        }
+      ]
+    },
+    {
+      "nome": "Il gioco attacca",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca carte evento e aggiungi minaccia sulla mappa",
+          "tipo": "obbligatoria",
+          "comando": "evento(minaccia)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vittoria: obiettivo completato. Sconfitta: minaccia al massimo o mazzo finito."
+}

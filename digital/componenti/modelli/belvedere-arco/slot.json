@@ -1,0 +1,48 @@
+{
+  "fonte": "disposizione da ShuffleKit «Boulevard» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 880
+  },
+  "costo": {
+    "x": 602,
+    "y": 28,
+    "w": 90,
+    "h": 88,
+    "font": "Fjalla One",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "nome": {
+    "x": 38,
+    "y": 742,
+    "w": 540,
+    "h": 92,
+    "font": "Fjalla One",
+    "corpo": 60,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "testo": {
+    "x": 44,
+    "y": 874,
+    "w": 662,
+    "h": 156,
+    "font": "Source Sans 3",
+    "corpo": 30,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

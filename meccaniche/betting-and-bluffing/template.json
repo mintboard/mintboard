@@ -1,0 +1,30 @@
+{
+  "id": "betting-and-bluffing",
+  "nome": "Scommesse e bluff",
+  "nome_en": "Betting and Bluffing",
+  "nome_bgg": "Betting and Bluffing",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si scommette e si bluffa su informazioni nascoste.",
+  "descrizione_en": "Players bet and bluff about hidden information.",
+  "come_funziona": "Si puntano risorse su un esito; gli altri possono vedere, rilanciare o andare a vedere il bluff.",
+  "giochi": [
+    "Poker",
+    "Perudo",
+    "Skull",
+    "Camel Up"
+  ],
+  "pregi": "Psicologia al tavolo.",
+  "rischi": "Chi non ama bluffare si annoia.",
+  "domande": [
+    "Su cosa si scommette?"
+  ],
+  "collegate": [
+    "Bids As Wagers"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/betting-and-bluffing.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 63,
+  "avvio": false
+}

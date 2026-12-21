@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Cantrip» (autorizzato); il dorso manca nel riferimento: grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 700,
+    "w": 630,
+    "h": 110,
+    "font": "Cinzel",
+    "corpo": 76,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Sortilegio"
+  },
+  "fissi": [
+    {
+      "x": 100,
+      "y": 800,
+      "w": 550,
+      "h": 44,
+      "font": "Cormorant Garamond",
+      "corpo": 28,
+      "peso": 400,
+      "allinea": "centro",
+      "colore": "accento",
+      "stile": "corsivo",
+      "testo": "Un incantesimo per carta"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "base": "acciaio",
+  "varianti": {
+    "acciaio": {
+      "primario": "#3A4658",
+      "secondario": "#6E7C92",
+      "fondo": "#F5F0E3",
+      "testo": "#1E2230",
+      "accento": "#2E6FB8",
+      "metallo": "#A7B0BE"
+    },
+    "rame": {
+      "primario": "#5A3A2E",
+      "secondario": "#8C5A44",
+      "fondo": "#F5F0E3",
+      "testo": "#1E2230",
+      "accento": "#C2552F",
+      "metallo": "#C9A27E"
+    },
+    "bosco": {
+      "primario": "#2F4A3C",
+      "secondario": "#5E7D69",
+      "fondo": "#F5F0E3",
+      "testo": "#1E2230",
+      "accento": "#3E9B5E",
+      "metallo": "#AFC0B0"
+    }
+  }
+}

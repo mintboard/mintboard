@@ -1,0 +1,36 @@
+{
+  "fonte": "disposizione da ShuffleKit «Rookery» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 40,
+    "y": 690,
+    "w": 670,
+    "h": 110,
+    "font": "Playfair Display",
+    "corpo": 86,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Campanile"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 800,
+      "w": 510,
+      "h": 36,
+      "font": "Playfair Display",
+      "corpo": 22,
+      "peso": 700,
+      "allinea": "centro",
+      "colore": "accento",
+      "stile": "corsivo",
+      "testo": "La caccia delle maschere"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "notturno",
+  "nome": "Notturno",
+  "fonte": "ShuffleKit «Filigree» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Notturno 1",
+      "modello": "notturno",
+      "variante": "notte",
+      "rif": "pacchetti/filigree-01.jpg",
+      "esempio": {
+        "nome": "Sentinella dei rovi",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Notturno 2",
+      "modello": "notturno",
+      "variante": "porpora",
+      "rif": "pacchetti/filigree-02.jpg",
+      "esempio": {
+        "nome": "Richiamo della marea",
+        "tipo": "Magia · Istantanea",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "porpora"
+      }
+    },
+    {
+      "nome": "Notturno 3",
+      "modello": "notturno",
+      "variante": "foresta",
+      "rif": "pacchetti/filigree-03.jpg",
+      "esempio": {
+        "nome": "Elisir del vigore",
+        "tipo": "Oggetto · Pozione",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "foresta"
+      }
+    },
+    {
+      "nome": "Notturno 4",
+      "modello": "notturno",
+      "variante": "notte",
+      "rif": "pacchetti/filigree-04.jpg",
+      "esempio": {
+        "nome": "Le paludi d'ambra",
+        "tipo": "Dominio · Palude",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "difesa": "7",
+        "fazione": "notte"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "notturno-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/filigree-05.jpg",
+      "dorso": true
+    }
+  ]
+}

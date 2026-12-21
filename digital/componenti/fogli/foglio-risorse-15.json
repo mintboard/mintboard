@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "dado-d4",
+      "nome": "Dado a 4 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "dado-d6",
+      "nome": "Dado a 6 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "dado-d8",
+      "nome": "Dado a 8 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "dado-d10",
+      "nome": "Dado a 10 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "dado-d12",
+      "nome": "Dado a 12 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "dado-d20",
+      "nome": "Dado a 20 facce",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-rosso",
+      "nome": "Cubo rosso",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-blu",
+      "nome": "Cubo blu",
+      "sinonimi": []
+    },
+    {
+      "id": "cubo-verde",
+      "nome": "Cubo verde",
+      "sinonimi": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 106,
+    "y": 78,
+    "w": 538,
+    "h": 48,
+    "font": "Cinzel",
+    "corpo": 30,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "illustrazione": {
+    "x": 68,
+    "y": 160,
+    "w": 614,
+    "h": 400
+  },
+  "tipo": {
+    "x": 195,
+    "y": 586,
+    "w": 360,
+    "h": 36,
+    "font": "Cinzel",
+    "corpo": 15,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "secondario",
+    "spaziatura": 2.5,
+    "maiuscolo": true
+  },
+  "testo": {
+    "x": 88,
+    "y": 660,
+    "w": 574,
+    "h": 150,
+    "font": "EB Garamond",
+    "corpo": 23,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 88,
+    "y": 836,
+    "w": 574,
+    "h": 50,
+    "font": "EB Garamond",
+    "corpo": 18,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "attacco": {
+    "x": 66,
+    "y": 936,
+    "w": 88,
+    "h": 48,
+    "font": "Cinzel",
+    "corpo": 34,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "primario",
+    "simbolo": {
+      "file": "simboli/spada.svg",
+      "x": 166,
+      "y": 938,
+      "w": 44,
+      "h": 44
+    }
+  },
+  "difesa": {
+    "x": 622,
+    "y": 936,
+    "w": 88,
+    "h": 48,
+    "font": "Cinzel",
+    "corpo": 34,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "primario",
+    "simbolo": {
+      "file": "simboli/scudo.svg",
+      "x": 540,
+      "y": 938,
+      "w": 44,
+      "h": 44
+    }
+  },
+  "badge": {
+    "x": 290,
+    "y": 934,
+    "w": 170,
+    "h": 52,
+    "nota": "emblema della fazione al centro in basso: simbolo del campo Fazione, colore accento"
+  }
+}

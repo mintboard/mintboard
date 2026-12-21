@@ -1,0 +1,28 @@
+{
+  "id": "area-impulse",
+  "nome": "Impulsi per area",
+  "nome_en": "Area-Impulse",
+  "nome_bgg": "Area-Impulse",
+  "famiglia": "Movimento",
+  "descrizione": "Si attivano aree una alla volta, alternando i giocatori.",
+  "descrizione_en": "Areas are activated one at a time, alternating between players.",
+  "come_funziona": "Ogni impulso attiva tutte le unità di un'area; poi tocca all'avversario.",
+  "giochi": [
+    "Storm over Arnhem",
+    "Thunder at Cassino"
+  ],
+  "pregi": "Wargame fluido.",
+  "rischi": "Nicchia per giocatori esperti.",
+  "domande": [
+    "Quante attivazioni per turno?"
+  ],
+  "collegate": [
+    "Impulse Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/area-impulse.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 69,
+  "avvio": false
+}

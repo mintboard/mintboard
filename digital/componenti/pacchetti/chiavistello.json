@@ -1,0 +1,80 @@
+{
+  "id": "chiavistello",
+  "nome": "Chiavistello",
+  "fonte": "ShuffleKit «Keywhistle» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Chiavistello 1",
+      "modello": "chiavistello",
+      "variante": "notte",
+      "rif": "pacchetti/keywhistle-01.jpg",
+      "esempio": {
+        "costo": "1",
+        "tipo": "Enigma",
+        "nome": "La pergamena del gufo",
+        "testo": "Sulla porta è appesa una pergamena. Dice:\n\nAccendi la candela e tienila accesa,\nNella torre ogni porta è sospesa,\nUn incanto dorme dentro le mura,\nLo sveglia il gufo prima dell'ora.\n\nIn basso, in piccolo: «I maghi leggono dal fondo»."
+      }
+    },
+    {
+      "nome": "Chiavistello 2",
+      "modello": "chiavistello-b",
+      "variante": "bosco",
+      "rif": "pacchetti/keywhistle-02.jpg",
+      "esempio": {
+        "costo": "1",
+        "tipo": "L'indizio del gufo",
+        "nome": "La pergamena del gufo",
+        "testo": "Guarda solo la prima lettera di ogni verso. Poi leggile dall'ultimo verso al primo.",
+        "ambientazione": "LUNA"
+      }
+    },
+    {
+      "nome": "Chiavistello 3",
+      "modello": "chiavistello-c",
+      "variante": "vino",
+      "rif": "pacchetti/keywhistle-03.jpg",
+      "esempio": {
+        "tipo": "Per il custode",
+        "nome": "Il racconto",
+        "testo": "Leggilo ad alta voce.\n\nAvete salito i cento gradini della torre per riportare la scopa del mago, ma il mago non c'è. La porta si chiude alle vostre spalle e la chiave gira da sola. Una voce dal buco della serratura dice: «Sette serrature tengono questa torre. Apritele tutte prima che la candela si spenga».\n\nSul davanzale, il gufo del mago sbatte le palpebre. Conosce ogni risposta, ma dà solo indizi."
+      }
+    },
+    {
+      "nome": "Dorso Enigma",
+      "modello": "chiavistello-dorso",
+      "variante": "notte",
+      "rif": "pacchetti/keywhistle-04.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Enigma",
+        "tratti": "Una stanza da cui fuggire"
+      }
+    },
+    {
+      "nome": "Dorso Indizio",
+      "modello": "chiavistello-dorso",
+      "variante": "bosco",
+      "rif": "pacchetti/keywhistle-05.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Indizio",
+        "tratti": "Chiedi al gufo"
+      }
+    },
+    {
+      "nome": "Dorso Custode",
+      "modello": "chiavistello-dorso",
+      "variante": "vino",
+      "rif": "pacchetti/keywhistle-06.jpg",
+      "dorso": true,
+      "esempio": {
+        "tipo": "Custode",
+        "tratti": "Non sbirciare"
+      }
+    }
+  ]
+}

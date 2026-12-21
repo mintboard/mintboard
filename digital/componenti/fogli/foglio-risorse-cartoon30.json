@@ -1,0 +1,78 @@
+{
+  "tipo": "risorse",
+  "stile": "cartoon30",
+  "voci": [
+    {
+      "id": "torta",
+      "nome": "Torta",
+      "sinonimi": [
+        "cibo",
+        "dolce"
+      ]
+    },
+    {
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ]
+    },
+    {
+      "id": "pellicola",
+      "nome": "Bobina",
+      "sinonimi": [
+        "film",
+        "cinema"
+      ]
+    },
+    {
+      "id": "buccia-di-banana",
+      "nome": "Buccia di banana",
+      "sinonimi": [
+        "trappola",
+        "scivolone"
+      ]
+    },
+    {
+      "id": "cilindro",
+      "nome": "Cilindro",
+      "sinonimi": [
+        "cappello",
+        "eleganza"
+      ]
+    },
+    {
+      "id": "ferro-di-cavallo",
+      "nome": "Ferro di cavallo",
+      "sinonimi": [
+        "fortuna",
+        "portafortuna"
+      ]
+    },
+    {
+      "id": "tasto-pianoforte",
+      "nome": "Tasto di pianoforte",
+      "sinonimi": [
+        "musica",
+        "nota"
+      ]
+    },
+    {
+      "id": "biglietto",
+      "nome": "Biglietto",
+      "sinonimi": [
+        "ingresso",
+        "spettacolo"
+      ]
+    },
+    {
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": [
+        "esplosivo",
+        "danno"
+      ]
+    }
+  ]
+}

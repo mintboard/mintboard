@@ -1,0 +1,37 @@
+{
+  "base": "v1",
+  "varianti": {
+    "v1": {
+      "fondo": "#DCDACF",
+      "primario": "#B13128",
+      "secondario": "#B74F4B",
+      "accento": "#FFFFFF",
+      "testo": "#11110F",
+      "metallo": "#11110F"
+    },
+    "v2": {
+      "fondo": "#E0E0D6",
+      "primario": "#99600F",
+      "secondario": "#B74F4B",
+      "accento": "#FFFFFF",
+      "testo": "#11110F",
+      "metallo": "#11110F"
+    },
+    "v3": {
+      "fondo": "#E0E0D6",
+      "primario": "#2F5F8F",
+      "secondario": "#B74F4B",
+      "accento": "#FFFFFF",
+      "testo": "#11110F",
+      "metallo": "#11110F"
+    },
+    "v4": {
+      "fondo": "#DCDACD",
+      "primario": "#3E6B28",
+      "secondario": "#B74F4B",
+      "accento": "#FFFFFF",
+      "testo": "#11110F",
+      "metallo": "#11110F"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "base": "cuoio",
+  "varianti": {
+    "cuoio": {
+      "primario": "#2B2620",
+      "secondario": "#E8D7A8",
+      "fondo": "#1C1915",
+      "testo": "#EFE4C8",
+      "accento": "#D2AE62",
+      "metallo": "#D2AE62"
+    },
+    "noce": {
+      "primario": "#4A3424",
+      "secondario": "#E8D7A8",
+      "fondo": "#1C1915",
+      "testo": "#EFE4C8",
+      "accento": "#D2AE62",
+      "metallo": "#D2AE62"
+    },
+    "ardesia": {
+      "primario": "#2F3741",
+      "secondario": "#E8D7A8",
+      "fondo": "#1C1915",
+      "testo": "#EFE4C8",
+      "accento": "#D2AE62",
+      "metallo": "#D2AE62"
+    },
+    "vino": {
+      "primario": "#4B1F1E",
+      "secondario": "#E8D7A8",
+      "fondo": "#1C1915",
+      "testo": "#EFE4C8",
+      "accento": "#D2AE62",
+      "metallo": "#D2AE62"
+    }
+  }
+}

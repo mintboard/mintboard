@@ -1,0 +1,33 @@
+{
+  "id": "deck-bag-and-pool-building",
+  "nome": "Costruzione del mazzo o del sacchetto",
+  "nome_en": "Deck, Bag, and Pool Building",
+  "nome_bgg": "Deck, Bag, and Pool Building",
+  "famiglia": "Carte e mano",
+  "descrizione": "Si parte con poco e si comprano carte, gettoni o dadi che migliorano il proprio mazzo, sacchetto o riserva.",
+  "descrizione_en": "Start small and buy cards, tokens or dice that improve your deck, bag or pool.",
+  "come_funziona": "Ogni turno si pesca dal proprio mazzo o sacchetto, si usa e si compra; il nuovo va negli scarti.",
+  "giochi": [
+    "Dominion",
+    "Quacks of Quedlinburg",
+    "Orléans",
+    "Star Realms"
+  ],
+  "pregi": "Crescita visibile del proprio motore.",
+  "rischi": "Mescolare spesso; partite simili se il mercato non varia.",
+  "domande": [
+    "Com'è il mazzo iniziale?",
+    "Come si tolgono le carte deboli?"
+  ],
+  "collegate": [
+    "Market",
+    "Hand Management",
+    "Push Your Luck"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/deck-bag-and-pool-building.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 37,
+  "avvio": true
+}

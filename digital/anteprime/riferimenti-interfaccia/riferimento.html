@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it" data-theme="scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riferimento: interfaccia della Digital version con il design system di Reiner</title>
+<!-- Schermate di riferimento per la richiesta 22 (sessione Design). Non è codice del prodotto:
+     mostra come devono apparire menu e cornice del tavolo in Godot. ?vista=menu|partita&tema=chiaro|scuro -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF; --surface: #FFFFFF; --sunk: #F4F4F5; --hover: #F0F0F1; --active: #EBEBEC;
+  --border: #E7E7E9; --border-strong: #D4D4D8;
+  --text: #0B0B0C; --muted: #636369; --faint: #8E8E94;
+  --ink: #0B0B0C; --on-ink: #FFFFFF; --accent: #2547D0; --accent-soft: #EEF1FD;
+  --ok: #15803D; --warn: #A16207;
+  --lift: 0 4px 10px -2px rgb(11 11 12 / .06), 0 18px 40px -12px rgb(11 11 12 / .16);
+  --scrim: rgb(255 255 255 / .86);
+}
+:root[data-theme="scuro"] {
+  --bg: #0B0B0C; --surface: #141416; --sunk: #18181B; --hover: #1C1C1F; --active: #232327;
+  --border: #242428; --border-strong: #34343A;
+  --text: #EDEDEF; --muted: #A0A0A8; --faint: #76767E;
+  --ink: #EDEDEF; --on-ink: #0B0B0C; --accent: #8FA6FF; --accent-soft: #1A1F33;
+  --ok: #6FCF8A; --warn: #E2B85C;
+  --lift: 0 18px 40px -12px rgb(0 0 0 / .7);
+  --scrim: rgb(11 11 12 / .78);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); color: var(--text);
+  font: 400 15px/1.55 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }
+.mono { font-family: "Geist Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.label { font: 500 .72rem/1 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px;
+  border-radius: 99px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: 500 .9rem/1 inherit; white-space: nowrap; }
+.btn.ink { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.sm { height: 32px; padding: 0 13px; font-size: .84rem; }
+.btn.icon { width: 32px; padding: 0; border-radius: 9px; }
+.field { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--faint); display: flex; align-items: center; font-size: .9rem; }
+.seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--sunk); gap: 2px; }
+.seg span { padding: 6px 13px; border-radius: 99px; font-size: .84rem; color: var(--muted); }
+.seg span.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(11 11 12 / .08); }
+.marchio { width: 22px; height: 22px; border-radius: 6px; background: var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; gap: 2px; }
+.marchio i { border-radius: 50%; background: var(--on-ink); }
+.marchio i:nth-child(even) { visibility: hidden; }
+
+/* ---------- MENU ---------- */
+.menu { display: grid; grid-template-columns: 1fr 560px; height: 900px; }
+.arte { margin: 24px 0 24px 24px; border-radius: 16px; background: url(../../temi/bosco-animali/ambiente.png) center / cover; position: relative; }
+.arte .chip { position: absolute; left: 20px; bottom: 20px; background: var(--scrim); backdrop-filter: blur(6px); border-radius: 99px; padding: 6px 12px; font-size: .8rem; color: var(--muted); }
+.col { padding: 72px 64px 32px; display: flex; flex-direction: column; gap: 22px; }
+.col h1 { font-size: 2.75rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.col p.desc { color: var(--muted); max-width: 44ch; }
+.gruppo { display: flex; flex-direction: column; gap: 10px; }
+.riga { display: flex; gap: 10px; align-items: center; }
+.sep { height: 1px; background: var(--border); }
+.piede { margin-top: auto; display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: .8rem; }
+
+/* ---------- PARTITA ---------- */
+.partita { display: grid; grid-template-rows: 56px 1fr 52px; height: 900px; }
+.barra { display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.barra .nome { font-weight: 600; letter-spacing: -.015em; font-size: 1.02rem; }
+.punti { display: flex; gap: 8px; margin-left: 18px; }
+.punto { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--border); font-size: .86rem; }
+.punto i { width: 10px; height: 10px; border-radius: 50%; }
+.punto.turno { border-color: var(--text); box-shadow: 0 0 0 1px var(--text) inset; }
+.barra .dx { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.round { color: var(--faint); font-size: .8rem; margin-right: 6px; }
+.corpo { display: grid; grid-template-columns: 1fr 336px; gap: 14px; padding: 14px; background: var(--sunk); min-height: 0; }
+.tavolo { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: url(../../temi/bosco-animali/ambiente.png) center / cover; }
+.tabellone { position: absolute; left: 50%; top: 40px; width: 884px; height: 452px; margin-left: -442px; background: url(../editor-caselle/8-vestito-tema.png) -26px -152px / 1600px 900px no-repeat; box-shadow: 0 18px 40px -12px rgb(0 0 0 / .5); }
+.giocatore { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 108px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--border); display: grid; grid-template-columns: 4px 1fr; overflow: hidden; box-shadow: var(--lift); }
+.giocatore .strisca { background: #C8433A; }
+.giocatore .dentro { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.testa { display: flex; align-items: baseline; gap: 10px; }
+.testa b { font-weight: 600; }
+.testa .pt { margin-left: auto; font-weight: 500; }
+.risorse { display: flex; gap: 6px; }
+.res { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: var(--sunk); font-size: .82rem; }
+.res img { width: 20px; height: 20px; }
+.lato { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.pannello { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.avv .testa { margin-bottom: 8px; }
+.avv .strisca2 { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2D6CB3; }
+.cronaca { flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+.cronaca ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; color: var(--muted); }
+.cronaca li.nuovo { color: var(--text); }
+.cronaca li b { font-weight: 500; color: var(--text); }
+.stato { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: .9rem; }
+.stato .tocca { background: var(--ink); color: var(--on-ink); border-radius: 99px; padding: 6px 14px; font-weight: 500; }
+.ann { position: fixed; inset: auto 0 0 auto; display: none; }
+</style>
+</head>
+<body>
+<div id="radice"></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.documentElement.dataset.theme = q.get('tema') || 'scuro';
+const seg = (voci, on) => `<div class="seg">${voci.map((v) => `<span class="${v === on ? 'on' : ''}">${v}</span>`).join('')}</div>`;
+const res = (n, k) => `<span class="res"><img src="../../temi/bosco-animali/ritagli/segnalini-${k}.png" alt=""><span>${n}</span> <span class="mono">${k === 'ramo' ? 3 : k === 'sasso' ? 1 : k === 'bacca' ? 0 : 2}</span></span>`;
+const MENU = `
+<div class="menu">
+  <div class="arte"><span class="chip">Tema: Bosco degli animali</span></div>
+  <div class="col">
+    <div class="label">Gioco da tavolo · 2-4 giocatori · 30 min</div>
+    <h1>La radura delle ghiande</h1>
+    <p class="desc">Piazza i tuoi animali nella radura, raccogli rami e bacche e costruisci il villaggio più bello prima dell'inverno.</p>
+    <div class="gruppo">
+      <div class="riga"><span class="btn ink" style="flex:1">Gioca contro l'AI</span>${seg(['Facile', 'Normale', 'Difficile'], 'Normale')}</div>
+      <span class="btn">Partita in locale · passatevi il dispositivo</span>
+    </div>
+    <div class="sep"></div>
+    <div class="gruppo">
+      <div class="label">Online</div>
+      <div class="riga"><div class="field" style="flex:1">Il tuo nome</div><span class="btn">Crea partita</span></div>
+      <div class="riga"><div class="field mono" style="flex:1">Codice</div><span class="btn">Entra</span></div>
+    </div>
+    <div class="riga"><span class="btn ghost">Come si gioca</span><span class="btn ghost">Guarda due AI che giocano</span></div>
+    <div class="piede"><span class="marchio">${'<i></i>'.repeat(9)}</span>Fatto con Reiner Engine<span style="margin-left:auto">${seg(['Chiaro', 'Scuro'], document.documentElement.dataset.theme === 'chiaro' ? 'Chiaro' : 'Scuro')}</span></div>
+  </div>
+</div>`;
+const PARTITA = `
+<div class="partita">
+  <div class="barra">
+    <span class="marchio">${'<i></i>'.repeat(9)}</span><span class="nome">La radura delle ghiande</span>
+    <div class="punti"><span class="punto"><i style="background:#C8433A"></i>Tu <span class="mono">3</span></span><span class="punto turno"><i style="background:#2D6CB3"></i>AI 2 <span class="mono">2</span></span></div>
+    <div class="dx"><span class="round mono">Round 3 di 4</span><span class="btn sm ghost">Annulla</span><span class="btn sm ghost">Regole</span><span class="btn sm ghost">Foglietto</span><span class="btn sm">Ricomincia</span><span class="btn sm icon" title="Opzioni: Veloce, 3D, Chiaro/Scuro">⋯</span><span class="btn sm ink">Menu</span></div>
+  </div>
+  <div class="corpo">
+    <div class="tavolo"><div class="tabellone"></div>
+      <div class="giocatore"><div class="strisca"></div><div class="dentro">
+        <div class="testa"><b>Tu</b><span class="label">2 meeple a casa</span><span class="pt mono">3 punti</span></div>
+        <div class="risorse">${res('rami', 'ramo')}${res('sassi', 'sasso')}${res('bacche', 'bacca')}${res('monete', 'moneta')}</div>
+      </div></div>
+    </div>
+    <div class="lato">
+      <div class="pannello avv"><div class="testa"><span class="strisca2"></span><b>AI 2</b><span class="pt mono">2 punti</span></div><div class="risorse">${res('rami', 'ramo')}${res('sassi', 'sasso')}</div></div>
+      <div class="pannello cronaca"><div class="label">Cronaca</div><ol>
+        <li class="nuovo"><b>AI 2</b> va su Pietra: prende 1 pietra.</li><li><b>Tu</b> vai su Bosco: prendi 3 legna.</li><li>Round 3: i meeple tornano a casa.</li>
+        <li><b>AI 2</b> va su Oro: prende 1 oro.</li><li><b>Tu</b> vai su Grano: prendi 1 grano.</li><li><b>AI 2</b> va su Bosco: prende 3 legna.</li><li>Si comincia.</li></ol></div>
+    </div>
+  </div>
+  <div class="stato"><span class="tocca">Tocca a AI 2</span><span>sta scegliendo una casella…</span></div>
+</div>`;
+document.getElementById('radice').innerHTML = q.get('vista') === 'partita' ? PARTITA : MENU;
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "area-movement",
+  "nome": "Movimento tra aree",
+  "nome_en": "Area Movement",
+  "nome_bgg": "Area Movement",
+  "famiglia": "Movimento",
+  "descrizione": "Ci si muove tra aree o regioni della mappa.",
+  "descrizione_en": "Pieces move between areas or regions of the map.",
+  "come_funziona": "Si spostano le unità tra regioni confinanti.",
+  "giochi": [
+    "Risiko",
+    "Small World",
+    "Il Trono di Spade"
+  ],
+  "pregi": "Mappa semplice da leggere.",
+  "rischi": "Confini ambigui da chiarire.",
+  "domande": [
+    "Quante aree e come sono collegate?"
+  ],
+  "collegate": [
+    "Area Majority / Influence"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/area-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 68,
+  "avvio": false
+}

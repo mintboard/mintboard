@@ -1,0 +1,28 @@
+{
+  "id": "layering",
+  "nome": "Sovrapposizione",
+  "nome_en": "Layering",
+  "nome_bgg": "Layering",
+  "famiglia": "Carte e mano",
+  "descrizione": "Carte o tessere trasparenti si sovrappongono per cambiare l'effetto.",
+  "descrizione_en": "Transparent cards or tiles are stacked to change the effect.",
+  "come_funziona": "Si infilano carte trasparenti nelle buste o una sull'altra.",
+  "giochi": [
+    "Mystic Vale",
+    "Gloom"
+  ],
+  "pregi": "Effetto visivo forte.",
+  "rischi": "Costo di produzione alto.",
+  "domande": [
+    "Cosa cambia sovrapponendo?"
+  ],
+  "collegate": [
+    "Deck, Bag, and Pool Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/layering.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 48,
+  "avvio": false
+}

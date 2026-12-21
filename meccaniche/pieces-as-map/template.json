@@ -1,0 +1,28 @@
+{
+  "id": "pieces-as-map",
+  "nome": "Pezzi come mappa",
+  "nome_en": "Pieces as Map",
+  "nome_bgg": "Pieces as Map",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "I pezzi stessi formano la mappa: non c'è un tabellone.",
+  "descrizione_en": "The pieces themselves form the map: there is no board.",
+  "come_funziona": "I pezzi si piazzano uno accanto all'altro e diventano il terreno di gioco.",
+  "giochi": [
+    "Hive",
+    "Tsuro"
+  ],
+  "pregi": "Niente tabellone, molto portabile.",
+  "rischi": "Spazio variabile.",
+  "domande": [
+    "Come si attaccano i pezzi?"
+  ],
+  "collegate": [
+    "Tile Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/pieces-as-map.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 97,
+  "avvio": false
+}

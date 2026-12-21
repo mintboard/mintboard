@@ -1,0 +1,37 @@
+{
+  "base": "giungla",
+  "varianti": {
+    "cuoio": {
+      "primario": "#7A4A22",
+      "secondario": "#3E220E",
+      "fondo": "#EFE2C2",
+      "testo": "#3A2A1A",
+      "accento": "#F6D37A",
+      "metallo": "#F2E6CC"
+    },
+    "rame": {
+      "primario": "#B4521C",
+      "secondario": "#5E2408",
+      "fondo": "#EFE2C2",
+      "testo": "#3A2A1A",
+      "accento": "#F6D37A",
+      "metallo": "#F2E6CC"
+    },
+    "abisso": {
+      "primario": "#1F4E6E",
+      "secondario": "#0C2536",
+      "fondo": "#EFE2C2",
+      "testo": "#3A2A1A",
+      "accento": "#F7C25A",
+      "metallo": "#F2E6CC"
+    },
+    "giungla": {
+      "primario": "#2F6B2C",
+      "secondario": "#123510",
+      "fondo": "#EFE2C2",
+      "testo": "#3A2A1A",
+      "accento": "#B8E06A",
+      "metallo": "#F2E6CC"
+    }
+  }
+}

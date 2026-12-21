@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Afterglow» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 60,
+    "y": 690,
+    "w": 630,
+    "h": 108,
+    "font": "Oswald",
+    "corpo": 92,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Tramonto"
+  },
+  "fissi": [
+    {
+      "x": 120,
+      "y": 800,
+      "w": 510,
+      "h": 34,
+      "font": "Oswald",
+      "corpo": 20,
+      "peso": 500,
+      "allinea": "centro",
+      "colore": "accento",
+      "maiuscolo": true,
+      "spaziatura": 6,
+      "testo": "Duello al neon"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "bisaccia",
+  "nome": "Bisaccia",
+  "fonte": "ShuffleKit «Ironbound» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Bisaccia 1",
+      "modello": "bisaccia",
+      "variante": "comune",
+      "rif": "pacchetti/ironbound-01.jpg",
+      "esempio": {
+        "nome": "Gesso del cartografo",
+        "tipo": "Oggetto meraviglioso",
+        "rarita": "Comune",
+        "testo": "Un bastoncino di gesso azzurro che non si consuma mai. I segni tracciati al buio brillano piano per 24 ore: abbastanza per leggerli, non per vederci. Solo tu vedi i segni, a meno che tu non scelga altrimenti; pioggia e passi non li cancellano."
+      }
+    },
+    {
+      "nome": "Bisaccia 2",
+      "modello": "bisaccia-b",
+      "variante": "creatura",
+      "rif": "pacchetti/ironbound-02.jpg",
+      "esempio": {
+        "nome": "Fuoco fatuo di brace",
+        "tipo": "Elementale minuscolo, senza allineamento",
+        "costo": "100",
+        "attacco": "+5",
+        "difesa": "13",
+        "vita": "10",
+        "testo": "Velocità 0 m, volo 12 m (fluttua). Immune al fuoco. Diffonde luce intensa per 6 m. Tocco ardente: attacco in mischia, portata 1,5 m, un bersaglio. Colpito: 1d8 + 3 danni da fuoco, e ciò che è infiammabile prende fuoco."
+      }
+    },
+    {
+      "nome": "Bisaccia 3",
+      "modello": "bisaccia",
+      "variante": "non-comune",
+      "rif": "pacchetti/ironbound-03.jpg",
+      "esempio": {
+        "nome": "Scudo di corteccia spinosa",
+        "tipo": "Armatura (scudo)",
+        "rarita": "Non comune",
+        "testo": "Mentre lo impugni hai +1 alla CA oltre al normale bonus dello scudo. Quando una creatura che vedi ti colpisce in mischia, puoi usare la reazione per far scattare le spine: subisce 1d6 danni perforanti. Le spine ricrescono all'alba."
+      }
+    },
+    {
+      "nome": "Bisaccia 4",
+      "modello": "bisaccia",
+      "variante": "raro",
+      "rif": "pacchetti/ironbound-04.jpg",
+      "esempio": {
+        "nome": "Lanterna di vetro tempesta",
+        "tipo": "Oggetto meraviglioso (richiede sintonia)",
+        "rarita": "Raro",
+        "testo": "Al posto della fiamma si agita una piccola nube che illumina 9 m. Ha 3 cariche: con un'azione ne spendi una per scagliare un fulmine su una creatura entro 18 m (TS Destrezza CD 15, 4d8 danni da fulmine, metà se riesce). Recupera 1d3 cariche all'alba."
+      }
+    },
+    {
+      "nome": "Bisaccia 5",
+      "modello": "bisaccia",
+      "variante": "molto-raro",
+      "rif": "pacchetti/ironbound-05.jpg",
+      "esempio": {
+        "nome": "Martello cuore di brace",
+        "tipo": "Martello da guerra (richiede sintonia)",
+        "rarita": "Molto raro",
+        "testo": "Hai +2 ai tiri per colpire e ai danni con quest'arma, che infligge 1d6 danni da fuoco extra. Una volta al giorno, quando porti una creatura a 0 punti ferita, la testa erutta: ogni creatura a tua scelta entro 3 m subisce 3d6 danni da fuoco."
+      }
+    },
+    {
+      "nome": "Bisaccia 6",
+      "modello": "bisaccia",
+      "variante": "leggendario",
+      "rif": "pacchetti/ironbound-06.jpg",
+      "esempio": {
+        "nome": "Corona della marea",
+        "tipo": "Oggetto meraviglioso (richiede sintonia)",
+        "rarita": "Leggendario",
+        "testo": "Finché la indossi respiri sott'acqua e nuoti alla tua velocità. Una volta al giorno puoi chiamare un'onda: un muro d'acqua lungo 9 m. Ogni creatura sul suo cammino supera un TS Forza CD 18 o cade prona e viene spinta di 4,5 m."
+      }
+    },
+    {
+      "nome": "Bisaccia 7",
+      "modello": "bisaccia",
+      "variante": "artefatto",
+      "rif": "pacchetti/ironbound-07.jpg",
+      "esempio": {
+        "nome": "La clessidra dai nove giri",
+        "tipo": "Oggetto meraviglioso (richiede sintonia)",
+        "rarita": "Artefatto",
+        "testo": "La sua sabbia scorre verso l'alto. Finché sei in sintonia non puoi essere sorpreso e aggiungi il bonus di competenza all'iniziativa. Nove volte, e mai più, puoi capovolgerla per annullare gli ultimi sei secondi."
+      }
+    },
+    {
+      "nome": "Dorso oggetti",
+      "modello": "bisaccia-dorso",
+      "variante": "cuoio",
+      "rif": "pacchetti/ironbound-08.jpg",
+      "dorso": true
+    },
+    {
+      "nome": "Dorso creature",
+      "modello": "bisaccia-dorso-b",
+      "variante": "ferro",
+      "rif": "pacchetti/ironbound-09.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "single-loser-game",
+  "nome": "Un solo perdente",
+  "nome_en": "Single Loser Game",
+  "nome_bgg": "Single Loser Game",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "Uno solo perde, tutti gli altri vincono.",
+  "descrizione_en": "Only one player loses; everyone else wins.",
+  "come_funziona": "La partita finisce quando qualcuno resta con la carta o il pezzo sbagliato.",
+  "giochi": [
+    "Asino (Old Maid)",
+    "Jenga",
+    "Uomo nero"
+  ],
+  "pregi": "Party leggero.",
+  "rischi": "Chi perde si sente preso di mira.",
+  "domande": [
+    "Cosa fa perdere?"
+  ],
+  "collegate": [
+    "Hot Potato"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/single-loser-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 193,
+  "avvio": false
+}

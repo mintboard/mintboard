@@ -1,0 +1,57 @@
+{
+  "versione": 1,
+  "giocatori": {
+    "min": 1,
+    "max": 4,
+    "predefiniti": 3
+  },
+  "comuni": [
+    {
+      "voce": "Tabellone a griglia",
+      "x": 0,
+      "z": -10,
+      "p": {
+        "titolo": "Spazi azione"
+      }
+    },
+    {
+      "voce": "Legno",
+      "x": -60,
+      "z": 20,
+      "quantita": 10
+    },
+    {
+      "voce": "Pietra",
+      "x": -40,
+      "z": 20,
+      "quantita": 10
+    },
+    {
+      "voce": "Grano",
+      "x": 40,
+      "z": 20,
+      "quantita": 10
+    },
+    {
+      "voce": "Primo giocatore: corona",
+      "x": 60,
+      "z": -20
+    }
+  ],
+  "per_giocatore": [
+    {
+      "voce": "Lavoratore",
+      "davanti": 6,
+      "lato": -18,
+      "quantita": 3,
+      "colore_giocatore": true
+    },
+    {
+      "voce": "Plancia giocatore",
+      "davanti": 14,
+      "lato": 10,
+      "titolo_giocatore": true,
+      "colore_giocatore": true
+    }
+  ]
+}

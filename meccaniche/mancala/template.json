@@ -1,0 +1,29 @@
+{
+  "id": "mancala",
+  "nome": "Mancala",
+  "nome_en": "Mancala",
+  "nome_bgg": "Mancala",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si raccolgono pezzi e si distribuiscono uno a uno nelle buche o caselle successive.",
+  "descrizione_en": "Pick up pieces and sow them one by one into the following pits or spaces.",
+  "come_funziona": "Dove cade l'ultimo pezzo si attiva un effetto.",
+  "giochi": [
+    "Mancala (Kalah, Oware)",
+    "Five Tribes",
+    "Trajan"
+  ],
+  "pregi": "Calcolo elegante.",
+  "rischi": "Difficile da visualizzare in anticipo.",
+  "domande": [
+    "Cosa succede dove cade l'ultimo pezzo?"
+  ],
+  "collegate": [
+    "Rondel"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/mancala.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 111,
+  "avvio": false
+}

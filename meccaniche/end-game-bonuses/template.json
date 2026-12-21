@@ -1,0 +1,29 @@
+{
+  "id": "end-game-bonuses",
+  "nome": "Bonus di fine partita",
+  "nome_en": "End Game Bonuses",
+  "nome_bgg": "End Game Bonuses",
+  "famiglia": "Fine partita e punteggio",
+  "descrizione": "A fine partita si danno punti extra per obiettivi.",
+  "descrizione_en": "Extra points are awarded for goals at the end of the game.",
+  "come_funziona": "Si contano obiettivi comuni o segreti al momento del punteggio finale.",
+  "giochi": [
+    "Agricola",
+    "Ticket to Ride",
+    "Terraforming Mars"
+  ],
+  "pregi": "Guida le strategie.",
+  "rischi": "Conteggio finale lungo.",
+  "domande": [
+    "Obiettivi comuni o segreti?"
+  ],
+  "collegate": [
+    "Hidden Victory Points"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/end-game-bonuses.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 187,
+  "avvio": false
+}

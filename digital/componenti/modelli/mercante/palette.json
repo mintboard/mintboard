@@ -1,0 +1,29 @@
+{
+  "base": "turchese",
+  "varianti": {
+    "turchese": {
+      "primario": "#15807C",
+      "secondario": "#0E5C59",
+      "fondo": "#FFF7E6",
+      "testo": "#26203A",
+      "accento": "#FFFFFF",
+      "metallo": "#E8484E"
+    },
+    "arancio": {
+      "primario": "#E07A1E",
+      "secondario": "#A85508",
+      "fondo": "#FFF7E6",
+      "testo": "#26203A",
+      "accento": "#FFFFFF",
+      "metallo": "#E8484E"
+    },
+    "viola": {
+      "primario": "#6A44B0",
+      "secondario": "#4A2C82",
+      "fondo": "#FFF7E6",
+      "testo": "#26203A",
+      "accento": "#FFFFFF",
+      "metallo": "#E8484E"
+    }
+  }
+}

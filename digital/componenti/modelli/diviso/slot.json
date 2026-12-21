@@ -1,0 +1,56 @@
+{
+  "fonte": "disposizione da ShuffleKit «Custom Split» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 540
+  },
+  "nome": {
+    "x": 52,
+    "y": 580,
+    "w": 646,
+    "h": 80,
+    "font": "Poppins",
+    "corpo": 52,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 52,
+    "y": 676,
+    "w": 646,
+    "h": 238,
+    "font": "Lora",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 566,
+    "y": 932,
+    "w": 136,
+    "h": 66,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "risorse": {
+    "x": 24,
+    "y": 450,
+    "w": 450,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

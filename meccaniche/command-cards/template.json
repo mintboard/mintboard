@@ -1,0 +1,29 @@
+{
+  "id": "command-cards",
+  "nome": "Carte comando",
+  "nome_en": "Command Cards",
+  "nome_bgg": "Command Cards",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le carte dicono quali unità o settori si possono attivare.",
+  "descrizione_en": "Cards say which units or sectors can be activated.",
+  "come_funziona": "Si gioca una carta che autorizza a muovere o attaccare con certe unità.",
+  "giochi": [
+    "Memoir '44",
+    "Commands & Colors",
+    "BattleLore"
+  ],
+  "pregi": "Limita le opzioni e crea scelte nette.",
+  "rischi": "Mani sfortunate bloccano il gioco.",
+  "domande": [
+    "Come si rinnova la mano di comandi?"
+  ],
+  "collegate": [
+    "Hand Management"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/command-cards.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 26,
+  "avvio": false
+}

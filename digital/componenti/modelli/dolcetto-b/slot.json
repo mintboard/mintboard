@@ -1,0 +1,85 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sugarhaunt» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 66,
+    "y": 118,
+    "w": 618,
+    "h": 508
+  },
+  "costo": {
+    "x": 563,
+    "y": 78,
+    "w": 130,
+    "h": 76,
+    "font": "Bungee",
+    "corpo": 64,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tratti": {
+    "x": 568,
+    "y": 150,
+    "w": 120,
+    "h": 22,
+    "font": "Poppins",
+    "corpo": 17,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Dolci"
+  },
+  "tipo": {
+    "x": 70,
+    "y": 58,
+    "w": 470,
+    "h": 46,
+    "font": "Poppins",
+    "corpo": 30,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 6
+  },
+  "nome": {
+    "x": 56,
+    "y": 644,
+    "w": 638,
+    "h": 72,
+    "font": "Bungee",
+    "corpo": 52,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario"
+  },
+  "testo": {
+    "x": 70,
+    "y": 720,
+    "w": 610,
+    "h": 118,
+    "font": "Poppins",
+    "corpo": 28,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "marchio": {
+    "x": 105,
+    "y": 846,
+    "w": 540,
+    "h": 104,
+    "font": "Bungee",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "primario",
+    "testo": "Scherzetto"
+  }
+}

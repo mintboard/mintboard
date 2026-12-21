@@ -1,0 +1,29 @@
+{
+  "id": "storytelling",
+  "nome": "Racconto",
+  "nome_en": "Storytelling",
+  "nome_bgg": "Storytelling",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si inventano storie o frasi a partire da carte o immagini.",
+  "descrizione_en": "Players make up stories or sentences from cards or images.",
+  "come_funziona": "Un narratore dà un indizio evocativo; gli altri interpretano.",
+  "giochi": [
+    "Dixit",
+    "C'era una volta (Once Upon a Time)",
+    "Story Cubes"
+  ],
+  "pregi": "Creatività.",
+  "rischi": "Giocatori poco fantasiosi in difficoltà.",
+  "domande": [
+    "Come si giudica una storia?"
+  ],
+  "collegate": [
+    "Voting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/storytelling.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 180,
+  "avvio": true
+}

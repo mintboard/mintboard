@@ -1,0 +1,94 @@
+{
+  "fonte": "disposizione da ShuffleKit «Klaxon» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 26,
+    "y": 26,
+    "w": 698,
+    "h": 556
+  },
+  "icona_tipo": {
+    "x": 45,
+    "y": 45,
+    "w": 50,
+    "h": 50,
+    "valori": [
+      "Azione d'assalto",
+      "Ordine permanente",
+      "Evento avverso",
+      "Azione di tregua"
+    ]
+  },
+  "costo": {
+    "x": 510,
+    "y": 44,
+    "w": 198,
+    "h": 52,
+    "ripeti": "costo",
+    "simbolo": "simboli/cassa.svg",
+    "allinea": "destra"
+  },
+  "nome": {
+    "x": 110,
+    "y": 594,
+    "w": 530,
+    "h": 64,
+    "font": "Bebas Neue",
+    "corpo": 62,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "tipo": {
+    "x": 226,
+    "y": 684,
+    "w": 298,
+    "h": 34,
+    "font": "Oswald",
+    "corpo": 18,
+    "peso": 500,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "testo": {
+    "x": 64,
+    "y": 742,
+    "w": 622,
+    "h": 172,
+    "font": "Source Sans 3",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "ambientazione": {
+    "x": 76,
+    "y": 944,
+    "w": 598,
+    "h": 58,
+    "font": "Oswald",
+    "corpo": 17,
+    "peso": 500,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "risorse": {
+    "x": 42,
+    "y": 492,
+    "w": 450,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "fondo": "pillola"
+  }
+}

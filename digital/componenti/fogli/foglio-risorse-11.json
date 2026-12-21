@@ -1,0 +1,51 @@
+{
+  "tipo": "risorse",
+  "stile": null,
+  "voci": [
+    {
+      "id": "runa",
+      "nome": "Runa",
+      "sinonimi": []
+    },
+    {
+      "id": "scaglia-drago",
+      "nome": "Scaglia di drago",
+      "sinonimi": []
+    },
+    {
+      "id": "bacchetta",
+      "nome": "Bacchetta",
+      "sinonimi": []
+    },
+    {
+      "id": "grimorio",
+      "nome": "Grimorio",
+      "sinonimi": []
+    },
+    {
+      "id": "reliquia",
+      "nome": "Reliquia",
+      "sinonimi": []
+    },
+    {
+      "id": "elisir",
+      "nome": "Elisir",
+      "sinonimi": []
+    },
+    {
+      "id": "gemma-anima",
+      "nome": "Gemma dell'anima",
+      "sinonimi": []
+    },
+    {
+      "id": "cella-energia",
+      "nome": "Cella di energia",
+      "sinonimi": []
+    },
+    {
+      "id": "chip-credito",
+      "nome": "Chip di credito",
+      "sinonimi": []
+    }
+  ]
+}

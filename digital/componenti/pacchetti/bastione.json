@@ -1,0 +1,74 @@
+{
+  "id": "bastione",
+  "nome": "Bastione",
+  "fonte": "ShuffleKit «Wildcrest» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Bastione 1",
+      "modello": "bastione",
+      "variante": "mare",
+      "rif": "pacchetti/wildcrest-01.jpg",
+      "esempio": {
+        "nome": "Sentinella del guscio",
+        "costo": "4",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "tipo": "Difesa",
+        "set": "RE1 · 012/120 · RARA",
+        "fazione": "mare"
+      }
+    },
+    {
+      "nome": "Bastione 2",
+      "modello": "bastione",
+      "variante": "sole",
+      "rif": "pacchetti/wildcrest-02.jpg",
+      "esempio": {
+        "nome": "Picchiatore d'ottone",
+        "costo": "3",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "tipo": "Attacco",
+        "set": "RE1 · 012/120 · RARA",
+        "fazione": "sole"
+      }
+    },
+    {
+      "nome": "Bastione 3",
+      "modello": "bastione",
+      "variante": "prato",
+      "rif": "pacchetti/wildcrest-03.jpg",
+      "esempio": {
+        "nome": "Zanna di cardo",
+        "costo": "2",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "tipo": "Attacco",
+        "set": "RE1 · 012/120 · RARA",
+        "fazione": "prato"
+      }
+    },
+    {
+      "nome": "Bastione 4",
+      "modello": "bastione",
+      "variante": "brace",
+      "rif": "pacchetti/wildcrest-04.jpg",
+      "esempio": {
+        "nome": "Fabbro dallo zoccolo",
+        "costo": "4",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "tipo": "Attacco",
+        "set": "RE1 · 012/120 · RARA",
+        "fazione": "brace"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "bastione-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/wildcrest-05.jpg",
+      "dorso": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#5A4A3A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "bottoni": { "colore": "#D9B44A", "forma": "moneta", "etichetta": "Bottoni" },
+    "tempo": { "colore": "#4A7FB2", "forma": "cubo", "etichetta": "Tempo" }
+  },
+  "zone": [
+    { "id": "anello", "tipo": "anello_tessere", "dati": "anello_v", "x": 0.3, "y": 0.5, "larghezza": 0.56, "altezza": 0.88 },
+    { "id": "coperta", "tipo": "griglia", "dati": "coperta_p", "colori": "coperta_c", "colonne": 7, "righe": 7, "x": 0.68, "y": 0.5, "larghezza": 0.26, "altezza": 0.5, "etichetta": "La tua coperta" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.89, "y": 0.06, "larghezza": 0.2, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.89, "y": 0.86, "larghezza": 0.2, "altezza": 0.12 }
+  ]
+}

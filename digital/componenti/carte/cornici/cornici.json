@@ -1,0 +1,569 @@
+{
+  "cornici": {
+    "avventura": {
+      "file": "avventura.png",
+      "layout": {
+        "arte": {
+          "h": 350,
+          "w": 462,
+          "x": 86,
+          "y": 152
+        },
+        "costo": {
+          "h": 92,
+          "w": 92,
+          "x": 22,
+          "y": 40
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 78,
+          "w": 392,
+          "x": 120,
+          "y": 55
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 136,
+          "w": 412,
+          "x": 104,
+          "y": 630
+        },
+        "tipo": {
+          "allinea": "centro",
+          "colore": "#404040",
+          "h": 63,
+          "w": 576,
+          "x": 28,
+          "y": 507
+        }
+      },
+      "nome": "Azione d’avventura"
+    },
+    "biglietto": {
+      "file": "biglietto.png",
+      "layout": {
+        "nome": {
+          "x": 40,
+          "y": 34,
+          "w": 550,
+          "h": 64,
+          "colore": "#202000",
+          "allinea": "centro"
+        }
+      },
+      "nome": "Biglietto di destinazione"
+    },
+    "bordi": {
+      "file": "bordi.png",
+      "layout": {
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 75,
+          "w": 258,
+          "x": 186,
+          "y": 57
+        }
+      },
+      "nome": "Icone ai bordi"
+    },
+    "centrale": {
+      "file": "centrale.png",
+      "layout": {
+        "arte": {
+          "h": 366,
+          "w": 528,
+          "x": 52,
+          "y": 176
+        }
+      },
+      "nome": "Carta quadrata a numero"
+    },
+    "classica": {
+      "file": "classica.png",
+      "layout": {
+        "arte": {
+          "h": 414,
+          "w": 534,
+          "x": 50,
+          "y": 136
+        },
+        "costo": {
+          "h": 128,
+          "w": 108,
+          "x": 24,
+          "y": 12
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 78,
+          "w": 362,
+          "x": 136,
+          "y": 41
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 176,
+          "w": 386,
+          "x": 82,
+          "y": 616
+        },
+        "tipo": {
+          "allinea": "centro",
+          "colore": "#402020",
+          "h": 54,
+          "w": 592,
+          "x": 20,
+          "y": 523
+        }
+      },
+      "nome": "Classica"
+    },
+    "dominion": {
+      "file": "dominion.png",
+      "layout": {
+        "arte": {
+          "h": 440,
+          "w": 530,
+          "x": 50,
+          "y": 110
+        },
+        "costo": {
+          "h": 112,
+          "w": 106,
+          "x": 24,
+          "y": 748
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 78,
+          "w": 360,
+          "x": 136,
+          "y": 29
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 96,
+          "w": 386,
+          "x": 120,
+          "y": 612
+        },
+        "tipo": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 30,
+          "w": 282,
+          "x": 174,
+          "y": 787
+        }
+      },
+      "nome": "Pergamena (come Dominion)"
+    },
+    "due_meta": {
+      "file": "due_meta.png",
+      "layout": {
+        "arte": {
+          "h": 194,
+          "w": 566,
+          "x": 32,
+          "y": 344
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 57,
+          "w": 412,
+          "x": 110,
+          "y": 24
+        }
+      },
+      "nome": "Carta a due azioni"
+    },
+    "duello": {
+      "file": "duello.png",
+      "layout": {
+        "arte": {
+          "h": 520,
+          "w": 452,
+          "x": 134,
+          "y": 216
+        },
+        "costo": {
+          "h": 84,
+          "w": 80,
+          "x": 34,
+          "y": 224
+        },
+        "nome": {
+          "colore": "#202000",
+          "h": 33,
+          "w": 374,
+          "x": 172,
+          "y": 770
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 50,
+          "w": 502,
+          "x": 56,
+          "y": 66
+        }
+      },
+      "nome": "Duello a fasce"
+    },
+    "fazioni": {
+      "file": "fazioni.png",
+      "layout": {
+        "arte": {
+          "h": 342,
+          "w": 538,
+          "x": 48,
+          "y": 50
+        },
+        "costo": {
+          "h": 112,
+          "w": 106,
+          "x": 490,
+          "y": 34
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 45,
+          "w": 472,
+          "x": 80,
+          "y": 408
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#002020",
+          "h": 316,
+          "w": 540,
+          "x": 46,
+          "y": 490
+        }
+      },
+      "nome": "Fazioni e abilità"
+    },
+    "hearthstone": {
+      "file": "hearthstone.png",
+      "layout": {
+        "arte": {
+          "h": 382,
+          "w": 402,
+          "x": 116,
+          "y": 58
+        },
+        "costo": {
+          "h": 166,
+          "w": 154,
+          "x": 12,
+          "y": 0
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 84,
+          "w": 426,
+          "x": 102,
+          "y": 442
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 98,
+          "w": 306,
+          "x": 112,
+          "y": 606
+        }
+      },
+      "nome": "Pietra (come Hearthstone)"
+    },
+    "illustrata": {
+      "file": "illustrata.png",
+      "layout": {
+        "arte": {
+          "h": 836,
+          "w": 586,
+          "x": 22,
+          "y": 22
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 69,
+          "w": 584,
+          "x": 24,
+          "y": 784
+        }
+      },
+      "nome": "Tutta illustrazione"
+    },
+    "luogo": {
+      "file": "luogo.png",
+      "layout": {
+        "costo": {
+          "h": 104,
+          "w": 100,
+          "x": 40,
+          "y": 30
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 108,
+          "w": 514,
+          "x": 58,
+          "y": 460
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#ffdfdf",
+          "h": 120,
+          "w": 478,
+          "x": 74,
+          "y": 592
+        },
+        "tipo": {
+          "allinea": "centro",
+          "colore": "#bfdfdf",
+          "h": 33,
+          "w": 406,
+          "x": 112,
+          "y": 794
+        }
+      },
+      "nome": "Carta luogo (come Brass)"
+    },
+    "magic": {
+      "file": "magic.png",
+      "layout": {
+        "arte": {
+          "h": 396,
+          "w": 534,
+          "x": 50,
+          "y": 110
+        },
+        "costo": {
+          "h": 50,
+          "w": 46,
+          "x": 538,
+          "y": 44
+        },
+        "nome": {
+          "colore": "#202000",
+          "h": 51,
+          "w": 512,
+          "x": 52,
+          "y": 43
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 116,
+          "w": 374,
+          "x": 80,
+          "y": 624
+        },
+        "tipo": {
+          "colore": "#202000",
+          "h": 33,
+          "w": 452,
+          "x": 54,
+          "y": 524
+        }
+      },
+      "nome": "Cornice (come Magic)"
+    },
+    "minimale": {
+      "file": "minimale.png",
+      "layout": {
+        "arte": {
+          "h": 880,
+          "w": 628,
+          "x": 2,
+          "y": 0
+        },
+        "costo": {
+          "h": 70,
+          "w": 62,
+          "x": 48,
+          "y": 774
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 201,
+          "w": 508,
+          "x": 52,
+          "y": 34
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 80,
+          "w": 398,
+          "x": 78,
+          "y": 610
+        }
+      },
+      "nome": "Minimale"
+    },
+    "numerata": {
+      "file": "numerata.png",
+      "layout": {
+        "arte": {
+          "h": 816,
+          "w": 566,
+          "x": 32,
+          "y": 32
+        },
+        "nome": {
+          "x": 60,
+          "y": 50,
+          "w": 510,
+          "h": 60,
+          "colore": "#1E2A5A",
+          "allinea": "centro"
+        }
+      },
+      "nome": "Numerata"
+    },
+    "potenziato": {
+      "file": "potenziato.png",
+      "layout": {
+        "arte": {
+          "h": 268,
+          "w": 534,
+          "x": 50,
+          "y": 44
+        },
+        "nome": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 48,
+          "w": 478,
+          "x": 78,
+          "y": 318
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#202000",
+          "h": 48,
+          "w": 374,
+          "x": 126,
+          "y": 438
+        }
+      },
+      "nome": "Effetto base e potenziato"
+    },
+    "progetto": {
+      "file": "progetto.png",
+      "layout": {
+        "arte": {
+          "h": 444,
+          "w": 542,
+          "x": 44,
+          "y": 120
+        },
+        "costo": {
+          "h": 56,
+          "w": 42,
+          "x": 64,
+          "y": 50
+        },
+        "nome": {
+          "colore": "#ffdfdf",
+          "h": 78,
+          "w": 428,
+          "x": 166,
+          "y": 37
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 96,
+          "w": 386,
+          "x": 80,
+          "y": 626
+        },
+        "tipo": {
+          "colore": "#204020",
+          "h": 48,
+          "w": 330,
+          "x": 52,
+          "y": 796
+        }
+      },
+      "nome": "Progetto da tableau"
+    },
+    "scheda": {
+      "file": "scheda.png",
+      "layout": {
+        "arte": {
+          "h": 440,
+          "w": 406,
+          "x": 186,
+          "y": 106
+        },
+        "costo": {
+          "h": 92,
+          "w": 86,
+          "x": 60,
+          "y": 48
+        },
+        "nome": {
+          "colore": "#202000",
+          "h": 78,
+          "w": 394,
+          "x": 184,
+          "y": 35
+        },
+        "testo": {
+          "colore": "#202000",
+          "h": 136,
+          "w": 386,
+          "x": 74,
+          "y": 640
+        }
+      },
+      "nome": "Scheda con colonna"
+    },
+    "schizzo": {
+      "file": "schizzo.png",
+      "layout": {
+        "arte": {
+          "h": 408,
+          "w": 508,
+          "x": 64,
+          "y": 166
+        },
+        "costo": {
+          "h": 98,
+          "w": 96,
+          "x": 486,
+          "y": 42
+        },
+        "testo": {
+          "allinea": "centro",
+          "colore": "#202020",
+          "h": 68,
+          "w": 446,
+          "x": 76,
+          "y": 634
+        },
+        "nome": {
+          "x": 64,
+          "y": 84,
+          "w": 420,
+          "h": 46,
+          "colore": "#202020"
+        }
+      },
+      "nome": "Disegnata a mano"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "different-dice-movement",
+  "nome": "Dadi diversi per muovere",
+  "nome_en": "Different Dice Movement",
+  "nome_bgg": "Different Dice Movement",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Dadi diversi fanno muovere in modi diversi.",
+  "descrizione_en": "Different dice move pieces in different ways.",
+  "come_funziona": "Si sceglie quale dado tirare (più veloce o più sicuro).",
+  "giochi": [
+    "Formula D",
+    "Camel Up (dadi colorati)"
+  ],
+  "pregi": "Scelta del rischio.",
+  "rischi": "Più componenti.",
+  "domande": [
+    "Che dadi ci sono?"
+  ],
+  "collegate": [
+    "Roll / Spin and Move"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/different-dice-movement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 65,
+  "avvio": false
+}

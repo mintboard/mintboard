@@ -1,0 +1,29 @@
+{
+  "id": "auction-sealed-bid",
+  "nome": "Offerta segreta",
+  "nome_en": "Auction: Sealed Bid",
+  "nome_bgg": "Auction: Sealed Bid",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Le offerte si fanno coperte e si rivelano insieme.",
+  "descrizione_en": "Bids are made face down and revealed together.",
+  "come_funziona": "Ognuno prende in mano l'offerta segreta; si apre e vince la più alta.",
+  "giochi": [
+    "Modern Art (un tipo di asta)",
+    "Raj (Hol's der Geier)",
+    "Fist of Dragonstones"
+  ],
+  "pregi": "Bluff.",
+  "rischi": "Pareggi da risolvere.",
+  "domande": [
+    "Cosa succede in caso di pareggio?"
+  ],
+  "collegate": [
+    "Simultaneous Action Selection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-sealed-bid.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 135,
+  "avvio": false
+}

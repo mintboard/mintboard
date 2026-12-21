@@ -1,0 +1,60 @@
+{
+  "fonte": "disposizione da ShuffleKit «Moodwhorl» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 206,
+    "y": 54,
+    "w": 338,
+    "h": 58,
+    "font": "Cinzel",
+    "corpo": 30,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 4,
+    "testo": "Promemoria"
+  },
+  "testo": {
+    "x": 78,
+    "y": 230,
+    "w": 594,
+    "h": 640,
+    "font": "EB Garamond",
+    "corpo": 34,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 252,
+    "y": 942,
+    "w": 130,
+    "h": 40,
+    "font": "Cinzel",
+    "corpo": 22,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Gioia"
+  },
+  "ambientazione": {
+    "x": 456,
+    "y": 942,
+    "w": 200,
+    "h": 40,
+    "font": "Cinzel",
+    "corpo": 22,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Malinconia"
+  }
+}

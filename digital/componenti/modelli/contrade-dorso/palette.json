@@ -1,0 +1,13 @@
+{
+  "base": "mappa",
+  "varianti": {
+    "mappa": {
+      "primario": "#2F6EAF",
+      "secondario": "#8DBDE8",
+      "fondo": "#E6F0F9",
+      "testo": "#2B4A66",
+      "accento": "#1E2A33",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

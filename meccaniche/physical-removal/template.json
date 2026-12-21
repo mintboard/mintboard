@@ -1,0 +1,29 @@
+{
+  "id": "physical-removal",
+  "nome": "Rimozione fisica",
+  "nome_en": "Physical Removal",
+  "nome_bgg": "Physical Removal",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si tolgono fisicamente pezzi dal gioco con abilità.",
+  "descrizione_en": "Pieces are physically removed from play with skill.",
+  "come_funziona": "Si estraggono pezzi senza muovere gli altri.",
+  "giochi": [
+    "Jenga",
+    "Shanghai (Mikado)",
+    "Operation (Allegro chirurgo)"
+  ],
+  "pregi": "Abilità fisica.",
+  "rischi": "Poca strategia.",
+  "domande": [
+    "Cosa succede se qualcosa si muove?"
+  ],
+  "collegate": [
+    "Stacking and Balancing"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/physical-removal.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 113,
+  "avvio": false
+}

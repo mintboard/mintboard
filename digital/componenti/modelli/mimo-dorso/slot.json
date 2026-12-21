@@ -1,0 +1,44 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mumfox» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "icona_tipo": {
+    "x": 255,
+    "y": 332,
+    "w": 240,
+    "h": 240,
+    "valori": [
+      "Azioni",
+      "Animali",
+      "Film",
+      "Mestieri"
+    ]
+  },
+  "tipo": {
+    "x": 165,
+    "y": 698,
+    "w": 420,
+    "h": 66,
+    "font": "Poppins",
+    "corpo": 44,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "marchio": {
+    "x": 334,
+    "y": 898,
+    "w": 260,
+    "h": 104,
+    "font": "Lilita One",
+    "corpo": 88,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "fondo",
+    "testo": "Mimo"
+  }
+}

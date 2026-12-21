@@ -1,0 +1,15 @@
+{
+  "tipo": "costi",
+  "stile": "western",
+  "voci": [
+    {"id": "moneta", "nome": "Moneta", "sinonimi": ["dollaro", "bisonte"]},
+    {"id": "punti-vittoria", "nome": "Punti vittoria", "sinonimi": ["ferro di cavallo", "fortuna"]},
+    {"id": "azione", "nome": "Azione", "sinonimi": ["stivale", "speroni"]},
+    {"id": "tempo", "nome": "Tempo", "sinonimi": ["orologio da taschino"]},
+    {"id": "forza", "nome": "Forza", "sinonimi": ["pugno", "guanto"]},
+    {"id": "magia", "nome": "Magia", "sinonimi": ["elisir", "tonico"]},
+    {"id": "salute", "nome": "Salute", "sinonimi": ["borraccia", "acqua"]},
+    {"id": "conoscenza", "nome": "Conoscenza", "sinonimi": ["mappa", "pista"]},
+    {"id": "influenza", "nome": "Influenza", "sinonimi": ["stella da sceriffo", "legge"]}
+  ]
+}

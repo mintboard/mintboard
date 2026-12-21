@@ -1,0 +1,30 @@
+{
+  "id": "hexagon-grid",
+  "nome": "Griglia esagonale",
+  "nome_en": "Hexagon Grid",
+  "nome_bgg": "Hexagon Grid",
+  "famiglia": "Movimento",
+  "descrizione": "La mappa è fatta di esagoni.",
+  "descrizione_en": "The map is made of hexagons.",
+  "come_funziona": "Ogni casella ha 6 vicini alla stessa distanza.",
+  "giochi": [
+    "Catan",
+    "Twilight Imperium",
+    "Hive"
+  ],
+  "pregi": "Distanze uguali in tutte le direzioni.",
+  "rischi": "Meno familiare per i giochi da famiglia.",
+  "domande": [
+    "Esagoni con la punta in alto o il lato?"
+  ],
+  "collegate": [
+    "Grid Movement",
+    "Tile Placement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hexagon-grid.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 72,
+  "avvio": false
+}

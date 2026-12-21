@@ -1,0 +1,45 @@
+{
+  "base": "arcani",
+  "varianti": {
+    "arcani": {
+      "primario": "#4B2280",
+      "secondario": "#2A1048",
+      "fondo": "#F6EFDF",
+      "testo": "#FFFFFF",
+      "accento": "#D9B45A",
+      "metallo": "#FFFFFF"
+    },
+    "bastoni": {
+      "primario": "#7E2E16",
+      "secondario": "#4A1608",
+      "fondo": "#F6EFDF",
+      "testo": "#FFFFFF",
+      "accento": "#D9B45A",
+      "metallo": "#FFFFFF"
+    },
+    "coppe": {
+      "primario": "#155760",
+      "secondario": "#0A3238",
+      "fondo": "#F6EFDF",
+      "testo": "#FFFFFF",
+      "accento": "#D9B45A",
+      "metallo": "#FFFFFF"
+    },
+    "spade": {
+      "primario": "#22386A",
+      "secondario": "#111F40",
+      "fondo": "#F6EFDF",
+      "testo": "#FFFFFF",
+      "accento": "#D9B45A",
+      "metallo": "#FFFFFF"
+    },
+    "denari": {
+      "primario": "#23562C",
+      "secondario": "#102E16",
+      "fondo": "#F6EFDF",
+      "testo": "#FFFFFF",
+      "accento": "#D9B45A",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

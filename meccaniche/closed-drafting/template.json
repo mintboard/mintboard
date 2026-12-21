@@ -1,0 +1,30 @@
+{
+  "id": "closed-drafting",
+  "nome": "Draft chiuso",
+  "nome_en": "Closed Drafting",
+  "nome_bgg": "Closed Drafting",
+  "famiglia": "Carte e mano",
+  "descrizione": "Ognuno sceglie una carta dalla propria mano e passa il resto al vicino.",
+  "descrizione_en": "Each player picks a card from their hand and passes the rest to their neighbor.",
+  "come_funziona": "Si sceglie in segreto, si rivela, si passa la mano; si ripete finché le carte finiscono.",
+  "giochi": [
+    "7 Wonders",
+    "Sushi Go!",
+    "Blood Rage"
+  ],
+  "pregi": "Tutti giocano insieme.",
+  "rischi": "Bisogna leggere cosa si lascia agli altri.",
+  "domande": [
+    "Quante carte per mano? In che direzione si passa?"
+  ],
+  "collegate": [
+    "Simultaneous Action Selection",
+    "Set Collection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/closed-drafting.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 39,
+  "avvio": true
+}

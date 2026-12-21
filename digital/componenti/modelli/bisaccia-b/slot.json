@@ -1,0 +1,91 @@
+{
+  "fonte": "disposizione da ShuffleKit «Ironbound» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 46,
+    "y": 132,
+    "w": 658,
+    "h": 440
+  },
+  "nome": {
+    "x": 122,
+    "y": 44,
+    "w": 506,
+    "h": 70,
+    "font": "Spectral SC",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tipo": {
+    "x": 62,
+    "y": 554,
+    "w": 530,
+    "h": 44,
+    "font": "Spectral",
+    "corpo": 24,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "stile": "corsivo"
+  },
+  "costo": {
+    "x": 606,
+    "y": 548,
+    "w": 92,
+    "h": 44,
+    "font": "Spectral SC",
+    "corpo": 30,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "attacco": {
+    "x": 166,
+    "y": 638,
+    "w": 84,
+    "h": 58,
+    "font": "Spectral SC",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "difesa": {
+    "x": 360,
+    "y": 638,
+    "w": 84,
+    "h": 58,
+    "font": "Spectral SC",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "vita": {
+    "x": 554,
+    "y": 638,
+    "w": 84,
+    "h": 58,
+    "font": "Spectral SC",
+    "corpo": 38,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "testo": {
+    "x": 76,
+    "y": 726,
+    "w": 598,
+    "h": 270,
+    "font": "Spectral",
+    "corpo": 27,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "team-based-game",
+  "nome": "A squadre",
+  "nome_en": "Team-Based Game",
+  "nome_bgg": "Team-Based Game",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si gioca a squadre che vincono o perdono insieme.",
+  "descrizione_en": "Players form teams that win or lose together.",
+  "come_funziona": "I giocatori di una squadra condividono l'obiettivo e a volte le informazioni.",
+  "giochi": [
+    "Codenames",
+    "Briscola a coppie",
+    "Decrypto"
+  ],
+  "pregi": "Sociale.",
+  "rischi": "Serve un numero pari o bilanciato di giocatori.",
+  "domande": [
+    "Quante squadre e quanti per squadra?"
+  ],
+  "collegate": [
+    "Communication Limits"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/team-based-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 163,
+  "avvio": false
+}

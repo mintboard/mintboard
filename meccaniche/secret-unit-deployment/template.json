@@ -1,0 +1,29 @@
+{
+  "id": "secret-unit-deployment",
+  "nome": "Schieramento segreto",
+  "nome_en": "Secret Unit Deployment",
+  "nome_bgg": "Secret Unit Deployment",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Le unità si schierano coperte: gli avversari non sanno cosa sono.",
+  "descrizione_en": "Units are deployed face down: opponents don't know what they are.",
+  "come_funziona": "I pezzi hanno il valore nascosto finché non si scontrano.",
+  "giochi": [
+    "Stratego",
+    "Il Trono di Spade (ordini)"
+  ],
+  "pregi": "Bluff.",
+  "rischi": "Errori di memoria.",
+  "domande": [
+    "Quando si scoprono le unità?"
+  ],
+  "collegate": [
+    "Order Counters",
+    "Hidden Movement"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/secret-unit-deployment.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 109,
+  "avvio": false
+}

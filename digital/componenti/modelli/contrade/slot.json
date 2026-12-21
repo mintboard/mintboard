@@ -1,0 +1,61 @@
+{
+  "fonte": "disposizione da ShuffleKit «Waymark» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 1050
+  },
+  "nome": {
+    "x": 72,
+    "y": 52,
+    "w": 452,
+    "h": 74,
+    "font": "Lexend",
+    "corpo": 36,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 1
+  },
+  "icona_tipo": {
+    "x": 610,
+    "y": 63,
+    "w": 52,
+    "h": 52,
+    "valori": [
+      "Terra di costa",
+      "Bosco",
+      "Altura",
+      "Palude",
+      "Prato"
+    ]
+  },
+  "tipo": {
+    "x": 262,
+    "y": 690,
+    "w": 226,
+    "h": 50,
+    "font": "Lexend",
+    "corpo": 25,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "testo": {
+    "x": 72,
+    "y": 756,
+    "w": 606,
+    "h": 182,
+    "font": "Courier Prime",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  }
+}

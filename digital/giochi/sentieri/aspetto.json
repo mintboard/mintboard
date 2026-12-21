@@ -1,0 +1,12 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#4E7A3A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "mappa", "tipo": "griglia", "dati": "mappa_v", "crescente": true, "x": 0.4, "y": 0.5, "larghezza": 0.66, "altezza": 0.82, "lato_max": 0.12 },
+    { "id": "pescata", "tipo": "griglia", "dati": "pescata", "colonne": 1, "righe": 1, "x": 0.87, "y": 0.5, "larghezza": 0.08, "altezza": 0.14, "etichetta": "Da posare" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.06, "larghezza": 0.22, "altezza": 0.1 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.87, "y": 0.86, "larghezza": 0.22, "altezza": 0.1 }
+  ]
+}

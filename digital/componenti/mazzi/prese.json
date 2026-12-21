@@ -1,0 +1,15 @@
+{
+  "_nota": "Mazzo d'esempio \"Prese a 4 semi\" (richiesta 12, conoscenza/mazzi-digitali.md §3): da copiare in aspetto.json sotto \"carte\". 36 carte + 4 razzi da una sola base. Nelle regole: var carte := mazzo().",
+  "stile": "numerata",
+  "base": "res://componenti/mazzi/prese-base.png",
+  "semi": [
+    {"id": "rosa", "nome": "Rosa", "colore": "#E0457B", "simbolo": "cerchio"},
+    {"id": "blu", "nome": "Blu", "colore": "#2F6FD6", "simbolo": "rombo"},
+    {"id": "verde", "nome": "Verde", "colore": "#3FA35B", "simbolo": "foglia"},
+    {"id": "giallo", "nome": "Giallo", "colore": "#E8B93A", "simbolo": "stella"}
+  ],
+  "valori": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "speciali": [
+    {"id": "razzo", "nome": "Razzo", "colore": "#1B1B1F", "valori": [1, 2, 3, 4], "simbolo": "razzo"}
+  ]
+}

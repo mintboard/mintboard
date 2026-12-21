@@ -1,0 +1,52 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi_partita": [
+    {
+      "nome": "Esplorazione",
+      "fine": "quando si apre la stanza del boss"
+    },
+    {
+      "nome": "Scontro finale",
+      "fine": "quando il boss è sconfitto o gli eroi cadono"
+    }
+  ],
+  "fasi": [
+    {
+      "nome": "Eroi",
+      "chi": "tutti a turno",
+      "azioni": [
+        {
+          "testo": "Muovi e fai un'azione: attacca, cerca, usa un oggetto",
+          "tipo": "obbligatoria",
+          "comando": "muovi(); agisci()"
+        }
+      ]
+    },
+    {
+      "nome": "Mostri",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "I mostri si attivano secondo le loro regole",
+          "tipo": "obbligatoria",
+          "comando": "attiva(mostri)"
+        }
+      ]
+    },
+    {
+      "nome": "Evento",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Pesca una carta incontro",
+          "tipo": "obbligatoria",
+          "comando": "pesca(incontri, 1)"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Vittoria se l'obiettivo dello scenario è raggiunto; sconfitta se tutti gli eroi cadono."
+}

@@ -1,0 +1,29 @@
+{
+  "base": "gelo",
+  "varianti": {
+    "gelo": {
+      "primario": "#2A6FB0",
+      "secondario": "#DCEBF7",
+      "fondo": "#F7FAFD",
+      "testo": "#14202E",
+      "accento": "#D99A2B",
+      "metallo": "#B9C9DA"
+    },
+    "brughiera": {
+      "primario": "#6B4E8F",
+      "secondario": "#EEE6F6",
+      "fondo": "#F7FAFD",
+      "testo": "#14202E",
+      "accento": "#D99A2B",
+      "metallo": "#B9C9DA"
+    },
+    "pascolo": {
+      "primario": "#3F8A4E",
+      "secondario": "#E5F2E3",
+      "fondo": "#F7FAFD",
+      "testo": "#14202E",
+      "accento": "#D99A2B",
+      "metallo": "#B9C9DA"
+    }
+  }
+}

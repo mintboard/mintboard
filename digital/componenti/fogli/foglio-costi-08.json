@@ -1,0 +1,43 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": []
+    },
+    {
+      "id": "cavallo",
+      "nome": "Cavallo",
+      "sinonimi": []
+    },
+    null,
+    null,
+    {
+      "id": "uva",
+      "nome": "Uva",
+      "sinonimi": []
+    },
+    {
+      "id": "latte",
+      "nome": "Latte",
+      "sinonimi": []
+    },
+    {
+      "id": "uovo",
+      "nome": "Uovo",
+      "sinonimi": []
+    },
+    {
+      "id": "lana",
+      "nome": "Lana",
+      "sinonimi": []
+    },
+    {
+      "id": "sale",
+      "nome": "Sale",
+      "sinonimi": []
+    }
+  ]
+}

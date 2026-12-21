@@ -1,0 +1,33 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mistlecombe» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "tipo": {
+    "x": 80,
+    "y": 806,
+    "w": 665,
+    "h": 104,
+    "font": "Lora",
+    "corpo": 82,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "tratti": {
+    "x": 100,
+    "y": 940,
+    "w": 625,
+    "h": 42,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "sirena",
+  "varianti": {
+    "sirena": {
+      "primario": "#C94A2A",
+      "secondario": "#1E1A17",
+      "fondo": "#EEE4CF",
+      "testo": "#1E1A17",
+      "accento": "#F3E8D2",
+      "metallo": "#F3E8D2"
+    }
+  }
+}

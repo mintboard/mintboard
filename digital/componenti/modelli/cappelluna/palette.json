@@ -1,0 +1,37 @@
+{
+  "base": "zucca",
+  "varianti": {
+    "zucca": {
+      "primario": "#C27238",
+      "secondario": "#9A5425",
+      "fondo": "#F3E6C4",
+      "testo": "#F3E6C4",
+      "accento": "#F3E6C4",
+      "metallo": "#F3E6C4"
+    },
+    "lavanda": {
+      "primario": "#5A6094",
+      "secondario": "#41477A",
+      "fondo": "#F3E6C4",
+      "testo": "#F3E6C4",
+      "accento": "#F3E6C4",
+      "metallo": "#F3E6C4"
+    },
+    "ruggine": {
+      "primario": "#8A4A1E",
+      "secondario": "#6A3511",
+      "fondo": "#F3E6C4",
+      "testo": "#F3E6C4",
+      "accento": "#F3E6C4",
+      "metallo": "#F3E6C4"
+    },
+    "notte": {
+      "primario": "#26211B",
+      "secondario": "#14110D",
+      "fondo": "#F3E6C4",
+      "testo": "#F3E6C4",
+      "accento": "#F3E6C4",
+      "metallo": "#F3E6C4"
+    }
+  }
+}

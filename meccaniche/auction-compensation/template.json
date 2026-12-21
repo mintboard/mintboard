@@ -1,0 +1,27 @@
+{
+  "id": "auction-compensation",
+  "nome": "Compensazione dell'asta",
+  "nome_en": "Auction Compensation",
+  "nome_bgg": "Auction Compensation",
+  "famiglia": "Aste e offerte",
+  "descrizione": "Chi perde l'asta riceve qualcosa.",
+  "descrizione_en": "Whoever loses the auction receives something.",
+  "come_funziona": "I perdenti recuperano parte dell'offerta o un premio di consolazione.",
+  "giochi": [
+    "For Sale (metà soldi a chi passa)"
+  ],
+  "pregi": "Addolcisce le perdite.",
+  "rischi": "Rende l'asta meno tesa.",
+  "domande": [
+    "Cosa riceve chi perde?"
+  ],
+  "collegate": [
+    "Auction: Turn Order Until Pass"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/auction-compensation.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 141,
+  "avvio": false
+}

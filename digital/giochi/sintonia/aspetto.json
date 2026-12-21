@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2A2F45" },
+  "nascosto": false,
+  "mostra_punti": false,
+  "carte": { "stile": "numerata", "dorso": { "colore": "#3A4A6A" } },
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.5, "y": 0.13 },
+    { "id": "tavola", "tipo": "fila", "dati": "ultima", "scala": 1.3, "x": 0.5, "y": 0.46, "etichetta": "Ultima carta giocata" },
+    { "id": "stato", "tipo": "contatore", "dati": "stato_partita", "x": 0.5, "y": 0.66, "etichetta": "" },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.5, "y": 0.83 }
+  ]
+}

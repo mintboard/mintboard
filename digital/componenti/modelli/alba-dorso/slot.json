@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Sundial» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "marchio": {
+    "x": 110.5,
+    "y": 980,
+    "w": 604,
+    "h": 84,
+    "font": "Poppins",
+    "corpo": 64,
+    "peso": 500,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "spaziatura": 14,
+    "testo": "Alba"
+  },
+  "tipo": {
+    "x": 140,
+    "y": 1110,
+    "w": 545,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 20,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Domande per crescere"
+  }
+}

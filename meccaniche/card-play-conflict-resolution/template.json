@@ -1,0 +1,29 @@
+{
+  "id": "card-play-conflict-resolution",
+  "nome": "Conflitti risolti con le carte",
+  "nome_en": "Card Play Conflict Resolution",
+  "nome_bgg": "Card Play Conflict Resolution",
+  "famiglia": "Carte e mano",
+  "descrizione": "Gli scontri si risolvono giocando carte invece che con i dadi.",
+  "descrizione_en": "Fights are resolved by playing cards instead of rolling dice.",
+  "come_funziona": "Ogni parte gioca una o più carte; vince il valore più alto più i modificatori.",
+  "giochi": [
+    "Dune",
+    "Il Trono di Spade",
+    "Cosmic Encounter"
+  ],
+  "pregi": "Bluff e controllo.",
+  "rischi": "Chi ha carte migliori vince troppo.",
+  "domande": [
+    "Le carte giocate si perdono?"
+  ],
+  "collegate": [
+    "Force Commitment"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/card-play-conflict-resolution.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 42,
+  "avvio": true
+}

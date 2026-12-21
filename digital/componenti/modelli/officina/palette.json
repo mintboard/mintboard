@@ -1,0 +1,29 @@
+{
+  "base": "carbone",
+  "varianti": {
+    "carbone": {
+      "primario": "#1B1D22",
+      "secondario": "#E9E7E1",
+      "fondo": "#F7F6F2",
+      "testo": "#1B1D22",
+      "accento": "#E8542C",
+      "metallo": "#9A9DA4"
+    },
+    "progetto": {
+      "primario": "#163A6B",
+      "secondario": "#E9E7E1",
+      "fondo": "#EEF3FA",
+      "testo": "#163A6B",
+      "accento": "#F2B632",
+      "metallo": "#9A9DA4"
+    },
+    "segnale": {
+      "primario": "#1B1D22",
+      "secondario": "#E9E7E1",
+      "fondo": "#F7F6F2",
+      "testo": "#1B1D22",
+      "accento": "#2FBF71",
+      "metallo": "#9A9DA4"
+    }
+  }
+}

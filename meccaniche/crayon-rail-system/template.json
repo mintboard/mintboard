@@ -1,0 +1,28 @@
+{
+  "id": "crayon-rail-system",
+  "nome": "Binari col pastello",
+  "nome_en": "Crayon Rail System",
+  "nome_bgg": "Crayon Rail System",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si disegnano binari con pastelli su una mappa cancellabile.",
+  "descrizione_en": "Tracks are drawn with crayons on an erasable map.",
+  "come_funziona": "Si paga per tracciare segmenti di ferrovia direttamente sulla mappa.",
+  "giochi": [
+    "Empire Builder",
+    "Eurorails"
+  ],
+  "pregi": "Libertà totale di percorso.",
+  "rischi": "Pulizia della mappa.",
+  "domande": [
+    "Cosa costa tracciare?"
+  ],
+  "collegate": [
+    "Network and Route Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/crayon-rail-system.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 102,
+  "avvio": false
+}

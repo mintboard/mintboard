@@ -1,0 +1,53 @@
+{
+  "fonte": "disposizione da ShuffleKit «Kindling» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 68,
+    "y": 150,
+    "w": 614,
+    "h": 90,
+    "font": "Poppins",
+    "corpo": 56,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "accento"
+  },
+  "testo": {
+    "x": 68,
+    "y": 270,
+    "w": 614,
+    "h": 520,
+    "font": "Poppins",
+    "corpo": 32,
+    "peso": 500,
+    "allinea": "sinistra",
+    "colore": "accento"
+  },
+  "marchio": {
+    "x": 68,
+    "y": 948,
+    "w": 360,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 22,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "secondario",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Scintilla"
+  },
+  "risorse": {
+    "x": 68,
+    "y": 704,
+    "w": 614,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

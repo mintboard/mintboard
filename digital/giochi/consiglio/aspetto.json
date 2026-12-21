@@ -1,0 +1,10 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3B2F3F" },
+  "nascosto": true,
+  "mostra_punti": false,
+  "zone": [
+    { "id": "consiglio", "tipo": "cerchio", "dati": "posti", "voti": "urna", "voti_scoperti": "urna_scoperta", "squadra": "presidente", "x": 0.4, "y": 0.5, "larghezza": 0.74, "altezza": 0.84 },
+    { "id": "decreti", "tipo": "fila", "dati": "tavola", "scala": 0.6, "x": 0.4, "y": 0.5, "etichetta": "Decreti" }
+  ]
+}

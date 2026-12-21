@@ -1,0 +1,29 @@
+{
+  "id": "bingo",
+  "nome": "Tombola",
+  "nome_en": "Bingo",
+  "nome_bgg": "Bingo",
+  "famiglia": "Dadi, caso e risoluzione",
+  "descrizione": "Si segnano numeri o simboli estratti; vince chi completa per primo uno schema.",
+  "descrizione_en": "Mark drawn numbers or symbols; the first to complete a pattern wins.",
+  "come_funziona": "Un estratto per volta, tutti segnano sulla propria cartella.",
+  "giochi": [
+    "Tombola",
+    "Bingo",
+    "Lotto (giochi derivati)"
+  ],
+  "pregi": "Tutti insieme, nessuna regola.",
+  "rischi": "Nessuna decisione.",
+  "domande": [
+    "Che schemi si possono completare?"
+  ],
+  "collegate": [
+    "Paper-and-Pencil"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/bingo.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 67,
+  "avvio": false
+}

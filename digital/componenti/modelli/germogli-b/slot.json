@@ -1,0 +1,48 @@
+{
+  "fonte": "disposizione da ShuffleKit «Dibbleton» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "costo": {
+    "x": 205,
+    "y": 375,
+    "w": 340,
+    "h": 260,
+    "font": "Poppins",
+    "corpo": 220,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "specchio": [
+      {
+        "x": 46,
+        "y": 48,
+        "w": 132,
+        "h": 112,
+        "corpo": 90
+      },
+      {
+        "x": 572,
+        "y": 890,
+        "w": 132,
+        "h": 112,
+        "corpo": 90,
+        "rotazione": 180
+      }
+    ]
+  },
+  "tipo": {
+    "x": 150,
+    "y": 800,
+    "w": 450,
+    "h": 52,
+    "font": "Poppins",
+    "corpo": 28,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 6
+  }
+}

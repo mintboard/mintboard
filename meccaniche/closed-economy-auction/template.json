@@ -1,0 +1,29 @@
+{
+  "id": "closed-economy-auction",
+  "nome": "Asta a economia chiusa",
+  "nome_en": "Closed Economy Auction",
+  "nome_bgg": "Closed Economy Auction",
+  "famiglia": "Aste e offerte",
+  "descrizione": "I soldi spesi vanno agli altri giocatori, non alla banca.",
+  "descrizione_en": "Money spent goes to the other players, not to the bank.",
+  "come_funziona": "Chi vince paga il venditore o i perdenti.",
+  "giochi": [
+    "Modern Art (al venditore)",
+    "Ra (soli che girano)",
+    "Chinatown"
+  ],
+  "pregi": "Economia tesa e autobilanciata.",
+  "rischi": "Calcolo del valore più difficile.",
+  "domande": [
+    "A chi vanno i soldi?"
+  ],
+  "collegate": [
+    "Auction / Bidding"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/closed-economy-auction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 142,
+  "avvio": false
+}

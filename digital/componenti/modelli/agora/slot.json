@@ -1,0 +1,86 @@
+{
+  "fonte": "disposizione da ShuffleKit «Amphora» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 58,
+    "y": 130,
+    "w": 634,
+    "h": 452,
+    "raggio": 10
+  },
+  "nome": {
+    "x": 104,
+    "y": 38,
+    "w": 542,
+    "h": 64,
+    "font": "Cinzel",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "icona_tipo": {
+    "x": 351,
+    "y": 558,
+    "w": 48,
+    "h": 48,
+    "valori": [
+      "Rione del santuario",
+      "Rione delle terrazze",
+      "Rione del bazar",
+      "Rione del boschetto",
+      "Rione del bastione"
+    ]
+  },
+  "tipo": {
+    "x": 150,
+    "y": 638,
+    "w": 450,
+    "h": 38,
+    "font": "Cinzel",
+    "corpo": 21,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "primario",
+    "maiuscolo": true,
+    "spaziatura": 5
+  },
+  "costo": {
+    "x": 195,
+    "y": 688,
+    "w": 360,
+    "h": 58,
+    "ripeti": "costo",
+    "simbolo": "simboli/blocco.svg",
+    "allinea": "centro"
+  },
+  "testo": {
+    "x": 84,
+    "y": 786,
+    "w": 582,
+    "h": 150,
+    "font": "EB Garamond",
+    "corpo": 26,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tratti": {
+    "x": 130,
+    "y": 942,
+    "w": 490,
+    "h": 30,
+    "font": "Marcellus",
+    "corpo": 16,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  }
+}

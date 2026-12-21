@@ -1,0 +1,30 @@
+{
+  "id": "action-drafting",
+  "nome": "Scelta delle azioni",
+  "nome_en": "Action Drafting",
+  "nome_bgg": "Action Drafting",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Le azioni si prendono da un insieme comune: quella scelta non è più disponibile per gli altri.",
+  "descrizione_en": "Actions are taken from a shared pool: once chosen, an action is no longer available to others.",
+  "come_funziona": "Si sceglie una carta o un ruolo azione dall'offerta comune e la si esegue.",
+  "giochi": [
+    "Puerto Rico",
+    "Through the Ages",
+    "Citadels"
+  ],
+  "pregi": "Interazione indiretta forte.",
+  "rischi": "Chi sceglie per ultimo ha poche opzioni.",
+  "domande": [
+    "Le azioni non scelte guadagnano qualcosa?"
+  ],
+  "collegate": [
+    "Increase Value of Unchosen Resources",
+    "Open Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/action-drafting.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 21,
+  "avvio": false
+}

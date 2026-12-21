@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Produzione",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Tira 2 dadi: le regioni con quel numero producono per tutti",
+          "tipo": "obbligatoria",
+          "comando": "tira(2d6); produci()"
+        }
+      ]
+    },
+    {
+      "nome": "Commercio",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Scambia con gli altri o con la banca",
+          "tipo": "facoltativa",
+          "comando": "scambia()"
+        }
+      ]
+    },
+    {
+      "nome": "Costruzione",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Costruisci strade, case, città pagando risorse",
+          "tipo": "ripetibile",
+          "comando": "costruisci()"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Il primo a 10 punti vince."
+}

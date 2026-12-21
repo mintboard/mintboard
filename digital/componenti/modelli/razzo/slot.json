@@ -1,0 +1,74 @@
+{
+  "fonte": "disposizione da ShuffleKit «Cometcaper» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 100,
+    "y": 64,
+    "w": 550,
+    "h": 80,
+    "font": "Poppins",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 311,
+    "y": 176,
+    "w": 172,
+    "h": 42,
+    "font": "Poppins",
+    "corpo": 26,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 2
+  },
+  "icona_tipo": {
+    "x": 262,
+    "y": 178,
+    "w": 40,
+    "h": 38,
+    "valori": [
+      "Missione",
+      "Spinta",
+      "Asteroide"
+    ]
+  },
+  "testo": {
+    "x": 70,
+    "y": 300,
+    "w": 610,
+    "h": 380,
+    "font": "Poppins",
+    "corpo": 48,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 75,
+    "y": 790,
+    "w": 600,
+    "h": 220,
+    "font": "Oswald",
+    "corpo": 200,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "risorse": {
+    "x": 70,
+    "y": 594,
+    "w": 610,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "sinistra",
+    "max": 8,
+    "riduce": "testo"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "base": "papavero",
+  "varianti": {
+    "papavero": {
+      "primario": "#D2493A",
+      "secondario": "#15202A",
+      "fondo": "#FFFFFF",
+      "testo": "#F4F0E6",
+      "accento": "#B5BDC6",
+      "metallo": "#FFFFFF"
+    },
+    "prato": {
+      "primario": "#5A9440",
+      "secondario": "#15202A",
+      "fondo": "#FFFFFF",
+      "testo": "#F4F0E6",
+      "accento": "#B5BDC6",
+      "metallo": "#FFFFFF"
+    },
+    "fiume": {
+      "primario": "#3E7AA6",
+      "secondario": "#15202A",
+      "fondo": "#FFFFFF",
+      "testo": "#F4F0E6",
+      "accento": "#B5BDC6",
+      "metallo": "#FFFFFF"
+    },
+    "glicine": {
+      "primario": "#8E4FB0",
+      "secondario": "#15202A",
+      "fondo": "#FFFFFF",
+      "testo": "#F4F0E6",
+      "accento": "#B5BDC6",
+      "metallo": "#FFFFFF"
+    }
+  }
+}

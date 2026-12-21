@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#6A4A2A" },
+  "nascosto": true,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.38, "y": 0.1 },
+    { "id": "round", "tipo": "contatore", "dati": "round_di", "x": 0.86, "y": 0.06, "etichetta": "Round" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.11, "larghezza": 0.26, "altezza": 0.13 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.38, "y": 0.45, "larghezza": 0.72, "altezza": 0.26 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.38, "y": 0.82 }
+  ]
+}

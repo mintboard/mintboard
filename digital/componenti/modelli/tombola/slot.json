@@ -1,0 +1,85 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hollerbee» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 255,
+    "y": 336,
+    "w": 240,
+    "h": 104,
+    "font": "Poppins",
+    "corpo": 88,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "primario",
+    "specchio": [
+      {
+        "x": 44,
+        "y": 42,
+        "w": 116,
+        "h": 60,
+        "corpo": 44
+      },
+      {
+        "x": 590,
+        "y": 952,
+        "w": 116,
+        "h": 60,
+        "corpo": 44,
+        "rotazione": 180
+      }
+    ]
+  },
+  "costo": {
+    "x": 225,
+    "y": 434,
+    "w": 300,
+    "h": 176,
+    "font": "Poppins",
+    "corpo": 160,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "specchio": [
+      {
+        "x": 44,
+        "y": 98,
+        "w": 116,
+        "h": 66,
+        "corpo": 48
+      },
+      {
+        "x": 590,
+        "y": 886,
+        "w": 116,
+        "h": 66,
+        "corpo": 48,
+        "rotazione": 180
+      }
+    ]
+  },
+  "marchio": {
+    "x": 275,
+    "y": 872,
+    "w": 200,
+    "h": 60,
+    "font": "Lora",
+    "corpo": 36,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "stile": "corsivo",
+    "testo": "Tombola"
+  },
+  "risorse": {
+    "x": 60,
+    "y": 48,
+    "w": 630,
+    "h": 74,
+    "dir": "riga",
+    "allinea": "centro",
+    "max": 8
+  }
+}

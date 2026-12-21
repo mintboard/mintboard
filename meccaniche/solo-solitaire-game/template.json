@@ -1,0 +1,30 @@
+{
+  "id": "solo-solitaire-game",
+  "nome": "Solitario",
+  "nome_en": "Solo / Solitaire Game",
+  "nome_bgg": "Solo / Solitaire Game",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Si può giocare da soli, contro il gioco o contro il proprio punteggio.",
+  "descrizione_en": "Can be played alone, against the game or against your own score.",
+  "come_funziona": "Un avversario automatico o un obiettivo di punteggio sostituisce gli altri giocatori.",
+  "giochi": [
+    "Friday",
+    "Mage Knight",
+    "Spirit Island",
+    "Onirim"
+  ],
+  "pregi": "Mercato in crescita.",
+  "rischi": "Serve un automa semplice.",
+  "domande": [
+    "Contro cosa gioca chi è da solo?"
+  ],
+  "collegate": [
+    "Algorithmic Resolution"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/solo-solitaire-game.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 164,
+  "avvio": false
+}

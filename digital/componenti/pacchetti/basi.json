@@ -1,0 +1,38 @@
+{
+  "id": "basi",
+  "nome": "Basi",
+  "fonte": "ShuffleKit «Starters» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Basi 1",
+      "modello": "essenziale",
+      "variante": "inchiostro",
+      "rif": "pacchetti/starters-custom-minimal.jpg",
+      "esempio": {
+        "nome": "Nome della carta"
+      }
+    },
+    {
+      "nome": "Basi 2",
+      "modello": "diviso",
+      "variante": "inchiostro",
+      "rif": "pacchetti/starters-custom-split.jpg",
+      "esempio": {
+        "nome": "Nome della carta",
+        "testo": "Descrizione.",
+        "costo": "5"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "basi-dorso",
+      "variante": "inchiostro",
+      "rif": null,
+      "dorso": true
+    }
+  ]
+}

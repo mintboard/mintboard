@@ -1,0 +1,29 @@
+{
+  "id": "alliances",
+  "nome": "Alleanze",
+  "nome_en": "Alliances",
+  "nome_bgg": "Alliances",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "I giocatori si alleano, formalmente o no.",
+  "descrizione_en": "Players form alliances, formally or not.",
+  "come_funziona": "Si stringono patti temporanei per obiettivi comuni.",
+  "giochi": [
+    "Diplomacy",
+    "Cosmic Encounter",
+    "Twilight Imperium"
+  ],
+  "pregi": "Storie e diplomazia.",
+  "rischi": "Il «kingmaking»: chi decide chi vince.",
+  "domande": [
+    "Le alleanze sono vincolanti?"
+  ],
+  "collegate": [
+    "Negotiation"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/alliances.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 151,
+  "avvio": false
+}

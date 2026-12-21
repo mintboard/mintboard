@@ -1,0 +1,37 @@
+{
+  "base": "carta",
+  "varianti": {
+    "carta": {
+      "primario": "#86AFBB",
+      "secondario": "#6B6152",
+      "fondo": "#E4D7B6",
+      "testo": "#1E1C18",
+      "accento": "#A89A7C",
+      "metallo": "#6B6152"
+    },
+    "ardesia": {
+      "primario": "#6E5FAE",
+      "secondario": "#6B6152",
+      "fondo": "#E4D7B6",
+      "testo": "#1E1C18",
+      "accento": "#A89A7C",
+      "metallo": "#6B6152"
+    },
+    "salvia": {
+      "primario": "#5F9A4B",
+      "secondario": "#6B6152",
+      "fondo": "#E4D7B6",
+      "testo": "#1E1C18",
+      "accento": "#A89A7C",
+      "metallo": "#6B6152"
+    },
+    "rosa": {
+      "primario": "#E07C9E",
+      "secondario": "#6B6152",
+      "fondo": "#E4D7B6",
+      "testo": "#1E1C18",
+      "accento": "#A89A7C",
+      "metallo": "#6B6152"
+    }
+  }
+}

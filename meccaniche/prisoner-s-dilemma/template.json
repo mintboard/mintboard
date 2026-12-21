@@ -1,0 +1,28 @@
+{
+  "id": "prisoner-s-dilemma",
+  "nome": "Dilemma del prigioniero",
+  "nome_en": "Prisoner's Dilemma",
+  "nome_bgg": "Prisoner's Dilemma",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Conviene cooperare, ma tradire paga di più se l'altro coopera.",
+  "descrizione_en": "Cooperating pays, but betraying pays more if the other cooperates.",
+  "come_funziona": "Si sceglie in segreto se collaborare o tradire.",
+  "giochi": [
+    "Cutthroat Caverns",
+    "Diplomacy (in parte)"
+  ],
+  "pregi": "Tensione morale.",
+  "rischi": "Può rovinare l'atmosfera.",
+  "domande": [
+    "Cosa guadagna chi tradisce?"
+  ],
+  "collegate": [
+    "Semi-Cooperative Game"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/prisoner-s-dilemma.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 154,
+  "avvio": false
+}

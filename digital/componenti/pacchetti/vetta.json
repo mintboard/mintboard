@@ -1,0 +1,103 @@
+{
+  "id": "vetta",
+  "nome": "Vetta",
+  "fonte": "ShuffleKit «Zenith» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Vetta 1",
+      "modello": "vetta",
+      "variante": "oro",
+      "rif": "pacchetti/zenith-01.jpg",
+      "esempio": {
+        "nome": "Solare, custode del mezzodì",
+        "costo": "7",
+        "tratti": "Cornuto · Territoriale",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "rarita": "Rara",
+        "fazione": "oro"
+      }
+    },
+    {
+      "nome": "Vetta 2",
+      "modello": "vetta",
+      "variante": "argento",
+      "rif": "pacchetti/zenith-02.jpg",
+      "esempio": {
+        "nome": "Colosso della marea",
+        "costo": "6",
+        "tratti": "Cornuto · Territoriale",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "rarita": "Rara",
+        "fazione": "argento"
+      }
+    },
+    {
+      "nome": "Vetta 3",
+      "modello": "vetta",
+      "variante": "rosa",
+      "rif": "pacchetti/zenith-03.jpg",
+      "esempio": {
+        "nome": "Notturna lama velata",
+        "costo": "4",
+        "tratti": "Cornuto · Territoriale",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "rarita": "Rara",
+        "fazione": "rosa"
+      }
+    },
+    {
+      "nome": "Vetta 4",
+      "modello": "vetta",
+      "variante": "oro",
+      "rif": "pacchetti/zenith-04.jpg",
+      "esempio": {
+        "nome": "Drago del magma",
+        "costo": "5",
+        "tratti": "Cornuto · Territoriale",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "rarita": "Rara",
+        "fazione": "oro"
+      }
+    },
+    {
+      "nome": "Vetta 5",
+      "modello": "vetta",
+      "variante": "argento",
+      "rif": "pacchetti/zenith-05.jpg",
+      "esempio": {
+        "nome": "Titano spinadorso",
+        "costo": "8",
+        "tratti": "Cornuto · Territoriale",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "ambientazione": "Lo forgiarono in quarant'anni. Si svegliò in un minuto.",
+        "attacco": "5",
+        "rarita": "Rara",
+        "fazione": "argento"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "vetta-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/zenith-06.jpg",
+      "dorso": true
+    }
+  ]
+}

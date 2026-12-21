@@ -1,0 +1,37 @@
+{
+  "fonte": "disposizione da ShuffleKit «Stonewake» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 84,
+    "y": 55,
+    "w": 582,
+    "h": 70,
+    "font": "Pixelify Sans",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Pietraviva"
+  },
+  "fissi": [
+    {
+      "x": 84,
+      "y": 900,
+      "w": 582,
+      "h": 54,
+      "font": "Pixelify Sans",
+      "corpo": 24,
+      "peso": 500,
+      "allinea": "centro",
+      "colore": "testo",
+      "maiuscolo": true,
+      "spaziatura": 4,
+      "testo": "Gioco di pedine"
+    }
+  ]
+}

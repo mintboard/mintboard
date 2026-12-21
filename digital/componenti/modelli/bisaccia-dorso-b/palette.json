@@ -1,0 +1,13 @@
+{
+  "base": "ferro",
+  "varianti": {
+    "ferro": {
+      "primario": "#7D7F84",
+      "secondario": "#3E4046",
+      "fondo": "#EFE3C4",
+      "testo": "#2A2016",
+      "accento": "#FFFFFF",
+      "metallo": "#2A1E0E"
+    }
+  }
+}

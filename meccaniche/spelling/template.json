@@ -1,0 +1,29 @@
+{
+  "id": "spelling",
+  "nome": "Parole e lettere",
+  "nome_en": "Spelling",
+  "nome_bgg": "Spelling",
+  "famiglia": "Party, parole e abilità",
+  "descrizione": "Si compongono parole lettera per lettera.",
+  "descrizione_en": "Words are built letter by letter.",
+  "come_funziona": "Con lettere pescate si formano parole che valgono punti.",
+  "giochi": [
+    "Scarabeo (Scrabble)",
+    "Paperback",
+    "Bananagrams"
+  ],
+  "pregi": "Educativo.",
+  "rischi": "Favorisce chi ha un vocabolario ampio.",
+  "domande": [
+    "Che lingua e che dizionario?"
+  ],
+  "collegate": [
+    "Pattern Building"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/spelling.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 179,
+  "avvio": false
+}

@@ -1,0 +1,13 @@
+{
+  "base": "missione",
+  "varianti": {
+    "missione": {
+      "primario": "#1C1E4A",
+      "secondario": "#2E5FD0",
+      "fondo": "#FDF6E6",
+      "testo": "#1C1E4A",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "base": "corsa",
+  "varianti": {
+    "corsa": {
+      "primario": "#127A68",
+      "secondario": "#127A68",
+      "fondo": "#E0F5EF",
+      "testo": "#1F2A1E",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    },
+    "frana": {
+      "primario": "#B04A22",
+      "secondario": "#D8582E",
+      "fondo": "#FDE7DA",
+      "testo": "#1F2A1E",
+      "accento": "#FFFFFF",
+      "metallo": "#F7C531"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "rock-paper-scissors",
+  "nome": "Morra cinese",
+  "nome_en": "Rock-Paper-Scissors",
+  "nome_bgg": "Rock-Paper-Scissors",
+  "famiglia": "Interazione tra giocatori",
+  "descrizione": "Ogni scelta batte un'altra e perde con una terza.",
+  "descrizione_en": "Each choice beats one other and loses to a third.",
+  "come_funziona": "Si sceglie in segreto e si confronta.",
+  "giochi": [
+    "Morra cinese",
+    "Cosmic Encounter (in parte)"
+  ],
+  "pregi": "Bilanciamento naturale.",
+  "rischi": "Tutto caso se non c'è informazione.",
+  "domande": [
+    "Che informazioni si hanno prima di scegliere?"
+  ],
+  "collegate": [
+    "Simultaneous Action Selection"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/rock-paper-scissors.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 156,
+  "avvio": false
+}

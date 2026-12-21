@@ -1,0 +1,29 @@
+{
+  "id": "follow",
+  "nome": "Seguire l'azione",
+  "nome_en": "Follow",
+  "nome_bgg": "Follow",
+  "famiglia": "Turno e ordine di gioco",
+  "descrizione": "Quando un giocatore sceglie un'azione, gli altri possono seguirla in forma ridotta.",
+  "descrizione_en": "When a player chooses an action, the others may follow it in a reduced form.",
+  "come_funziona": "Il giocatore attivo fa l'azione piena; gli altri, a turno, la versione secondaria.",
+  "giochi": [
+    "Twilight Imperium (strategie)",
+    "Glory to Rome",
+    "Eminent Domain"
+  ],
+  "pregi": "Tutti restano attivi nel turno degli altri.",
+  "rischi": "L'azione secondaria va bilanciata con cura.",
+  "domande": [
+    "Gli altri possono seguire gratis o pagando?"
+  ],
+  "collegate": [
+    "Variable Phase Order"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/follow.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 10,
+  "avvio": false
+}

@@ -1,0 +1,102 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mumfox» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "tipo": {
+    "x": 36,
+    "y": 20,
+    "w": 678,
+    "h": 76,
+    "font": "Poppins",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "icona_tipo": {
+    "x": 340,
+    "y": 133,
+    "w": 70,
+    "h": 70,
+    "valori": [
+      "Azioni",
+      "Animali",
+      "Film",
+      "Mestieri"
+    ]
+  },
+  "testo": {
+    "x": 66,
+    "y": 390,
+    "w": 618,
+    "h": 280,
+    "font": "Oswald",
+    "corpo": 112,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true
+  },
+  "costo": {
+    "x": 64,
+    "y": 940,
+    "w": 100,
+    "h": 28,
+    "ripeti": "costo",
+    "simbolo": "simboli/punto.svg",
+    "allinea": "sinistra"
+  },
+  "tratti": {
+    "x": 176,
+    "y": 912,
+    "w": 170,
+    "h": 52,
+    "font": "Oswald",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "accento",
+    "maiuscolo": true
+  },
+  "ambientazione": {
+    "x": 176,
+    "y": 962,
+    "w": 170,
+    "h": 32,
+    "font": "Poppins",
+    "corpo": 22,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "metallo"
+  },
+  "fissi": [
+    {
+      "x": 470,
+      "y": 904,
+      "w": 240,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 32,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "testo",
+      "testo": "Mimala"
+    },
+    {
+      "x": 470,
+      "y": 956,
+      "w": 240,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 32,
+      "peso": 700,
+      "allinea": "sinistra",
+      "colore": "testo",
+      "testo": "o disegnala"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "open-drafting",
+  "nome": "Draft aperto",
+  "nome_en": "Open Drafting",
+  "nome_bgg": "Open Drafting",
+  "famiglia": "Carte e mano",
+  "descrizione": "Si sceglie da un'offerta scoperta e comune.",
+  "descrizione_en": "Players pick from a shared face-up offer.",
+  "come_funziona": "A turno si prende una carta o tessera dall'offerta, che si ricarica.",
+  "giochi": [
+    "Splendor",
+    "Azul",
+    "Ticket to Ride (carte scoperte)"
+  ],
+  "pregi": "Informazione aperta, si toglie agli altri.",
+  "rischi": "Chi sceglie dopo ha meno scelte.",
+  "domande": [
+    "Come si ricarica l'offerta?"
+  ],
+  "collegate": [
+    "Action Drafting"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/open-drafting.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 40,
+  "avvio": false
+}

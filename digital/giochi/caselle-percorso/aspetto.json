@@ -1,0 +1,152 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#2F4A3A"
+  },
+  "mostra_punti": false,
+  "partita": {
+    "tipo": "percorso",
+    "nome": "Sentiero delle caselle",
+    "descrizione": "Un percorso fatto solo di caselle: tira il dado, avanza, la casella fa quello che dice."
+  },
+  "caselle": [
+    {
+      "id": "c0",
+      "ordine": 0,
+      "forma": "cerchio",
+      "x": 0.08,
+      "y": 0.8,
+      "l": 0.15,
+      "h": 0.27,
+      "nome": "Partenza"
+    },
+    {
+      "id": "c1",
+      "ordine": 1,
+      "forma": "quadrato",
+      "x": 0.22,
+      "y": 0.8,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Prato"
+    },
+    {
+      "id": "c2",
+      "ordine": 2,
+      "forma": "quadrato",
+      "x": 0.36,
+      "y": 0.8,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Vento",
+      "azione": {
+        "muovi": 3
+      }
+    },
+    {
+      "id": "c3",
+      "ordine": 3,
+      "forma": "quadrato",
+      "x": 0.5,
+      "y": 0.8,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Fonte",
+      "azione": {
+        "prendi": {
+          "acqua": 1
+        }
+      }
+    },
+    {
+      "id": "c4",
+      "ordine": 4,
+      "forma": "quadrato",
+      "x": 0.64,
+      "y": 0.8,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Prato"
+    },
+    {
+      "id": "c5",
+      "ordine": 5,
+      "forma": "quadrato",
+      "x": 0.78,
+      "y": 0.8,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Ponte",
+      "azione": {
+        "muovi": 2
+      }
+    },
+    {
+      "id": "c6",
+      "ordine": 6,
+      "forma": "quadrato",
+      "x": 0.9,
+      "y": 0.5,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Prato"
+    },
+    {
+      "id": "c7",
+      "ordine": 7,
+      "forma": "triangolo",
+      "x": 0.76,
+      "y": 0.24,
+      "l": 0.17,
+      "h": 0.36,
+      "nome": "Frana",
+      "azione": {
+        "muovi": -4
+      }
+    },
+    {
+      "id": "c8",
+      "ordine": 8,
+      "forma": "quadrato",
+      "x": 0.6,
+      "y": 0.22,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Bosco"
+    },
+    {
+      "id": "c9",
+      "ordine": 9,
+      "forma": "quadrato",
+      "x": 0.44,
+      "y": 0.22,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Palude",
+      "azione": {
+        "muovi": -2
+      }
+    },
+    {
+      "id": "c10",
+      "ordine": 10,
+      "forma": "quadrato",
+      "x": 0.28,
+      "y": 0.22,
+      "l": 0.13,
+      "h": 0.27,
+      "nome": "Prato"
+    },
+    {
+      "id": "c11",
+      "ordine": 11,
+      "forma": "cerchio",
+      "x": 0.12,
+      "y": 0.22,
+      "l": 0.15,
+      "h": 0.27,
+      "nome": "Arrivo",
+      "colore": "#F2D48A"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "worker-placement-with-dice-workers",
+  "nome": "Dadi come lavoratori",
+  "nome_en": "Worker Placement with Dice Workers",
+  "nome_bgg": "Worker Placement with Dice Workers",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "I lavoratori sono dadi: il valore decide dove si possono piazzare o quanto rendono.",
+  "descrizione_en": "Workers are dice: their value decides where they can go or how much they yield.",
+  "come_funziona": "Si tirano i dadi e si piazzano sugli spazi secondo il loro valore.",
+  "giochi": [
+    "Kingsburg",
+    "Alien Frontiers",
+    "Grand Austria Hotel"
+  ],
+  "pregi": "Il caso entra dentro una scelta.",
+  "rischi": "I tiri bassi vanno compensati.",
+  "domande": [
+    "Si può modificare il valore dei dadi?"
+  ],
+  "collegate": [
+    "Worker Placement",
+    "Dice Rolling"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/worker-placement-with-dice-workers.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 19,
+  "avvio": false
+}

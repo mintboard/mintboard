@@ -1,0 +1,51 @@
+{
+  "tipo": "costi",
+  "stile": null,
+  "voci": [
+    {
+      "id": "erba",
+      "nome": "Erba",
+      "sinonimi": []
+    },
+    {
+      "id": "fiori",
+      "nome": "Fiori",
+      "sinonimi": []
+    },
+    {
+      "id": "spezie",
+      "nome": "Spezie",
+      "sinonimi": []
+    },
+    {
+      "id": "cemento",
+      "nome": "Cemento",
+      "sinonimi": []
+    },
+    {
+      "id": "mattone",
+      "nome": "Mattone",
+      "sinonimi": []
+    },
+    {
+      "id": "fango",
+      "nome": "Fango",
+      "sinonimi": []
+    },
+    {
+      "id": "automobile",
+      "nome": "Automobile",
+      "sinonimi": []
+    },
+    {
+      "id": "moto",
+      "nome": "Moto",
+      "sinonimi": []
+    },
+    {
+      "id": "contadino",
+      "nome": "Contadino",
+      "sinonimi": []
+    }
+  ]
+}

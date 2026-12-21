@@ -1,0 +1,29 @@
+{
+  "id": "resource-to-move",
+  "nome": "Risorse per muoversi",
+  "nome_en": "Resource to Move",
+  "nome_bgg": "Resource to Move",
+  "famiglia": "Movimento",
+  "descrizione": "Muoversi costa risorse (carburante, carte, cibo).",
+  "descrizione_en": "Moving costs resources (fuel, cards, food).",
+  "come_funziona": "Si paga per ogni spostamento.",
+  "giochi": [
+    "Pandemic (carte per volare)",
+    "Firefly",
+    "Merchants & Marauders"
+  ],
+  "pregi": "Il movimento entra nell'economia.",
+  "rischi": "Bloccarsi senza risorse.",
+  "domande": [
+    "Cosa costa muoversi?"
+  ],
+  "collegate": [
+    "Pick-up and Deliver"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/resource-to-move.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 83,
+  "avvio": false
+}

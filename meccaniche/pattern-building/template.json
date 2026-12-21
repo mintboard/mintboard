@@ -1,0 +1,30 @@
+{
+  "id": "pattern-building",
+  "nome": "Costruire schemi",
+  "nome_en": "Pattern Building",
+  "nome_bgg": "Pattern Building",
+  "famiglia": "Mappa, spazio e piazzamento",
+  "descrizione": "Si compongono schemi o figure per fare punti.",
+  "descrizione_en": "Patterns or shapes are built to score points.",
+  "come_funziona": "Si piazzano pezzi per formare righe, colori o forme richiesti.",
+  "giochi": [
+    "Azul",
+    "Sagrada",
+    "Kingdomino"
+  ],
+  "pregi": "Obiettivi visivi.",
+  "rischi": "Paralisi da analisi.",
+  "domande": [
+    "Che schemi valgono punti?"
+  ],
+  "collegate": [
+    "Tile Placement",
+    "Pattern Recognition"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/pattern-building.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 104,
+  "avvio": true
+}

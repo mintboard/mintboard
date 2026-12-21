@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#2E2A33" },
+  "nascosto": true,
+  "mostra_punti": false,
+  "risorse": { "carte": { "colore": "#C9B99A", "forma": "carta", "etichetta": "Carte in mano" } },
+  "zone": [
+    { "id": "mazzo", "tipo": "mazzo", "dati": "mazzo", "x": 0.35, "y": 0.38, "etichetta": "Mazzo" },
+    { "id": "visti", "tipo": "fila", "dati": "visti_io", "scala": 0.6, "x": 0.62, "y": 0.38, "etichetta": "Le prime tre (Sbircia)" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.08, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.45, "y": 0.84, "etichetta": "La tua mano" }
+  ]
+}

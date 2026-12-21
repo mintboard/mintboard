@@ -1,0 +1,73 @@
+{
+  "fonte": "disposizione da ShuffleKit «Knucklecove» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 62,
+    "y": 148,
+    "w": 626,
+    "h": 470
+  },
+  "nome": {
+    "x": 56,
+    "y": 42,
+    "w": 638,
+    "h": 98,
+    "font": "Lilita One",
+    "corpo": 70,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "fondo",
+    "maiuscolo": true,
+    "stile": "corsivo"
+  },
+  "testo": {
+    "x": 92,
+    "y": 662,
+    "w": 566,
+    "h": 216,
+    "font": "Poppins",
+    "corpo": 32,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 70,
+    "y": 905,
+    "w": 414,
+    "h": 50,
+    "font": "Poppins",
+    "corpo": 24,
+    "peso": 800,
+    "allinea": "destra",
+    "colore": "secondario",
+    "stile": "corsivo"
+  },
+  "costo": {
+    "x": 553,
+    "y": 860,
+    "w": 150,
+    "h": 92,
+    "font": "Lilita One",
+    "corpo": 84,
+    "peso": 400,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tratti": {
+    "x": 558,
+    "y": 951,
+    "w": 140,
+    "h": 34,
+    "font": "Poppins",
+    "corpo": 22,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 2
+  }
+}

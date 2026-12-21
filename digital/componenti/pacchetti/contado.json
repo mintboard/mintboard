@@ -1,0 +1,62 @@
+{
+  "id": "contado",
+  "nome": "Contado",
+  "fonte": "ShuffleKit «Harrow» (autorizzato)",
+  "formato": [
+    1050,
+    750
+  ],
+  "design": [
+    {
+      "nome": "Contado 1",
+      "modello": "contado",
+      "variante": "gelo",
+      "rif": "pacchetti/harrow-01.jpg",
+      "esempio": {
+        "nome": "Pattinabrina",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "gelo"
+      }
+    },
+    {
+      "nome": "Contado 2",
+      "modello": "contado",
+      "variante": "brughiera",
+      "rif": "pacchetti/harrow-02.jpg",
+      "esempio": {
+        "nome": "Rospo di cenere",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "brughiera"
+      }
+    },
+    {
+      "nome": "Contado 3",
+      "modello": "contado",
+      "variante": "pascolo",
+      "rif": "pacchetti/harrow-03.jpg",
+      "esempio": {
+        "nome": "Zannapalude",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "pascolo"
+      }
+    },
+    {
+      "nome": "Contado 4",
+      "modello": "contado",
+      "variante": "gelo",
+      "rif": "pacchetti/harrow-04.jpg",
+      "esempio": {
+        "nome": "Falena del crepuscolo",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "fazione": "gelo"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "contado-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/harrow-05.jpg",
+      "dorso": true
+    }
+  ]
+}

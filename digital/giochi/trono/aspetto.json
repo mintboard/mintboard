@@ -1,0 +1,12 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#4A3A28" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": { "seguaci": { "colore": "#9A9A9A", "forma": "cubo", "etichetta": "Seguaci in riserva" } },
+  "zone": [
+    { "id": "regioni", "tipo": "luoghi", "dati": "mappa", "colonne": 3, "x": 0.39, "y": 0.47, "larghezza": 0.6, "altezza": 0.56, "etichetta": "Le regioni", "cornice_punti": 30 },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.87, "y": 0.06, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.87, "y": 0.84, "larghezza": 0.22, "altezza": 0.14 }
+  ]
+}

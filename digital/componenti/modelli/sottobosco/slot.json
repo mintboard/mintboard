@@ -1,0 +1,71 @@
+{
+  "fonte": "disposizione da ShuffleKit «Thicket» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 0,
+    "y": 0,
+    "w": 750,
+    "h": 786
+  },
+  "nome": {
+    "x": 48,
+    "y": 632,
+    "w": 654,
+    "h": 64,
+    "font": "Bitter",
+    "corpo": 52,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tipo": {
+    "x": 48,
+    "y": 700,
+    "w": 654,
+    "h": 34,
+    "font": "Bitter",
+    "corpo": 22,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 4
+  },
+  "costo": {
+    "x": 4,
+    "y": 846,
+    "w": 142,
+    "h": 140,
+    "font": "Bitter",
+    "corpo": 96,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "metallo"
+  },
+  "tratti": {
+    "x": 184,
+    "y": 818,
+    "w": 528,
+    "h": 44,
+    "font": "Bitter",
+    "corpo": 30,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 184,
+    "y": 870,
+    "w": 528,
+    "h": 150,
+    "font": "Merriweather",
+    "corpo": 21,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo",
+    "stile": "corsivo"
+  }
+}

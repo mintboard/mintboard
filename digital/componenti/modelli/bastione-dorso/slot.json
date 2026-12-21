@@ -1,0 +1,35 @@
+{
+  "fonte": "disposizione da ShuffleKit «Wildcrest» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 170,
+    "y": 706,
+    "w": 410,
+    "h": 68,
+    "font": "Poppins",
+    "corpo": 54,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 2,
+    "testo": "Bastione"
+  },
+  "tipo": {
+    "x": 170,
+    "y": 900,
+    "w": 410,
+    "h": 30,
+    "font": "Poppins",
+    "corpo": 16,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "accento",
+    "maiuscolo": true,
+    "spaziatura": 5,
+    "testo": "Gioco di carte da collezione"
+  }
+}

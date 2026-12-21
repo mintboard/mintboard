@@ -1,0 +1,88 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mistlecombe» (autorizzato); grafica originale Reiner",
+  "formato": [
+    825,
+    1425
+  ],
+  "illustrazione": {
+    "x": 44,
+    "y": 216,
+    "w": 737,
+    "h": 490
+  },
+  "fissi": [
+    {
+      "x": 76,
+      "y": 88,
+      "w": 92,
+      "h": 22,
+      "font": "Poppins",
+      "corpo": 15,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "fondo",
+      "maiuscolo": true,
+      "spaziatura": 2,
+      "testo": "Turno"
+    }
+  ],
+  "costo": {
+    "x": 76,
+    "y": 108,
+    "w": 92,
+    "h": 58,
+    "font": "Lora",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "tipo": {
+    "x": 214,
+    "y": 60,
+    "w": 570,
+    "h": 32,
+    "font": "Poppins",
+    "corpo": 18,
+    "peso": 800,
+    "allinea": "sinistra",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  },
+  "nome": {
+    "x": 214,
+    "y": 92,
+    "w": 570,
+    "h": 84,
+    "font": "Lora",
+    "corpo": 50,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "fondo"
+  },
+  "testo": {
+    "x": 68,
+    "y": 760,
+    "w": 689,
+    "h": 548,
+    "font": "Lora",
+    "corpo": 36,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 52,
+    "y": 1352,
+    "w": 721,
+    "h": 40,
+    "font": "Poppins",
+    "corpo": 17,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "metallo",
+    "maiuscolo": true,
+    "spaziatura": 3
+  }
+}

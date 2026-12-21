@@ -1,0 +1,21 @@
+{
+  "fonte": "disposizione da ShuffleKit «Hueborough» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 165,
+    "y": 740,
+    "w": 420,
+    "h": 80,
+    "font": "Oswald",
+    "corpo": 60,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo",
+    "maiuscolo": true,
+    "spaziatura": 8,
+    "testo": "Cassa"
+  }
+}

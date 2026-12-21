@@ -1,0 +1,42 @@
+{
+  "versione": 1,
+  "fine_turno": "",
+  "note": "",
+  "ordine": "orario",
+  "fasi": [
+    {
+      "nome": "Indizio",
+      "chi": "giocatore di turno",
+      "azioni": [
+        {
+          "testo": "Il narratore dà un indizio (parola, disegno o mimo)",
+          "tipo": "obbligatoria",
+          "comando": "indizio()"
+        }
+      ]
+    },
+    {
+      "nome": "Risposte",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Gli altri scrivono o scelgono la risposta",
+          "tipo": "obbligatoria",
+          "comando": "rispondi()"
+        }
+      ]
+    },
+    {
+      "nome": "Voto e punti",
+      "chi": "tutti insieme",
+      "azioni": [
+        {
+          "testo": "Si rivela e si vota",
+          "tipo": "obbligatoria",
+          "comando": "vota()"
+        }
+      ]
+    }
+  ],
+  "fine_partita": "Dopo un giro completo di narratori o a 30 punti."
+}

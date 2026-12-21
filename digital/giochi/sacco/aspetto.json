@@ -1,0 +1,18 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3A4A2A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "monete": { "colore": "#D9B44A", "forma": "moneta", "etichetta": "Monete" },
+    "merci": { "colore": "#8A5A2B", "forma": "cubo", "etichetta": "Merci" }
+  },
+  "zone": [
+    { "id": "luoghi", "tipo": "luoghi", "dati": "luoghi", "colonne": 3, "x": 0.34, "y": 0.22, "larghezza": 0.62, "altezza": 0.34 },
+    { "id": "sacchetto", "tipo": "sacchetto", "dati": "sacchi", "di": "io", "x": 0.12, "y": 0.58, "etichetta": "Il tuo sacchetto" },
+    { "id": "estratti", "tipo": "pezzi", "dati": "miei_estratti", "da": "sacchetto", "x": 0.4, "y": 0.6, "dimensione": 0.035, "etichetta": "Seguaci pescati", "vuota": "Nessun seguace da usare" },
+    { "id": "turno", "tipo": "contatore", "dati": "turno_di", "x": 0.83, "y": 0.06, "etichetta": "Turno" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.83, "y": 0.12, "larghezza": 0.28, "altezza": 0.15 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.4, "y": 0.86, "larghezza": 0.74, "altezza": 0.2 }
+  ]
+}

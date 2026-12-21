@@ -1,0 +1,4296 @@
+{
+  "risorse": [
+    {
+      "file": "pietra.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": null
+    },
+    {
+      "file": "legno.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": null
+    },
+    {
+      "file": "pecora.png",
+      "id": "pecora",
+      "nome": "Pecora",
+      "sinonimi": [
+        "lana"
+      ],
+      "stile": null
+    },
+    {
+      "file": "bacca.png",
+      "id": "bacca",
+      "nome": "Bacca",
+      "sinonimi": [
+        "bacche",
+        "frutti di bosco"
+      ],
+      "stile": null
+    },
+    {
+      "file": "resina.png",
+      "id": "resina",
+      "nome": "Resina",
+      "sinonimi": [
+        "ambra"
+      ],
+      "stile": null
+    },
+    {
+      "file": "insetto.png",
+      "id": "insetto",
+      "nome": "Insetto",
+      "sinonimi": [
+        "scarabeo",
+        "insetti"
+      ],
+      "stile": null
+    },
+    {
+      "file": "pesce.png",
+      "id": "pesce",
+      "nome": "Pesce",
+      "sinonimi": [
+        "pesci"
+      ],
+      "stile": null
+    },
+    {
+      "file": "topo.png",
+      "id": "topo",
+      "nome": "Topo",
+      "sinonimi": [
+        "topi"
+      ],
+      "stile": null
+    },
+    {
+      "file": "foglia.png",
+      "id": "foglia",
+      "nome": "Foglia",
+      "sinonimi": [
+        "foglie"
+      ],
+      "stile": null
+    },
+    {
+      "file": "oro.png",
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [
+        "pepita"
+      ],
+      "stile": null
+    },
+    {
+      "file": "argento.png",
+      "id": "argento",
+      "nome": "Argento",
+      "sinonimi": [
+        "lingotto d'argento"
+      ],
+      "stile": null
+    },
+    {
+      "file": "rame.png",
+      "id": "rame",
+      "nome": "Rame",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "acciaio.png",
+      "id": "acciaio",
+      "nome": "Acciaio",
+      "sinonimi": [
+        "ferro",
+        "trave"
+      ],
+      "stile": null
+    },
+    {
+      "file": "ceramica.png",
+      "id": "ceramica",
+      "nome": "Ceramica",
+      "sinonimi": [
+        "vaso",
+        "anfora"
+      ],
+      "stile": null
+    },
+    {
+      "file": "pane.png",
+      "id": "pane",
+      "nome": "Pane",
+      "sinonimi": [
+        "cibo"
+      ],
+      "stile": null
+    },
+    {
+      "file": "frutta.png",
+      "id": "frutta",
+      "nome": "Frutta",
+      "sinonimi": [
+        "cesto di frutta"
+      ],
+      "stile": null
+    },
+    {
+      "file": "mela.png",
+      "id": "mela",
+      "nome": "Mela",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "petrolio.png",
+      "id": "petrolio",
+      "nome": "Petrolio",
+      "sinonimi": [
+        "barile",
+        "olio"
+      ],
+      "stile": null
+    },
+    {
+      "file": "elettricita.png",
+      "id": "elettricita",
+      "nome": "Energia elettrica",
+      "sinonimi": [
+        "batteria",
+        "corrente"
+      ],
+      "stile": null
+    },
+    {
+      "file": "vento.png",
+      "id": "vento",
+      "nome": "Vento",
+      "sinonimi": [
+        "pala eolica"
+      ],
+      "stile": null
+    },
+    {
+      "file": "carta.png",
+      "id": "carta",
+      "nome": "Carta",
+      "sinonimi": [
+        "fogli"
+      ],
+      "stile": null
+    },
+    {
+      "file": "sabbia.png",
+      "id": "sabbia",
+      "nome": "Sabbia",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "plastica.png",
+      "id": "plastica",
+      "nome": "Plastica",
+      "sinonimi": [
+        "bottiglia"
+      ],
+      "stile": null
+    },
+    {
+      "file": "erba.png",
+      "id": "erba",
+      "nome": "Erba",
+      "sinonimi": [
+        "prato"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiori.png",
+      "id": "fiori",
+      "nome": "Fiori",
+      "sinonimi": [
+        "mazzo di fiori"
+      ],
+      "stile": null
+    },
+    {
+      "file": "spezie.png",
+      "id": "spezie",
+      "nome": "Spezie",
+      "sinonimi": [
+        "sacco di spezie"
+      ],
+      "stile": null
+    },
+    {
+      "file": "cemento.png",
+      "id": "cemento",
+      "nome": "Cemento",
+      "sinonimi": [
+        "sacco di cemento"
+      ],
+      "stile": null
+    },
+    {
+      "file": "mattone.png",
+      "id": "mattone",
+      "nome": "Mattone",
+      "sinonimi": [
+        "mattoni",
+        "argilla"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fango.png",
+      "id": "fango",
+      "nome": "Fango",
+      "sinonimi": [
+        "pozzanghera"
+      ],
+      "stile": null
+    },
+    {
+      "file": "automobile.png",
+      "id": "automobile",
+      "nome": "Automobile",
+      "sinonimi": [
+        "auto",
+        "macchina"
+      ],
+      "stile": null
+    },
+    {
+      "file": "moto.png",
+      "id": "moto",
+      "nome": "Moto",
+      "sinonimi": [
+        "motocicletta"
+      ],
+      "stile": null
+    },
+    {
+      "file": "contadino.png",
+      "id": "contadino",
+      "nome": "Contadino",
+      "sinonimi": [
+        "agricoltore"
+      ],
+      "stile": null
+    },
+    {
+      "file": "persona.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": null
+    },
+    {
+      "file": "cavallo.png",
+      "id": "cavallo",
+      "nome": "Cavallo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "lavoro.png",
+      "id": "lavoro",
+      "nome": "Lavoro",
+      "sinonimi": [
+        "operaio",
+        "manodopera"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiche-rossa.png",
+      "id": "fiche-rossa",
+      "nome": "Fiche rossa",
+      "sinonimi": [
+        "gettone rosso"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiche-blu.png",
+      "id": "fiche-blu",
+      "nome": "Fiche blu",
+      "sinonimi": [
+        "gettone blu"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiche-verde.png",
+      "id": "fiche-verde",
+      "nome": "Fiche verde",
+      "sinonimi": [
+        "gettone verde"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiche-nera.png",
+      "id": "fiche-nera",
+      "nome": "Fiche nera",
+      "sinonimi": [
+        "gettone nero"
+      ],
+      "stile": null
+    },
+    {
+      "file": "fiche-bianca.png",
+      "id": "fiche-bianca",
+      "nome": "Fiche bianca",
+      "sinonimi": [
+        "gettone bianco"
+      ],
+      "stile": null
+    },
+    {
+      "file": "pesca-carte.png",
+      "id": "pesca-carte",
+      "nome": "Pesca carte",
+      "sinonimi": [
+        "pesca N"
+      ],
+      "stile": null
+    },
+    {
+      "file": "scarta-carte.png",
+      "id": "scarta-carte",
+      "nome": "Scarta carte",
+      "sinonimi": [
+        "scarta N"
+      ],
+      "stile": null
+    },
+    {
+      "file": "uva.png",
+      "id": "uva",
+      "nome": "Uva",
+      "sinonimi": [
+        "vino"
+      ],
+      "stile": null
+    },
+    {
+      "file": "latte.png",
+      "id": "latte",
+      "nome": "Latte",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "uovo.png",
+      "id": "uovo",
+      "nome": "Uovo",
+      "sinonimi": [
+        "uova"
+      ],
+      "stile": null
+    },
+    {
+      "file": "lana.png",
+      "id": "lana",
+      "nome": "Lana",
+      "sinonimi": [
+        "gomitolo"
+      ],
+      "stile": null
+    },
+    {
+      "file": "sale.png",
+      "id": "sale",
+      "nome": "Sale",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "vetro.png",
+      "id": "vetro",
+      "nome": "Vetro",
+      "sinonimi": [
+        "lastra"
+      ],
+      "stile": null
+    },
+    {
+      "file": "moneta--stampa-magenta.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "gemma--stampa-magenta.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "cuore--stampa-magenta.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "stella--stampa-magenta.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "legno--stampa-magenta.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "pietra--stampa-magenta.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "cibo--stampa-magenta.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "pozione--stampa-magenta.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "chiave--stampa-magenta.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "pergamena--stampa-magenta.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "spada--stampa-magenta.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "scudo--stampa-magenta.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "corona--stampa-magenta.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "luna--stampa-magenta.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "sole--stampa-magenta.png",
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "persona--stampa-magenta.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": "stampa-magenta"
+    },
+    {
+      "file": "moneta--gotico-puntini.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "gemma--gotico-puntini.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "cuore--gotico-puntini.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "stella--gotico-puntini.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "legno--gotico-puntini.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "pietra--gotico-puntini.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "cibo--gotico-puntini.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "pozione--gotico-puntini.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "chiave--gotico-puntini.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "pergamena--gotico-puntini.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "spada--gotico-puntini.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "scudo--gotico-puntini.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "corona--gotico-puntini.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "luna--gotico-puntini.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "sole--gotico-puntini.png",
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "persona--gotico-puntini.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": "gotico-puntini"
+    },
+    {
+      "file": "moneta--avventura-dorata.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "gemma--avventura-dorata.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "cuore--avventura-dorata.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "stella--avventura-dorata.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "legno--avventura-dorata.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "pietra--avventura-dorata.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "cibo--avventura-dorata.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "pozione--avventura-dorata.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "chiave--avventura-dorata.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "pergamena--avventura-dorata.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "spada--avventura-dorata.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "scudo--avventura-dorata.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "corona--avventura-dorata.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "luna--avventura-dorata.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "sole--avventura-dorata.png",
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "persona--avventura-dorata.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": "avventura-dorata"
+    },
+    {
+      "file": "bacca--bosco-animali.png",
+      "id": "bacca",
+      "nome": "Bacca",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "ramo--bosco-animali.png",
+      "id": "ramo",
+      "nome": "Ramo",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "resina--bosco-animali.png",
+      "id": "resina",
+      "nome": "Resina",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "sasso--bosco-animali.png",
+      "id": "sasso",
+      "nome": "Sasso",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "ghianda--bosco-animali.png",
+      "id": "ghianda",
+      "nome": "Ghianda",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "fungo--bosco-animali.png",
+      "id": "fungo",
+      "nome": "Fungo",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "moneta--bosco-animali.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "punti-vittoria--bosco-animali.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "bosco-animali"
+    },
+    {
+      "file": "energia--spazio.png",
+      "id": "energia",
+      "nome": "Energia",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "minerale--spazio.png",
+      "id": "minerale",
+      "nome": "Minerale",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "scienza--spazio.png",
+      "id": "scienza",
+      "nome": "Scienza",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "nave--spazio.png",
+      "id": "nave",
+      "nome": "Nave",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "credito--spazio.png",
+      "id": "credito",
+      "nome": "Credito",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "popolazione--spazio.png",
+      "id": "popolazione",
+      "nome": "Popolazione",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "danno--spazio.png",
+      "id": "danno",
+      "nome": "Danno",
+      "sinonimi": [],
+      "stile": "spazio"
+    },
+    {
+      "file": "punti-vittoria--spazio.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "pietra--antico-egitto.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "grano--antico-egitto.png",
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "oro--antico-egitto.png",
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "papiro--antico-egitto.png",
+      "id": "papiro",
+      "nome": "Papiro",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "ankh--antico-egitto.png",
+      "id": "ankh",
+      "nome": "Ankh",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "lavoratore--antico-egitto.png",
+      "id": "lavoratore",
+      "nome": "Lavoratore",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "cammello--antico-egitto.png",
+      "id": "cammello",
+      "nome": "Cammello",
+      "sinonimi": [],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "punti-vittoria--antico-egitto.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "antico-egitto"
+    },
+    {
+      "file": "legno--vichinghi.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "ferro--vichinghi.png",
+      "id": "ferro",
+      "nome": "Ferro",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "argento--vichinghi.png",
+      "id": "argento",
+      "nome": "Argento",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "pesce--vichinghi.png",
+      "id": "pesce",
+      "nome": "Pesce",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "pelliccia--vichinghi.png",
+      "id": "pelliccia",
+      "nome": "Pelliccia",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "ascia--vichinghi.png",
+      "id": "ascia",
+      "nome": "Ascia",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "nave--vichinghi.png",
+      "id": "nave",
+      "nome": "Nave",
+      "sinonimi": [],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "punti-vittoria--vichinghi.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "vichinghi"
+    },
+    {
+      "file": "indizio--lovecraft.png",
+      "id": "indizio",
+      "nome": "Indizio",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "sanita--lovecraft.png",
+      "id": "sanita",
+      "nome": "Sanita",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "salute--lovecraft.png",
+      "id": "salute",
+      "nome": "Salute",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "destino--lovecraft.png",
+      "id": "destino",
+      "nome": "Destino",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "tomo--lovecraft.png",
+      "id": "tomo",
+      "nome": "Tomo",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "chiave--lovecraft.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "candela--lovecraft.png",
+      "id": "candela",
+      "nome": "Candela",
+      "sinonimi": [],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "punti-vittoria--lovecraft.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "lovecraft"
+    },
+    {
+      "file": "oro--fantasy-avventura.png",
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "pozione--fantasy-avventura.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "cristallo--fantasy-avventura.png",
+      "id": "cristallo",
+      "nome": "Cristallo",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "spada--fantasy-avventura.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "scudo--fantasy-avventura.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "chiave--fantasy-avventura.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "tesoro--fantasy-avventura.png",
+      "id": "tesoro",
+      "nome": "Tesoro",
+      "sinonimi": [],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "punti-vittoria--fantasy-avventura.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "gemma-blu--astratto-mosaico.png",
+      "id": "gemma-blu",
+      "nome": "Gemma-blu",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "gemma-rossa--astratto-mosaico.png",
+      "id": "gemma-rossa",
+      "nome": "Gemma-rossa",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "gemma-verde--astratto-mosaico.png",
+      "id": "gemma-verde",
+      "nome": "Gemma-verde",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "gemma-gialla--astratto-mosaico.png",
+      "id": "gemma-gialla",
+      "nome": "Gemma-gialla",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "cubo--astratto-mosaico.png",
+      "id": "cubo",
+      "nome": "Cubo",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "disco--astratto-mosaico.png",
+      "id": "disco",
+      "nome": "Disco",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "primo-giocatore--astratto-mosaico.png",
+      "id": "primo-giocatore",
+      "nome": "Primo-giocatore",
+      "sinonimi": [],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "punti-vittoria--astratto-mosaico.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "astratto-mosaico"
+    },
+    {
+      "file": "fiorino--rinascimento.png",
+      "id": "fiorino",
+      "nome": "Fiorino",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "seta--rinascimento.png",
+      "id": "seta",
+      "nome": "Seta",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "marmo--rinascimento.png",
+      "id": "marmo",
+      "nome": "Marmo",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "pigmento--rinascimento.png",
+      "id": "pigmento",
+      "nome": "Pigmento",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "pergamena--rinascimento.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "spezie--rinascimento.png",
+      "id": "spezie",
+      "nome": "Spezie",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "opera--rinascimento.png",
+      "id": "opera",
+      "nome": "Opera",
+      "sinonimi": [],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "punti-vittoria--rinascimento.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "rinascimento"
+    },
+    {
+      "file": "seme--natura-selvatica.png",
+      "id": "seme",
+      "nome": "Seme",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "frutto--natura-selvatica.png",
+      "id": "frutto",
+      "nome": "Frutto",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "pesce--natura-selvatica.png",
+      "id": "pesce",
+      "nome": "Pesce",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "insetto--natura-selvatica.png",
+      "id": "insetto",
+      "nome": "Insetto",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "roditore--natura-selvatica.png",
+      "id": "roditore",
+      "nome": "Roditore",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "uovo--natura-selvatica.png",
+      "id": "uovo",
+      "nome": "Uovo",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "impronta--natura-selvatica.png",
+      "id": "impronta",
+      "nome": "Impronta",
+      "sinonimi": [],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "punti-vittoria--natura-selvatica.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "natura-selvatica"
+    },
+    {
+      "file": "grano--fattoria.png",
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "ortaggio--fattoria.png",
+      "id": "ortaggio",
+      "nome": "Ortaggio",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "legno--fattoria.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "argilla--fattoria.png",
+      "id": "argilla",
+      "nome": "Argilla",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "pecora--fattoria.png",
+      "id": "pecora",
+      "nome": "Pecora",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "maiale--fattoria.png",
+      "id": "maiale",
+      "nome": "Maiale",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "mucca--fattoria.png",
+      "id": "mucca",
+      "nome": "Mucca",
+      "sinonimi": [],
+      "stile": "fattoria"
+    },
+    {
+      "file": "punti-vittoria--fattoria.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "fattoria"
+    },
+    {
+      "file": "olio--grecia-mitologia.png",
+      "id": "olio",
+      "nome": "Olio",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "vino--grecia-mitologia.png",
+      "id": "vino",
+      "nome": "Vino",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "bronzo--grecia-mitologia.png",
+      "id": "bronzo",
+      "nome": "Bronzo",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "oracolo--grecia-mitologia.png",
+      "id": "oracolo",
+      "nome": "Oracolo",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "fulmine--grecia-mitologia.png",
+      "id": "fulmine",
+      "nome": "Fulmine",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "tridente--grecia-mitologia.png",
+      "id": "tridente",
+      "nome": "Tridente",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "moneta--grecia-mitologia.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "punti-vittoria--grecia-mitologia.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "carbone--rivoluzione-industriale.png",
+      "id": "carbone",
+      "nome": "Carbone",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "ferro--rivoluzione-industriale.png",
+      "id": "ferro",
+      "nome": "Ferro",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "birra--rivoluzione-industriale.png",
+      "id": "birra",
+      "nome": "Birra",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "cotone--rivoluzione-industriale.png",
+      "id": "cotone",
+      "nome": "Cotone",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "sterlina--rivoluzione-industriale.png",
+      "id": "sterlina",
+      "nome": "Sterlina",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "locomotiva--rivoluzione-industriale.png",
+      "id": "locomotiva",
+      "nome": "Locomotiva",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "energia--rivoluzione-industriale.png",
+      "id": "energia",
+      "nome": "Energia",
+      "sinonimi": [],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "punti-vittoria--rivoluzione-industriale.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "rivoluzione-industriale"
+    },
+    {
+      "file": "petrolio--dieselpunk.png",
+      "id": "petrolio",
+      "nome": "Petrolio",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "metallo--dieselpunk.png",
+      "id": "metallo",
+      "nome": "Metallo",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "legno--dieselpunk.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "cibo--dieselpunk.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "moneta--dieselpunk.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "mech--dieselpunk.png",
+      "id": "mech",
+      "nome": "Mech",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "lavoratore--dieselpunk.png",
+      "id": "lavoratore",
+      "nome": "Lavoratore",
+      "sinonimi": [],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "punti-vittoria--dieselpunk.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "dieselpunk"
+    },
+    {
+      "file": "influenza--guerra-fredda.png",
+      "id": "influenza",
+      "nome": "Influenza",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "spia--guerra-fredda.png",
+      "id": "spia",
+      "nome": "Spia",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "dossier--guerra-fredda.png",
+      "id": "dossier",
+      "nome": "Dossier",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "telefono--guerra-fredda.png",
+      "id": "telefono",
+      "nome": "Telefono",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "radar--guerra-fredda.png",
+      "id": "radar",
+      "nome": "Radar",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "moneta--guerra-fredda.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "bomba--guerra-fredda.png",
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": [],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "punti-vittoria--guerra-fredda.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "guerra-fredda"
+    },
+    {
+      "file": "credito--cyberpunk.png",
+      "id": "credito",
+      "nome": "Credito",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "dati--cyberpunk.png",
+      "id": "dati",
+      "nome": "Dati",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "virus--cyberpunk.png",
+      "id": "virus",
+      "nome": "Virus",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "impianto--cyberpunk.png",
+      "id": "impianto",
+      "nome": "Impianto",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "drone--cyberpunk.png",
+      "id": "drone",
+      "nome": "Drone",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "chiave--cyberpunk.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "energia--cyberpunk.png",
+      "id": "energia",
+      "nome": "Energia",
+      "sinonimi": [],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "punti-vittoria--cyberpunk.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "cyberpunk"
+    },
+    {
+      "file": "oro--pirati.png",
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "rum--pirati.png",
+      "id": "rum",
+      "nome": "Rum",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "cannone--pirati.png",
+      "id": "cannone",
+      "nome": "Cannone",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "mappa--pirati.png",
+      "id": "mappa",
+      "nome": "Mappa",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "vela--pirati.png",
+      "id": "vela",
+      "nome": "Vela",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "tesoro--pirati.png",
+      "id": "tesoro",
+      "nome": "Tesoro",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "bussola--pirati.png",
+      "id": "bussola",
+      "nome": "Bussola",
+      "sinonimi": [],
+      "stile": "pirati"
+    },
+    {
+      "file": "punti-vittoria--pirati.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "pirati"
+    },
+    {
+      "file": "auto--corse-epoca.png",
+      "id": "auto",
+      "nome": "Auto",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "casco--corse-epoca.png",
+      "id": "casco",
+      "nome": "Casco",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "ruota--corse-epoca.png",
+      "id": "ruota",
+      "nome": "Ruota",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "bandiera--corse-epoca.png",
+      "id": "bandiera",
+      "nome": "Bandiera",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "cronometro--corse-epoca.png",
+      "id": "cronometro",
+      "nome": "Cronometro",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "carburante--corse-epoca.png",
+      "id": "carburante",
+      "nome": "Carburante",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "coppa--corse-epoca.png",
+      "id": "coppa",
+      "nome": "Coppa",
+      "sinonimi": [],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "punti-vittoria--corse-epoca.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "corse-epoca"
+    },
+    {
+      "file": "bestiame--western.png",
+      "id": "bestiame",
+      "nome": "Bestiame",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "moneta--western.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "oro--western.png",
+      "id": "oro",
+      "nome": "Oro",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "cappello--western.png",
+      "id": "cappello",
+      "nome": "Cappello",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "stella--western.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "locomotiva--western.png",
+      "id": "locomotiva",
+      "nome": "Locomotiva",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "ferro--western.png",
+      "id": "ferro",
+      "nome": "Ferro",
+      "sinonimi": [],
+      "stile": "western"
+    },
+    {
+      "file": "punti-vittoria--western.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "spezia--deserto.png",
+      "id": "spezia",
+      "nome": "Spezia",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "acqua--deserto.png",
+      "id": "acqua",
+      "nome": "Acqua",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "moneta--deserto.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "truppa--deserto.png",
+      "id": "truppa",
+      "nome": "Truppa",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "ornitottero--deserto.png",
+      "id": "ornitottero",
+      "nome": "Ornitottero",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "sigillo--deserto.png",
+      "id": "sigillo",
+      "nome": "Sigillo",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "verme--deserto.png",
+      "id": "verme",
+      "nome": "Verme",
+      "sinonimi": [],
+      "stile": "deserto"
+    },
+    {
+      "file": "punti-vittoria--deserto.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "deserto"
+    },
+    {
+      "file": "grano--medioevo-rurale.png",
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "legno--medioevo-rurale.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "pietra--medioevo-rurale.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "pane--medioevo-rurale.png",
+      "id": "pane",
+      "nome": "Pane",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "moneta--medioevo-rurale.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "pecora--medioevo-rurale.png",
+      "id": "pecora",
+      "nome": "Pecora",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "croce--medioevo-rurale.png",
+      "id": "croce",
+      "nome": "Croce",
+      "sinonimi": [],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "punti-vittoria--medioevo-rurale.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "medioevo-rurale"
+    },
+    {
+      "file": "idolo--giungla.png",
+      "id": "idolo",
+      "nome": "Idolo",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "bussola--giungla.png",
+      "id": "bussola",
+      "nome": "Bussola",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "moneta--giungla.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "frammento--giungla.png",
+      "id": "frammento",
+      "nome": "Frammento",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "piuma--giungla.png",
+      "id": "piuma",
+      "nome": "Piuma",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "frutto--giungla.png",
+      "id": "frutto",
+      "nome": "Frutto",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "gemma--giungla.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [],
+      "stile": "giungla"
+    },
+    {
+      "file": "punti-vittoria--giungla.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "giungla"
+    },
+    {
+      "file": "fiala--crisi-moderna.png",
+      "id": "fiala",
+      "nome": "Fiala",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "allerta--crisi-moderna.png",
+      "id": "allerta",
+      "nome": "Allerta",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "squadra--crisi-moderna.png",
+      "id": "squadra",
+      "nome": "Squadra",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "dato--crisi-moderna.png",
+      "id": "dato",
+      "nome": "Dato",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "kit--crisi-moderna.png",
+      "id": "kit",
+      "nome": "Kit",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "satellite--crisi-moderna.png",
+      "id": "satellite",
+      "nome": "Satellite",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "moneta--crisi-moderna.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "punti-vittoria--crisi-moderna.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "crisi-moderna"
+    },
+    {
+      "file": "lente--giallo-classico.png",
+      "id": "lente",
+      "nome": "Lente",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "candeliere--giallo-classico.png",
+      "id": "candeliere",
+      "nome": "Candeliere",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "chiave--giallo-classico.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "busta--giallo-classico.png",
+      "id": "busta",
+      "nome": "Busta",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "orologio--giallo-classico.png",
+      "id": "orologio",
+      "nome": "Orologio",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "tazza--giallo-classico.png",
+      "id": "tazza",
+      "nome": "Tazza",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "impronta--giallo-classico.png",
+      "id": "impronta",
+      "nome": "Impronta",
+      "sinonimi": [],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "punti-vittoria--giallo-classico.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "giallo-classico"
+    },
+    {
+      "file": "medaglia--seconda-guerra.png",
+      "id": "medaglia",
+      "nome": "Medaglia",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "sacchetti--seconda-guerra.png",
+      "id": "sacchetti",
+      "nome": "Sacchetti",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "ponte--seconda-guerra.png",
+      "id": "ponte",
+      "nome": "Ponte",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "radio--seconda-guerra.png",
+      "id": "radio",
+      "nome": "Radio",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "binocolo--seconda-guerra.png",
+      "id": "binocolo",
+      "nome": "Binocolo",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "tenda--seconda-guerra.png",
+      "id": "tenda",
+      "nome": "Tenda",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "cassa--seconda-guerra.png",
+      "id": "cassa",
+      "nome": "Cassa",
+      "sinonimi": [],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "punti-vittoria--seconda-guerra.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "seconda-guerra"
+    },
+    {
+      "file": "bomba--fumetto-comico.png",
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "gatto--fumetto-comico.png",
+      "id": "gatto",
+      "nome": "Gatto",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "taco--fumetto-comico.png",
+      "id": "taco",
+      "nome": "Taco",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "scudo--fumetto-comico.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "stella--fumetto-comico.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "ciambella--fumetto-comico.png",
+      "id": "ciambella",
+      "nome": "Ciambella",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "moneta--fumetto-comico.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "punti-vittoria--fumetto-comico.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "fumetto-comico"
+    },
+    {
+      "file": "unicorno--pastello-carino.png",
+      "id": "unicorno",
+      "nome": "Unicorno",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "cuore--pastello-carino.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "stella--pastello-carino.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "caramella--pastello-carino.png",
+      "id": "caramella",
+      "nome": "Caramella",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "corona--pastello-carino.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "ciuccio--pastello-carino.png",
+      "id": "ciuccio",
+      "nome": "Ciuccio",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "gemma--pastello-carino.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "punti-vittoria--pastello-carino.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "pastello-carino"
+    },
+    {
+      "file": "fiche--noir-casino.png",
+      "id": "fiche",
+      "nome": "Fiche",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "lingotto--noir-casino.png",
+      "id": "lingotto",
+      "nome": "Lingotto",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "diamante--noir-casino.png",
+      "id": "diamante",
+      "nome": "Diamante",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "chiave--noir-casino.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "cappello--noir-casino.png",
+      "id": "cappello",
+      "nome": "Cappello",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "dado--noir-casino.png",
+      "id": "dado",
+      "nome": "Dado",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "banconote--noir-casino.png",
+      "id": "banconote",
+      "nome": "Banconote",
+      "sinonimi": [],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "punti-vittoria--noir-casino.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "noir-casino"
+    },
+    {
+      "file": "coniglio--onirico.png",
+      "id": "coniglio",
+      "nome": "Coniglio",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "luna--onirico.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "stella--onirico.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "chiave--onirico.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "piuma--onirico.png",
+      "id": "piuma",
+      "nome": "Piuma",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "tazza--onirico.png",
+      "id": "tazza",
+      "nome": "Tazza",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "clessidra--onirico.png",
+      "id": "clessidra",
+      "nome": "Clessidra",
+      "sinonimi": [],
+      "stile": "onirico"
+    },
+    {
+      "file": "punti-vittoria--onirico.png",
+      "id": "punti-vittoria",
+      "nome": "Punti vittoria",
+      "sinonimi": [
+        "punto",
+        "punti",
+        "pv",
+        "vittoria"
+      ],
+      "stile": "onirico"
+    },
+    {
+      "file": "moneta--anime.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "gemma--anime.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "cuore--anime.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "stella--anime.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "legno--anime.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "pietra--anime.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "cibo--anime.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "pozione--anime.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "chiave--anime.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "anime"
+    },
+    {
+      "file": "pergamena--anime.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "spada--anime.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "scudo--anime.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "corona--anime.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "luna--anime.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "sole--anime.png",
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "persona--anime.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": "anime"
+    },
+    {
+      "file": "moneta--folla-pop.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "gemma--folla-pop.png",
+      "id": "gemma",
+      "nome": "Gemma",
+      "sinonimi": [
+        "gioiello",
+        "cristallo"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "cuore--folla-pop.png",
+      "id": "cuore",
+      "nome": "Cuore",
+      "sinonimi": [
+        "vita",
+        "salute"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "stella--folla-pop.png",
+      "id": "stella",
+      "nome": "Stella",
+      "sinonimi": [
+        "fama",
+        "punti vittoria"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "legno--folla-pop.png",
+      "id": "legno",
+      "nome": "Legno",
+      "sinonimi": [
+        "tronchi",
+        "legna"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "pietra--folla-pop.png",
+      "id": "pietra",
+      "nome": "Pietra",
+      "sinonimi": [
+        "roccia",
+        "sasso"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "cibo--folla-pop.png",
+      "id": "cibo",
+      "nome": "Cibo",
+      "sinonimi": [
+        "pane",
+        "grano"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "pozione--folla-pop.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [
+        "fiala",
+        "elisir"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "chiave--folla-pop.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "pergamena--folla-pop.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "pergamino"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "spada--folla-pop.png",
+      "id": "spada",
+      "nome": "Spada",
+      "sinonimi": [
+        "attacco",
+        "arma"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "scudo--folla-pop.png",
+      "id": "scudo",
+      "nome": "Scudo",
+      "sinonimi": [
+        "difesa"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "corona--folla-pop.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [
+        "re",
+        "regno"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "luna--folla-pop.png",
+      "id": "luna",
+      "nome": "Luna",
+      "sinonimi": [
+        "notte"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "sole--folla-pop.png",
+      "id": "sole",
+      "nome": "Sole",
+      "sinonimi": [
+        "giorno",
+        "luce"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "persona--folla-pop.png",
+      "id": "persona",
+      "nome": "Persona",
+      "sinonimi": [
+        "meeple",
+        "lavoratore"
+      ],
+      "stile": "folla-pop"
+    },
+    {
+      "file": "giocatore-1.png",
+      "id": "primo-giocatore",
+      "nome": "Primo giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "giocatore-2.png",
+      "id": "secondo-giocatore",
+      "nome": "Secondo giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "giocatore-3.png",
+      "id": "terzo-giocatore",
+      "nome": "Terzo giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "giocatore-4.png",
+      "id": "quarto-giocatore",
+      "nome": "Quarto giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "giocatore-5.png",
+      "id": "quinto-giocatore",
+      "nome": "Quinto giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "giocatore-6.png",
+      "id": "sesto-giocatore",
+      "nome": "Sesto giocatore",
+      "sinonimi": [],
+      "stile": "bottone"
+    },
+    {
+      "file": "libro.png",
+      "id": "libro",
+      "nome": "Libro",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "clessidra.png",
+      "id": "clessidra",
+      "nome": "Clessidra",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "banconote.png",
+      "id": "banconote",
+      "nome": "Banconote",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "mazzetta.png",
+      "id": "mazzetta",
+      "nome": "Mazzetta",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "sacco-monete.png",
+      "id": "sacco-monete",
+      "nome": "Sacco di monete",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "chiave.png",
+      "id": "chiave",
+      "nome": "Chiave",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "pozione.png",
+      "id": "pozione",
+      "nome": "Pozione",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "gemma-grezza.png",
+      "id": "gemma-grezza",
+      "nome": "Gemma grezza",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "vino.png",
+      "id": "vino",
+      "nome": "Vino",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "birra.png",
+      "id": "birra",
+      "nome": "Birra",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "primo-giocatore.png",
+      "id": "primo-giocatore",
+      "nome": "Primo giocatore",
+      "sinonimi": [
+        "segnalino primo giocatore",
+        "primo giocatore",
+        "1°",
+        "giocatore 1",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "secondo-giocatore.png",
+      "id": "secondo-giocatore",
+      "nome": "Secondo giocatore",
+      "sinonimi": [
+        "segnalino secondo giocatore",
+        "secondo giocatore",
+        "2°",
+        "giocatore 2",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "terzo-giocatore.png",
+      "id": "terzo-giocatore",
+      "nome": "Terzo giocatore",
+      "sinonimi": [
+        "segnalino terzo giocatore",
+        "terzo giocatore",
+        "3°",
+        "giocatore 3",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "quarto-giocatore.png",
+      "id": "quarto-giocatore",
+      "nome": "Quarto giocatore",
+      "sinonimi": [
+        "segnalino quarto giocatore",
+        "quarto giocatore",
+        "4°",
+        "giocatore 4",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "quinto-giocatore.png",
+      "id": "quinto-giocatore",
+      "nome": "Quinto giocatore",
+      "sinonimi": [
+        "segnalino quinto giocatore",
+        "quinto giocatore",
+        "5°",
+        "giocatore 5",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "codice": true,
+      "file": "sesto-giocatore.png",
+      "id": "sesto-giocatore",
+      "nome": "Sesto giocatore",
+      "sinonimi": [
+        "segnalino sesto giocatore",
+        "sesto giocatore",
+        "6°",
+        "giocatore 6",
+        "giocatore"
+      ],
+      "stile": null
+    },
+    {
+      "file": "formaggio.png",
+      "id": "formaggio",
+      "nome": "Formaggio",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "carbone.png",
+      "id": "carbone",
+      "nome": "Carbone",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "ferro.png",
+      "id": "ferro",
+      "nome": "Ferro",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stoffa.png",
+      "id": "stoffa",
+      "nome": "Stoffa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "attrezzo.png",
+      "id": "attrezzo",
+      "nome": "Attrezzo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "mappa.png",
+      "id": "mappa",
+      "nome": "Mappa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "pergamena.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bandiera.png",
+      "id": "bandiera",
+      "nome": "Bandiera",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "corona.png",
+      "id": "corona",
+      "nome": "Corona",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "miele.png",
+      "id": "miele",
+      "nome": "Miele",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "farina.png",
+      "id": "farina",
+      "nome": "Farina",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "carne.png",
+      "id": "carne",
+      "nome": "Carne",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cotone.png",
+      "id": "cotone",
+      "nome": "Cotone",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "caffe.png",
+      "id": "caffe",
+      "nome": "Caffè",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "te.png",
+      "id": "te",
+      "nome": "Tè",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "lanterna.png",
+      "id": "lanterna",
+      "nome": "Lanterna",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "torta--cartoon30.png",
+      "id": "torta",
+      "nome": "Torta",
+      "sinonimi": [
+        "cibo",
+        "dolce"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "moneta--cartoon30.png",
+      "id": "moneta",
+      "nome": "Moneta",
+      "sinonimi": [
+        "oro",
+        "soldi"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "pellicola--cartoon30.png",
+      "id": "pellicola",
+      "nome": "Bobina",
+      "sinonimi": [
+        "film",
+        "cinema"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "buccia-di-banana--cartoon30.png",
+      "id": "buccia-di-banana",
+      "nome": "Buccia di banana",
+      "sinonimi": [
+        "trappola",
+        "scivolone"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "cilindro--cartoon30.png",
+      "id": "cilindro",
+      "nome": "Cilindro",
+      "sinonimi": [
+        "cappello",
+        "eleganza"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "ferro-di-cavallo--cartoon30.png",
+      "id": "ferro-di-cavallo",
+      "nome": "Ferro di cavallo",
+      "sinonimi": [
+        "fortuna",
+        "portafortuna"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "tasto-pianoforte--cartoon30.png",
+      "id": "tasto-pianoforte",
+      "nome": "Tasto di pianoforte",
+      "sinonimi": [
+        "musica",
+        "nota"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "biglietto--cartoon30.png",
+      "id": "biglietto",
+      "nome": "Biglietto",
+      "sinonimi": [
+        "ingresso",
+        "spettacolo"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "bomba--cartoon30.png",
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": [
+        "esplosivo",
+        "danno"
+      ],
+      "stile": "cartoon30"
+    },
+    {
+      "file": "cubo-giallo.png",
+      "id": "cubo-giallo",
+      "nome": "Cubo giallo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-viola.png",
+      "id": "cubo-viola",
+      "nome": "Cubo viola",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-nero.png",
+      "id": "cubo-nero",
+      "nome": "Cubo nero",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-rosso.png",
+      "id": "meeple-rosso",
+      "nome": "Meeple rosso",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-blu.png",
+      "id": "meeple-blu",
+      "nome": "Meeple blu",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-verde.png",
+      "id": "meeple-verde",
+      "nome": "Meeple verde",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-giallo.png",
+      "id": "meeple-giallo",
+      "nome": "Meeple giallo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-viola.png",
+      "id": "meeple-viola",
+      "nome": "Meeple viola",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-nero.png",
+      "id": "meeple-nero",
+      "nome": "Meeple nero",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "disco-bersaglio.png",
+      "id": "disco-bersaglio",
+      "nome": "Disco a bersaglio",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "tessera-esagonale.png",
+      "id": "tessera-esagonale",
+      "nome": "Tessera esagonale",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "moneta-rame.png",
+      "id": "moneta-rame",
+      "nome": "Moneta di rame",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "moneta-argento.png",
+      "id": "moneta-argento",
+      "nome": "Moneta d'argento",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "moneta-oro.png",
+      "id": "moneta-oro",
+      "nome": "Moneta d'oro",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "ferita.png",
+      "id": "ferita",
+      "nome": "Ferita",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "danno.png",
+      "id": "danno",
+      "nome": "Danno",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "segnalino-turno.png",
+      "id": "segnalino-turno",
+      "nome": "Segnalino turno",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "segnalino-round.png",
+      "id": "segnalino-round",
+      "nome": "Segnalino round",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "segnalino-punteggio.png",
+      "id": "segnalino-punteggio",
+      "nome": "Segnalino punteggio",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bandiera-partenza.png",
+      "id": "bandiera-partenza",
+      "nome": "Bandiera di partenza",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bandiera-arrivo.png",
+      "id": "bandiera-arrivo",
+      "nome": "Bandiera d'arrivo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-bianco.png",
+      "id": "cubo-bianco",
+      "nome": "Cubo bianco",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "meeple-bianco.png",
+      "id": "meeple-bianco",
+      "nome": "Meeple bianco",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "casa.png",
+      "id": "casa",
+      "nome": "Casa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "chiesa.png",
+      "id": "chiesa",
+      "nome": "Chiesa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "castello.png",
+      "id": "castello",
+      "nome": "Castello",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "fabbrica.png",
+      "id": "fabbrica",
+      "nome": "Fabbrica",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "torre.png",
+      "id": "torre",
+      "nome": "Torre",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "fattoria.png",
+      "id": "fattoria",
+      "nome": "Fattoria",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "miniera.png",
+      "id": "miniera",
+      "nome": "Miniera",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "mercato.png",
+      "id": "mercato",
+      "nome": "Mercato",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "porto.png",
+      "id": "porto",
+      "nome": "Porto",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "ponte.png",
+      "id": "ponte",
+      "nome": "Ponte",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "tenda.png",
+      "id": "tenda",
+      "nome": "Tenda",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "mulino.png",
+      "id": "mulino",
+      "nome": "Mulino",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "grano.png",
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "mais.png",
+      "id": "mais",
+      "nome": "Mais",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "riso.png",
+      "id": "riso",
+      "nome": "Riso",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "carota.png",
+      "id": "carota",
+      "nome": "Carota",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "olive.png",
+      "id": "olive",
+      "nome": "Olive",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bidone-latte.png",
+      "id": "bidone-latte",
+      "nome": "Bidone del latte",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "gallina.png",
+      "id": "gallina",
+      "nome": "Gallina",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "capra.png",
+      "id": "capra",
+      "nome": "Capra",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "anatra.png",
+      "id": "anatra",
+      "nome": "Anatra",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cristallo-mana.png",
+      "id": "cristallo-mana",
+      "nome": "Cristallo di mana",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "runa.png",
+      "id": "runa",
+      "nome": "Runa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "scaglia-drago.png",
+      "id": "scaglia-drago",
+      "nome": "Scaglia di drago",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bacchetta.png",
+      "id": "bacchetta",
+      "nome": "Bacchetta",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "grimorio.png",
+      "id": "grimorio",
+      "nome": "Grimorio",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "reliquia.png",
+      "id": "reliquia",
+      "nome": "Reliquia",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "elisir.png",
+      "id": "elisir",
+      "nome": "Elisir",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "gemma-anima.png",
+      "id": "gemma-anima",
+      "nome": "Gemma dell'anima",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cella-energia.png",
+      "id": "cella-energia",
+      "nome": "Cella di energia",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "chip-credito.png",
+      "id": "chip-credito",
+      "nome": "Chip di credito",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "minerale.png",
+      "id": "minerale",
+      "nome": "Minerale",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "artefatto-alieno.png",
+      "id": "artefatto-alieno",
+      "nome": "Artefatto alieno",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "tanica.png",
+      "id": "tanica",
+      "nome": "Tanica",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "microchip.png",
+      "id": "microchip",
+      "nome": "Microchip",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "pezzo-robot.png",
+      "id": "pezzo-robot",
+      "nome": "Pezzo di robot",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "satellite.png",
+      "id": "satellite",
+      "nome": "Satellite",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stato-veleno.png",
+      "id": "stato-veleno",
+      "nome": "Avvelenato",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stato-congelato.png",
+      "id": "stato-congelato",
+      "nome": "Congelato",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stato-scudo.png",
+      "id": "stato-scudo",
+      "nome": "Scudo attivo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stato-rapidita.png",
+      "id": "stato-rapidita",
+      "nome": "Rapidità",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "carro.png",
+      "id": "carro",
+      "nome": "Carro",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "carrozza.png",
+      "id": "carrozza",
+      "nome": "Carrozza",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dirigibile.png",
+      "id": "dirigibile",
+      "nome": "Dirigibile",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "razzo.png",
+      "id": "razzo",
+      "nome": "Razzo",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bicicletta.png",
+      "id": "bicicletta",
+      "nome": "Bicicletta",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "barca.png",
+      "id": "barca",
+      "nome": "Barca",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cassa.png",
+      "id": "cassa",
+      "nome": "Cassa",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "tesoro.png",
+      "id": "tesoro",
+      "nome": "Tesoro",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "scrigno.png",
+      "id": "scrigno",
+      "nome": "Scrigno",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "lucchetto.png",
+      "id": "lucchetto",
+      "nome": "Lucchetto",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "trappola.png",
+      "id": "trappola",
+      "nome": "Trappola",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "bomba.png",
+      "id": "bomba",
+      "nome": "Bomba",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d4.png",
+      "id": "dado-d4",
+      "nome": "Dado a 4 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d6.png",
+      "id": "dado-d6",
+      "nome": "Dado a 6 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d8.png",
+      "id": "dado-d8",
+      "nome": "Dado a 8 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d10.png",
+      "id": "dado-d10",
+      "nome": "Dado a 10 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d12.png",
+      "id": "dado-d12",
+      "nome": "Dado a 12 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "dado-d20.png",
+      "id": "dado-d20",
+      "nome": "Dado a 20 facce",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-rosso.png",
+      "id": "cubo-rosso",
+      "nome": "Cubo rosso",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-blu.png",
+      "id": "cubo-blu",
+      "nome": "Cubo blu",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "cubo-verde.png",
+      "id": "cubo-verde",
+      "nome": "Cubo verde",
+      "sinonimi": [],
+      "stile": null
+    },
+    {
+      "file": "stato-stordito.png",
+      "id": "stato-stordito",
+      "nome": "Stordito",
+      "sinonimi": [
+        "confuso"
+      ],
+      "stile": null
+    },
+    {
+      "file": "stato-ustione.png",
+      "id": "stato-ustione",
+      "nome": "Ustione",
+      "sinonimi": [
+        "bruciatura",
+        "fuoco"
+      ],
+      "stile": null
+    },
+    {
+      "file": "stato-benedizione.png",
+      "id": "stato-benedizione",
+      "nome": "Benedizione",
+      "sinonimi": [
+        "benedetto"
+      ],
+      "stile": null
+    },
+    {
+      "file": "stato-maledizione.png",
+      "id": "stato-maledizione",
+      "nome": "Maledizione",
+      "sinonimi": [
+        "maledetto"
+      ],
+      "stile": null
+    },
+    {
+      "file": "stato-sonno.png",
+      "id": "stato-sonno",
+      "nome": "Sonno",
+      "sinonimi": [
+        "addormentato"
+      ],
+      "stile": null
+    },
+    {
+      "file": "anfora--grecia-mitologia.png",
+      "id": "anfora",
+      "nome": "Anfora",
+      "sinonimi": [
+        "vaso",
+        "ceramica"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "alloro--grecia-mitologia.png",
+      "id": "alloro",
+      "nome": "Alloro",
+      "sinonimi": [
+        "ramo",
+        "gloria"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "elmo--grecia-mitologia.png",
+      "id": "elmo",
+      "nome": "Elmo",
+      "sinonimi": [
+        "oplita",
+        "guerriero"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "tempio--grecia-mitologia.png",
+      "id": "tempio",
+      "nome": "Tempio",
+      "sinonimi": [
+        "santuario",
+        "edificio"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "lira--grecia-mitologia.png",
+      "id": "lira",
+      "nome": "Lira",
+      "sinonimi": [
+        "musica",
+        "arte"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "trireme--grecia-mitologia.png",
+      "id": "trireme",
+      "nome": "Trireme",
+      "sinonimi": [
+        "nave",
+        "flotta"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "olive--grecia-mitologia.png",
+      "id": "olive",
+      "nome": "Olive",
+      "sinonimi": [
+        "oliva",
+        "cibo"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "marmo--grecia-mitologia.png",
+      "id": "marmo",
+      "nome": "Marmo",
+      "sinonimi": [
+        "pietra",
+        "blocco"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "grano--grecia-mitologia.png",
+      "id": "grano",
+      "nome": "Grano",
+      "sinonimi": [
+        "spighe",
+        "cibo"
+      ],
+      "stile": "grecia-mitologia"
+    },
+    {
+      "file": "cavallo--western.png",
+      "id": "cavallo",
+      "nome": "Cavallo",
+      "sinonimi": [
+        "destriero",
+        "mustang"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "carro--western.png",
+      "id": "carro",
+      "nome": "Carro",
+      "sinonimi": [
+        "carovana",
+        "diligenza"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "cactus--western.png",
+      "id": "cactus",
+      "nome": "Cactus",
+      "sinonimi": [
+        "deserto",
+        "pianta"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "lazo--western.png",
+      "id": "lazo",
+      "nome": "Lazo",
+      "sinonimi": [
+        "corda"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "ferro-di-cavallo--western.png",
+      "id": "ferro-di-cavallo",
+      "nome": "Ferro di cavallo",
+      "sinonimi": [
+        "fortuna",
+        "ferro"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "whisky--western.png",
+      "id": "whisky",
+      "nome": "Whisky",
+      "sinonimi": [
+        "liquore",
+        "saloon"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "borraccia--western.png",
+      "id": "borraccia",
+      "nome": "Borraccia",
+      "sinonimi": [
+        "acqua"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "revolver--western.png",
+      "id": "revolver",
+      "nome": "Revolver",
+      "sinonimi": [
+        "pistola",
+        "colt"
+      ],
+      "stile": "western"
+    },
+    {
+      "file": "arco--fantasy-avventura.png",
+      "id": "arco",
+      "nome": "Arco",
+      "sinonimi": [
+        "frecce",
+        "arciere"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "bacchetta--fantasy-avventura.png",
+      "id": "bacchetta",
+      "nome": "Bacchetta",
+      "sinonimi": [
+        "bastone",
+        "magia"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "grimorio--fantasy-avventura.png",
+      "id": "grimorio",
+      "nome": "Grimorio",
+      "sinonimi": [
+        "libro",
+        "incantesimi"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "runa--fantasy-avventura.png",
+      "id": "runa",
+      "nome": "Runa",
+      "sinonimi": [
+        "pietra runica",
+        "magia"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "scaglia-drago--fantasy-avventura.png",
+      "id": "scaglia-drago",
+      "nome": "Scaglia di drago",
+      "sinonimi": [
+        "drago",
+        "scaglia"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "elmo--fantasy-avventura.png",
+      "id": "elmo",
+      "nome": "Elmo",
+      "sinonimi": [
+        "cavaliere",
+        "armatura"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "anello--fantasy-avventura.png",
+      "id": "anello",
+      "nome": "Anello",
+      "sinonimi": [
+        "gioiello",
+        "rubino"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "pergamena--fantasy-avventura.png",
+      "id": "pergamena",
+      "nome": "Pergamena",
+      "sinonimi": [
+        "rotolo",
+        "missione"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "lanterna--fantasy-avventura.png",
+      "id": "lanterna",
+      "nome": "Lanterna",
+      "sinonimi": [
+        "luce",
+        "lume"
+      ],
+      "stile": "fantasy-avventura"
+    },
+    {
+      "file": "artefatto-alieno--spazio.png",
+      "id": "artefatto-alieno",
+      "nome": "Artefatto alieno",
+      "sinonimi": [
+        "reliquia",
+        "cristallo"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "pezzo-robot--spazio.png",
+      "id": "pezzo-robot",
+      "nome": "Pezzo di robot",
+      "sinonimi": [
+        "robot",
+        "ricambio"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "satellite--spazio.png",
+      "id": "satellite",
+      "nome": "Satellite",
+      "sinonimi": [
+        "orbita",
+        "sonda"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "razzo--spazio.png",
+      "id": "razzo",
+      "nome": "Razzo",
+      "sinonimi": [
+        "lancio",
+        "nave"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "microchip--spazio.png",
+      "id": "microchip",
+      "nome": "Microchip",
+      "sinonimi": [
+        "chip",
+        "tecnologia"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "ossigeno--spazio.png",
+      "id": "ossigeno",
+      "nome": "Ossigeno",
+      "sinonimi": [
+        "bombola",
+        "aria"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "astronauta--spazio.png",
+      "id": "astronauta",
+      "nome": "Astronauta",
+      "sinonimi": [
+        "casco",
+        "equipaggio"
+      ],
+      "stile": "spazio"
+    },
+    {
+      "file": "pianeta--spazio.png",
+      "id": "pianeta",
+      "nome": "Pianeta",
+      "sinonimi": [
+        "mondo",
+        "colonia"
+      ],
+      "stile": "spazio"
+    }
+  ]
+}

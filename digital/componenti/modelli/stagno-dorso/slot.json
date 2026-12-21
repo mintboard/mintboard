@@ -1,0 +1,19 @@
+{
+  "fonte": "disposizione da ShuffleKit «Mossmere» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "marchio": {
+    "x": 110,
+    "y": 790,
+    "w": 530,
+    "h": 146,
+    "font": "Poppins",
+    "corpo": 34,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "testo": "Pesca una carta se il tiro finisce su una ninfea segnata"
+  }
+}

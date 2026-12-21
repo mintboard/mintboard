@@ -1,0 +1,32 @@
+{
+  "id": "worker-placement",
+  "nome": "Piazzamento lavoratori",
+  "nome_en": "Worker Placement",
+  "nome_bgg": "Worker Placement",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Si piazzano pedine su spazi azione del tabellone; uno spazio occupato non è disponibile agli altri.",
+  "descrizione_en": "Pawns are placed on action spaces on the board; an occupied space is not available to others.",
+  "come_funziona": "A turno ognuno piazza un lavoratore ed esegue l'azione dello spazio; a fine round si riprendono.",
+  "giochi": [
+    "Agricola",
+    "Stone Age",
+    "Lords of Waterdeep",
+    "Caylus"
+  ],
+  "pregi": "Scelte chiare e interazione indiretta.",
+  "rischi": "Pochi spazi frustrano, troppi tolgono interazione.",
+  "domande": [
+    "Quanti lavoratori a testa?",
+    "Gli spazi occupati sono bloccati del tutto?"
+  ],
+  "collegate": [
+    "Turn Order: Claim Action",
+    "Worker Placement, Different Worker Types"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/worker-placement.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 17,
+  "avvio": true
+}

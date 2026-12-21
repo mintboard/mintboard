@@ -1,0 +1,117 @@
+{
+  "fonte": "disposizione da ShuffleKit (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "nome": {
+    "x": 60,
+    "y": 36,
+    "w": 548,
+    "h": 74,
+    "font": "Archivo",
+    "corpo": 40,
+    "peso": 700,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "costo": {
+    "x": 627,
+    "y": 36,
+    "w": 74,
+    "h": 74,
+    "font": "Archivo",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "fondo"
+  },
+  "illustrazione": {
+    "x": 50,
+    "y": 122,
+    "w": 650,
+    "h": 472
+  },
+  "tipo": {
+    "x": 60,
+    "y": 604,
+    "w": 572,
+    "h": 54,
+    "font": "Archivo",
+    "corpo": 24,
+    "peso": 600,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "testo": {
+    "x": 72,
+    "y": 682,
+    "w": 606,
+    "h": 165,
+    "font": "Source Serif 4",
+    "corpo": 25,
+    "peso": 400,
+    "allinea": "sinistra",
+    "colore": "testo"
+  },
+  "ambientazione": {
+    "x": 80,
+    "y": 862,
+    "w": 590,
+    "h": 52,
+    "font": "Source Serif 4",
+    "corpo": 19,
+    "peso": 400,
+    "stile": "corsivo",
+    "allinea": "centro",
+    "colore": "secondario"
+  },
+  "attacco": {
+    "x": 112,
+    "y": 934,
+    "w": 76,
+    "h": 76,
+    "font": "Archivo",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "simbolo": {
+      "file": "simboli/spada.svg",
+      "x": 61,
+      "y": 954,
+      "w": 36,
+      "h": 36
+    }
+  },
+  "difesa": {
+    "x": 630,
+    "y": 934,
+    "w": 76,
+    "h": 76,
+    "font": "Archivo",
+    "corpo": 46,
+    "peso": 800,
+    "allinea": "centro",
+    "colore": "testo",
+    "simbolo": {
+      "file": "simboli/scudo.svg",
+      "x": 579,
+      "y": 954,
+      "w": 36,
+      "h": 36
+    }
+  },
+  "set": {
+    "x": 236,
+    "y": 946,
+    "w": 278,
+    "h": 52,
+    "font": "Archivo",
+    "corpo": 17,
+    "peso": 600,
+    "allinea": "centro",
+    "colore": "testo",
+    "spaziatura": 2
+  }
+}

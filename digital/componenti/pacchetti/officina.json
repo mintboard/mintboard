@@ -1,0 +1,78 @@
+{
+  "id": "officina",
+  "nome": "Officina",
+  "fonte": "ShuffleKit «Chassis» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Officina 1",
+      "modello": "officina",
+      "variante": "carbone",
+      "rif": "pacchetti/chassis-01.jpg",
+      "esempio": {
+        "nome": "Alaingranaggio",
+        "rarita": "Rara",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Officina 2",
+      "modello": "officina",
+      "variante": "progetto",
+      "rif": "pacchetti/chassis-02.jpg",
+      "esempio": {
+        "nome": "Razza filomarea",
+        "rarita": "Rara",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Officina 3",
+      "modello": "officina",
+      "variante": "segnale",
+      "rif": "pacchetti/chassis-03.jpg",
+      "esempio": {
+        "nome": "Segugio arrugginito",
+        "rarita": "Rara",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Officina 4",
+      "modello": "officina",
+      "variante": "carbone",
+      "rif": "pacchetti/chassis-04.jpg",
+      "esempio": {
+        "nome": "Scarabeo di muschio",
+        "rarita": "Rara",
+        "tipo": "Creatura · Costrutto",
+        "testo": "Quando entra in gioco, le tue altre creature guadagnano +1 difesa fino alla fine del turno.",
+        "attacco": "5",
+        "difesa": "7",
+        "set": "RE1 · 012/120 · RARA"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "officina-dorso",
+      "variante": "unico",
+      "rif": "pacchetti/chassis-05.jpg",
+      "dorso": true
+    }
+  ]
+}

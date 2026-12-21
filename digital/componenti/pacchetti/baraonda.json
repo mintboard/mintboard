@@ -1,0 +1,58 @@
+{
+  "id": "baraonda",
+  "nome": "Baraonda",
+  "fonte": "ShuffleKit «Rabble» (autorizzato)",
+  "formato": [
+    750,
+    1050
+  ],
+  "design": [
+    {
+      "nome": "Baraonda 1",
+      "modello": "baraonda",
+      "variante": "carta",
+      "rif": "pacchetti/rabble-01.jpg",
+      "esempio": {
+        "nome": "Alfiere",
+        "costo": "1"
+      }
+    },
+    {
+      "nome": "Baraonda 2",
+      "modello": "baraonda",
+      "variante": "ardesia",
+      "rif": "pacchetti/rabble-02.jpg",
+      "esempio": {
+        "nome": "Lanciere",
+        "costo": "2"
+      }
+    },
+    {
+      "nome": "Baraonda 3",
+      "modello": "baraonda",
+      "variante": "salvia",
+      "rif": "pacchetti/rabble-03.jpg",
+      "esempio": {
+        "nome": "Portafiaccola",
+        "costo": "3"
+      }
+    },
+    {
+      "nome": "Baraonda 4",
+      "modello": "baraonda",
+      "variante": "rosa",
+      "rif": "pacchetti/rabble-04.jpg",
+      "esempio": {
+        "nome": "Fattucchiera",
+        "costo": "9"
+      }
+    },
+    {
+      "nome": "Dorso",
+      "modello": "baraonda-dorso",
+      "variante": "carta",
+      "rif": "pacchetti/rabble-05.jpg",
+      "dorso": true
+    }
+  ]
+}

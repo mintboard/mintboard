@@ -1,0 +1,191 @@
+[
+ {
+  "id": "briscola",
+  "nome": "Briscola",
+  "genere": "Prese (trick taking)",
+  "come": "Briscola, The Crew",
+  "giocatori": "2",
+  "guida": "generi/prese.md",
+  "descrizione": "Carte in mano, una presa a giro, il seme di briscola vince. Informazione nascosta e carte che entrano in tavola."
+ },
+ {
+  "id": "bottega",
+  "nome": "Bottega",
+  "genere": "Deck building",
+  "come": "Dominion",
+  "giocatori": "2-4",
+  "guida": "generi/deck-building.md",
+  "descrizione": "Ognuno costruisce il proprio mazzo comprando carte dal mercato: azioni, monete e terre che valgono punti."
+ },
+ {
+  "id": "galleria",
+  "nome": "Galleria",
+  "genere": "Aste",
+  "come": "Modern Art",
+  "giocatori": "3-5",
+  "guida": "generi/aste.md",
+  "descrizione": "Quadri messi all'asta a giro unico; il valore dei pittori lo decide il mercato, stagione dopo stagione."
+ },
+ {
+  "id": "raccolto",
+  "nome": "Raccolto della valle",
+  "genere": "Piazzamento lavoratori",
+  "come": "Everdell, Raiders of the North Sea",
+  "giocatori": "2-4",
+  "guida": "generi/piazzamento-lavoratori.md",
+  "descrizione": "Lavoratori nei luoghi della valle, risorse, edifici da costruire, plance personali e dadi al fiume."
+ },
+ {
+  "id": "sacco",
+  "nome": "Sacco del mercante",
+  "genere": "Bag building",
+  "come": "Orléans",
+  "giocatori": "1-4",
+  "guida": "generi/bag-building.md",
+  "descrizione": "Peschi seguaci dal tuo sacchetto, li usi nei luoghi e ne recluti di nuovi che entrano nel sacchetto."
+ },
+ {
+  "id": "corsa",
+  "nome": "Corsa delle bestie",
+  "genere": "Roll & move",
+  "come": "Magical Athlete, Monopoly",
+  "giocatori": "2-8",
+  "guida": "generi/roll-and-move.md",
+  "descrizione": "Tira il dado e avanza su un percorso con caselle speciali; scatti da usare al momento giusto."
+ },
+ {
+  "id": "taccuino",
+  "nome": "Taccuino dei numeri",
+  "genere": "Roll & write",
+  "come": "Railroad Ink",
+  "giocatori": "1-20",
+  "guida": "generi/roll-and-write.md",
+  "descrizione": "Due dadi per tutti, un foglio a testa: scegli dove scrivere ogni numero. Fino a 20 giocatori."
+ },
+ {
+  "id": "vetrate",
+  "nome": "Vetrate",
+  "genere": "Astratto",
+  "come": "Sagrada, Azul",
+  "giocatori": "1-4",
+  "guida": "generi/astratti.md",
+  "descrizione": "Prendi vetri colorati dal mercato e componi la vetrata senza accostare colori uguali."
+ },
+ {
+  "id": "corsa-esagoni",
+  "nome": "Corsa agli esagoni",
+  "genere": "Astratto di movimento",
+  "come": "giochi di pedine su esagoni",
+  "giocatori": "2",
+  "guida": "generi/astratti.md",
+  "descrizione": "Tabellone a esagoni, pedine che si muovono e catturano, mosse in due clic o trascinando."
+ },
+ {
+  "id": "trono",
+  "nome": "Il trono vacante",
+  "genere": "Controllo del territorio",
+  "come": "The King is Dead",
+  "giocatori": "2-4",
+  "guida": "generi/controllo-territorio.md",
+  "descrizione": "Seguaci nelle regioni, maggioranze che danno punti, la mossa per scacciare gli avversari."
+ },
+ {
+  "id": "sorte",
+  "nome": "Spingi la sorte",
+  "genere": "Push your luck",
+  "come": "Can't Stop, Flip 7",
+  "giocatori": "2-10",
+  "guida": "generi/push-your-luck.md",
+  "descrizione": "Tira ancora o fermati? Dadi, un banco da proteggere e la moneta per raddoppiare o perdere tutto."
+ },
+ {
+  "id": "carovane",
+  "nome": "Carovane",
+  "genere": "Draft",
+  "come": "7 Wonders, 7 Wonders Duel",
+  "giocatori": "2-7",
+  "guida": "generi/draft.md",
+  "descrizione": "Tieni una carta e passa le altre: set di merci, maggioranze, mani nascoste."
+ },
+ {
+  "id": "dispensa",
+  "nome": "La dispensa",
+  "genere": "Gestione risorse",
+  "come": "Agricola",
+  "giocatori": "1-4",
+  "guida": "generi/gestione-risorse.md",
+  "descrizione": "Luoghi che accumulano risorse, trasformazioni, la famiglia da sfamare al raccolto."
+ },
+ {
+  "id": "gemmario",
+  "nome": "Gemmario",
+  "genere": "Collezione (set collection)",
+  "come": "Splendor",
+  "giocatori": "2-4",
+  "guida": "generi/collezione.md",
+  "descrizione": "Gemme dalla banca, carte che danno sconti permanenti, la corsa a 12 punti."
+ },
+ {
+  "id": "sintonia",
+  "nome": "Sintonia",
+  "genere": "Cooperativo in tempo reale",
+  "come": "The Mind",
+  "giocatori": "2-4",
+  "guida": "generi/tempo-reale.md",
+  "descrizione": "Niente turni: carte in ordine crescente senza parlarsi, vite, livelli e una stella da usare tutti d'accordo."
+ },
+ {
+  "id": "scacchiera",
+  "nome": "Scacchiera",
+  "genere": "Astratto con i pezzi degli scacchi",
+  "come": "Scacchi, Shogi, varianti degli scacchi",
+  "giocatori": "2",
+  "guida": "generi/astratti.md",
+  "descrizione": "Scacchiera 8x8 con i pezzi degli scacchi in 3D: ogni pezzo ha il suo movimento, si vince catturando il re. Da cambiare: pezzi, mosse, scacchiera."
+ },
+ {
+  "id": "domino",
+  "nome": "Domino",
+  "genere": "Tessere del domino",
+  "come": "Domino, Mexican Train, Dominosa",
+  "giocatori": "2-4",
+  "guida": "generi/astratti.md",
+  "descrizione": "Tessere doppio-sei da attaccare alla fila con lo stesso numero, mucchio da cui pescare, punti dai puntini degli altri."
+ },
+ {
+  "id": "poker",
+  "nome": "Poker con la ruota",
+  "genere": "Carte francesi e fiches",
+  "come": "Poker, Blackjack, Scala 40",
+  "giocatori": "2-4",
+  "guida": "generi/push-your-luck.md",
+  "descrizione": "Mazzo francese da 52 carte, fiches da puntare e una ruota della fortuna che decide la posta di ogni mano."
+ },
+ {
+  "id": "binari",
+  "nome": "Binari",
+  "genere": "Rete di città (collegamento di tratte)",
+  "come": "Ticket to Ride",
+  "giocatori": "2-4",
+  "guida": "generi/rete-citta.md",
+  "descrizione": "Carte vagone a colori, tratte da conquistare tra 12 città, due biglietti segreti da collegare."
+ },
+ {
+  "id": "isola-raccolti",
+  "nome": "Isola dei Raccolti",
+  "genere": "Costruzione e commercio su esagoni",
+  "come": "Catan",
+  "giocatori": "2-4",
+  "guida": "generi/gestione-risorse.md",
+  "descrizione": "Esagoni che producono a ogni tiro, villaggi sugli incroci e strade sui lati, scambi con la banca: la corsa a 8 punti."
+ },
+ {
+  "id": "allerta",
+  "nome": "Allerta",
+  "genere": "Cooperativo contro il gioco",
+  "come": "Pandemic",
+  "giocatori": "2-4",
+  "guida": "generi/gestione-risorse.md",
+  "descrizione": "Tutti insieme contro tre contagi su 12 città: spostarsi, curare, scambiarsi carte e scoprire i tre antidoti prima dei focolai."
+ }
+]

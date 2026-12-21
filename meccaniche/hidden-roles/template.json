@@ -1,0 +1,32 @@
+{
+  "id": "hidden-roles",
+  "nome": "Ruoli nascosti",
+  "nome_en": "Hidden Roles",
+  "nome_bgg": "Hidden Roles",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Ognuno ha un ruolo segreto che gli altri devono scoprire.",
+  "descrizione_en": "Everyone has a secret role the others must uncover.",
+  "come_funziona": "All'inizio si distribuiscono ruoli coperti; alcuni sanno chi sono i compagni.",
+  "giochi": [
+    "Lupus in tabula",
+    "The Resistance",
+    "Secret Hitler",
+    "Avalon"
+  ],
+  "pregi": "Deduzione sociale.",
+  "rischi": "Giocatori timidi in difficoltà.",
+  "domande": [
+    "Quanti ruoli nascosti e cosa sanno?"
+  ],
+  "collegate": [
+    "Traitor Game",
+    "Voting",
+    "Deduction"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/hidden-roles.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 165,
+  "avvio": true
+}

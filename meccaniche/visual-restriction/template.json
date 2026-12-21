@@ -1,0 +1,28 @@
+{
+  "id": "visual-restriction",
+  "nome": "Visuale limitata",
+  "nome_en": "Visual Restriction",
+  "nome_bgg": "Visual Restriction",
+  "famiglia": "Ruoli, squadre e informazione nascosta",
+  "descrizione": "Un giocatore non può vedere qualcosa: è bendato o dietro uno schermo.",
+  "descrizione_en": "A player cannot see something: blindfolded or behind a screen.",
+  "come_funziona": "Si gioca a occhi chiusi o senza vedere parte del tavolo.",
+  "giochi": [
+    "Captain Sonar (schermo)",
+    "giochi party bendati"
+  ],
+  "pregi": "Divertente nei party e nei cooperativi.",
+  "rischi": "Rischio di sbirciare.",
+  "domande": [
+    "Cosa non si può vedere?"
+  ],
+  "collegate": [
+    "Communication Limits"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/visual-restriction.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 175,
+  "avvio": false
+}

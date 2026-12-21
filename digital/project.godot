@@ -1,0 +1,28 @@
+; Mintboard · Digital version: il gioco da tavolo trasformato in videogioco (locale, contro l'AI, online).
+
+config_version=5
+
+[application]
+
+config/name="Mintboard"
+; M65: il nome mostrato è Mintboard, i dati dell'utente restano nella cartella di prima
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Reiner Digital"
+config/icon="res://icona-app-256.png"
+config/windows_native_icon="res://icona.ico"
+config/description="La versione digitale dei giochi da tavolo creati con Mintboard"
+run/main_scene="res://interfaccia/principale.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

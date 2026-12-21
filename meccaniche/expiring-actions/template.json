@@ -1,0 +1,28 @@
+{
+  "id": "expiring-actions",
+  "nome": "Azioni che scadono",
+  "nome_en": "Expiring Actions",
+  "nome_bgg": "Expiring Actions",
+  "famiglia": "Azioni e piazzamento",
+  "descrizione": "Un'azione disponibile scade se non la si usa in tempo.",
+  "descrizione_en": "An available action expires if not used in time.",
+  "come_funziona": "Opportunità con un limite di round; se nessuno le prende spariscono.",
+  "giochi": [
+    "Kemet (carte)",
+    "alcuni deck builder"
+  ],
+  "pregi": "Urgenza.",
+  "rischi": "Può sembrare punitivo.",
+  "domande": [
+    "Cosa scade e quando?"
+  ],
+  "collegate": [
+    "Events"
+  ],
+  "immagine": {
+    "url": "/meccaniche-img/expiring-actions.png",
+    "fonte": "Reiner Engine"
+  },
+  "ordine": 24,
+  "avvio": false
+}

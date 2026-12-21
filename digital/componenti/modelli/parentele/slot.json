@@ -1,0 +1,110 @@
+{
+  "fonte": "disposizione da ShuffleKit «Burrowby» (autorizzato); grafica originale Reiner",
+  "formato": [
+    750,
+    1050
+  ],
+  "illustrazione": {
+    "x": 84,
+    "y": 183,
+    "w": 582,
+    "h": 582
+  },
+  "nome": {
+    "x": 96,
+    "y": 70,
+    "w": 558,
+    "h": 86,
+    "font": "Lora",
+    "corpo": 42,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "accento"
+  },
+  "testo": {
+    "x": 100,
+    "y": 410,
+    "w": 550,
+    "h": 130,
+    "font": "Lora",
+    "corpo": 76,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "tipo": {
+    "x": 60,
+    "y": 790,
+    "w": 630,
+    "h": 84,
+    "font": "Lora",
+    "corpo": 58,
+    "peso": 700,
+    "allinea": "centro",
+    "colore": "testo"
+  },
+  "fissi": [
+    {
+      "x": 262,
+      "y": 882,
+      "w": 226,
+      "h": 30,
+      "font": "Poppins",
+      "corpo": 17,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "primario",
+      "maiuscolo": true,
+      "spaziatura": 3,
+      "testo": "In famiglia"
+    },
+    {
+      "x": 64,
+      "y": 924,
+      "w": 133,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 24,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "accento",
+      "testo": "Padre"
+    },
+    {
+      "x": 227,
+      "y": 924,
+      "w": 133,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 24,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "accento",
+      "testo": "Madre"
+    },
+    {
+      "x": 390,
+      "y": 924,
+      "w": 133,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 24,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "accento",
+      "testo": "Figlio"
+    },
+    {
+      "x": 553,
+      "y": 924,
+      "w": 133,
+      "h": 48,
+      "font": "Poppins",
+      "corpo": 24,
+      "peso": 800,
+      "allinea": "centro",
+      "colore": "accento",
+      "testo": "Figlia"
+    }
+  ]
+}
