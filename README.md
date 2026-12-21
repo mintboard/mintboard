@@ -12,6 +12,10 @@
 
 ## Install
 
+**Windows:** download [Mintboard-Setup.exe](https://github.com/mintboard/mintboard/releases/latest/download/Mintboard-Setup.exe) and open it. It installs Mintboard with Node and (optionally) Godot, no admin rights needed, and adds the Mintboard icon to the desktop and Start menu. If Windows shows "Windows protected your PC", choose More info, then Run anyway.
+
+With the terminal (Mac, Linux, or Windows without the installer):
+
 You need [Node.js 22+](https://nodejs.org). No `npm install`: the dashboard has no dependencies.
 
 ```
@@ -55,6 +59,10 @@ The online version at [mintboard.co](https://mintboard.co) (accounts, AI credits
 - Editor di carte, plance, temi, print-and-play e stampa 3D (OpenSCAD).
 
 ### Installazione
+
+**Windows:** scarica [Mintboard-Setup.exe](https://github.com/mintboard/mintboard/releases/latest/download/Mintboard-Setup.exe) e aprilo. Installa Mintboard con Node e (se vuoi) Godot, senza permessi di amministratore, e mette l’icona di Mintboard sul desktop e nel menu Start. Se Windows mostra «PC protetto», scegli Ulteriori informazioni e poi Esegui comunque.
+
+Dal terminale (Mac, Linux, o Windows senza installer):
 
 Serve [Node.js 22+](https://nodejs.org). Niente `npm install`: la dashboard non ha dipendenze.
 
