@@ -4,13 +4,14 @@
 // e il motore web ci arriva con ?stanze=<origine> nel link (rete.gd).
 // shortcut: le stanze vivono in memoria e spariscono al riavvio del server; per l'online pubblico serve un server ospitato
 // che conosca lo stato e mandi a ognuno solo la sua vista (vedi rete.gd).
-// shortcut: rotte aperte senza limiti di frequenza né tetto al numero di stanze e mosse; online vanno aggiunti prima di esporle.
+// shortcut: nessun limite di frequenza qui: online lo mette la porta davanti.
 import http from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const stanze = new Map();
+const MAX_STANZE = 500, MAX_MOSSE = 5000, SCADE = 24 * 3_600_000;   // una stanza ferma da un giorno si toglie
 const fail = (code, msg) => Object.assign(new Error(msg), { status: code });
 
 /** Le rotte delle stanze; leggi(req, limite) restituisce il corpo della richiesta come Buffer. */
@@ -20,9 +21,11 @@ export function rotteStanze(leggi) {
     'POST /api/stanze': async (req) => {
       const { gioco, posti, seme } = await json(req, 16 * 1024);
       if (!SLUG.test(gioco || '') || !(posti >= 1 && posti <= 8)) throw fail(400, 'Stanza non valida');
+      for (const [k, s] of stanze) if (Date.now() - s.vista > SCADE) stanze.delete(k);
+      if (stanze.size >= MAX_STANZE) throw fail(429, 'Troppe stanze aperte: riprova più tardi');
       let id;
       do id = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''); while (stanze.has(id));
-      stanze.set(id, { gioco, seme: Number(seme) || 0, posti: Array(posti).fill(null), gettoni: [], mosse: [], creata: Date.now() });
+      stanze.set(id, { gioco, seme: Number(seme) || 0, posti: Array(posti).fill(null), gettoni: [], mosse: [], vista: Date.now() });
       return { id };
     },
     'POST /api/stanze/entra': async (req) => {
@@ -41,7 +44,9 @@ export function rotteStanze(leggi) {
       if (!st) throw fail(404, 'Stanza non trovata');
       if (!Number.isInteger(posto) || !st.gettoni[posto] || st.gettoni[posto] !== gettone) throw fail(403, 'Questo posto non è tuo');
       if (n !== st.mosse.length) throw fail(409, 'Mossa fuori ordine');
+      if (n >= MAX_MOSSE) throw fail(409, 'Questa partita è troppo lunga');
       st.mosse.push({ n, posto, mossa });
+      st.vista = Date.now();
       return { ok: true };
     },
     'GET /api/stanze/stato': async (req, q) => {

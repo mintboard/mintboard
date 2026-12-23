@@ -79,6 +79,11 @@ console.log('ok sicurezza');
     assert.deepEqual([(await prova()).st, (await prova()).j.errore], [404, 'Godot non trovato'], 'dopo la conferma si passa');
     fs.appendFileSync(path.join(gioco, 'digital', 'regole.gd'), '# cambiato\n');
     assert.equal((await prova()).st, 428, 'file cambiato: si chiede di nuovo');
+    // una versione web o un pacchetto arrivati già pronti con il gioco non si aprono
+    fs.mkdirSync(path.join(gioco, 'digital', 'build', 'web'), { recursive: true });
+    fs.writeFileSync(path.join(gioco, 'digital', 'build', 'web', 'index.html'), '<script>alert(1)</script>');
+    fs.writeFileSync(path.join(gioco, 'digital', 'build', 'pacchetto.json'), '{}');
+    assert.deepEqual([(await chiedi('GET', `/gioca/${slug}/`)).st, (await chiedi('GET', `/pacchetto/${slug}.json`)).st], [409, 409]);
     // stanze: si muove solo per il posto di cui si ha il gettone
     const { id } = (await chiedi('POST', '/api/stanze', { gioco: 'zz', posti: 2, seme: 1 })).j;
     const a = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'A' })).j, b = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'B' })).j;

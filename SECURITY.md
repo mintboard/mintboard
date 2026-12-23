@@ -12,6 +12,7 @@ Please do not open a public issue. Use GitHub's private reporting ("Report a vul
 - The dashboard never writes hidden folders of a game (`.claude`, `.git`…), and Claude Code runs without the game's own settings, with hooks disabled and only the Read, Write, Edit, Glob and Grep tools.
 - The MCP tool `regolamento.importa` reads only `.md`, `.txt`, `.pdf` and `.docx` files outside hidden folders.
 - Game code (`digital/*.gd`) with calls that can touch your PC or the network runs only after you confirm it in the dashboard, once per game and file version. This is a warning, not a sandbox: open only games from people you trust.
+- A ready-made web build or package inside a game you received is refused: only the ones exported on your PC open.
 
 ---
 

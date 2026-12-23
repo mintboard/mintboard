@@ -2076,6 +2076,22 @@ async function cronacaPartita(g, f) {
   return { ...esito, cronaca: righe.slice(Math.max(0, inizio), righe.indexOf(fine)).join('\n').trim() };
 }
 
+// Una versione web o un pacchetto già pronti dentro un gioco ricevuto girerebbero allo stesso indirizzo della dashboard, senza il
+// controllo sul codice: si aprono solo quelli fatti qui, riconosciuti dai loro file (nome, dimensione, data).
+const WEB_MIE = path.join(ROOT, 'dashboard', 'personale', 'web-esportate.json');
+async function improntaWeb(g, cosa) {
+  const p = path.join(baseOf(g), 'digital', 'build', cosa);
+  const file = ['', ...(await fs.readdir(p, { recursive: true }).catch(() => [])).sort()];
+  const righe = await Promise.all(file.map(async (f) => { const s = await fs.stat(path.join(p, f)).catch(() => null); return s?.isFile() ? `${f}:${s.size}:${Math.round(s.mtimeMs)}` : f; }));
+  return createHash('sha256').update(righe.join('\n')).digest('hex');
+}
+export async function fattaQui(g, cosa) { return (await readJSON(WEB_MIE, {}))[`${g}/${cosa}`] === await improntaWeb(g, cosa); }
+async function segnaFattaQui(g, cosa) {
+  const impronta = await improntaWeb(g, cosa);
+  await fs.mkdir(path.dirname(WEB_MIE), { recursive: true });
+  await fs.writeFile(WEB_MIE, JSON.stringify({ ...(await readJSON(WEB_MIE, {})), [`${g}/${cosa}`]: impronta }, null, 2) + '\n');
+}
+
 /** Esporta la versione digitale per il browser in giochi/<g>/digital/build/web/ (servita su /gioca/<g>/). Servono i modelli di esportazione Web di Godot. */
 async function esportaDigital(g) {
   if (!(await modelliWeb())) throw fail(409, 'Mancano i modelli di esportazione Web di Godot: in Godot, Editor → Gestisci modelli di esportazione → Scarica e installa');
@@ -2083,6 +2099,7 @@ async function esportaDigital(g) {
   const exe = await godotBin();
   const consolle = exe.replace(/\.exe$/i, '_console.exe');
   const out = path.join(baseOf(g), 'digital', 'build', 'web');
+  if (!(await fattaQui(g, 'web'))) await fs.rm(out, { recursive: true, force: true });   // niente file arrivati da fuori accanto a quelli esportati
   await fs.mkdir(out, { recursive: true });
   await fs.writeFile(path.join(DIGITAL, 'gioco_predefinito.txt'), g);
   // E7: nel pacchetto web solo il tema, il mazzo e il tabellone del gioco (con tutto il catalogo era 700 MB, ~22 s di esportazione)
@@ -2093,6 +2110,7 @@ async function esportaDigital(g) {
   const r = await esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '--export-release', 'Web', path.join(out, 'index.html')], 600000)
     .finally(async () => { await fs.writeFile(presets, presetsPrima); await fs.utimes(presets, presetsData, presetsData); });
   if (!existsSync(path.join(out, 'index.html'))) throw fail(500, 'Esportazione non riuscita: ' + r.testo.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 3).join(' · '));
+  await segnaFattaQui(g, 'web');
   return { ok: true, link: `/gioca/${g}/` };
 }
 
@@ -2242,6 +2260,7 @@ async function pacchettoDigital(g) {
   const out = path.join(baseOf(g), 'digital', 'build', 'pacchetto.json');
   const testo = JSON.stringify({ gioco: g, file });
   await fs.writeFile(out, testo);
+  await segnaFattaQui(g, 'pacchetto.json');
   return { byte: Buffer.byteLength(testo), file: voci.length };
 }
 
@@ -2356,7 +2375,7 @@ async function webAggiornata(g) {
   await breveVisto(g).catch(() => {});
   const prima = await statoWeb(g);
   const presente = existsSync(path.join(baseOf(g), 'digital', 'build', 'web', 'index.html'));
-  if (presente && !prima.web_vecchia) return { link: `/gioca/${g}/`, ...prima, rifatta: false };
+  if (presente && !prima.web_vecchia && await fattaQui(g, 'web')) return { link: `/gioca/${g}/`, ...prima, rifatta: false };
   if (!_esportazioni.has(g)) _esportazioni.set(g, esportaDigital(g).finally(() => _esportazioni.delete(g)));
   await _esportazioni.get(g);
   return { link: `/gioca/${g}/`, ...(await statoWeb(g)), rifatta: true };
@@ -3635,6 +3654,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
     } else if (req.method === 'GET' && url.pathname.startsWith('/gioca/')) {
       const [, , g, ...resto] = url.pathname.split('/');
+      if (!(await fattaQui(decodeURIComponent(g), 'web'))) throw fail(409, 'Questa versione web non è stata esportata qui: apri il gioco con «Apri sul web», nella scheda Digital');
       const p = inside(path.join(baseOf(decodeURIComponent(g)), 'digital', 'build', 'web'), decodeURIComponent(resto.join('/')) || 'index.html');
       if (url.searchParams.get('schermo') === 'intero' && path.basename(p) === 'index.html') {   // M59.9: «Schermo intero» dalla dashboard
         const html = (await readText(p)).replace('</head>', `${SCHERMO_INTERO}</head>`);
@@ -3650,6 +3670,7 @@ const server = http.createServer(async (req, res) => {
       let g = decodeURIComponent(url.pathname.slice('/pacchetto/'.length, -'.json'.length));
       const id = url.searchParams.get('link');
       if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) throw fail(403, 'Il gioco si apre solo da questo computer');
+      if (!(await fattaQui(g, 'pacchetto.json'))) throw fail(409, 'Questo pacchetto non è stato fatto qui: apri il gioco con «Apri sul web», nella scheda Digital');
       await serveFile(req, res, url, path.join(baseOf(g), 'digital', 'build', 'pacchetto.json'));
     } else if (req.method === 'GET' && url.pathname === '/api/stampa3d/scarica') {   // M73.2: il file per lo slicer
       const q = url.searchParams, formato = q.get('formato') === 'stl' ? 'stl' : '3mf';
