@@ -13,6 +13,7 @@ signal errore(testo: String)
 var base := "http://127.0.0.1:4747"
 var stanza := ""
 var posto := -1
+var _gettone := ""   # la prova che il posto è nostro (stanze.mjs)
 var ricevute := 0
 var _http: HTTPRequest
 var _timer: Timer
@@ -63,13 +64,14 @@ func entra(codice: String, nome: String) -> bool:
 		return false
 	stanza = codice
 	posto = int(d.posto)
+	_gettone = str(d.get("gettone", ""))
 	ricevute = 0
 	_timer.start()
 	stanza_pronta.emit(d)
 	return true
 
 func invia(mossa: Dictionary, n: int) -> void:
-	await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/mossa", {"id": stanza, "posto": posto, "n": n, "mossa": mossa})
+	await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/mossa", {"id": stanza, "posto": posto, "gettone": _gettone, "n": n, "mossa": mossa})
 
 func _chiedi_mosse() -> void:
 	if stanza == "" or _occupato:

@@ -25,6 +25,82 @@ assert.throws(() => senzaNascosti('asset\\.git'));
 assert.equal(senzaNascosti('fonti/regole.md'), 'fonti/regole.md');
 console.log('ok sicurezza');
 
+{ // sicurezza, 2026-12-23: Markdown, percorsi, Claude Code, codice dei giochi, stanze, indirizzi malformati
+  const fs = await import('node:fs'), os = await import('node:os'), http = await import('node:http');
+  const { spawn, execFileSync } = await import('node:child_process');
+  const { trovaClaude, codicePericoloso } = await import('./server.mjs');
+  // un'immagine dentro un link, o un segno a cavallo di un'immagine, non aprono gli attributi
+  const attributi = (h) => [...h.matchAll(/<[a-z]+((?:\s+[a-z-]+(?:="[^"]*")?)*)\s*>/g)].flatMap((m) => [...m[1].matchAll(/([a-z-]+)(?:="([^"]*)")?/g)].filter((a) => a[1].startsWith('on')).map((a) => a[2]));
+  for (const x of ['![[foo](componente:pezzi/zz)bar](https://x/onerror=PAYLOAD//)', '![[[ onerror=PAYLOAD x](componente:a/b) ]]', '![⟨ onerror=PAYLOAD ](componente:a/b)|template:x⟩', '![a ![b](componente:x/y) onerror=PAYLOAD](modello:z)']) {
+    const h = md(x);
+    assert.ok(!attributi(h).length && !/<[^>]*"[^>]*<|<img[^>]*<(a|span|img)/.test(h), 'Markdown che esce da un attributo: ' + h);
+  }
+  assert.ok(!/<a /.test(md('[x](javascript:alert(1)) [y](data:text/html,z)')), 'solo link http e https');
+  assert.match(md('[**ok**](https://e.it/?a=1&b=2) ![Re](componente:pezzi/meeple_re)'), /<a href="https:\/\/e\.it\/\?a=1&amp;b=2"[^>]*><strong>ok<\/strong><\/a> <img class="comp comp-pezzi" src="\/componenti\/pezzi\/meeple_re\.png" alt="Re"/, 'link e figure come prima');
+  // gioco.json può arrivare da altri: anche i campi che dovrebbero essere numeri passano da esc()
+  const app = fs.readFileSync('dashboard/public/app.js', 'utf8');
+  assert.ok(app.includes('const range = (g) => esc(') && !/\$\{(?:g|gi|scheda)\.(?:durata_minuti|eta_minima|peso|min|max|ideale)(?:\}| \|\|| \?\?)/.test(app), 'campo di gioco.json senza esc() in app.js');
+  for (const p of ['C:.claude/settings.json', 'c:.claude', 'digital/regole.gd::$DATA', 'CLAUDE~1/settings.json']) assert.throws(() => senzaNascosti(p), /non permessa/, p);
+  // claude: solo un percorso assoluto, mai quello dentro un gioco o nella cartella corrente
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-sic-')), slug = 'zz-sicurezza', gioco = path.resolve('giochi', slug), nome = process.platform === 'win32' ? 'claude.exe' : 'claude';
+  fs.mkdirSync(path.join(gioco, 'digital'), { recursive: true });
+  let srv;
+  try {
+    for (const d of [gioco, tmp]) fs.writeFileSync(path.join(d, nome), '');
+    assert.equal(trovaClaude({ PATH: ['.', '', gioco, tmp].join(path.delimiter) }), path.join(tmp, nome));
+    const senza = trovaClaude({ PATH: gioco });
+    assert.ok(path.isAbsolute(senza) && !senza.startsWith(gioco));
+    const server = fs.readFileSync('dashboard/server.mjs', 'utf8');
+    assert.ok(server.includes("'--setting-sources', ''") && !/'--setting-sources', '[^']/.test(server), 'le impostazioni .claude di un gioco non si caricano');
+    // le chiamate pericolose si trovano; i giochi veri non ne hanno
+    for (const c of ['OS.execute("x", [])', 'var o = OS', 'OS . create_process("x", [])', 'OS.shell_open("x")', 'FileAccess.open("C:/x", FileAccess.READ)', 'FileAccess.open(p, FileAccess.READ)', 'FileAccess.open("res://nucleo/x.gd", FileAccess.WRITE)', 'DirAccess.remove_absolute(p)', 'FileAccess.get_file_as_string("res://../../x")', 'load("user://x.gd")', 'load(p)', 'JavaScriptBridge.eval("x")', 'HTTPRequest.new()', 'StreamPeerTCP.new()', 'Engine.get_singleton("O" + "S")', '@tool'])
+      assert.equal(codicePericoloso('extends RefCounted\n' + c).length, 1, 'non trovata: ' + c);
+    for (const c of ['FileAccess.get_file_as_string((get_script() as Script).resource_path.get_base_dir() + "/carte.json")', 'load(get_script().resource_path.get_base_dir().path_join("politica.gd"))', 'load("res://nucleo/x.gd")', 'FileAccess.open("user://x.json", FileAccess.WRITE)', 'if OS.has_feature("web"): pass'])
+      assert.deepEqual(codicePericoloso(c), [], 'falso allarme: ' + c);
+    const veri = [...fs.readdirSync('giochi').map((g) => path.join('giochi', g, 'digital', 'regole.gd')), ...fs.readdirSync('digital/giochi').map((g) => path.join('digital/giochi', g, 'regole.gd'))].filter((p) => fs.existsSync(p));
+    for (const p of veri) assert.deepEqual(codicePericoloso(fs.readFileSync(p, 'utf8')), [], p);
+    // il server vero, senza Godot: il codice pericoloso si ferma (428) finché il designer non conferma proprio quei file
+    fs.writeFileSync(path.join(gioco, 'digital', 'regole.gd'), 'extends RefCounted\nfunc _init():\n\tOS.execute("calc", [])\n');
+    const porta = await new Promise((ok) => { const s = http.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
+    srv = spawn(process.execPath, ['dashboard/server.mjs'], { env: { ...process.env, PORT: String(porta), HOST: '127.0.0.1', MINTBOARD_ONLINE: '', GODOT_BIN: '', LOCALAPPDATA: tmp }, stdio: ['ignore', 'pipe', 'ignore'] });
+    await new Promise((ok, ko) => { srv.stdout.once('data', ok); srv.once('exit', () => ko(new Error('il server non parte'))); });
+    const chiedi = (method, p, corpo) => new Promise((ok, ko) => { const r = http.request({ host: '127.0.0.1', port: porta, method, path: p }, (x) => { let b = ''; x.on('data', (c) => { b += c; }); x.on('end', () => ok({ st: x.statusCode, h: x.headers, j: (() => { try { return JSON.parse(b); } catch { return b; } })() })); }); r.on('error', ko); r.end(corpo && JSON.stringify(corpo)); });
+    assert.equal((await chiedi('GET', '//')).st, 400, 'un indirizzo malformato non ferma il server');
+    assert.match((await chiedi('GET', '/')).h['content-security-policy'], /frame-ancestors 'self'/);
+    assert.equal((await chiedi('PUT', `/api/file?g=${slug}&p=C:.claude/settings.json`, { text: '{}' })).st, 403);
+    assert.ok(!fs.existsSync(path.join(gioco, '.claude')));
+    const prova = () => chiedi('POST', `/api/digital/verifica?g=${slug}`);
+    const r = await prova();
+    assert.ok(r.st === 428 && /OS\.execute/.test(r.j.codice.trovate[0]) && /dashboard/.test(r.j.errore), 'codice pericoloso: chiede conferma');
+    // dall'MCP e dalla CLI la stessa fermata: l'agente non può confermare al posto del designer
+    assert.throws(() => execFileSync(process.execPath, ['cli/mintboard.mjs', 'partite', 'simula', '--g', slug, '--conferma'], { env: { ...process.env, MINTBOARD_URL: `http://127.0.0.1:${porta}` }, stdio: 'pipe' }), /conferma lì/);
+    assert.equal((await chiedi('POST', `/api/digital/consenti?g=${slug}`, { impronta: 'altra' })).st, 409, 'si conferma solo il codice visto');
+    assert.equal((await chiedi('POST', `/api/digital/consenti?g=${slug}`, { impronta: r.j.codice.impronta })).st, 200);
+    assert.deepEqual([(await prova()).st, (await prova()).j.errore], [404, 'Godot non trovato'], 'dopo la conferma si passa');
+    fs.appendFileSync(path.join(gioco, 'digital', 'regole.gd'), '# cambiato\n');
+    assert.equal((await prova()).st, 428, 'file cambiato: si chiede di nuovo');
+    // stanze: si muove solo per il posto di cui si ha il gettone
+    const { id } = (await chiedi('POST', '/api/stanze', { gioco: 'zz', posti: 2, seme: 1 })).j;
+    const a = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'A' })).j, b = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'B' })).j;
+    const muovi = (posto, gettone) => chiedi('POST', '/api/stanze/mossa', { id, posto, gettone, n: 0, mossa: {} }).then((x) => x.st);
+    assert.deepEqual([await muovi(0), await muovi(0, b.gettone), await muovi(0, a.gettone)], [403, 403, 200]);
+    assert.ok(!JSON.stringify((await chiedi('GET', `/api/stanze/stato?id=${id}`)).j).includes(a.gettone), 'i gettoni non si leggono dallo stato');
+  } finally {
+    if (srv?.exitCode === null) await new Promise((ok) => { srv.once('exit', ok); srv.kill(); });
+    for (const d of [gioco, path.resolve('digital/giochi', slug)]) fs.rmSync(d, { recursive: true, force: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
+    const f = 'dashboard/personale/codice-consentito.json';
+    if (fs.existsSync(f)) { const c = JSON.parse(fs.readFileSync(f, 'utf8')); delete c[slug]; if (Object.keys(c).length) fs.writeFileSync(f, JSON.stringify(c, null, 2) + '\n'); else fs.rmSync(f); }
+  }
+  // l'MCP registrato da npm ha la versione esatta
+  const npm = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-npm-'));
+  fs.cpSync('cli', path.join(npm, 'node_modules', 'mintboard'), { recursive: true });
+  const { version } = JSON.parse(fs.readFileSync('cli/package.json', 'utf8'));
+  assert.ok(execFileSync(process.execPath, [path.join(npm, 'node_modules', 'mintboard', 'mintboard.mjs'), 'setup', 'codex', '--dry-run'], { encoding: 'utf8' }).includes(`npx -y mintboard@${version} mcp`));
+  fs.rmSync(npm, { recursive: true, force: true });
+  console.log('ok sicurezza: Markdown, percorsi, Claude Code, codice dei giochi, stanze e indirizzi malformati');
+}
+
 const rows = [['id', 'testo'], ['1', 'ha "virgolette", e virgole'], ['2', 'a capo\nqui']];
 assert.deepEqual(parseCSV(toCSV(rows)), rows);
 

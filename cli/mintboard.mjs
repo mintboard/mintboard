@@ -11,6 +11,7 @@ import { OPERAZIONI, cerca, descrivi, esegui } from './operazioni.mjs';
 import { avviaMCP } from './mcp.mjs';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
+const { version: VERSIONE } = JSON.parse(await fs.readFile(path.join(QUI, 'package.json'), 'utf8'));
 
 function leggi(argv) {
   const pos = [], opz = {};
@@ -49,14 +50,14 @@ const AGENTI = {
 const win = process.platform === 'win32';
 // cmd.exe: tra virgolette & | < > ^ ( ) restano lettere; % ed " non si possono proteggere
 const virgolette = (a) => { if (win && /[%"]/.test(a)) throw new Error(`Percorso non supportato su Windows (contiene % o "): ${a}`); return /[\s&|<>^(),;=!]/.test(a) ? `"${a}"` : a; };
-const lancia = (cmd, args, stdio) => (win ? spawnSync([cmd, ...args.map(virgolette)].join(' '), { stdio, shell: true }) : spawnSync(cmd, args, { stdio }));   // su Windows claude e codex sono .cmd: serve la shell
+const lancia = (cmd, args, stdio) => (win ? spawnSync([cmd, ...args.map(virgolette)].join(' '), { stdio, shell: true, env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' } }) : spawnSync(cmd, args, { stdio }));   // su Windows claude e codex sono .cmd: serve la shell; mai però un claude.cmd della cartella in cui ci si trova
 
 async function setup(cliente, opz) {
   const a = Object.hasOwn(AGENTI, cliente ?? '') ? AGENTI[cliente] : null;
   if (!a) throw new Error(`Scegli l'agente: mintboard setup ${Object.keys(AGENTI).join(' | ')}`);
-  // installato da npm (npx) si registra npx; dalla cartella di Mintboard si registra il file stesso, senza npm
+  // installato da npm (npx) si registra npx con questa versione esatta (mai @latest: un pacchetto nuovo non parte da solo); dalla cartella di Mintboard si registra il file stesso, senza npm
   const daNpm = QUI.split(path.sep).includes('node_modules');
-  const base = daNpm ? ['npx', '-y', 'mintboard@latest'] : ['node', path.join(QUI, 'mintboard.mjs')];
+  const base = daNpm ? ['npx', '-y', `mintboard@${VERSIONE}`] : ['node', path.join(QUI, 'mintboard.mjs')];
   const comando = base.map(virgolette).join(' ');
   const add = [...a.add, ...base, 'mcp'];
   const aMano = `${a.cmd} ${add.map(virgolette).join(' ')}`;

@@ -12,8 +12,15 @@ const enc = encodeURIComponent;
 async function api(url, opt = {}) {
   const r = await fetch(url, opt);
   const d = await r.json().catch(() => ({}));
+  if (r.status === 428 && d.codice && await confermaCodice(d.codice)) return api(url, opt);
   if (!r.ok) throw new Error(d.errore || `Errore ${r.status}`);
   return d;
+}
+/** Il codice del gioco può toccare il PC: si mostrano le righe e, con l'ok, si riprova. Vale finché i file non cambiano. */
+async function confermaCodice({ g, impronta, trovate }) {
+  const ok = await scegli(t('codice.titolo'), `${esc(t('codice.testo', { g }))}<br><br>${trovate.slice(0, 12).map((x) => `<code>${esc(x)}</code>`).join('<br>')}${trovate.length > 12 ? `<br>+${trovate.length - 12}` : ''}`, [{ id: 'si', testo: t('codice.ok'), pericolo: true }]);
+  if (ok) await api(`/api/digital/consenti?g=${enc(g)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ impronta }) });
+  return Boolean(ok);
 }
 const q = (g, p) => `g=${enc(g)}&p=${enc(p)}`;
 const read = (g, p) => api(`/api/file?${q(g, p)}&facoltativo=1`).then((d) => d.text).catch(() => '');
@@ -140,7 +147,7 @@ const cardAI = (m, slug, storico) => {
 document.addEventListener('click', (ev) => { const a = ev.target.closest('[data-ai-vai]'); if (a) sessionStorage.setItem('reiner.carte.ai-vai', JSON.stringify({ g: a.dataset.g, turno: a.dataset.turno, fai: a.dataset.aiVai })); });
 const head = (title, desc, actions = '') => `<div class="head"><div><h1>${esc(title)}</h1>${desc ? `<p>${desc}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
 const nomeGioco = (g) => g.nome || g.slug;
-const range = (g) => (g.giocatori ? (g.giocatori.min === g.giocatori.max ? `${g.giocatori.min}` : `${g.giocatori.min}–${g.giocatori.max}`) : '?');
+const range = (g) => esc(g.giocatori ? (g.giocatori.min === g.giocatori.max ? `${g.giocatori.min}` : `${g.giocatori.min}–${g.giocatori.max}`) : '?');
 const statoTag = (s) => `<span class="tag stato s-${esc(s || 'idea')}">${esc(T[`stato.${s || 'idea'}`] ? t(`stato.${s || 'idea'}`) : s)}</span>`;
 /* M51.9: sezioni richiudibili (Componenti, cartelle di un progetto in Asset 2D); stato per chiave nelle preferenze locali */
 /** M51.4: quali asset del gioco vanno nelle cartelle Plance e Risorse (per nome). */
@@ -458,7 +465,7 @@ const gameCard = (g) => `
     <div class="game-body">
       <h3>${esc(nomeGioco(g))}</h3>
       <p>${esc(g.pitch || t('gioco.nopitch'))}</p>
-      <div class="facts"><span>${icon('users')}${range(g)}</span><span>${icon('clock')}${g.durata_minuti || '?'} min</span><span>${icon('tag')}v${esc(g.versione || '0.1')}</span></div>
+      <div class="facts"><span>${icon('users')}${range(g)}</span><span>${icon('clock')}${esc(g.durata_minuti || '?')} min</span><span>${icon('tag')}v${esc(g.versione || '0.1')}</span></div>
       <div class="game-foot">${statoTag(g.stato)}<span class="hint">${g.noteAperte ? t('gioco.note', { n: g.noteAperte }) : g.ultimoReport ? t('gioco.report') : ''}</span></div>
     </div>
   </a>`;
@@ -1744,8 +1751,8 @@ async function viewPanoramica(page, g) {
         <div class="row">${statoTag(scheda.stato)}<span class="tag">${esc(scheda.tipo || 'tipo da definire')}</span></div>
         <h1 style="margin-top:12px">${esc(scheda.nome || g.slug)}</h1>
         <p class="muted" style="max-width:62ch">${esc(scheda.pitch || 'Manca il pitch: una frase che dice cosa si prova a giocarlo.')}</p>
-        <dl class="stats"><div><dt>Giocatori</dt><dd>${range(scheda)}${gi.ideale ? ` <span class="muted">(${gi.ideale})</span>` : ''}</dd></div>
-          <div><dt>Durata</dt><dd>${scheda.durata_minuti || '?'} min</dd></div><div><dt>Età</dt><dd>${scheda.eta_minima ? `${scheda.eta_minima}+` : '?'}</dd></div>
+        <dl class="stats"><div><dt>Giocatori</dt><dd>${range(scheda)}${gi.ideale ? ` <span class="muted">(${esc(gi.ideale)})</span>` : ''}</dd></div>
+          <div><dt>Durata</dt><dd>${esc(scheda.durata_minuti || '?')} min</dd></div><div><dt>Età</dt><dd>${scheda.eta_minima ? `${esc(scheda.eta_minima)}+` : '?'}</dd></div>
           <div><dt>Versione</dt><dd>v${esc(scheda.versione || '0.1')}</dd></div></dl>
         ${(scheda.meccaniche || []).length ? `<div class="chips">${scheda.meccaniche.map((m) => `<span class="tag">${esc(m)}</span>`).join('')}</div>` : ''}
         <div class="row" style="margin-top:16px"><a class="btn ink" href="#/g/${g.slug}/chat">${icon('chat')}Continua in chat</a>
@@ -1762,12 +1769,12 @@ async function viewPanoramica(page, g) {
           <label class="field">Stato<select name="stato">${STATI.map((s) => `<option${s === scheda.stato ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
           <label class="field">Tipo<select name="tipo">${TIPI.map((s) => `<option${s === scheda.tipo ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
           <label class="field wide">Pitch<textarea name="pitch" rows="2" placeholder="Una frase: cosa fai e cosa provi">${esc(scheda.pitch)}</textarea></label>
-          <label class="field">Min giocatori<input type="number" name="min" min="1" max="10" value="${gi.min ?? 1}"></label>
-          <label class="field">Max giocatori<input type="number" name="max" min="1" max="10" value="${gi.max ?? 4}"></label>
-          <label class="field">Ideali<input type="number" name="ideale" min="1" max="10" value="${gi.ideale ?? ''}"></label>
-          <label class="field">Durata (min)<input type="number" name="durata_minuti" min="0" step="5" value="${scheda.durata_minuti || ''}"></label>
-          <label class="field">Età minima<input type="number" name="eta_minima" min="0" value="${scheda.eta_minima || ''}"></label>
-          <label class="field">Peso (1-5)<input type="number" name="peso" min="0" max="5" step="0.1" value="${scheda.peso || ''}"></label>
+          <label class="field">Min giocatori<input type="number" name="min" min="1" max="10" value="${esc(gi.min ?? 1)}"></label>
+          <label class="field">Max giocatori<input type="number" name="max" min="1" max="10" value="${esc(gi.max ?? 4)}"></label>
+          <label class="field">Ideali<input type="number" name="ideale" min="1" max="10" value="${esc(gi.ideale ?? '')}"></label>
+          <label class="field">Durata (min)<input type="number" name="durata_minuti" min="0" step="5" value="${esc(scheda.durata_minuti || '')}"></label>
+          <label class="field">Età minima<input type="number" name="eta_minima" min="0" value="${esc(scheda.eta_minima || '')}"></label>
+          <label class="field">Peso (1-5)<input type="number" name="peso" min="0" max="5" step="0.1" value="${esc(scheda.peso || '')}"></label>
           <label class="field half">Versione<input name="versione" value="${esc(scheda.versione || '0.1')}" class="mono"></label>
           <label class="field wide">Meccaniche, separate da virgola<input name="meccaniche" value="${esc((scheda.meccaniche || []).join(', '))}" placeholder="draft, piazzamento lavoratori"></label>
         </div>

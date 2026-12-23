@@ -6,6 +6,7 @@
 // che conosca lo stato e mandi a ognuno solo la sua vista (vedi rete.gd).
 // shortcut: rotte aperte senza limiti di frequenza né tetto al numero di stanze e mosse; online vanno aggiunti prima di esporle.
 import http from 'node:http';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -21,7 +22,7 @@ export function rotteStanze(leggi) {
       if (!SLUG.test(gioco || '') || !(posti >= 1 && posti <= 8)) throw fail(400, 'Stanza non valida');
       let id;
       do id = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''); while (stanze.has(id));
-      stanze.set(id, { gioco, seme: Number(seme) || 0, posti: Array(posti).fill(null), mosse: [], creata: Date.now() });
+      stanze.set(id, { gioco, seme: Number(seme) || 0, posti: Array(posti).fill(null), gettoni: [], mosse: [], creata: Date.now() });
       return { id };
     },
     'POST /api/stanze/entra': async (req) => {
@@ -31,12 +32,14 @@ export function rotteStanze(leggi) {
       const posto = st.posti.indexOf(null);
       if (posto < 0) throw fail(409, 'La stanza è piena');
       st.posti[posto] = String(nome || `Giocatore ${posto + 1}`).slice(0, 24);
-      return { posto, seme: st.seme, gioco: st.gioco, posti: st.posti };
+      st.gettoni[posto] = randomBytes(16).toString('hex');   // lo riceve solo chi si siede: senza, non si muove per quel posto
+      return { posto, gettone: st.gettoni[posto], seme: st.seme, gioco: st.gioco, posti: st.posti };
     },
     'POST /api/stanze/mossa': async (req) => {
-      const { id, posto, n, mossa } = await json(req, 64 * 1024);
+      const { id, posto, gettone, n, mossa } = await json(req, 64 * 1024);
       const st = stanze.get(String(id || ''));
       if (!st) throw fail(404, 'Stanza non trovata');
+      if (!Number.isInteger(posto) || !st.gettoni[posto] || st.gettoni[posto] !== gettone) throw fail(403, 'Questo posto non è tuo');
       if (n !== st.mosse.length) throw fail(409, 'Mossa fuori ordine');
       st.mosse.push({ n, posto, mossa });
       return { ok: true };
@@ -62,9 +65,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   http.createServer(async (req, res) => {
     const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST' };
     if (req.method === 'OPTIONS') return res.writeHead(204, cors).end();
-    const url = new URL(req.url, 'http://x');
-    const rotta = rotte[`${req.method} ${url.pathname}`];
     try {
+      if (!URL.canParse(req.url, 'http://x')) throw fail(400, 'Indirizzo non valido');
+      const url = new URL(req.url, 'http://x');
+      const rotta = rotte[`${req.method} ${url.pathname}`];
       if (!rotta) throw fail(404, 'Non trovato');
       res.writeHead(200, { ...cors, 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(await rotta(req, url.searchParams)));
     } catch (e) {

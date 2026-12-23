@@ -18,7 +18,7 @@ claude mcp add --scope user mintboard -- node /path/to/mintboard/cli/mintboard.m
 codex mcp add mintboard -- node /path/to/mintboard/cli/mintboard.mjs mcp
 ```
 
-Or from npm, without the folder path: `npx -y mintboard@latest setup claude-code --yes` (or `codex`). In the examples below, `mintboard` stands for `npx -y mintboard` or `node cli/mintboard.mjs`.
+Or from npm, without the folder path: `npx -y mintboard@latest setup claude-code --yes` (or `codex`). In the examples below, `mintboard` stands for `npx -y mintboard` or `node cli/mintboard.mjs`. The setup registers the exact version you ran: to update, run it again.
 
 The Mintboard dashboard must be running on the same computer (`node dashboard/server.mjs`, http://127.0.0.1:4747; another address with `MINTBOARD_URL`). No account is needed for local use.
 

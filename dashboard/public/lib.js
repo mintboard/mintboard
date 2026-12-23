@@ -59,18 +59,29 @@ export function section(text, title) {
 
 // Markdown minimale: titoli, elenchi, tabelle, citazioni, codice, enfasi, link.
 // ![nome](componente:pezzi/meeple_re) = la figura di un componente del catalogo (digital/componenti/), anche nelle opzioni
-const inline = (s) => esc(s)
-  .replace(/!\[([^\]]*)\]\(componente:([a-z]+)\/([a-z0-9_\/-]+)\)/g, '<img class="comp comp-$2" src="/componenti/$2/$3.png" alt="$1" title="$1" loading="lazy">')
-  .replace(/!\[([^\]]*)\]\(modello:([a-z0-9_-]+)\)/g, '<img class="comp comp-tavoli" src="/modelli/$2.png" alt="$1" title="$1" loading="lazy">')
-  // ![Valle del fiume](libreria:mappa/valle-del-fiume) = un asset di I miei asset: la card si completa nella pagina (app.js)
-  .replace(/!\[([^\]]*)\]\(libreria:([a-z]+)\/([a-z0-9_-]+)\)/g, '<span class="lib-fig" data-lib-fig="$2/$3"><b>$1</b></span>')
-  .replace(/!\[([^\]]*)\]\(tema:([a-z0-9_-]+)\)/g, '<img class="comp comp-tavoli" src="/temi/$2/ambiente.png" alt="$1" title="$1" loading="lazy" onerror="this.remove()">')
+// ![Valle del fiume](libreria:mappa/valle-del-fiume) = un asset di I miei asset: la card si completa nella pagina (app.js)
+const FIGURE = [
+  [/^componente:([a-z]+)\/([a-z0-9_\/-]+)$/, (n, a, b) => `<img class="comp comp-${a}" src="/componenti/${a}/${b}.png" alt="${n}" title="${n}" loading="lazy">`],
+  [/^modello:([a-z0-9_-]+)$/, (n, a) => `<img class="comp comp-tavoli" src="/modelli/${a}.png" alt="${n}" title="${n}" loading="lazy">`],
+  [/^libreria:([a-z]+)\/([a-z0-9_-]+)$/, (n, a, b) => `<span class="lib-fig" data-lib-fig="${a}/${b}"><b>${n}</b></span>`],
+  [/^tema:([a-z0-9_-]+)$/, (n, a) => `<img class="comp comp-tavoli" src="/temi/${a}/ambiente.png" alt="${n}" title="${n}" loading="lazy" onerror="this.remove()">`],
+];
+// Immagini e link in un passaggio solo, con i soli indirizzi qui sopra e http(s). I tag fatti si mettono da parte (\0n\0) e tornano
+// alla fine: nessuna sostituzione dopo può entrare in un attributo e aprirlo.
+const inline = (s) => {
+  const tag = [], tieni = (h) => `\0${tag.push(h) - 1}\0`;
+  return esc(s).replace(/\0/g, '')
+  .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (tutto, figura, nome, url) => {
+    if (figura) { for (const [re, f] of FIGURE) { const m = re.exec(url); if (m) return tieni(f(nome, m[1], m[2])); } }
+    return nome && /^https?:\/\//.test(url) ? `${figura}${tieni(`<a href="${url}" target="_blank" rel="noopener">`)}${nome}${tieni('</a>')}` : tutto;
+  })
   .replace(/⟨([^⟩|]+)\|(?:meccanica|template):[a-z0-9-]+⟩/g, '<span class="gettone">$1</span>')   // gettone di /mechanics o /template
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
   .replace(/\[\[([^\]]+)\]\]/g, '<span class="wikilink">$1</span>')
-  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  .replace(/\0(\d+)\0/g, (_, i) => tag[i]);
+};
 
 export function md(text) {
   const lines = String(text ?? '').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/);

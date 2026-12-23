@@ -31,6 +31,10 @@ Open http://127.0.0.1:4747.
   - To play in the browser: open Godot, then Editor > Manage Export Templates > Install from File, and choose the templates you downloaded.
 - **3D printing**: [OpenSCAD](https://openscad.org) (a recent snapshot, with the Manifold backend), in `strumenti/openscad/`.
 
+## Games from other people
+
+The digital rules of a game (`digital/*.gd`) are code that runs on your computer with your permissions. The first time a game uses calls that can start programs, touch files outside the game or use the network, the dashboard shows those lines and asks you to confirm; it asks again if the files change. **This is a warning, not a sandbox**: hostile code can hide from the check. Open only games from people you trust.
+
 ## Use it with your AI agent
 
 ```
@@ -77,6 +81,10 @@ Dove mettere Godot (dalla stessa pagina scarica la versione Standard e gli Expor
 - Windows: estrai Godot direttamente in `%LOCALAPPDATA%\Programs\Godot` (senza sottocartelle), Mintboard lo trova da solo.
 - Mac, Linux o un'altra cartella: metti nella variabile d'ambiente `GODOT_BIN` il percorso completo del programma Godot.
 - Per giocare nel browser: apri Godot, poi Editor > Manage Export Templates > Install from File, e scegli i modelli scaricati.
+
+### Giochi ricevuti da altri
+
+Le regole digitali di un gioco (`digital/*.gd`) sono codice che gira sul tuo computer con i tuoi permessi. La prima volta che un gioco usa chiamate che possono avviare programmi, toccare file fuori dal gioco o usare la rete, la dashboard mostra quelle righe e chiede conferma; lo richiede se i file cambiano. **È un avviso, non una sandbox**: un codice ostile può nascondersi al controllo. Apri solo giochi di persone di cui ti fidi.
 
 ### Con il tuo agente AI
 

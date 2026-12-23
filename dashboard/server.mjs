@@ -39,7 +39,8 @@ const SOLO_PC = { 'POST /api/digital/apri': 'Online il prototipo si apre nel bro
 const SLUG = /^[a-z0-9][a-z0-9-]*$/; // esclude _TEMPLATE: il template non si modifica dalla dashboard
 const IMG = /\.(png|jpe?g|webp|gif|svg)$/i;
 /** Le cartelle e i file nascosti di un gioco (.claude, .git…) non si scrivono dalla dashboard. */
-export const senzaNascosti = (p) => { if (String(p || '').split(/[\\/]/).some((s) => s.startsWith('.') && s !== '.' && s !== '..')) throw fail(403, 'Cartella non permessa'); return p; };
+// Niente «:» (C:.claude vale .claude, file::$DATA vale file) né nomi corti di Windows (CLAUDE~1): così i pezzi scritti sono quelli del percorso risolto
+export const senzaNascosti = (p) => { if (/:|~\d/.test(p || '') || String(p || '').split(/[\\/]/).some((s) => s.startsWith('.') && s !== '.' && s !== '..')) throw fail(403, 'Cartella non permessa'); return p; };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.doc': 'application/msword', '.odt': 'application/vnd.oasis.opendocument.text', '.wasm': 'application/wasm', '.pck': 'application/octet-stream', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2' };
 
 const fail = (code, msg) => Object.assign(new Error(msg), { status: code });
@@ -1386,6 +1387,15 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (q.get('chat') === '1') await fs.rm(chatDir(g, 'digital'), { recursive: true, force: true });
     return { ok: true, cestino: dest };
   },
+  // l'ok del designer sul codice con chiamate pericolose: vale solo per i file che ha visto (impronta)
+  'POST /api/digital/consenti': async (req, q) => {
+    const { impronta: vista } = JSON.parse((await body(req, 4 * 1024)).toString() || '{}');
+    const { g, impronta } = await esaminaCodice(q.get('g'));
+    if (vista !== impronta) throw fail(409, 'Il codice è cambiato: riprova');
+    await fs.mkdir(path.dirname(CONSENSI), { recursive: true });
+    await fs.writeFile(CONSENSI, JSON.stringify({ ...(await readJSON(CONSENSI, {})), [g]: impronta }, null, 2) + '\n');
+    return { ok: true };
+  },
   'POST /api/digital/anteprima': async (req, q) => anteprimaDigital(q.get('g')),
   'POST /api/digital/verifica': async (req, q) => verificaDigital(q.get('g')),
   'POST /api/digital/apri': async (req, q) => {
@@ -1449,6 +1459,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   'POST /api/partite/analizza': async (req, q) => {
     const f = nomeFilePartita(q.get('f'));
     if (!existsSync(path.join(cartellaPartite(q.get('g')), f))) throw fail(404, 'Partita non trovata');
+    await controllaCodice(q.get('g'));   // l'analisi gira in coda: la conferma si chiede qui
     await fs.rm(fileRapporto(q.get('g'), f), { force: true });
     accoda(q.get('g'), f);
     return { stato: 'in_corso' };
@@ -1657,8 +1668,15 @@ async function applicaTemplate(dir, scheda, id) {
 /* ---------- chat: Claude Code non interattivo nella cartella del gioco ---------- */
 // Online la CLI è sostituita da un processo finto con lo stesso output, che chiama la porta (sessioni in dashboard/personale)
 // sul PC: mai hook dai file .claude di un gioco (un gioco importato o scritto da un altro non deve far girare comandi)
-const lanciaClaude = (args, opz) => (ONLINE ? lanciaOnline(args, { ...opz, sessioni: path.join(ROOT, 'dashboard', 'personale', 'sessioni-ai') }) : spawn(CLAUDE, [...args, '--settings', '{"disableAllHooks":true}'], opz));
-const CLAUDE = [process.env.CLAUDE_BIN, path.join(process.env.APPDATA || '', 'npm', 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')].find((p) => p && existsSync(p)) || 'claude';
+const lanciaClaude = (args, opz) => (ONLINE ? lanciaOnline(args, { ...opz, sessioni: path.join(ROOT, 'dashboard', 'personale', 'sessioni-ai') }) : spawn(trovaClaude(), [...args, '--settings', '{"disableAllHooks":true}'], opz));
+/** Il percorso assoluto di Claude Code, mai dentro giochi/: per nome Windows cercherebbe prima nella cartella del gioco. */
+export function trovaClaude(env = process.env) {
+  const nome = process.platform === 'win32' ? 'claude.exe' : 'claude';
+  const nelPath = (env.PATH || env.Path || '').split(path.delimiter).map((d) => path.join(d.replace(/^"|"$/g, ''), nome));
+  const casa = path.join(os.homedir(), '.local', 'bin', nome);   // dove lo mette l'installazione senza npm; se manca, lo spawn dà ENOENT
+  return [env.CLAUDE_BIN && path.resolve(env.CLAUDE_BIN), path.join(env.APPDATA || '', 'npm', 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe'), ...nelPath]
+    .find((p) => p && path.isAbsolute(p) && !path.resolve(p).toLowerCase().startsWith((GIOCHI + path.sep).toLowerCase()) && existsSync(p)) || casa;
+}
 /** E3: le guide come un brain. Sempre: nucleo.md + index.md (circa 1,2k token); poi la guida del modo e le sezioni della fase; il resto il co-designer lo apre con Read. */
 const GUIDE = path.join(ROOT, 'dashboard', 'guide');
 async function guidaTurno({ modo, modalita, importa, aspetto, breve }) {
@@ -1775,9 +1793,48 @@ async function proposteRisorse(g) {
 }
 
 /** Copia giochi/<g>/digital/ (regole.gd, aspetto.json, immagini) dentro il progetto Godot: digital/giochi/<g>/. */
+// Le regole di un gioco (.gd) sono codice che gira sul PC con i permessi dell'utente. Prima di farlo girare si cercano le chiamate
+// che escono dal gioco: se ce ne sono, serve l'ok del designer, una volta per gioco e per versione dei file.
+// shortcut: è un avviso, non una sandbox: chi vuole nascondere una chiamata ci riesce; per codice ostile serve un processo isolato.
+const CONSENSI = path.join(ROOT, 'dashboard', 'personale', 'codice-consentito.json');
+const DAL_GIOCO = String.raw`\(*\s*get_script\(\)[^,\n]*resource_path`;   // i file accanto a regole.gd
+const CHIAMATE_PERICOLOSE = [
+  /\bOS\b(?!\s*\.\s*(?:has_feature|get_name|get_locale\w*|is_debug_build|delay_msec)\b)/g,
+  /\b(?:JavaScriptBridge|JavaScriptObject|ClassDB|Expression|GDScript|GDExtension\w*|ProjectSettings|ResourceSaver|ConfigFile|ZIPReader|ZIPPacker|PCKPacker|Editor[A-Z]\w*)\b/g,
+  /\b(?:HTTPRequest|HTTPClient|TCPServer|UDPServer|IP|StreamPeer\w*|PacketPeer\w*|WebSocket\w*|WebRTC\w*|ENet\w*)\b/g,
+  /\bget_singleton\b|\bsource_code\b|\bbytes_to_var_with_objects\b|\bload_from_file\b|\bsave_(?:png|jpg|webp|exr)\w*|@tool\b/g,
+  /=\s*(?:FileAccess|DirAccess|ResourceLoader)\b(?!\s*\.)/g,
+  new RegExp(String.raw`\b(?:FileAccess|DirAccess)\s*\.\s*(?!file_exists\b|get_open_error\b|[A-Z_]+\b)\w+(?!\w)(?!\s*\(\s*(?:"(?:res|user)://|${DAL_GIOCO}))`, 'g'),
+  /\bFileAccess\s*\.\s*open\s*\(\s*"res:[^\n]*(?:WRITE|,\s*\d)/g,
+  new RegExp(String.raw`\b(?:pre)?load(?:_threaded_request)?\s*\((?!\s*(?:"res://|${DAL_GIOCO}))`, 'g'),
+  /["'](?:[A-Za-z]:[\\/]|file:|\\\\|~\/|\/(?:home|etc|Users|tmp|var|usr|root)\/)|(?:res|user):\/\/[^"'\n]*\.\./g,
+];
+/** Le chiamate da confermare in un file .gd: ["riga 12: OS.execute(…"]. */
+export function codicePericoloso(testo) {
+  const righe = testo.split('\n'), trovate = new Set();
+  for (const re of CHIAMATE_PERICOLOSE) for (const m of testo.matchAll(re)) trovate.add(testo.slice(0, m.index).split('\n').length);
+  return [...trovate].sort((a, b) => a - b).map((n) => `riga ${n}: ${righe[n - 1].trim().slice(0, 120)}`);
+}
+async function esaminaCodice(g) {
+  const dir = path.join(baseOf(g), 'digital'), h = createHash('sha256'), trovate = [];
+  for (const nome of (await listDir(dir)).filter((e) => e.isFile() && /\.gd$/i.test(e.name)).map((e) => e.name).sort()) {
+    const testo = await fs.readFile(path.join(dir, nome), 'utf8');
+    h.update(`${nome}\0${testo}\0`);
+    trovate.push(...codicePericoloso(testo).map((x) => `${nome}, ${x}`));
+  }
+  return { g, impronta: h.digest('hex'), trovate };
+}
+/** Ferma (428) il codice con chiamate pericolose non ancora confermato; la dashboard mostra le righe e chiede (api() in app.js). */
+async function controllaCodice(g) {
+  const codice = await esaminaCodice(g);
+  if (!codice.trovate.length || (await readJSON(CONSENSI, {}))[g] === codice.impronta) return;
+  throw Object.assign(fail(428, `Il codice di «${g}» usa chiamate che possono toccare il PC o la rete (${codice.trovate.slice(0, 3).join('; ')}). Se ti fidi, apri il gioco dalla dashboard di Mintboard e conferma lì.`), { codice });
+}
+
 async function copiaDigital(g) {
   const da = path.join(baseOf(g), 'digital');
   await regoleCaselle(da);
+  await controllaCodice(g);
   if (!existsSync(path.join(da, 'regole.gd'))) throw fail(404, 'Questo gioco non ha ancora regole digitali (digital/regole.gd): chiedile al co-designer nella scheda Digital');
   const a = path.join(DIGITAL, 'giochi', g);
   await fs.rm(a, { recursive: true, force: true });
@@ -3006,7 +3063,7 @@ async function leggiUso(cdir) {
 /** Una domanda breve a Haiku, senza strumenti: il testo della risposta ('' se non riesce). */
 function chiediHaiku(prompt, cwd, ms = 120000) {
   return new Promise((ok) => {
-    const p = lanciaClaude(['-p', '--model', 'haiku', '--output-format', 'text', '--tools', '', '--setting-sources', 'local', '--strict-mcp-config', '--disable-slash-commands'], { cwd, windowsHide: true });
+    const p = lanciaClaude(['-p', '--model', 'haiku', '--output-format', 'text', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands'], { cwd, windowsHide: true });
     let o = '';
     const t = setTimeout(() => p.kill(), ms);
     p.stdout.on('data', (d) => { o += d; });
@@ -3053,7 +3110,7 @@ const aiEditorInCorso = new Map();   // gioco → processo, per Stop
 /** Un turno dell'AI editor: il JSON del modello e l'uso (token, costo, secondi). Il processo muore se il browser chiude la richiesta (Stop). */
 function chiediOperazioni(prompt, modello, cwd, socket) {
   return new Promise((ok, no) => {
-    const p = lanciaClaude(['-p', '--model', modello, '--output-format', 'json', '--tools', '', '--setting-sources', 'local', '--strict-mcp-config', '--disable-slash-commands', '--effort', 'low'], { cwd, windowsHide: true });
+    const p = lanciaClaude(['-p', '--model', modello, '--output-format', 'json', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', '--effort', 'low'], { cwd, windowsHide: true });
     // M62.26: la CLI a volte resta appesa. A 60 s (o allo Stop) si uccide l'albero dei processi e la promessa si chiude comunque: il lock del gioco non resta mai preso
     let o = '', err = '', fermato = '', finito = false;
     const uccidi = () => { try { if (process.platform === 'win32') spawn('taskkill', ['/PID', String(p.pid), '/T', '/F'], { windowsHide: true }).on('error', () => {}); else p.kill('SIGKILL'); } catch { /* già chiuso */ } };
@@ -3198,7 +3255,7 @@ async function digitaleInBackground(g, cambiati, rapida = false) {
       const strategia = cambiati.some((f) => f.startsWith('strategia/'));
       if (altri.length || richiesta || !strategia) {
       await giro(`${altri.length ? `Il designer ha cambiato in chat: ${altri.join(', ')}. ` : ''}${richiesta ? `Il designer chiede per il gioco digitale:\n${richiesta}\n\n` : ''}Aggiorna la versione digitale (digital/regole.gd, digital/aspetto.json, digital/tema/) perché segua il regolamento, le carte, le immagini attuali${richiesta ? ' e questa richiesta' : ''}: cambia con Edit solo le parti toccate. Non modificare regolamento.md, materiali/, meccaniche.md, memoria.md. Il regolamento del designer è la verità: regole.gd lo segue, mai il contrario. Togli da regole.gd le regole del modello di partenza che il regolamento non ha; non aggiungerne di tue. Quello che serve solo al motore (un tetto di round per le simulazioni, come l'AI sceglie, l'ordine in cui si risolvono le cose) resta nel codice e non va nelle domande né nelle approssimazioni da chiedere al designer. Senza domande; in chat una riga.`);
-      const esito = await verificaDigital(g, rapida).catch((e) => ({ ok: false, errori_script: [e.message] }));
+      const esito = await verificaDigital(g, rapida).catch((e) => { if (e.codice) throw e; return { ok: false, errori_script: [e.message] }; });
       const err = [...(esito.risultato?.errori || []), ...(esito.errori_script || [])].slice(0, 8);
       const correggi = (err) => giro(`La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`);
       if (!esito.ok && err.length) await correggi(err);
@@ -3288,7 +3345,7 @@ console.assert(distanzaMosse({ x: 1 }, { y: 1 }) === 1 && distanzaMosse({ x: 2 }
 function verificaCompletaPoi(g, correggi) {
   (async () => {
     while (digitaliInCorso.has(g) || importInCorso.has(g)) await new Promise((r) => setTimeout(r, 3000));
-    const esito = await verificaDigital(g).catch((e) => ({ ok: false, errori_script: [e.message] }));
+    const esito = await verificaDigital(g).catch((e) => { if (e.codice) throw e; return { ok: false, errori_script: [e.message] }; });
     const err = [...(esito.risultato?.errori || []), ...(esito.errori_script || [])].slice(0, 8);
     if (!esito.ok && err.length) await correggi(err);
   })().catch((e) => console.error('verifica completa', e));
@@ -3308,6 +3365,7 @@ async function segnaDaApplicare(g, file) {
 async function applicaDigitale(g, conWeb = true) {
   const file = await readJSON(daApplicare(g), []);
   if (file.length && existsSync(path.join(baseOf(g), 'digital', 'regole.gd'))) {
+    await controllaCodice(g);   // prima di togliere le modifiche dalla lista: dopo la conferma si riprova
     await fs.rm(daApplicare(g), { force: true });
     if (!soloDati(file)) await digitaleInBackground(g, file, true);   // E7: solo dati → si riesporta e basta
   }
@@ -3363,7 +3421,7 @@ function chat(req, res, g, testo, modo = '') {
     // spawn senza shell: il prompt passa come argomento intero, nessun problema di virgolette
     const args = ['-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
       '--permission-mode', 'acceptEdits', '--tools', 'Read,Write,Edit,Glob,Grep',
-      '--setting-sources', 'project,local', '--strict-mcp-config', '--disable-slash-commands', // niente hook, plugin e MCP personali
+      '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', // niente impostazioni (nemmeno quelle .claude del gioco: possono avviare comandi), hook, plugin e MCP personali
       '--add-dir', PERSONE, '--add-dir', CONOSCENZA, '--add-dir', TEMPLATE_DIR, '--add-dir', TEMPLATE_GIOCHI, '--add-dir', DIGITAL, '--add-dir', GUIDE, ...(existsSync(LIBRERIA) ? ['--add-dir', LIBRERIA] : []), '--append-system-prompt', (await guidaTurno({ modo, modalita, importa, aspetto: !!notaAspetto, breve: !!notaBreve })) + promptAggiuntivo(imp) + notaLingua(req, testo) + (await promptLibreria())
       + notaBreve + notaAspetto + notaBrainstorm
       + (riassunto ? `\n\nRiassunto della conversazione fin qui (la chat riparte ogni tanto da una sessione nuova per restare veloce; il designer vede ancora tutti i messaggi; la verità sta nei file del gioco, rileggili se serve):\n${riassunto}` : '')
@@ -3560,8 +3618,10 @@ export function ammessa(req, url) {
   return PER_LA_RETE.test(url.pathname);
 }
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
   try {
+    if (!URL.canParse(req.url, 'http://localhost')) throw fail(400, 'Indirizzo non valido');
+    const url = new URL(req.url, 'http://localhost');
+    if (!ONLINE) res.setHeader('Content-Security-Policy', "frame-ancestors 'self'");   // nessun altro sito mette la dashboard in una cornice; online decide la porta
     if (!ammessa(req, url)) throw fail(403, 'Richiesta non permessa');
     const route = routes[`${req.method} ${url.pathname}`];
     if (ONLINE && SOLO_PC[`${req.method} ${url.pathname}`]) throw fail(503, SOLO_PC[`${req.method} ${url.pathname}`]);
@@ -3630,7 +3690,7 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     const status = e.status || 500;
     if (status === 500) console.error(e);
-    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify({ errore: e.status ? e.message : 'Errore interno del server' }));
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify({ errore: e.status ? e.message : 'Errore interno del server', ...(e.codice ? { codice: e.codice } : {}) }));
   }
 });
 
