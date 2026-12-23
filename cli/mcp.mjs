@@ -21,7 +21,7 @@ export function avviaMCP() {
     if (m.id === undefined) return;   // notifiche (initialized, cancelled): nessuna risposta
     const ok = (result) => manda({ jsonrpc: '2.0', id: m.id, result });
     try {
-      if (m.method === 'initialize') return ok({ protocolVersion: m.params?.protocolVersion || VERSIONE, capabilities: { tools: {} }, serverInfo: { name: 'mintboard', version: '0.1.1' } });
+      if (m.method === 'initialize') return ok({ protocolVersion: m.params?.protocolVersion || VERSIONE, capabilities: { tools: {} }, serverInfo: { name: 'mintboard', version: '0.1.2' } });
       if (m.method === 'ping') return ok({});
       if (m.method === 'tools/list') return ok({ tools: STRUMENTI });
       if (m.method === 'tools/call') {

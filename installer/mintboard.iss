@@ -1,15 +1,12 @@
-; Installer di Mintboard per Windows (Inno Setup 6). Compila: ISCC.exe /DCodiceSha=<sha256> installer\mintboard.iss
+; Installer di Mintboard per Windows (Inno Setup 6). Compila: ISCC.exe installer\mintboard.iss
 ; Scarica al momento dell'installazione Node, il codice di Mintboard (tag v{#Versione}) e, se scelto, Godot.
-#define Versione "0.1.1"
+#define Versione "0.1.2"
 #define NodeVer "24.24.0"
 #define NodeSha "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 #define GodotUrl "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"
 ; SHA-256 del file ufficiale, verificato con SHA512-SUMS.txt della stessa release
 #define GodotSha "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"
-; L'hash del codice esiste solo dopo il tag: si passa alla compilazione, ISCC.exe /DCodiceSha=<sha256 dello zip del tag> installer\mintboard.iss
-#ifndef CodiceSha
-  #error Manca /DCodiceSha=<sha256 di archive/refs/tags/v{#Versione}.zip>
-#endif
+; Il codice arriva via HTTPS dal nostro repo, lo stesso da cui si scarica questo installer: GitHub può rigenerare lo zip del tag e un hash fisso fermerebbe le installazioni
 
 [Setup]
 AppId={{6C1F3D2A-8E4B-4F7A-9B21-4D0A7E5C9B11}
@@ -106,11 +103,7 @@ begin
   if CurPageID = wpReady then begin
     Scarica.Clear;
     Scarica.Add('https://nodejs.org/dist/v{#NodeVer}/node-v{#NodeVer}-win-x64.zip', 'node.zip', '{#NodeSha}');
-    { con /ZIPURL (solo prove) l'archivio è un altro: niente hash }
-    if ExpandConstant('{param:ZIPURL}') = '' then
-      Scarica.Add(UrlCodice, 'mintboard.zip', '{#CodiceSha}')
-    else
-      Scarica.Add(UrlCodice, 'mintboard.zip', '');
+    Scarica.Add(UrlCodice, 'mintboard.zip', '');
     if WizardIsTaskSelected('godot') then
       Scarica.Add('{#GodotUrl}', 'godot.zip', '{#GodotSha}');
     Scarica.Show;

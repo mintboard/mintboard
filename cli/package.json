@@ -1,6 +1,6 @@
 {
   "name": "mintboard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mintboard from the terminal and from your AI agent: CLI + local MCP for the Mintboard board game engine",
   "type": "module",
   "bin": {
