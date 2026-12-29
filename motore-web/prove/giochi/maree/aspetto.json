@@ -1,0 +1,18 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#1F3F4A" },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte", "nome": "Le tre maree", "giocatori": [2, 4],
+    "descrizione": "Raccogli tesori del mare e disponili davanti a te prima che il mazzo finisca.",
+    "regole_brevi": "Prendi una carta dal centro o dal mazzo, poi giocane una davanti a te o scartala.\nFaro: peschi una carta. Rete: rubi una carta a chi ne ha di più.\nPunti: valori, 5 ogni quattro semi diversi, 3 ogni coppia uguale, -1 per carta in mano.",
+    "mazzo": { "semi": { "perla": "#8FB8DE", "corallo": "#D9705F", "rete": "#7A8F6A", "faro": "#E2B04A" }, "valori": [1, 2, 3, 4, 5, 6], "copie": 2 },
+    "mano": 5, "fila": 3,
+    "turno": [{ "scegli": ["pesca_fila", "pesca_mazzo"] }, { "scegli": ["gioca", "scarta"] }],
+    "poteri": { "faro": [{ "pesca": 1 }], "rete": [{ "ruba": 1, "da": "piu_carte" }] },
+    "fine": [{ "mazzo_vuoto": true }, { "davanti": 8 }],
+    "punti": [{ "valori": true }, { "gruppo": "semi_diversi", "quanti": 4, "punti": 5 }, { "gruppo": "uguali", "quanti": 2, "punti": 3 }, { "mano": -1 }],
+    "pareggio": ["meno_mano"]
+  }
+}

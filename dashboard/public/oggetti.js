@@ -1,18 +1,17 @@
 // M57.8b (richiesta 35): plance, tappetini e segnapunti nell'editor delle carte. Qui la parte senza interfaccia:
 // formati per componente, geometria del tracciato, aree per carte.json (contratto in contesto/digital.md), disegno e modelli base.
 // Unità: decimi di mm, come le carte.
-import { esc } from './lib.js';
-import { dimFormato } from './archetipi.js';
+import { esc, valoriSicuri } from './lib.js';
+import { dimFormato } from './archetipi.js'; import { t as tr } from './lingua.js';
 
-export const COMPONENTI_OGGETTO = ['plancia', 'tappetino', 'segnapunti'];
 /** [id, etichetta, id orizzontale o null] per componente; il primo è quello già scelto nel dialog. */
 export const FORMATI_COMP = {
-  carte: [['poker', 'Poker'], ['bridge', 'Bridge'], ['tarocco', 'Tarocco'], ['mini', 'Mini'], ['quadrata', 'Quadrata'], ['grande', 'Grande']],
-  plancia: [['a4', 'A4', 'a4-o'], ['a5', 'A5', 'a5-o'], ['plancia-q', 'Quadrata']],
-  tappetino: [['tappetino', 'Tappetino'], ['a3-o', 'A3', 'a3'], ['mezzo', 'Mezzo tappetino', 'mezzo-v']],
-  segnapunti: [['striscia', 'Striscia'], ['bordo-a4', 'Bordo A4'], ['bordo-q', 'Bordo quadrato']],
+  carte: [['poker', tr('x.oggetti.poker')], ['bridge', tr('x.oggetti.bridge')], ['tarocco', tr('x.oggetti.tarocco')], ['mini', tr('x.oggetti.mini')], ['quadrata', tr('x.oggetti.quadrata')], ['grande', tr('x.oggetti.grande')]],
+  plancia: [['a4', tr('x.oggetti.a4'), 'a4-o'], ['a5', tr('x.oggetti.a5'), 'a5-o'], ['plancia-q', tr('x.oggetti.quadrata')]],
+  tappetino: [['tappetino', tr('x.oggetti.tappetino')], ['a3-o', tr('x.oggetti.a3'), 'a3'], ['mezzo', tr('x.oggetti.mezzo'), 'mezzo-v']],
+  segnapunti: [['striscia', tr('x.oggetti.striscia')], ['bordo-a4', tr('x.oggetti.bordo_a4')], ['bordo-q', tr('x.oggetti.bordo_q')]],
 };
-export const NOMI_COMP = { carte: 'Carte', plancia: 'Plancia', tappetino: 'Tappetino', segnapunti: 'Segnapunti' };
+export const NOMI_COMP = { carte: tr('x.oggetti.carte'), plancia: tr('x.oggetti.plancia'), tappetino: tr('x.oggetti.tappetino'), segnapunti: tr('x.oggetti.segnapunti') };
 
 /** Le caselle di un tracciato, in ordine di gioco: [{i, n, x, y, w, h}] nelle unità del design. */
 export const caselleTracciato = (e) => {
@@ -61,6 +60,7 @@ export const areeDi = (elementi) => (elementi || []).filter((e) => !e.nascosto &
 const F_TXT = "'Schibsted Grotesk', sans-serif";
 /** Disegno minimo (l'aspetto fine arriva dopo la richiesta 35): grigi neutri, colore e bordo dall'elemento. c = colore risolto. */
 export const svgOggetto = (el, c, bordo, tr, { esporta = false, formatoCarta, icona = '' } = {}) => {
+  el = valoriSicuri(el);
   const b = bordo || '#55555E', sw = el.spessore ?? 4, trasp = `<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" fill="transparent"/>`;
   const etichetta = (x, y, t, m) => (t ? `<text x="${x}" y="${y}" font-family="${F_TXT}" font-weight="600" font-size="${m}" fill="${b}">${esc(t)}</text>` : '');
   if (el.tipo === 'zona') {

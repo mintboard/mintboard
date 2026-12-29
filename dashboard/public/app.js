@@ -1,4 +1,5 @@
-import { t, t as tr, T, lingua, locale, loc } from './lingua.js';   // per primo: mette la lingua su ogni chiamata al server
+import { t, t as tr, T, lingua, locale, loc, LINGUE } from './lingua.js';   // per primo: mette la lingua su ogni chiamata al server
+import { accendiSuoni } from './suoni.js';
 import { esc, md, parseCSV, toCSV, findTable, replaceTableRows, frontmatter, section, slugify, oggi, consiglioModo, celleAccese } from './lib.js';
 import { viewCaselle } from './caselle.js';
 import { cartellaCarte, viewEditorCarte, esempiStile, hovAzioni, hovStrette, rifaiCarteSegnate } from './carte.js';
@@ -7,13 +8,24 @@ import { viewVetrina } from './vetrina.js';
 import { dialogStampa3D } from './stampa3d.js';
 import { valuta as valutaTV, avvisi as avvisiTV, formato as formatoTV } from './tavolo-vero.js';
 
+// Immagini che mancano: prima la riserva (data-riserva), poi quello che dice data-err. Un ascoltatore solo: la pagina non ammette script scritti negli attributi
+document.addEventListener('error', (ev) => {
+  const i = ev.target, d = i?.dataset;
+  if (i?.tagName !== 'IMG') return;
+  if (d.riserva) { const via = d.riserva; delete d.riserva; i.src = via; return; }
+  if (d.err === 'nascondi') i.style.visibility = 'hidden';
+  else if (d.err === 'vuota') i.replaceWith(Object.assign(document.createElement(i.closest('button, a, p, span') ? 'span' : 'div'), { className: d.errClasse || 'dig-vuota', textContent: d.errTesto || '' }));
+  else if (d.err) { if (d.err === 'padre') i.parentNode.classList.add('vuota'); i.remove(); }
+}, true);
+document.addEventListener('click', (ev) => { if (ev.target.closest?.('[data-ricarica]')) location.reload(); });
+
 /* ---------- dati ---------- */
 const enc = encodeURIComponent;
 async function api(url, opt = {}) {
   const r = await fetch(url, opt);
   const d = await r.json().catch(() => ({}));
   if (r.status === 428 && d.codice && await confermaCodice(d.codice)) return api(url, opt);
-  if (!r.ok) throw new Error(d.errore || `Errore ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(d.errore || t('x.app.errore_n', { n: r.status })), { stato: r.status });
   return d;
 }
 /** Il codice del gioco può toccare il PC: si mostrano le righe e, con l'ok, si riprova. Vale finché i file non cambiano. */
@@ -29,7 +41,7 @@ const ls = (g, p) => api(`/api/ls?${q(g, p)}`).catch(() => []);
 const raw = (g, p) => `/raw?${q(g, p)}`;
 // M17: nelle gallerie la miniatura (480 px, webp in cache sul server); l'originale resta per Ispeziona e le viste grandi
 const mini = (u) => (u ? `${u}${u.includes('?') ? '&' : '?'}w=480` : u);
-const upload = (g, dir, file) => file.size > 400 * 1048576 ? Promise.reject(new Error('File troppo grande (max 400 MB)')) : api(`/api/upload?${q(g, dir)}&name=${enc(file.name)}`, { method: 'POST', body: file });
+const upload = (g, dir, file) => file.size > 400 * 1048576 ? Promise.reject(new Error(t('x.app.file_troppo_grande'))) : api(`/api/upload?${q(g, dir)}&name=${enc(file.name)}`, { method: 'POST', body: file });
 const readJSON = async (g, p, fallback) => { try { return JSON.parse(await read(g, p)); } catch { return fallback; } };
 const createGame = (nome, template = '') => api('/api/giochi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome, template }) }).then((d) => d.slug);
 
@@ -37,13 +49,32 @@ const IMG = /\.(png|jpe?g|webp|gif|svg)$/i;
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 const STATI = ['idea', 'prototipo', 'playtest', 'rifinitura', 'pitch', 'firmato'];
 const TIPI = ['competitivo', 'cooperativo', 'semi-cooperativo', 'solitario', 'a squadre', 'party'];
+const nomeTipoGioco = (s) => ({ competitivo: t('x.app.tipo_competitivo'), cooperativo: t('x.app.tipo_cooperativo'), 'semi-cooperativo': t('x.app.tipo_semi'), solitario: t('x.app.tipo_solitario'), 'a squadre': t('x.app.tipo_squadre'), party: t('x.app.tipo_party') })[s] || s;
 const NOTE_STATI = ['aperta', 'in lavoro', 'fatta', 'scartata'];
+// Gli stessi piani della landing. Online prezzo e crediti arrivano dal database (/_mb/io), questi valgono solo se manca
 const PIANI = [
-  { id: 'free', nome: 'Free', prezzo: '0 €', crediti: 50, punti: [t('piano.1gioco'), t('piano.chat'), t('piano.caricamento')] },
-  { id: 'hobby', nome: 'Hobby', prezzo: '9 €', crediti: 500, punti: [t('piano.3giochi'), t('piano.simulazioni'), t('piano.immagini')] },
-  { id: 'pro', nome: 'Pro', prezzo: '24 €', crediti: 2000, punti: [t('piano.illimitati'), t('piano.link'), t('piano.personas')] },
-  { id: 'studio', nome: 'Studio', prezzo: '79 €', crediti: 10000, punti: [t('piano.designer'), t('piano.dataroom'), t('piano.supporto')] },
+  { id: 'free', nome: 'Open source', euro: 0, crediti: 0, punti: [t('piano.computer'), t('piano.tua_ai'), t('piano.senza_online')] },
+  { id: 'pro', nome: 'Pro', euro: 20, crediti: 2000, punti: [t('piano.app_online'), t('piano.modelli'), t('piano.immagini'), t('piano.privati')] },
+  { id: 'pro-plus', nome: 'Pro+', euro: 60, crediti: 6000, punti: [t('piano.tutto_pro'), t('piano.volte_pro', { n: 3 })] },
+  { id: 'ultra', nome: 'Ultra', euro: 200, crediti: 20000, punti: [t('piano.tutto_pro'), t('piano.volte_pro', { n: 10 }), t('piano.anteprima'), t('piano.supporto')] },
 ];
+/** Online: piano, crediti e listino veri dell'account, dalla porta. Si rileggono a ogni pagina, al massimo ogni 15 secondi. */
+let contoLetto = 0;
+async function aggiornaConto(subito) {
+  if (!S.imp?.online || (!subito && Date.now() - contoLetto < 15_000)) return;
+  contoLetto = Date.now();
+  const c = await fetch('/_mb/io', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!c || (S.conto?.saldo === c.saldo && S.conto?.piano === c.piano)) return;
+  S.conto = c; renderSide(); renderTop();
+  if ($('[data-piani]')) { $('[data-piani]').innerHTML = schedePiani(); $('[data-email]').textContent = c.email; }
+}
+const pianoMio = () => PIANI.find((p) => p.id === (S.conto?.piano || 'free')) || PIANI[0];
+const schedePiani = () => PIANI.filter((p) => !S.imp?.online || p.id !== 'free').map((p) => {   // online il piano gratuito sul PC non serve: chi è qui ha già un piano
+  const v = S.conto?.piani?.find((x) => x.id === p.id), mio = S.imp?.online ? S.conto && p === pianoMio() : p.id === 'free', cr = v ? v.crediti_mese : p.crediti;
+  return `<div class="plan" aria-current="${Boolean(mio)}"><h3>${p.nome}</h3><div class="price">${numCr(v ? v.euro_mese : p.euro)} €<small> ${t('imp.al_mese')}</small></div>
+    <div class="mono hint">${cr ? t('imp.crediti', { n: numCr(cr) }) : t('piano.gratis')}</div><ul>${p.punti.map((x) => `<li>${x}</li>`).join('')}</ul>
+    ${mio ? `<span class="plan-mio">${t('imp.piano_attuale')}</span>` : S.imp?.online && S.conto && PIANI.indexOf(p) > PIANI.indexOf(pianoMio()) ? `<a class="btn small" href="/account#piani">${t('imp.passa_a', { nome: p.nome })}</a>` : ''}</div>`;
+}).join('');
 const S = { giochi: [], stato: null, personas: null, dirty: false, route: [] };
 
 /* ---------- icone (SVG disegnate, tratto unico) ---------- */
@@ -97,11 +128,11 @@ const schermoIntero = () => {
   if (document.fullscreenElement) return document.exitFullscreen();
   const f = $('.lov-schermo iframe');
   if (!f) return;
-  (f.requestFullscreen?.() || Promise.reject()).then(() => f.focus(), () => toast('Il browser non permette lo schermo intero qui: usa Apri sul web', true));
+  (f.requestFullscreen?.() || Promise.reject()).then(() => f.focus(), () => toast(t('x.app.no_schermo_intero'), true));
 };
 document.addEventListener('fullscreenchange', () => {
-  const b = $('[data-schermo-intero]'), on = !!document.fullscreenElement, t = on ? 'Esci dallo schermo intero (Esc)' : 'Schermo intero (F)';
-  if (b) { b.innerHTML = ICONA_FS(on); b.title = t; b.setAttribute('aria-label', t); }
+  const b = $('[data-schermo-intero]'), on = !!document.fullscreenElement, et = on ? t('x.app.esci_schermo') : t('x.app.schermo_f');
+  if (b) { b.innerHTML = ICONA_FS(on); b.title = et; b.setAttribute('aria-label', et); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, textarea, select, [contenteditable]') && $('.lov-schermo iframe')) { e.preventDefault(); schermoIntero(); }   // M59.9: F resta, senza il suo bottone
@@ -111,9 +142,9 @@ const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${PAT
 const mark = () => '<span class="brand-mark" aria-hidden="true"><img class="tema-chiaro" src="marchio/simbolo-chiaro.svg" alt=""><img class="tema-scuro" src="marchio/simbolo-scuro.svg" alt=""></span>';
 
 const SEZIONI = [
-  ['chat', 'Chat', 'chat'], ['import', 'Import', 'upload'], ['panoramica', 'Panoramica', 'layout'], ['fonti', 'Fonti', 'fileUp'], ['regolamento', 'Regolamento', 'book'],
-  ['meccaniche', 'Meccaniche', 'flow'], ['caselle', 'Caselle', 'layout'], ['materiali', 'Materiali', 'cards'], ['asset', 'Asset', 'image'],
-  ['note', 'Note', 'note'], ['playtest', 'Playtest', 'dice'], ['digital', 'Digital', 'play'], ['strategia', 'Strategia', 'lampadina'], ['pitch', 'Pitch', 'speaker'], ['memoria', 'Memoria e versioni', 'history'],
+  ['chat', t('nav.chat'), 'chat'], ['import', t('x.app.sez_import'), 'upload'], ['panoramica', t('x.app.sez_panoramica'), 'layout'], ['fonti', t('x.app.sez_fonti'), 'fileUp'], ['regolamento', t('x.app.sez_regolamento'), 'book'],
+  ['meccaniche', t('x.app.sez_meccaniche'), 'flow'], ['caselle', t('x.app.sez_caselle'), 'layout'], ['materiali', t('x.app.sez_materiali'), 'cards'], ['asset', t('x.app.sez_asset'), 'image'],
+  ['note', t('x.app.sez_note'), 'note'], ['playtest', t('x.app.sez_playtest'), 'dice'], ['digital', t('x.app.sez_digital'), 'play'], ['strategia', t('x.app.sez_strategia'), 'lampadina'], ['pitch', t('x.app.sez_pitch'), 'speaker'], ['memoria', t('x.app.sez_memoria'), 'history'],
 ];
 // file scritto dal co-designer → scheda che lo mostra
 const SCHEDA = [[/^gioco\.json$/, 'panoramica'], [/^regolamento/, 'regolamento'], [/^meccaniche/, 'meccaniche'], [/^materiali\//, 'materiali'],
@@ -142,7 +173,7 @@ function toast(msg, err = false, azione = null) {
 const correttoAI = (m, storico) => m.ruolo === 'designer' && m.turno && storico.some((x) => x.ruolo === 'stato' && x.turno === m.turno && x.esito === 'corretta');
 const cardAI = (m, slug, storico) => {
   const e = storico.filter((x) => x.turno && x.turno === m.turno).at(-1)?.esito, st = e === 'annullate' ? 'Annullata' : e === 'corretta' ? 'Corretta' : e === 'proposta' ? 'Proposta' : e === 'scartata' ? 'Non approvata' : 'Applicata', vai = (fai, t) => `<a href="#/crea/2d/carte/${enc(slug)}" data-ai-vai="${fai}" data-g="${esc(slug)}" data-turno="${esc(m.turno || '')}">${t}</a>`;
-  return `<div class="chat-ai-card"><ul>${m.riassunto.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${st === 'Applicata' && m.turno ? vai('annulla', 'Annulla') : ''}<span class="mono hint">${st}</span></div>`;
+  return `<div class="chat-ai-card"><ul>${m.riassunto.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${st === 'Applicata' && m.turno ? vai('annulla', tr('x.app.annulla_azione')) : ''}<span class="mono hint">${{ Annullata: tr('x.app.ai_annullata'), Corretta: tr('x.app.ai_corretta'), Proposta: tr('x.app.ai_proposta'), 'Non approvata': tr('x.app.ai_non_approvata'), Applicata: tr('x.app.ai_applicata') }[st]}</span></div>`;
 };
 document.addEventListener('click', (ev) => { const a = ev.target.closest('[data-ai-vai]'); if (a) sessionStorage.setItem('reiner.carte.ai-vai', JSON.stringify({ g: a.dataset.g, turno: a.dataset.turno, fai: a.dataset.aiVai })); });
 const head = (title, desc, actions = '') => `<div class="head"><div><h1>${esc(title)}</h1>${desc ? `<p>${desc}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
@@ -186,14 +217,14 @@ async function uploadAll(g, dir, files) {
   let n = 0;
   let mockup = null;
   for (const f of files) {
-    if (dir === 'fonti' && /\.pdf$/i.test(f.name)) toast(`Leggo ${f.name}…`, false, { durata: 10 * 60 * 1000 });
+    if (dir === 'fonti' && /\.pdf$/i.test(f.name)) toast(tr('x.app.leggo_file', { nome: f.name }), false, { durata: 10 * 60 * 1000 });
     try { const d = await upload(g, dir, f); n++; if (d.carte) mockup = d; } catch (e) { toast(`${f.name}: ${e.message}`, true); }
   }
   // M26: un mockup di carte caricato nelle fonti: il confronto con le carte del gioco parte dalla chat con un clic
-  if (mockup) toast(`${mockup.name}: ${mockup.nota}`, false, { testo: 'Confronta in chat', durata: 30000, fn: () => askAI(g, `Ho caricato il mockup delle carte: confrontalo con le carte del gioco.\n\nAllegati (leggili): fonti/${mockup.testo} (${mockup.nota})`) });
-  else if (n) toast(n === 1 ? 'File caricato' : `${n} file caricati`);
+  if (mockup) toast(`${mockup.name}: ${mockup.nota}`, false, { testo: t('x.app.confronta_in_chat'), durata: 30000, fn: () => askAI(g, `${t('x.app.mockup_msg')}\n\n${t('x.app.allegati_leggili', { file: `fonti/${mockup.testo} (${mockup.nota})` })}`) });
+  else if (n) toast(n === 1 ? t('x.app.file_caricato') : t('x.app.file_caricati', { n }));
 }
-const dropHTML = (accept, label) => `<div class="drop">${icon('upload')}<div>Trascina qui ${label} oppure <label>sfoglia<input type="file" multiple hidden ${accept ? `accept="${accept}"` : ''}></label></div></div>`;
+const dropHTML = (accept, label) => `<div class="drop">${icon('upload')}<div>${t('x.app.trascina_qui', { cosa: label })} <label>${t('x.app.sfoglia')}<input type="file" multiple hidden ${accept ? `accept="${accept}"` : ''}></label></div></div>`;
 
 // Composer: la pillola del prompt. Invio manda, Maiusc+Invio va a capo.
 function composerHTML(placeholder, label = t('comp.label')) {
@@ -212,30 +243,32 @@ let modelliAI = null;
 const caricaModelliAI = () => (modelliAI ||= fetch('/_mb/modelli', { cache: 'no-store' }).then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null)).catch(() => null));
 const ICONE_AI = { anthropic: 'claude-color', openai: 'openai', google: 'gemini-color', deepseek: 'deepseek-color', xai: 'grok' };
 const PRODUTTORI_AI = { anthropic: 'Claude', openai: 'OpenAI', google: 'Gemini', deepseek: 'DeepSeek', xai: 'Grok' };
-const COSTO_AI = { economico: ['meno caro', 'meno'], standard: ['consigliato', 'medio'], top: ['più costoso', 'piu'] };
-const icoAI = (p) => `<span class="ico-ai${['openai', 'xai'].includes(p) ? ' mono' : ''}" style="--ico:url(/_mb/icona-${ICONE_AI[p] || 'openai'}.svg)" aria-hidden="true"></span>`;
+const COSTO_AI = { economico: [t('x.app.costo_meno'), 'meno'], standard: [t('x.app.costo_medio'), 'medio'], top: [t('x.app.costo_piu'), 'piu'] };
+const icoAI = (p) => `<span class="ico-ai" style="--ico:url(/_mb/icona-${ICONE_AI[p] || 'openai'}.svg)" aria-hidden="true"></span>`;
 /** «−17 crediti · restano 1.983» (null se la risposta non ha i crediti della porta). */
-const numCr = (n) => new Intl.NumberFormat('it-IT', { useGrouping: 'always' }).format(Math.round(n || 0));   // «1.983» anche sotto 10.000
-const creditiTesto = (u) => (u?.crediti > 0 ? `−${numCr(u.crediti)} crediti${u.saldo != null ? ` · restano ${numCr(u.saldo)}` : ''}` : null);
+const numCr = (n) => new Intl.NumberFormat(locale(), { useGrouping: 'always' }).format(Math.round(n || 0));   // «1.983» anche sotto 10.000
+/** Quello che il totale del turno comprende oltre alla risposta: traduzione, riassunto della chat, modello di partenza, domande sulle strategie. */
+const compresi = (u) => { const l = [...(u.inglese ? [{ nome: 'inglese', ...u.inglese }] : []), ...(u.altri || [])].filter((x) => x.crediti > 0).map((x) => tr(`di.${x.nome}_cr`, { n: numCr(x.crediti) })); return l.length ? ` (${l.join(', ')})` : ''; };
+const creditiTesto = (u) => (u?.crediti > 0 ? `${tr('x.app.crediti_meno', { n: numCr(u.crediti) })}${compresi(u)}${u.saldo != null ? ` · ${tr('x.app.restano', { n: numCr(u.saldo) })}` : ''}` : null);
 /** Il totale della conversazione: in crediti online, in token e USD sul PC. */
-const totaleConv = (usi) => (!usi.length ? '' : usi.some((u) => u.crediti != null) ? `Conversazione: −${numCr(usi.reduce((s, u) => s + (u.crediti || 0), 0))} crediti` : `Conversazione: ${num(usi.reduce((s, u) => s + contesto(u), 0))} token letti · ${num(usi.reduce((s, u) => s + u.output, 0))} scritti · ≈ ${usd(usi.reduce((s, u) => s + u.costo_usd, 0))}`);
+const totaleConv = (usi) => (!usi.length ? '' : usi.some((u) => u.crediti != null) ? tr('x.app.conv_crediti', { n: numCr(usi.reduce((s, u) => s + (u.crediti || 0), 0)) }) : tr('x.app.conv_token', { letti: num(usi.reduce((s, u) => s + contesto(u), 0)), scritti: num(usi.reduce((s, u) => s + u.output, 0)), usd: usd(usi.reduce((s, u) => s + u.costo_usd, 0)) }));
 async function menuModelli(form) {
   const box = $('[data-modelli-ai]', form);
   const d = box && await caricaModelliAI();
   if (!d?.modelli?.length) return;
   const auto = d.modelli.find((m) => m.id === d.predefinito);
-  const attuale = () => d.modelli.find((m) => m.id === d.scelto) || { nome: 'Automatico', provider: auto?.provider || 'anthropic' };
+  const attuale = () => d.modelli.find((m) => m.id === d.scelto) || { nome: t('x.app.automatico'), provider: auto?.provider || 'anthropic' };
   const salva = (corpo) => fetch('/_mb/modello', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
-    .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || `Errore ${r.status}`); });
-  const voce = (id, nome, p, costo, m) => `<button type="button" role="menuitemradio" class="mod-voce" data-mod-id="${esc(id)}" aria-checked="${(d.scelto || '') === id}"${m && !m.sbloccato ? ` disabled title="Disponibile dal piano ${esc(m.piano)}"` : ''}>${icoAI(p)}<span class="mod-nome">${esc(nome)}</span>${costo ? `<span class="mod-costo ${costo[1]}">${costo[0]}</span>` : ''}${m && !m.sbloccato ? `<span class="mod-lucchetto">🔒 ${esc(m.piano)}</span>` : ''}</button>`;
+    .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || t('x.app.errore_n', { n: r.status })); });
+  const voce = (id, nome, p, costo, m) => `<button type="button" role="menuitemradio" class="mod-voce" data-mod-id="${esc(id)}" aria-checked="${(d.scelto || '') === id}"${m && !m.sbloccato ? ` disabled title="${tr('x.app.dal_piano', { piano: esc(m.piano) })}"` : ''}>${icoAI(p)}<span class="mod-nome">${esc(nome)}</span>${costo ? `<span class="mod-costo ${costo[1]}">${costo[0]}</span>` : ''}${m && !m.sbloccato ? `<span class="mod-lucchetto">🔒 ${esc(m.piano)}</span>` : ''}</button>`;
   const disegna = () => {
     const a = attuale();
-    box.innerHTML = `<button type="button" class="mod-scelta" aria-haspopup="menu" aria-expanded="false" title="Modello AI e ragionamento">${icoAI(a.provider)}<span>${esc(a.nome)}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    box.innerHTML = `<button type="button" class="mod-scelta" aria-haspopup="menu" aria-expanded="false" title="${t('x.app.modello_ragionamento')}">${icoAI(a.provider)}<span>${esc(a.nome)}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="mod-menu" role="menu" hidden>
-        ${voce('', `Automatico${auto ? ` · ${auto.nome}` : ''}`, auto?.provider || 'anthropic', COSTO_AI.standard)}
+        ${voce('', auto ? t('x.app.automatico_nome', { nome: auto.nome }) : t('x.app.automatico'), auto?.provider || 'anthropic', COSTO_AI.standard)}
         ${[...new Set(d.modelli.map((m) => m.provider))].map((p) => `<div class="mod-gruppo">${esc(PRODUTTORI_AI[p] || p)}</div>${d.modelli.filter((m) => m.provider === p).map((m) => voce(m.id, m.nome, p, COSTO_AI[m.livello], m)).join('')}`).join('')}
-        <div class="mod-gruppo">Ragionamento</div>
-        <div class="mod-sforzo" role="radiogroup" aria-label="Ragionamento">${['basso', 'medio', 'alto'].map((s) => `<button type="button" role="radio" data-mod-sforzo="${s}" aria-checked="${d.sforzo === s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
+        <div class="mod-gruppo">${t('x.app.ragionamento')}</div>
+        <div class="mod-sforzo" role="radiogroup" aria-label="${t('x.app.ragionamento')}">${['basso', 'medio', 'alto'].map((s) => `<button type="button" role="radio" data-mod-sforzo="${s}" aria-checked="${d.sforzo === s}">${{ basso: t('x.app.basso'), medio: t('x.app.medio'), alto: t('x.app.alto') }[s]}</button>`).join('')}</div>
       </div>`;
     const btn = $('.mod-scelta', box), menu = $('.mod-menu', box);
     btn.addEventListener('click', () => apri(menu.hidden));
@@ -250,7 +283,10 @@ async function menuModelli(form) {
       salva({ sforzo: d.sforzo }).catch((e) => { d.sforzo = prima; disegna(); toast(e.message, true); });
     }));
   };
-  const apri = (si) => { const menu = $('.mod-menu', box); if (!menu) return; menu.hidden = !si; $('.mod-scelta', box).setAttribute('aria-expanded', String(si)); };
+  const apri = (si) => { const menu = $('.mod-menu', box); if (!menu) return; menu.hidden = !si; $('.mod-scelta', box).setAttribute('aria-expanded', String(si));
+    // si apre dove c'è più posto e non esce mai dallo schermo (72 = barra in alto)
+    const r = box.getBoundingClientRect(), su = r.top - 72, giu = innerHeight - r.bottom - 16;
+    menu.classList.toggle('giu', giu > su); menu.style.maxHeight = `${Math.min(innerHeight * .6, Math.max(su, giu) - 8)}px`; };
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { apri(false); $('.mod-scelta', box).focus(); } });
   document.addEventListener('click', (e) => { if (box.isConnected && !box.contains(e.target)) apri(false); });
   disegna();
@@ -270,7 +306,7 @@ function wireComposer(root, onSend, onStop) {
   const stopMic = () => { rec?.stop(); };
   mic?.addEventListener('click', () => {
     if (rec) return stopMic();
-    rec = new Speech(); rec.lang = 'it-IT'; rec.continuous = true; rec.interimResults = true;
+    rec = new Speech(); rec.lang = lingua() === 'de' ? 'de-DE' : 'it-IT'; rec.continuous = true; rec.interimResults = true;
     const base = ta.value ? `${ta.value.replace(/\s*$/, '')} ` : '';
     let finale = '';
     rec.onresult = (e) => {
@@ -278,7 +314,7 @@ function wireComposer(root, onSend, onStop) {
       for (let i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (finale += e.results[i][0].transcript) : (parziale += e.results[i][0].transcript));
       ta.value = base + finale + parziale; fit();
     };
-    rec.onerror = (e) => toast(e.error === 'not-allowed' ? 'Microfono bloccato: consentilo dal lucchetto nella barra degli indirizzi' : `Dettatura interrotta (${e.error})`, true);
+    rec.onerror = (e) => toast(e.error === 'not-allowed' ? t('x.app.mic_bloccato') : t('x.app.dettatura_interrotta', { errore: e.error }), true);
     rec.onend = () => { rec = null; mic.setAttribute('aria-pressed', 'false'); ta.focus(); };
     rec.start(); mic.setAttribute('aria-pressed', 'true');
   });
@@ -287,7 +323,7 @@ function wireComposer(root, onSend, onStop) {
   const box = $('[data-allegati]', form);
   const paintFiles = () => {
     box.hidden = !files.length;
-    box.innerHTML = files.map((f, i) => `<span class="allegato">${icon(IMG.test(f.name) ? 'image' : 'fileUp')}${esc(f.name)}<button type="button" data-via="${i}" aria-label="Togli ${esc(f.name)}">${icon('x')}</button></span>`).join('');
+    box.innerHTML = files.map((f, i) => `<span class="allegato">${icon(IMG.test(f.name) ? 'image' : 'fileUp')}${esc(f.name)}<button type="button" data-via="${i}" aria-label="${tr('x.app.togli_nome', { nome: esc(f.name) })}">${icon('x')}</button></span>`).join('');
     $$('[data-via]', box).forEach((b) => b.addEventListener('click', () => { files.splice(Number(b.dataset.via), 1); paintFiles(); }));
     fit();
   };
@@ -311,7 +347,7 @@ function wireComposer(root, onSend, onStop) {
   };
   const chiudi = () => { menu.hidden = true; comando = null; };
   const disegna = () => {
-    menu.innerHTML = voci.length ? voci.map((v, i) => `<div class="cmd-voce" role="option" aria-selected="${i === scelta}" data-i="${i}"><b>${esc(v.nome)}</b><span class="mono">${esc(v.sotto)}</span></div>`).join('') : '<div class="cmd-vuoto">Nessun risultato</div>';
+    menu.innerHTML = voci.length ? voci.map((v, i) => `<div class="cmd-voce" role="option" aria-selected="${i === scelta}" data-i="${i}"><b>${esc(v.nome)}</b><span class="mono">${esc(v.sotto)}</span></div>`).join('') : `<div class="cmd-vuoto">${tr('x.app.nessun_risultato')}</div>`;
     $$('.cmd-voce', menu).forEach((el) => el.addEventListener('mousedown', (e) => { e.preventDefault(); scegli(Number(el.dataset.i)); }));
     menu.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   };
@@ -348,7 +384,7 @@ function wireComposer(root, onSend, onStop) {
     const t = ta.value.trim().replace(/⟨([^⟩|]+)⟩/g, (x, nome) => (gettoni[nome] ? `⟨${nome}|${gettoni[nome]}⟩` : x));
     if (!t && !files.length) return;
     const inviati = files; files = []; paintFiles();
-    ta.value = ''; fit(); onSend(t || 'Ti allego questi file: leggili.', inviati);
+    ta.value = ''; fit(); onSend(t || tr('x.app.allego_file'), inviati);
   });
   return { set: (t) => { ta.value = t; fit(); ta.focus(); ta.setSelectionRange(t.length, t.length); }, busy: (b) => { form.dataset.busy = b ? '1' : ''; if (stop) stop.hidden = !b || !onStop; fit(); }, focus: () => ta.focus(),
     // il testo di un messaggio annullato torna nel campo, davanti a quello che si stava scrivendo
@@ -363,21 +399,21 @@ async function conAllegati(slug, testo, files = [], modo = '') {
   for (const u of link) {
     try { const { file } = await api(`/api/allegato/google?g=${enc(slug)}&url=${enc(u)}`, { method: 'POST' }); daLink.push(file); } catch (e) { toast(e.message, true); }
   }
-  if (!files.length) return daLink.length ? `${testo}\n\nAllegati (leggili): ${daLink.join(', ')}` : testo;
+  if (!files.length) return daLink.length ? `${testo}\n\n${tr('x.app.allegati_leggili', { file: daLink.join(', ') })}` : testo;
   const percorsi = [...daLink];
   for (const f of files) {
     // nella chat Digital le immagini diventano illustrazioni del gioco digitale (digital/immagini/)
     const dir = IMG.test(f.name) ? (modo === 'digital' ? 'digital/immagini' : 'asset/riferimenti') : 'fonti';
     // PDF, Word, Excel e PowerPoint: il server li legge e il co-designer riceve il testo o la scheda estratta (l'originale resta in fonti/)
     const daLeggere = dir === 'fonti' && /\.(pdf|docx|xlsx|pptx|odt)$/i.test(f.name);
-    if (daLeggere) toast(`Leggo ${f.name}…`, false, { durata: 10 * 60 * 1000 });
+    if (daLeggere) toast(tr('x.app.leggo_file', { nome: f.name }), false, { durata: 10 * 60 * 1000 });
     try {
       const { name, testo: t, nota } = await upload(slug, dir, f);
       percorsi.push(`${dir}/${t || name}${nota ? ` (${nota})` : ''}`);
-      if (daLeggere) toast(nota ? `${f.name}: ${nota}` : `${f.name} letto`);
+      if (daLeggere) toast(nota ? `${f.name}: ${nota}` : tr('x.app.nome_letto', { nome: f.name }));
     } catch (e) { toast(`${f.name}: ${e.message}`, true); }
   }
-  return percorsi.length ? `${testo}\n\nAllegati (leggili): ${percorsi.join(', ')}` : testo;
+  return percorsi.length ? `${testo}\n\n${tr('x.app.allegati_leggili', { file: percorsi.join(', ') })}` : testo;
 }
 
 
@@ -391,7 +427,6 @@ function askAI(slug, text, send = true) {
 function renderSide() {
   const g = S.game, [a, , c] = S.route;
   const cur = (cond) => (cond ? ' aria-current="page"' : '');
-  const piano = PIANI.find((p) => p.id === (localStorage.getItem('reiner.piano') || 'free'));
   // M56.2: Asset 2D non apre una pagina, si apre sotto (come Componenti sotto Digital version); aperto da sé dentro le sue pagine
   const pref2d = localStorage.getItem('reiner.side.asset2d'), aperto2d = pref2d === '1' || (pref2d !== '0' && a === 'crea' && S.route[1] !== '3d');
   $('#side').innerHTML = `
@@ -418,8 +453,8 @@ function renderSide() {
       <a href="#/impostazioni"${cur(a === 'impostazioni')}>${icon('settings')}${t('impostazioni')}</a>
     </nav>
     ${g ? `<div class="side-game"><strong title="${esc(nomeGioco(g))}">${esc(nomeGioco(g))}</strong><span>v${esc(g.versione || '0.1')}</span></div>
-    <nav class="nav" aria-label="Gioco">${SEZIONI.filter(([id]) => id !== 'caselle' || !soloCarte(g)).map(([id, label, ic]) => `<a href="#/g/${g.slug}/${id}"${cur((c || 'chat') === id)}>${icon(ic)}${label}${id === 'note' && g.noteAperte ? `<span class="count">${g.noteAperte}</span>` : ''}</a>`).join('')}</nav>` : ''}
-    <div class="side-card"><b>${t('side.piano', { nome: piano.nome })}</b><p>${t('side.crediti', { n: piano.crediti.toLocaleString(locale()) })}</p><a class="btn small" href="#/impostazioni">${t('side.piani')}</a></div>`;
+    <nav class="nav" aria-label="${t('x.app.gioco')}">${SEZIONI.filter(([id]) => id !== 'caselle' || !soloCarte(g)).map(([id, label, ic]) => `<a href="#/g/${g.slug}/${id}"${cur((c || 'chat') === id)}>${icon(ic)}${label}${id === 'note' && g.noteAperte ? `<span class="count">${g.noteAperte}</span>` : ''}</a>`).join('')}</nav>` : ''}
+    ${!S.imp?.online ? `<div class="side-card"><b>Open source</b><p>${t('side.locale')}</p></div>` : S.conto ? `<a class="side-card side-conto" href="/account" data-conto><b>${t('side.piano', { nome: pianoMio().nome })}</b><p>${t('side.crediti', { n: numCr(S.conto.saldo) })}</p><span>${t('side.account')}</span></a>` : ''}`;
   $('[data-side-2d]').addEventListener('click', () => { localStorage.setItem('reiner.side.asset2d', aperto2d ? '0' : '1'); renderSide(); if (!aperto2d) $('#side .side-sub[href="#/crea/2d/carte"]')?.focus(); });
 }
 /** M56.2: le voci sotto Asset 2D: href, nome, icona, quando è la pagina corrente (route[1], route[2]). */
@@ -432,8 +467,7 @@ const VOCI_2D = [
 ];
 function renderTop() {
   const [a, b, c] = S.route, g = S.game;
-  const piano = PIANI.find((p) => p.id === (localStorage.getItem('reiner.piano') || 'free'));
-  const crumbs = a === 'g' && g ? `<a href="#/">Home</a><span>/</span><a href="#/g/${g.slug}/chat">${esc(nomeGioco(g))}</a><span>/</span><b>${esc(SEZIONI.find((s) => s[0] === (c || 'chat'))?.[1] || '')}</b>`
+  const crumbs = a === 'g' && g ? `<a href="#/">${t('nav.home')}</a><span>/</span><a href="#/g/${g.slug}/chat">${esc(nomeGioco(g))}</a><span>/</span><b>${esc(SEZIONI.find((s) => s[0] === (c || 'chat'))?.[1] || '')}</b>`
     : a === 'personas' ? `<a href="#/personas">Personas</a>${b ? `<span>/</span><b>${esc(b)}</b>` : ''}`
     : a === 'impostazioni' ? `<b>${t('impostazioni')}</b>`
     : a === 'chat' ? `<b>${t('nav.chat')}</b>`
@@ -448,14 +482,14 @@ function renderTop() {
     : a === 'crea' && b === '2d' && c === 'carte' && S.route[3] ? `<span>${t('nav.asset2d')}</span><span>/</span><a href="#/crea/2d/carte">${t('nav.carte')}</a><span>/</span><b>${esc(nomeGioco(S.giochi.find((x) => x.slug === S.route[3]) || { slug: S.route[3] }))}</b>`
     : a === 'crea' ? `<span>${t('nav.asset2d')}</span><span>/</span><b>${esc(t(b === 'mappa' ? 'nav.mappe' : c === 'esempi' ? 'crumb.esempi' : VOCI_2D.find((v) => v[3](b, c))?.[1] || 'nav.carte'))}</b>`
     : a === 'link' ? `<a href="#/link">${tr('nav.miei_link')}</a>${b ? `<span>/</span><b>${esc(nomeGioco(S.giochi.find((x) => x.slug === b) || { slug: b }))}</b>` : ''}`
-    : a === 'vetrina' ? `<a href="#/digital/${enc(b || '')}">${esc(nomeGioco(S.giochi.find((x) => x.slug === b) || { slug: b || '' }))}</a><span>/</span><b>Vetrina</b>`
+    : a === 'vetrina' ? `<a href="#/digital/${enc(b || '')}">${esc(nomeGioco(S.giochi.find((x) => x.slug === b) || { slug: b || '' }))}</a><span>/</span><b>${tr('x.app.vetrina')}</b>`
     : a === 'team' ? `<b>${t('nav.team')}</b>` : `<b>${t('nav.home')}</b>`;
   $('#topbar').innerHTML = `
     <button class="btn ghost icon" data-menu aria-label="${t('top.menu')}">${icon('panel')}</button>
     <nav class="crumbs" aria-label="${t('top.percorso')}">${crumbs}</nav><span class="spacer"></span>
     ${scritteModello()}
-    <a class="credits" href="#/impostazioni">${t('top.crediti')}: <b>${piano.crediti.toLocaleString(locale())}</b></a>
-    ${piano.id === 'studio' ? '' : `<a class="btn ink small" href="#/impostazioni">${t('top.upgrade')}</a>`}`;
+    ${S.imp?.online && S.conto ? `<a class="credits" href="/account">${t('top.crediti')}: <b>${numCr(S.conto.saldo)}</b></a>
+    ${S.conto.piano === 'ultra' ? '' : `<a class="btn ink small" href="/account#piani">${t('top.upgrade')}</a>`}` : ''}`;
 }
 
 /* ---------- Home ---------- */
@@ -492,15 +526,15 @@ async function viewHome(page) {
     ${S.giochi.length ? `<div class="shelf">${[...S.giochi].sort((a, b) => (b.aggiornato || '').localeCompare(a.aggiornato || '')).map(gameCard).join('')}</div><p class="hint" data-none hidden>${t('home.nessuno')}</p>`
       : `<p class="empty-line">${t('home.vuota')}</p>`}`;
   const c = wireComposer(page, async (text, files) => {
-    try { const slug = await createGame('Nuovo gioco'); await impostaModalita(slug, modalitaScelta()); askAI(slug, await conAllegati(slug, text, files)); } catch (e) { toast(e.message, true); }
+    try { const slug = await createGame(t('prog.nuovo_gioco')); await impostaModalita(slug, modalitaScelta()); askAI(slug, await conAllegati(slug, text, files)); } catch (e) { toast(e.message, true); }
   });
   collegaModalita(page, null);
   c.focus();
   $('[data-tile="vuoto"]', page).addEventListener('click', async () => {
-    try { const slug = await createGame('Nuovo gioco'); await impostaModalita(slug, modalitaScelta()); askAI(slug, t('home.ciao'), false); } catch (e) { toast(e.message, true); }
+    try { const slug = await createGame(t('prog.nuovo_gioco')); await impostaModalita(slug, modalitaScelta()); askAI(slug, t('home.ciao'), false); } catch (e) { toast(e.message, true); }
   });
   $('[data-tile="fonti"]', page).addEventListener('click', async () => {
-    try { const slug = await createGame('Nuovo gioco'); location.hash = `#/g/${slug}/import`; } catch (e) { toast(e.message, true); }
+    try { const slug = await createGame(t('prog.nuovo_gioco')); location.hash = `#/g/${slug}/import`; } catch (e) { toast(e.message, true); }
   });
   const s = $('[data-search]', page), f = $('[data-filter]', page);
   const apply = () => {
@@ -533,17 +567,18 @@ function collegaModalita(box, slug, dopo) {
 }
 
 /* ---------- Gioco · Chat ---------- */
+const PROMPT_HO_REGOLE = t('x.app.pr_regolamento');
 const PROMPTS_RAPIDA = [
-  'Un gioco di carte sui pirati spaziali, 2-4 giocatori, 30 minuti',
-  'Ho già un regolamento: te lo incollo',
-  'Come Everdell, ma nello spazio',
+  t('x.app.pr_pirati'),
+  PROMPT_HO_REGOLE,
+  t('x.app.pr_everdell'),
 ];
-const PROMPTS_ESISTENTE = ['Cambia una regola', 'Rivediamo il regolamento insieme', 'Fammi tu le domande, una alla volta'];   // un gioco che ha già il regolamento
+const PROMPTS_ESISTENTE = [t('x.app.pr_cambia'), t('x.app.pr_rivediamo'), t('x.app.pr_domande')];   // un gioco che ha già il regolamento
 const PROMPTS = [
-  'Intervistami sul gioco: domande a scelta, poi scriviamo tutto',
-  'Ti spiego il gioco da zero',
-  'Ho già un regolamento: te lo incollo',
-  'Fammi tu le domande, una alla volta',
+  t('x.app.pr_intervistami'),
+  t('x.app.pr_da_zero'),
+  PROMPT_HO_REGOLE,
+  t('x.app.pr_domande'),
 ];
 function aiMessage(m) {
   const slug = m.slug || S.game?.slug;   // la chat Digital non ha S.game: lo slug arriva con il messaggio
@@ -551,12 +586,12 @@ function aiMessage(m) {
   const schede = [...new Map(chips.map(([f, s]) => [s, f])).entries()];
   return `<article class="msg-ai"><div class="who">${mark()}Co-designer</div>
     ${m.testo ? `<div class="prose">${azioniIn(md(m.testo), slug)}</div>` : ''}
-    ${/❓|➡/.test(m.testo || '') ? `<div class="consigli"><span class="mono" data-conto>0 di ${(m.testo.match(/❓/g) || []).length || '?'} risposte</span><button type="button" class="btn ink small" data-invia-risposte disabled>Invia le risposte</button><button type="button" class="btn small" data-consigli>Accetta tutti i consigli</button></div>` : ''}
-    ${m.errore ? `<div class="msg-err">${esc(m.errore)}${/crediti finiti/i.test(m.errore) ? ' <a href="/account">Vai ad Account</a>' : ''}</div>` : ''}
+    ${/❓|➡/.test(m.testo || '') ? `<div class="consigli"><span class="mono" data-conto>${tr('x.app.n_di_m_risposte', { n: 0, tot: (m.testo.match(/❓/g) || []).length || '?' })}</span><button type="button" class="btn ink small" data-invia-risposte disabled>${tr('x.app.invia_risposte')}</button><button type="button" class="btn small" data-consigli>${tr('x.app.accetta_consigli')}</button></div>` : ''}
+    ${m.errore ? `<div class="msg-err">${esc(m.errore)}${/crediti finiti/i.test(m.errore) ? ` <a href="/account">${tr('x.app.vai_account')}</a>` : ''}</div>` : ''}
     ${slug && (m.file || []).includes('digital/tema/tema.json') ? `<div class="tema-card" data-tema-card="${esc(slug)}"></div>` : ''}
     ${slug && (m.file || []).includes('digital/aspetto.json') ? `<div class="ris-card" data-ris-card="${esc(slug)}"></div>` : ''}
-    ${m.anteprima && slug ? `<figure class="msg-anteprima"><img src="${raw(slug, m.anteprima)}" alt="Le carte del gioco ridisegnate dal motore" loading="lazy"><figcaption>Ridisegnate dal motore dopo questa modifica</figcaption></figure>` : ''}
-    ${schede.length ? `<div class="touched">Aggiornati: ${schede.map(([s, f]) => `<a href="#/g/${slug}/${s}" title="${esc(f)}">${icon('check')}${esc(SEZIONI.find((x) => x[0] === s)[1])}</a>`).join('')}</div>` : ''}
+    ${m.anteprima && slug ? `<figure class="msg-anteprima"><img src="${raw(slug, m.anteprima)}" alt="${tr('x.app.anteprima_alt')}" loading="lazy"><figcaption>${tr('x.app.anteprima_dida')}</figcaption></figure>` : ''}
+    ${schede.length ? `<div class="touched">${tr('x.app.aggiornati')} ${schede.map(([s, f]) => `<a href="#/g/${slug}/${s}" title="${esc(f)}">${icon('check')}${esc(SEZIONI.find((x) => x[0] === s)[1])}</a>`).join('')}</div>` : ''}
     ${usoLine(m.uso)}
   </article>`;
 }
@@ -567,30 +602,30 @@ const giocaDigital = async (slug) => {
   const d = await api(`/api/digital?g=${enc(slug)}`).catch(() => ({ file: [] }));
   if (!(d.file || []).includes('regole.gd')) {   // non c'è ancora: si costruisce da regolamento, carte e immagini, e si seguono i passi
     const r = await api(`/api/digital/costruisci?g=${enc(slug)}`, { method: 'POST' }).then(() => null, (e) => e);
-    if (r && /aspetto da scegliere/.test(r.message)) { askAI(slug, 'Prepariamo il gioco digitale: prima chiedimi come deve essere (tavolo, dorso delle carte, tracciati, pedine e materiali).'); return; }
+    if (r && /aspetto da scegliere/.test(r.message)) { askAI(slug, t('x.app.aspetto_prima')); return; }
     if (r && !/in corso/.test(r.message)) { toast(r.message, true); return; }
     vai(slug, 'import')();
-    toast('Costruisco il gioco digitale dalle regole, dalle carte e dalle immagini: ci vuole qualche minuto', false, { durata: 8000 });
+    toast(t('x.app.costruisco'), false, { durata: 8000 });
     return;
   }
   if (!(await applicaPrima(slug, d))) return;
-  api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(slug)}&modo=menu`, { method: 'POST' }).then(() => toast('Il gioco si apre in una finestra di Godot'), (e) => toast(e.message, true));
+  api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(slug)}&modo=menu`, { method: 'POST' }).then(() => toast(t('x.app.si_apre_godot')), (e) => toast(e.message, true));
 };
 /** M40.1: le modifiche segnate dalla chat si applicano una volta sola, qui, con l'avviso. false se non è andata. */
 const applicaPrima = async (slug, d, soloRegole = false) => {   // M59.9: soloRegole = senza riesportare la build del gioco (Apri sul web usa il pacchetto)
   // M58.7: prima le immagini delle carte rimaste da rifare (editor chiuso prima della quiete); se non si riesce, si gioca con quelle di prima
-  try { if (await rifaiCarteSegnate(slug, { api, enc, raw }, () => toast('Aggiorno le carte…', false, { durata: 600000 }))) toast('Carte aggiornate'); }
-  catch (e) { toast(`Le carte restano com'erano: ${e.message}`, true); }
+  try { if (await rifaiCarteSegnate(slug, { api, enc, raw }, () => toast(t('x.app.aggiorno_carte'), false, { durata: 600000 }))) toast(t('x.app.carte_aggiornate')); }
+  catch (e) { toast(t('x.app.carte_restano', { errore: e.message }), true); }
   if (!d?.da_applicare && (soloRegole || !d?.web_vecchia)) return true;
-  toast('Sto aggiornando il gioco con le ultime modifiche…', false, { durata: 600000 });
-  try { await api(`/api/digital/applica?g=${enc(slug)}${soloRegole ? '&web=0' : ''}`, { method: 'POST' }); toast('Gioco aggiornato'); return true; }
-  catch (e) { toast(e.message, true); return false; }
+  toast(t('x.app.sto_aggiornando'), false, { durata: 600000 });
+  try { await api(`/api/digital/applica?g=${enc(slug)}${soloRegole ? '&web=0' : ''}`, { method: 'POST' }); toast(t('x.app.gioco_aggiornato')); return true; }
+  catch (e) { if (e.stato !== 502) { toast(e.message, true); return false; } toast(`${e.message} ${tr('di.di_prima')}`, true); return true; }   // 502: l'AI non ha finito (crediti, errore)
 };
 const AZIONI = {
-  'gioca-digital': ['Prova il gioco', 'play', giocaDigital],
-  'tavolo-pronto': ['Prova il gioco', 'play', giocaDigital],   // il tavolo 3D di Playtest non si propone più: il proprietario prova nella Digital
-  'confronta-carte': ['Confronta le carte', 'cards', (slug) => askAI(slug, 'Confronta le carte del mockup in fonti/ con quelle del gioco e dimmi le differenze.')],
-  ...Object.fromEntries(SEZIONI.filter(([k]) => k !== 'chat').map(([k, t, ic]) => [k, [`Apri ${t}`, ic, (slug) => vai(slug, k)()]])),
+  'gioca-digital': [t('x.app.prova_gioco'), 'play', giocaDigital],
+  'tavolo-pronto': [t('x.app.prova_gioco'), 'play', giocaDigital],   // il tavolo 3D di Playtest non si propone più: il proprietario prova nella Digital
+  'confronta-carte': [t('x.app.confronta_carte'), 'cards', (slug) => askAI(slug, t('x.app.confronta_msg'))],
+  ...Object.fromEntries(SEZIONI.filter(([k]) => k !== 'chat').map(([k, t, ic]) => [k, [tr('x.app.apri_sez', { sezione: t }), ic, (slug) => vai(slug, k)()]])),
 };
 // i messaggi scritti prima dei marcatori: il percorso di menu del tavolo pronto diventa lo stesso bottone
 const azioniIn = (html, slug) => (slug ? html.replace(/(?:<strong>)?Playtest\s*(?:→|-&gt;|&gt;)\s*(?:<strong>)?Apri il tavolo pronto(?:<\/strong>)?/g, '<span class="wikilink">azione:tavolo-pronto</span>').replace(/<span class="wikilink">azione:([\w-]+)<\/span>/g, (x, id) => (AZIONI[id]
@@ -598,18 +633,19 @@ const azioniIn = (html, slug) => (slug ? html.replace(/(?:<strong>)?Playtest\s*(
   : esc(id.replace(/-/g, ' ')))) : html);
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-azione]'); if (b && AZIONI[b.dataset.azione]) AZIONI[b.dataset.azione][2](b.dataset.slug); });
 // un turno fatto dal motore (costruzione, aggiornamento in background): una riga, il testo completo si apre a richiesta
-const motoreMessage = (t) => `<details class="msg-motore"><summary>Il motore aggiorna il gioco digitale</summary><div class="prose">${md(t)}</div></details>`;
+const motoreMessage = (t) => `<details class="msg-motore"><summary>${tr('x.app.motore_aggiorna')}</summary><div class="prose">${md(t)}</div></details>`;
 const meMessage = (t) => `<div class="msg-me">${esc(t)}</div>`;
-const num = (n) => Math.round(n || 0).toLocaleString('it-IT');
-const usd = (n) => `${(n || 0).toFixed(2).replace('.', ',')} USD`;
+const num = (n) => Math.round(n || 0).toLocaleString(locale());
+const usd = (n) => `${(n || 0).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false })} USD`;
 const contesto = (u) => (u.input || 0) + (u.cache_lettura || 0) + (u.cache_scrittura || 0);
-const usoLine = (u) => (creditiTesto(u) ? `<div class="uso">${creditiTesto(u)}</div>` : u ? `<div class="uso" title="Token letti: ${num(u.input)} nuovi, ${num(u.cache_lettura)} dalla cache, ${num(u.cache_scrittura)} messi in cache. Costo equivalente alle tariffe API: con l'abbonamento non paghi a messaggio.">${num(contesto(u))} token letti · ${num(u.output)} scritti · ≈ ${usd(u.costo_usd)}${u.risparmio && u.risparmio !== 'off' ? ` · risparmio ${esc(u.risparmio)}` : ''}</div>` : '');
+const usoLine = (u) => (creditiTesto(u) ? `<div class="uso">${creditiTesto(u)}</div>` : u ? `<div class="uso" title="${tr('x.app.uso_titolo', { nuovi: num(u.input), cache: num(u.cache_lettura), messi: num(u.cache_scrittura) })}">${tr('x.app.uso_riga', { letti: num(contesto(u)), scritti: num(u.output), usd: usd(u.costo_usd) })}${u.risparmio && u.risparmio !== 'off' ? ` · ${tr('x.app.uso_risparmio', { livello: esc(T[`liv.${u.risparmio}`] ? tr(`liv.${u.risparmio}`).toLowerCase() : u.risparmio) })}` : ''}</div>` : '');
 // M61.4: tabelle calcolate al caricamento; cambiare lingua ricarica la pagina
 const LIVELLI = [['off', t('liv.off')], ['poco', t('liv.poco')], ['tanto', t('liv.tanto')], ['tantissimo', t('liv.tantissimo')]];
 const LIVELLI_INFO = { off: t('liv.off.info'), poco: t('liv.poco.info'), tanto: t('liv.tanto.info'), tantissimo: t('liv.tantissimo.info') };
 // Alias di Claude Code: puntano sempre all'ultima versione di ogni famiglia.
 /** La scritta in testata: solo modello e ragionamento scelti (non i predefiniti), con la loro etichetta. */
 const scritteModello = () => {
+  if (S.imp?.online) return '';   // online il modello si vede e si sceglie nel menu della chat
   const p = [S.imp?.modello ? t('top.modello', { nome: MODELLI_NOME[S.imp.modello] }) : '', S.imp?.effort ? t('top.effort', { nome: EFFORT_NOME[S.imp.effort].toLowerCase() }) : ''].filter(Boolean);
   return p.length ? `<a class="credits" href="#/impostazioni" title="${t('top.modello.info')}">${esc(p.join(' · '))}</a>` : '';
 };
@@ -634,8 +670,8 @@ async function viewChat(page, g, modo = '', opz = {}) {
   const paintEmpty = () => {
     if (modo === 'digital') {
       page.innerHTML = `<section class="hero">
-      <h1>La versione digital di ${esc(nomeGioco(g))}</h1>
-      <p>Descrivi come vuoi il videogioco del tuo gioco da tavolo: io scrivo le regole che il computer fa rispettare e il tavolo digitale, poi li verifichiamo facendo giocare il computer.</p>
+      <h1>${t('x.app.digital_di', { nome: esc(nomeGioco(g)) })}</h1>
+      <p>${t('x.app.digital_descrivi')}</p>
       ${composerHTML('')}
       <div class="prompts">${PROMPTS_DIGITAL.map((p) => `<button type="button" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     </section>`;
@@ -645,11 +681,11 @@ async function viewChat(page, g, modo = '', opz = {}) {
     const suggerimenti = giaScritto ? PROMPTS_ESISTENTE : mod === 'rapida' ? PROMPTS_RAPIDA : PROMPTS;
     page.innerHTML = `<section class="hero">
       ${giaScritto || leggiLocale(`reiner.import.no.${g.slug}`, '') ? '' : cardImportHTML()}
-      <h1>${giaScritto ? `Cosa vuoi cambiare in ${esc(nomeGioco(g))}?` : `Raccontami ${g.nome && g.nome !== 'Nuovo gioco' ? esc(g.nome) : 'il tuo gioco'}`}</h1>
-      <p>${giaScritto ? 'Dimmi cosa cambiare: aggiorno il regolamento, il riassunto e il prototipo.' : mod === 'rapida' ? 'Scrivi l\'idea: il co-designer crea subito regolamento, meccaniche, flusso del turno e materiali. Poi lo migliori parlando.' : 'Spiegalo come al tavolo. Io faccio poche domande alla volta e scrivo tutto nelle schede: regolamento, meccaniche, materiali, memoria.'}</p>
+      <h1>${giaScritto ? t('x.app.cosa_cambiare', { nome: esc(nomeGioco(g)) }) : g.nome && !['Nuovo gioco', t('prog.nuovo_gioco')].includes(g.nome) ? t('x.app.raccontami_nome', { nome: esc(g.nome) }) : t('x.app.raccontami_gioco')}</h1>
+      <p>${giaScritto ? t('x.app.sotto_esistente') : mod === 'rapida' ? t('x.app.sotto_rapida') : t('x.app.sotto_brain')}</p>
       ${composerHTML('')}
       ${modalitaHTML(mod)}
-      <div class="prompts">${suggerimenti.filter((p) => giaScritto || leggiLocale(`reiner.import.no.${g.slug}`, '') || !/regolamento/i.test(p)).map((p) => `<button type="button" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+      <div class="prompts">${suggerimenti.filter((p) => giaScritto || leggiLocale(`reiner.import.no.${g.slug}`, '') || p !== PROMPT_HO_REGOLE).map((p) => `<button type="button" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     </section>`;
     collegaModalita(page, g.slug, (m) => { g.modalita = m; paintEmpty(); aggiungiPannello(); wire(); });
     collegaCardImport(page, g.slug);
@@ -658,15 +694,15 @@ async function viewChat(page, g, modo = '', opz = {}) {
     const usi = storico.map((m) => m.uso).filter(Boolean);
     page.innerHTML = `<div class="chat-view">
       <div class="chat-tools">
-        <label class="saver" title="Ispirato alla skill caveman. Riduce i token delle risposte; a Tantissimo il co-designer parla come un cavernicolo.">${icon('leaf')}Risparmio token
+        <label class="saver" title="${t('x.app.risparmio_titolo')}">${icon('leaf')}${t('imp.risparmio')}
           <select data-saver aria-label="${t('imp.livello.aria')}">${LIVELLI.map(([v, l]) => `<option value="${v}"${v === S.imp.risparmio ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
         <span class="uso" data-tot>${totaleConv(usi)}</span>
         <span class="spacer"></span>
-        ${modo === 'digital' ? `<button class="btn ghost small" data-insegna title="Scrivi un trucco o una strategia: le AI lo imparano">${icon('lampadina')}Insegna alle AI</button>` : ''}
-        <button class="btn ghost small" data-reset>${icon('refresh')}Nuova conversazione</button>
-        ${modo ? '' : `<button class="btn ghost small danger" data-elimina>${icon('trash')}Elimina la chat</button>`}</div>
-      <div class="thread" data-thread>${storico.filter((m) => m.ruolo !== 'stato').map((m) => (correttoAI(m, storico) ? '<div class="chat-corretta">' : '<div>') + (m.origine === 'editor' ? `<a class="mono hint chat-da-editor" href="#/crea/2d/carte/${enc(g.slug)}">dall'AI editor</a>` : '') + (m.ruolo === 'designer' ? (m.interna || /^(Costruisci la versione digitale|Importa il regolamento di questo gioco|Il designer ha cambiato in chat|Il designer chiede per il gioco digitale|La verifica della versione digitale)/.test(m.testo) ? motoreMessage(m.testo) : meMessage(m.testo)) : aiMessage({ ...m, slug: g.slug })) + (m.origine === 'editor' && m.riassunto ? cardAI(m, g.slug, storico) : '') + '</div>' + (correttoAI(m, storico) ? '<span class="mono hint chat-corretta-et">Corretta</span>' : '')).join('')}</div>
-      <div class="dock">${composerHTML('')}<p class="composer-note">Il co-designer scrive direttamente nei file del gioco. Ogni modifica resta in <code>giochi/${esc(g.slug)}/</code>.</p></div>
+        ${modo === 'digital' ? `<button class="btn ghost small" data-insegna title="${t('x.app.insegna_titolo')}">${icon('lampadina')}${t('x.app.insegna')}</button>` : ''}
+        <button class="btn ghost small" data-reset>${icon('refresh')}${t('x.app.nuova_conversazione')}</button>
+        ${modo ? '' : `<button class="btn ghost small danger" data-elimina>${icon('trash')}${t('x.app.elimina_chat')}</button>`}</div>
+      <div class="thread" data-thread>${storico.filter((m) => m.ruolo !== 'stato').map((m) => (correttoAI(m, storico) ? '<div class="chat-corretta">' : '<div>') + (m.origine === 'editor' ? `<a class="mono hint chat-da-editor" href="#/crea/2d/carte/${enc(g.slug)}">${tr('x.app.dal_ai_editor')}</a>` : '') + (m.ruolo === 'designer' ? (m.interna || /^(Costruisci la versione digitale|Importa il regolamento di questo gioco|Il designer ha cambiato in chat|Il designer chiede per il gioco digitale|La verifica della versione digitale)/.test(m.testo) ? motoreMessage(m.testo) : meMessage(m.testo)) : aiMessage({ ...m, slug: g.slug })) + (m.origine === 'editor' && m.riassunto ? cardAI(m, g.slug, storico) : '') + '</div>' + (correttoAI(m, storico) ? `<span class="mono hint chat-corretta-et">${tr('x.app.ai_corretta')}</span>` : '')).join('')}</div>
+      <div class="dock">${composerHTML('')}<p class="composer-note">${t('x.app.nota_composer', { cartella: `<code>giochi/${esc(g.slug)}/</code>` })}</p></div>
     </div>`;
   };
   // il pannello "Il tuo gioco" accanto alla chat del co-designer (non nella chat Digital)
@@ -675,7 +711,7 @@ async function viewChat(page, g, modo = '', opz = {}) {
     if (modo) return;
     page.classList.add('con-pannello');
     pannello = Object.assign(document.createElement('aside'), { className: 'tuo-gioco' });
-    pannello.setAttribute('aria-label', 'Il tuo gioco');
+    pannello.setAttribute('aria-label', t('x.app.il_tuo_gioco'));
     page.append(pannello);
     pannelloGioco(pannello, g, (t) => send(t));
   };
@@ -689,7 +725,7 @@ async function viewChat(page, g, modo = '', opz = {}) {
   const paintCoda = () => {
     const thread = $('[data-thread]', page);
     $$('[data-coda]', thread).forEach((x) => x.remove());
-    thread?.insertAdjacentHTML('beforeend', coda.map((t, i) => `<div class="msg-me in-coda" data-coda="${i}">${esc(t)}<div class="coda-az"><span>In coda: parte quando il co-designer finisce</span><button type="button" class="link" data-coda-mod="${i}">Modifica</button><button type="button" class="link" data-coda-via="${i}">Togli</button></div></div>`).join(''));
+    thread?.insertAdjacentHTML('beforeend', coda.map((t, i) => `<div class="msg-me in-coda" data-coda="${i}">${esc(t)}<div class="coda-az"><span>${tr('x.app.in_coda')}</span><button type="button" class="link" data-coda-mod="${i}">${tr('x.app.modifica')}</button><button type="button" class="link" data-coda-via="${i}">${tr('x.app.togli')}</button></div></div>`).join(''));
     $$('[data-coda-mod]', thread).forEach((b) => b.addEventListener('click', () => { composer.rimetti(coda.splice(Number(b.dataset.codaMod), 1)[0]); paintCoda(); }));
     $$('[data-coda-via]', thread).forEach((b) => b.addEventListener('click', () => { coda.splice(Number(b.dataset.codaVia), 1); paintCoda(); }));
     bottom();
@@ -703,16 +739,16 @@ async function viewChat(page, g, modo = '', opz = {}) {
     const thread = $('[data-thread]', page);
     thread.insertAdjacentHTML('beforeend', meMessage(text));
     const mio = thread.lastElementChild;
-    mio.insertAdjacentHTML('beforeend', '<div class="coda-az"><button type="button" class="link" data-annulla>Annulla e modifica</button></div>');
+    mio.insertAdjacentHTML('beforeend', `<div class="coda-az"><button type="button" class="link" data-annulla>${tr('x.app.annulla_modifica')}</button></div>`);
     $('[data-annulla]', mio).addEventListener('click', ferma);
-    thread.insertAdjacentHTML('beforeend', `<article class="msg-ai" data-live><div class="who">${mark()}Co-designer</div><div class="prose"></div><div class="activity"><span class="dots"><i></i><i></i><i></i></span><span data-act>Sto leggendo il gioco</span></div></article>`);
+    thread.insertAdjacentHTML('beforeend', `<article class="msg-ai" data-live><div class="who">${mark()}Co-designer</div><div class="prose"></div><div class="activity"><span class="dots"><i></i><i></i><i></i></span><span data-act>${tr('x.app.sto_leggendo')}</span></div></article>`);
     const live = $('[data-live]', thread), prose = $('.prose', live), act = $('[data-act]', live);
     composer.busy(true); bottom();
     let testo = '', raf = 0;
     const paint = () => { raf = 0; prose.innerHTML = md(testo); bottom(); };
     try {
       const r = await fetch(`/api/chat?${qc}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ testo: text }) });
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || `Errore ${r.status}`);
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || tr('x.app.errore_n', { n: r.status }));
       const reader = r.body.getReader(), dec = new TextDecoder();
       let buf = '', fine = null;
       for (;;) {
@@ -723,7 +759,10 @@ async function viewChat(page, g, modo = '', opz = {}) {
         while ((i = buf.indexOf('\n')) >= 0) {
           const ev = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
           if (ev.t === 'testo') { testo += ev.d; raf ||= requestAnimationFrame(paint); }
-          else if (ev.t === 'strumento') act.textContent = { Read: 'Legge', Write: 'Scrive', Edit: 'Modifica', Glob: 'Cerca', Grep: 'Cerca' }[ev.nome] ? `${{ Read: 'Legge', Write: 'Scrive', Edit: 'Modifica', Glob: 'Cerca', Grep: 'Cerca' }[ev.nome]} ${ev.file}` : ev.nome;
+          else if (ev.t === 'strumento') {
+            const az = { Read: tr('x.app.az_legge'), Write: tr('x.app.az_scrive'), Edit: tr('x.app.az_modifica'), Glob: tr('x.app.az_cerca'), Grep: tr('x.app.az_cerca') }[ev.nome];
+            act.textContent = az ? `${az} ${ev.file}` : ev.nome;
+          }
           else if (ev.t === 'fine') fine = ev;
         }
       }
@@ -731,12 +770,12 @@ async function viewChat(page, g, modo = '', opz = {}) {
         // annullato: via il messaggio e la risposta a metà; il testo (e quelli in coda) torna nel campo da modificare
         live.remove(); mio.remove();
         composer.rimetti([text, ...coda.splice(0)].join('\n\n')); paintCoda();
-        toast('Messaggio annullato: modificalo e rimandalo');
+        toast(tr('x.app.msg_annullato'));
         composer.busy(false); inCorso = false;
         return;
       }
       $('.coda-az', mio)?.remove();
-      live.outerHTML = aiMessage({ slug: g.slug, testo, file: fine?.file || [], uso: fine?.uso, anteprima: fine?.anteprima, errore: fine ? fine.errore : 'La risposta si è interrotta. Riprova.' });
+      live.outerHTML = aiMessage({ slug: g.slug, testo, file: fine?.file || [], uso: fine?.uso, anteprima: fine?.anteprima, errore: fine ? fine.errore : tr('x.app.risposta_interrotta') });
       if (fine?.uso) { storico.push({ ruolo: 'co-designer', uso: fine.uso }); $('[data-tot]', page).textContent = totaleConv(storico.map((m) => m.uso).filter(Boolean)); }
       if (fine?.file?.length) {
         S.giochi = await api('/api/giochi').catch(() => S.giochi);
@@ -768,7 +807,7 @@ async function viewChat(page, g, modo = '', opz = {}) {
         const msg = b.closest('.msg-ai');
         const tot = $$('.domanda', msg).length || new Set($$('.scelta', msg).map((x) => x.dataset.d)).size;
         const conto = $('[data-conto]', msg);
-        if (conto) conto.textContent = `${per.size} di ${tot} risposte`;
+        if (conto) conto.textContent = tr('x.app.n_di_m_risposte', { n: per.size, tot });
         const invia = $('[data-invia-risposte]', msg);
         if (invia) invia.disabled = !per.size;
         $$('.domanda', msg).forEach((q) => q.classList.toggle('risposta', !!$('.scelta[aria-pressed="true"]', q)));
@@ -777,11 +816,11 @@ async function viewChat(page, g, modo = '', opz = {}) {
           const [chiave, id] = b.dataset.componente.split(':');
           const [k, sotto] = chiave.split('.');
           api(`/api/digital/scelte?g=${enc(g.slug)}`, { method: 'POST', body: JSON.stringify({ [k]: sotto ? { [sotto]: id } : id }) })
-            .then(() => { toast(`Scelto per il tuo gioco: ${id}`); aggiornaPannello(); }).catch((err) => toast(err.message, true));
+            .then(() => { toast(tr('x.app.scelto_per', { id })); aggiornaPannello(); }).catch((err) => toast(err.message, true));
         }
         return;
       }
-      if (e.target.closest('[data-consigli]')) { composer?.set('Sì, vanno bene i tuoi consigli per tutte le domande.'); $('[data-composer]', page)?.requestSubmit(); }
+      if (e.target.closest('[data-consigli]')) { composer?.set(t('x.app.si_consigli')); $('[data-composer]', page)?.requestSubmit(); }
       if (e.target.closest('[data-invia-risposte]')) $('[data-composer]', page)?.requestSubmit();
     });
   }
@@ -791,14 +830,14 @@ async function viewChat(page, g, modo = '', opz = {}) {
     $('[data-saver]', page)?.addEventListener('change', (e) => saveImp({ risparmio: e.target.value }));
     $('[data-insegna]', page)?.addEventListener('click', () => insegnaAI(g.slug));
     $('[data-reset]', page)?.addEventListener('click', async () => {
-      if (!confirm('Iniziare una conversazione nuova? Quella attuale resta archiviata in chat/archivio/ e i file del gioco non cambiano.')) return;
+      if (!confirm(t('x.app.conferma_nuova'))) return;
       try { await api(`/api/chat?${qc}`, { method: 'DELETE' }); render(); } catch (e) { toast(e.message, true); }
     });
     $('[data-elimina]', page)?.addEventListener('click', () => eliminaChat(g.slug, nomeGioco(g)));
   };
   wire();
   if (!modo) avvisiChatTV(page, g.slug, storico.filter((m) => m.ruolo === 'designer').at(-1)?.testo);
-  if (occupato) { composer.busy(true); $('[data-thread]', page).insertAdjacentHTML('beforeend', '<p class="activity"><span class="dots"><i></i><i></i><i></i></span>Il co-designer sta ancora rispondendo. Ricarica tra poco.</p>'); }
+  if (occupato) { composer.busy(true); $('[data-thread]', page).insertAdjacentHTML('beforeend', '<p class="activity"><span class="dots"><i></i><i></i><i></i></span>' + t('x.app.sta_rispondendo') + '</p>'); }
   requestAnimationFrame(bottom);
   if (pending?.g === g.slug) pending.send ? send(pending.text) : composer.set(pending.text);
   else composer.focus();
@@ -807,27 +846,27 @@ async function viewChat(page, g, modo = '', opz = {}) {
 
 /* ---------- Digital version: il videogioco del gioco da tavolo, in stile Lovable ---------- */
 const PROMPTS_DIGITAL = [
-  'Trasforma il regolamento nella versione digital, prima contro l\'AI',
-  'Fammi le domande per la versione digital',
-  'Aggiungi la partita online',
+  t('x.app.dg_trasforma'),
+  t('x.app.dg_domande'),
+  t('x.app.dg_online'),
 ];
-const statoDigitale = (d) => (!d.pronto ? ['Da iniziare', 'vuoto'] : d.web ? ['Online sul web', 'ok'] : d.ok ? ['Funziona', 'ok'] : d.verifica ? ['Da correggere', 'err'] : ['Da verificare', 'vuoto']);
+const statoDigitale = (d) => (!d.pronto ? [t('x.app.st_da_iniziare'), 'vuoto'] : d.web ? [t('x.app.st_online'), 'ok'] : d.ok ? [t('x.app.st_funziona'), 'ok'] : d.verifica ? [t('x.app.st_correggere'), 'err'] : [t('x.app.st_verificare'), 'vuoto']);
 
 /** Pagina Digital version: tutti i progetti con la loro versione digitale. */
 async function viewDigitali(page) {
   const [tuttiR, modelli] = await Promise.all([api('/api/digital/tutti').catch(() => []), api('/api/digital/modelli').catch(() => [])]);
   const tutti = tuttiR.sort((a, b) => Number(b.pronto) - Number(a.pronto));
-  page.innerHTML = `${head('Digital version', 'Il videogioco del tuo gioco da tavolo: regole fatte rispettare dal computer, partite contro l\'AI, in locale e online, e un link web da mandare agli editori. Lo costruisci parlando con il co-designer e lo vedi crescere accanto alla chat.', `<button class="btn ink" data-nuovo>${icon('plus')}Nuovo progetto digital</button>`)}
+  page.innerHTML = `${head(t('nav.digital'), t('x.app.dg_desc'), `<button class="btn ink" data-nuovo>${icon('plus')}${t('x.app.dg_nuovo')}</button>`)}
     <div class="dig-grid">${tutti.map((d) => { const [st, cl] = statoDigitale(d); return `<div class="dig-card-w"><a class="dig-card" href="#/digital/${enc(d.slug)}">
       ${d.anteprima ? `<img src="${mini(`${raw(d.slug, d.anteprima)}&v=${d.anteprima_v}`)}" alt="" loading="lazy">` : `<span class="dig-vuota">${icon('play')}</span>`}
       <div><h3>${esc(d.nome)}</h3><span class="stato-dig ${cl}">${st}</span></div></a>
-      ${d.pronto ? `<button class="btn icon ghost danger dig-cestino" data-elimina="${esc(d.slug)}" data-nome="${esc(d.nome)}" title="Elimina la versione digital" aria-label="Elimina la versione digital di ${esc(d.nome)}">${icon('trash')}</button>` : ''}</div>`; }).join('')}
+      ${d.pronto ? `<button class="btn icon ghost danger dig-cestino" data-elimina="${esc(d.slug)}" data-nome="${esc(d.nome)}" title="${tr('x.app.dg_elimina')}" aria-label="${tr('x.app.dg_elimina_di', { nome: esc(d.nome) })}">${icon('trash')}</button>` : ''}</div>`; }).join('')}
     </div>
-    <h2 class="sez-titolo">Modelli di partenza</h2>
-    <p class="muted">Un gioco digitale già funzionante per ogni genere: provalo, poi usalo come base. Il co-designer lo trasforma nel tuo gioco seguendo la guida del genere.</p>
+    <h2 class="sez-titolo">${t('x.app.modelli_partenza')}</h2>
+    <p class="muted">${t('x.app.modelli_partenza_info')}</p>
     ${grigliaModelli(modelli)}`;
   $('[data-nuovo]', page).addEventListener('click', async () => {
-    try { const slug = await createGame('Nuovo gioco'); location.hash = `#/digital/${slug}`; } catch (e) { toast(e.message, true); }
+    try { const slug = await createGame(t('prog.nuovo_gioco')); location.hash = `#/digital/${slug}`; } catch (e) { toast(e.message, true); }
   });
   $$('[data-elimina]', page).forEach((b) => b.addEventListener('click', () => eliminaDigital(b.dataset.elimina, b.dataset.nome, () => viewDigitali(page))));
   collegaModelli(page, null);
@@ -837,9 +876,9 @@ async function viewDigitali(page) {
 const getJSON = (u, fb) => fetch(u).then((r) => (r.ok ? r.json() : fb)).catch(() => fb);
 const caricaTG = async () => (S.tg = S.tg || loc(await getJSON('/template-giochi/catalogo.json', { categorie: [], template: [] })));
 // copertina del template; finché manca (la genera il proprietario) si vede l'ambiente del suo tema
-const copertinaTG = (t, cls = '') => `<img class="tg-cop ${cls}" src="${mini(`/template-giochi/${enc(t.id)}/${enc(t.copertina || 'copertina.png')}`)}" alt="" loading="lazy" onerror="this.onerror=function(){this.replaceWith(Object.assign(document.createElement('div'),{className:'dig-vuota tg-cop ${cls}',textContent:'Copertina in arrivo'}))};this.src='/temi/${enc(t.tema)}/ambiente.png'">`;   // copertina → ambiente del tema → riquadro vuoto
-const metaTG = (t) => `<p class="tg-num mono" title="${esc(t.giocatori)} giocatori · durata ${esc(t.durata)} · peso ${esc(t.peso)}">${esc(t.giocatori)} · ${esc(t.durata)} · ${esc(t.peso)}</p>`;
-const bottoniTG = (t, dettagli = true) => `<div class="row tg-azioni"><button class="btn ink small" data-usa-tg="${esc(t.id)}">${tr('d.usa_questo_template')}</button>${t.modello_digitale ? `<button class="btn small" data-prova-tg="${esc(t.modello_digitale)}" title="${tr('d.apre_la_partita_d_esempio_contro_l_ai_in')}">${icon('play')}Prova la partita d'esempio</button>` : ''}${dettagli ? `<a class="btn small" href="#/componenti/template/${enc(t.id)}">${tr('d.dettagli_2')}</a>` : ''}${t.github ? `<a class="btn small" href="${esc(t.github)}" target="_blank" rel="noopener">GitHub</a>` : ''}${t.download ? `<a class="btn small" href="${esc(t.download)}">${tr('d.scarica')}</a>` : ''}</div>`;
+const copertinaTG = (t, cls = '') => `<img class="tg-cop ${cls}" src="${mini(`/template-giochi/${enc(t.id)}/${enc(t.copertina || 'copertina.png')}`)}" alt="" loading="lazy" data-err="vuota" data-err-classe="dig-vuota tg-cop ${cls}" data-err-testo="${tr('x.app.copertina_arrivo')}" data-riserva="/temi/${enc(t.tema)}/ambiente.png">`;   // copertina → ambiente del tema → riquadro vuoto
+const metaTG = (t) => `<p class="tg-num mono" title="${tr('x.app.tg_num', { g: esc(t.giocatori), d: esc(t.durata), p: esc(t.peso) })}">${esc(t.giocatori)} · ${esc(t.durata)} · ${esc(t.peso)}</p>`;
+const bottoniTG = (t, dettagli = true) => `<div class="row tg-azioni"><button class="btn ink small" data-usa-tg="${esc(t.id)}">${tr('d.usa_questo_template')}</button>${t.modello_digitale ? `<button class="btn small" data-prova-tg="${esc(t.modello_digitale)}" title="${tr('d.apre_la_partita_d_esempio_contro_l_ai_in')}">${icon('play')}${tr('x.app.prova_partita')}</button>` : ''}${dettagli ? `<a class="btn small" href="#/componenti/template/${enc(t.id)}">${tr('d.dettagli_2')}</a>` : ''}${t.github ? `<a class="btn small" href="${esc(t.github)}" target="_blank" rel="noopener">GitHub</a>` : ''}${t.download ? `<a class="btn small" href="${esc(t.download)}">${tr('d.scarica')}</a>` : ''}</div>`;
 const cardTG = (t) => `<article class="tg-card" data-cat="${esc(t.categoria)}" data-q="${esc([t.nome, t.formato, t.genere, t.categoria, t.descrizione, ...(t.ispirato_a || [])].join(' ').toLowerCase())}">
   <a href="#/componenti/template/${enc(t.id)}" tabindex="-1">${copertinaTG(t)}</a>
   <div class="tg-corpo"><h3>${esc(t.nome)}</h3><p class="tg-meta">${esc(t.formato)} · ${esc(t.genere)}</p><p>${esc(t.descrizione)}</p>${bottoniTG(t)}</div></article>`;   // niente riga delle statistiche nelle card (M9, richiesta del proprietario)
@@ -856,7 +895,7 @@ function collegaTG(box) {
   $$('[data-usa-tg]', box).forEach((b) => b.addEventListener('click', () => usaTG(b.dataset.usaTg)));
   // M9: la partita d'esempio del template (digital/giochi/<modello>) si apre contro l'AI
   $$('[data-prova-tg]', box).forEach((b) => b.addEventListener('click', async () => {
-    try { await api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(b.dataset.provaTg)}&modo=ai`, { method: 'POST' }); toast("La partita d'esempio si apre in una finestra di Godot"); } catch (e) { toast(e.message, true); }
+    try { await api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(b.dataset.provaTg)}&modo=ai`, { method: 'POST' }); toast(tr('x.app.partita_godot')); } catch (e) { toast(e.message, true); }
   }));
 }
 /** Usa questo template: gioco nuovo con i campi del template nel brief, chat aperta con il messaggio pronto. */
@@ -871,7 +910,7 @@ async function usaTG(id) {
     if (t.modello_digitale) await api(`/api/digital/modello?g=${enc(slug)}&m=${enc(t.modello_digitale)}`, { method: 'POST' }).catch((e) => toast(e.message, true));
     // gli elementi del template vanno subito in digital/aspetto.json (M1): la chat Digital non li richiede
     await api(`/api/digital/scelte?g=${enc(slug)}`, { method: 'POST', body: JSON.stringify({ tema: t.tema, carte: { stile: t.stile_carte, ...(t.mazzo ? { mazzo: t.mazzo } : {}) }, plance: { stile: t.plancia } }) }).catch((e) => toast(e.message, true));
-    askAI(slug, `Parto dal template ⟨${t.nome}|template:${t.id}⟩: meccaniche ${t.meccaniche.join(', ')}, tema ${t.tema}, carte ${t.stile_carte}, plancia ${t.plancia}, tavolo ${t.tavolo}. Fammi le domande per farlo diventare il mio gioco.`, false);
+    askAI(slug, tr('x.app.parto_template', { nome: t.nome, id: t.id, mecc: t.meccaniche.join(', '), tema: t.tema, carte: t.stile_carte, plancia: t.plancia, tavolo: t.tavolo }), false);
   } catch (e) { toast(e.message, true); }
 }
 /** I prompt d'esempio per gli asset: 5 per tema, uno per illustrazione delle carte, copertina e guida dei template. */
@@ -882,14 +921,14 @@ async function esempiAsset() {
   const lista = (v) => (v || []).map((x) => `${x[0]} (${x[1]})`).join('; ');
   for (const t of temi.temi || []) {
     const stile = `Style: ${t.stile}. Palette: ${t.palette}. No text, no letters, no logos.`;
-    out.push({ fonte: `tema:${t.id}/ambiente`, gruppo: `Tema · ${t.nome}`, nome: tr('d.ambiente_del_tavolo'), tipo: 'tabellone', formato: '16:9', anteprima: `/temi/${t.id}/ambiente.png`, stile: t.stile, prompt: `${t.ambiente}. The center stays calm and empty for the game board. ${stile}` });
-    out.push({ fonte: `tema:${t.id}/plancia`, gruppo: `Tema · ${t.nome}`, nome: tr('d.materiale_delle_plance'), tipo: 'plancia', formato: '1:1, ripetibile', anteprima: `/temi/${t.id}/plancia.png`, stile: t.stile, prompt: `Seamless tileable texture seen from straight above: ${t.plancia}. ${stile}` });
-    out.push({ fonte: `tema:${t.id}/dorso`, gruppo: `Tema · ${t.nome}`, nome: tr('d.dorso_delle_carte'), tipo: 'dorso', formato: '5:7', anteprima: `/temi/${t.id}/dorso.png`, stile: t.stile, prompt: `Card back design, symmetrical: ${t.dorso}. ${stile}` });
-    out.push({ fonte: `tema:${t.id}/terreni`, gruppo: `Tema · ${t.nome}`, nome: '8 terreni della mappa', tipo: 'tessera', formato: 'foglio 4×2', anteprima: `/temi/${t.id}/terreni.png`, stile: t.stile, prompt: `A 4x2 sheet of 8 square map tiles seen from above, separated by white gutters, in this order: ${lista(t.terreni)}. ${stile}` });
-    out.push({ fonte: `tema:${t.id}/segnalini`, gruppo: `Tema · ${t.nome}`, nome: '8 segnalini', tipo: 'segnalino', formato: 'foglio 4×2', anteprima: `/temi/${t.id}/segnalini.png`, stile: t.stile, prompt: `A 4x2 sheet of 8 game tokens, each on its own flat light grey square (#D0D0D0) on a white sheet, each with a darker outline and a soft shadow, in this order: ${lista(t.segnalini)}. ${stile}` });
+    out.push({ fonte: `tema:${t.id}/ambiente`, gruppo: tr('x.app.es_tema', { nome: t.nome }), nome: tr('d.ambiente_del_tavolo'), tipo: 'tabellone', formato: '16:9', anteprima: `/temi/${t.id}/ambiente.png`, stile: t.stile, prompt: `${t.ambiente}. The center stays calm and empty for the game board. ${stile}` });
+    out.push({ fonte: `tema:${t.id}/plancia`, gruppo: tr('x.app.es_tema', { nome: t.nome }), nome: tr('d.materiale_delle_plance'), tipo: 'plancia', formato: tr('x.app.es_1a1_ripetibile'), anteprima: `/temi/${t.id}/plancia.png`, stile: t.stile, prompt: `Seamless tileable texture seen from straight above: ${t.plancia}. ${stile}` });
+    out.push({ fonte: `tema:${t.id}/dorso`, gruppo: tr('x.app.es_tema', { nome: t.nome }), nome: tr('d.dorso_delle_carte'), tipo: 'dorso', formato: '5:7', anteprima: `/temi/${t.id}/dorso.png`, stile: t.stile, prompt: `Card back design, symmetrical: ${t.dorso}. ${stile}` });
+    out.push({ fonte: `tema:${t.id}/terreni`, gruppo: tr('x.app.es_tema', { nome: t.nome }), nome: tr('x.app.es_terreni'), tipo: 'tessera', formato: tr('x.app.es_foglio'), anteprima: `/temi/${t.id}/terreni.png`, stile: t.stile, prompt: `A 4x2 sheet of 8 square map tiles seen from above, separated by white gutters, in this order: ${lista(t.terreni)}. ${stile}` });
+    out.push({ fonte: `tema:${t.id}/segnalini`, gruppo: tr('x.app.es_tema', { nome: t.nome }), nome: tr('x.app.es_segnalini'), tipo: 'segnalino', formato: tr('x.app.es_foglio'), anteprima: `/temi/${t.id}/segnalini.png`, stile: t.stile, prompt: `A 4x2 sheet of 8 game tokens, each on its own flat light grey square (#D0D0D0) on a white sheet, each with a darker outline and a soft shadow, in this order: ${lista(t.segnalini)}. ${stile}` });
   }
-  for (const i of ill.illustrazioni || []) out.push({ fonte: `illustrazione:${i.stile}`, gruppo: tr('d.illustrazioni_delle_carte'), nome: `${i.soggetto_it} (come ${i.come})`, tipo: 'carta', formato: '1:1, soggetto nel 70% centrale', anteprima: `/componenti/carte/${i.stile}.png`, stile: i.tratto, prompt: `${i.soggetto}. ${i.tratto}. Square image, the subject inside the central 70%. No text.` });
-  for (const t of tg.template || []) out.push({ fonte: `template:${t.id}/copertina`, gruppo: tr('d.template_di_gioco'), nome: `Copertina · ${t.nome}`, tipo: 'scatola', formato: '16:10', anteprima: `/template-giochi/${t.id}/${t.copertina || 'copertina.png'}`, anteprima2: `/temi/${t.tema}/ambiente.png`, stile: '', prompt: `${t.prompt_copertina}. 16:10, no text.` });
+  for (const i of ill.illustrazioni || []) out.push({ fonte: `illustrazione:${i.stile}`, gruppo: tr('d.illustrazioni_delle_carte'), nome: tr('x.app.es_come', { soggetto: i.soggetto_it, come: i.come }), tipo: 'carta', formato: tr('x.app.es_soggetto'), anteprima: `/componenti/carte/${i.stile}.png`, stile: i.tratto, prompt: `${i.soggetto}. ${i.tratto}. Square image, the subject inside the central 70%. No text.` });
+  for (const t of tg.template || []) out.push({ fonte: `template:${t.id}/copertina`, gruppo: tr('d.template_di_gioco'), nome: tr('x.app.es_copertina', { nome: t.nome }), tipo: 'scatola', formato: '16:10', anteprima: `/template-giochi/${t.id}/${t.copertina || 'copertina.png'}`, anteprima2: `/temi/${t.tema}/ambiente.png`, stile: '', prompt: `${t.prompt_copertina}. 16:10, no text.` });
   return (S.esempi = out);
 }
 const apriInEditor = (es) => { sessionStorage.setItem('reiner.esempio', JSON.stringify(es)); location.hash = '#/crea/2d/immagine'; };
@@ -917,7 +956,7 @@ async function viewDettaglioTG(page, id) {
   // i nomi del catalogo dei componenti (l'id resta nel tooltip)
   const catC = loc(await api('/api/componenti').catch(() => ({})));
   const nomeC = (sez, id) => (catC[sez] || []).find((x) => x.id === id)?.nome || id;
-  const comp = (src, nome, sotto, href = '', id = '') => `<figure class="tg-comp"${id ? ` title="${esc(id)}"` : ''}>${href ? `<a href="${href}">` : ''}<img src="${mini(`${src}`)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className: 'dig-vuota', textContent: '${tr('tg.anteprima')}'}))">${href ? '</a>' : ''}<figcaption><b>${esc(nome)}</b><span>${esc(sotto)}</span></figcaption></figure>`;
+  const comp = (src, nome, sotto, href = '', id = '') => `<figure class="tg-comp"${id ? ` title="${esc(id)}"` : ''}>${href ? `<a href="${href}">` : ''}<img src="${mini(`${src}`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.anteprima')}">${href ? '</a>' : ''}<figcaption><b>${esc(nome)}</b><span>${esc(sotto)}</span></figcaption></figure>`;
   // la guida con i campioni dei colori accanto ai codici #hex
   const guidaHTML = md(guida.replace(/^# .*\n/, '')).replace(/(#[0-9A-Fa-f]{6})\b/g, '<span class="campione" style="background:$1"></span>$1');
   const correlati = tg.template.filter((x) => x.categoria === t.categoria && x.id !== t.id).slice(0, 3);
@@ -933,19 +972,19 @@ async function viewDettaglioTG(page, id) {
     <div class="chips">${t.meccaniche.map((m) => `<a class="tag" href="#/meccaniche/${enc(m)}">${esc(S.templates.find((x) => x.id === m)?.nome || m)}</a>`).join('')}</div>
     <p class="tg-etichetta">${tr('d.componenti')}</p>
     <div class="comp-grid tavoli">
-      ${comp(`/temi/${enc(t.tema)}/ambiente.png`, `Tema: ${tema?.nome || t.tema}`, tema?.atmosfera || '')}
-      ${t.stile_carte ? comp(`/componenti/carte/${enc(t.stile_carte)}.png`, `Carte: ${nomeC('carte', t.stile_carte)}`, 'stile delle carte', '#/componenti', t.stile_carte) : ''}
-      ${t.plancia ? comp(`/componenti/plance/${enc(t.plancia)}.png`, `Plancia: ${nomeC('plance', t.plancia)}`, 'stile della plancia', '#/componenti', t.plancia) : ''}
-      ${tabellone ? comp(`/componenti/tabelloni/anteprime/${enc(tabellone.id)}.png`, `Tabellone: ${tabellone.nome}`, `come ${(tabellone.ispirato_a || []).join(', ')}`, '#/componenti', tabellone.id).replace('</figcaption>', `<button class="btn small" data-isp-tab="${esc(tabellone.id)}">${tr('d.ispeziona')}</button></figcaption>`) : ''}
-      ${t.tavolo ? comp(`/componenti/tavoli/${enc(t.tavolo)}.png`, `Tavolo: ${nomeC('tavoli', t.tavolo)}`, 'tavolo o mappa', '#/componenti', t.tavolo) : ''}
-      ${t.tavolo_mercato ? comp(`/componenti/tavoli/${enc(t.tavolo_mercato)}.png`, `Secondo tavolo: ${nomeC('tavoli', t.tavolo_mercato)}`, 'secondo tavolo', '#/componenti', t.tavolo_mercato) : ''}
-      ${mazzo ? `<figure class="tg-comp"><img src="${mini(`/componenti/mazzi/anteprime/${enc(mazzo.id)}.png`)}" alt="" loading="lazy"><figcaption><b>Mazzo: ${esc(mazzo.nome)}</b><span>mazzo: ${esc(mazzo.id)}</span><button class="btn small" data-ispeziona="${esc(mazzo.id)}">${tr('d.ispeziona')}</button></figcaption></figure>` : ''}
-      ${t.modello_digitale ? `<figure class="tg-comp">${`<img src="${mini(`/modelli/${enc(t.modello_digitale)}.png`)}" alt="" loading="lazy">`}<figcaption><b>${tr('d.modello_giocabile')}</b><span>${esc(t.modello_digitale)}</span><button class="btn small" data-prova="${esc(t.modello_digitale)}">${icon('play')}Prova</button></figcaption></figure>` : ''}
+      ${comp(`/temi/${enc(t.tema)}/ambiente.png`, tr('x.app.tema_n', { nome: tema?.nome || t.tema }), tema?.atmosfera || '')}
+      ${t.stile_carte ? comp(`/componenti/carte/${enc(t.stile_carte)}.png`, tr('x.app.carte_n', { nome: nomeC('carte', t.stile_carte) }), tr('x.app.stile_carte'), '#/componenti', t.stile_carte) : ''}
+      ${t.plancia ? comp(`/componenti/plance/${enc(t.plancia)}.png`, tr('x.app.plancia_n', { nome: nomeC('plance', t.plancia) }), tr('x.app.stile_plancia'), '#/componenti', t.plancia) : ''}
+      ${tabellone ? comp(`/componenti/tabelloni/anteprime/${enc(tabellone.id)}.png`, tr('x.app.tabellone_n', { nome: tabellone.nome }), tr('x.app.come_lista', { lista: (tabellone.ispirato_a || []).join(', ') }), '#/componenti', tabellone.id).replace('</figcaption>', `<button class="btn small" data-isp-tab="${esc(tabellone.id)}">${tr('d.ispeziona')}</button></figcaption>`) : ''}
+      ${t.tavolo ? comp(`/componenti/tavoli/${enc(t.tavolo)}.png`, tr('x.app.tavolo_n', { nome: nomeC('tavoli', t.tavolo) }), tr('x.app.tavolo_mappa'), '#/componenti', t.tavolo) : ''}
+      ${t.tavolo_mercato ? comp(`/componenti/tavoli/${enc(t.tavolo_mercato)}.png`, tr('x.app.secondo_tavolo_n', { nome: nomeC('tavoli', t.tavolo_mercato) }), tr('x.app.secondo_tavolo'), '#/componenti', t.tavolo_mercato) : ''}
+      ${mazzo ? `<figure class="tg-comp"><img src="${mini(`/componenti/mazzi/anteprime/${enc(mazzo.id)}.png`)}" alt="" loading="lazy"><figcaption><b>${tr('x.app.mazzo_n', { nome: esc(mazzo.nome) })}</b><span>mazzo: ${esc(mazzo.id)}</span><button class="btn small" data-ispeziona="${esc(mazzo.id)}">${tr('d.ispeziona')}</button></figcaption></figure>` : ''}
+      ${t.modello_digitale ? `<figure class="tg-comp">${`<img src="${mini(`/modelli/${enc(t.modello_digitale)}.png`)}" alt="" loading="lazy">`}<figcaption><b>${tr('d.modello_giocabile')}</b><span>${esc(t.modello_digitale)}</span><button class="btn small" data-prova="${esc(t.modello_digitale)}">${icon('play')}${tr('x.app.prova')}</button></figcaption></figure>` : ''}
     </div>
     <h2 class="sez-titolo">${tr('d.guida_grafica')}</h2>
     ${guida ? `<div class="panel prose">${guidaHTML}</div>` : `<p class="hint">${tr('d.la_guida_grafica_di_questo_template_arri')}</p>`}
     <h2 class="sez-titolo">${tr('d.prompt_per_gli_asset')}</h2>
-    <div class="tg-prompt">${es.map((e, i) => `<div class="panel"><b>${esc(e.nome)}</b> <span class="muted small">${esc(e.formato || '')}</span><pre>${esc(e.prompt)}</pre><div class="row"><button class="btn small" data-copia="${i}">${icon('note')}Copia</button><button class="btn small" data-editor="${i}">${tr('d.apri_nell_editor_degli_asset')}</button></div></div>`).join('')}</div>
+    <div class="tg-prompt">${es.map((e, i) => `<div class="panel"><b>${esc(e.nome)}</b> <span class="muted small">${esc(e.formato || '')}</span><pre>${esc(e.prompt)}</pre><div class="row"><button class="btn small" data-copia="${i}">${icon('note')}${tr('x.app.copia')}</button><button class="btn small" data-editor="${i}">${tr('d.apri_nell_editor_degli_asset')}</button></div></div>`).join('')}</div>
     ${correlati.length ? `<h2 class="sez-titolo">${tr('d.template_correlati')}</h2><div class="tg-grid">${correlati.map(cardTG).join('')}</div>` : ''}`;
   collegaTG(page);
   $$('[data-copia]', page).forEach((b) => b.addEventListener('click', () => copia(es[Number(b.dataset.copia)].prompt)));
@@ -962,19 +1001,22 @@ async function viewComponenti(page) {
   const mazzi = (await getJSON('/componenti/mazzi/mazzi.json', {})).mazzi || [];   // i mazzi a tema per i giochi di prese (digital/componenti/mazzi/)
   const src = (ref) => `/componenti/${ref.replace('componente:', '')}.png`;
   // un tema senza ambiente.png (asset non ancora generati) mostra il riquadro vuoto del tavolo
-  const vuoto = `this.replaceWith(Object.assign(document.createElement('div'), {className: 'dig-vuota', textContent: '${tr('tg.asset')}'}))`;
   const q = (x) => `data-q="${esc([x.nome, x.come, x.per, x.uso, x.id].filter(Boolean).join(' ').toLowerCase())}"`;
   const chiuse = chiuseDi('componenti');
   const sezioni = [];   // [id, titolo, html, quanti]: l'ordine della pagina e delle pillole in alto
   const sez = (id, titolo, classe, voci, fig) => sezioni.push([id, titolo, `<div class="comp-grid ${classe}">${voci.map(fig).join('')}</div>`, voci.length]);
   sezioni.push(['template', tr('d.template'), `${galleriaTG(tg)}<p style="margin-top:10px"><a href="#/componenti/template">${tr('d.apri_la_galleria_dei_template')}</a></p>`, (tg.template || []).length]);
   sez('carte', tr('d.stili_delle_carte'), 'carte', c.carte, (x) => `<figure ${q(x)}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)}</span><code>${esc(x.id)}</code></figcaption></figure>`);
-  const comp_mazzo = (x) => `${x.semi.length} semi, ${(x.valori || []).join('-')}${x.speciali ? ` + ${x.speciali.nome} ${(x.speciali.valori || []).join('-')}` : ''}`;
-  sez('mazzi', tr('d.mazzi'), 'carte', mazzi, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.semi.map((s) => s[0]).join(' '), id: x.id })}><div class="mazzo-fig"><img src="${mini(`/componenti/mazzi/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy"><img class="mazzo-dorso" src="${mini(`/componenti/mazzi/${enc(x.dorso || '')}`)}" alt="Dorso" title="${tr('d.dorso_2')}" loading="lazy" onerror="this.remove()"></div><figcaption><b>${esc(x.nome)}</b><span>come ${esc((x.ispirato_a || []).join(', '))} · ${esc(comp_mazzo(x))}</span><code>mazzo: ${esc(x.id)}</code><button class="btn small" type="button" data-ispeziona="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
+  const comp_mazzo = (x) => `${tr('x.app.mazzo_semi', { n: x.semi.length })}, ${(x.valori || []).join('-')}${x.speciali ? ` + ${x.speciali.nome} ${(x.speciali.valori || []).join('-')}` : ''}`;
+  sez('mazzi', tr('d.mazzi'), 'carte', mazzi, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.semi.map((s) => s[0]).join(' '), id: x.id })}><div class="mazzo-fig"><img src="${mini(`/componenti/mazzi/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy"><img class="mazzo-dorso" src="${mini(`/componenti/mazzi/${enc(x.dorso || '')}`)}" alt="${tr('x.app.dorso')}" title="${tr('d.dorso_2')}" loading="lazy" data-err="togli"></div><figcaption><b>${esc(x.nome)}</b><span>${tr('x.app.come_lista', { lista: esc((x.ispirato_a || []).join(', ')) })} · ${esc(comp_mazzo(x))}</span><code>mazzo: ${esc(x.id)}</code><button class="btn small" type="button" data-ispeziona="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
   const tabelloni = (await getJSON('/componenti/tabelloni/tabelloni.json', {})).tabelloni || [];
-  sez('tabelloni', tr('d.tabelloni'), 'tavoli', tabelloni, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.tipo_base, id: x.id })}><img src="${mini(`/componenti/tabelloni/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy" onerror="${vuoto}"><figcaption><b>${esc(x.nome)}</b><span>come ${esc((x.ispirato_a || []).join(', '))} · ${esc(x.giocatori || '')}</span><code>tabellone: ${esc(x.id)}</code><button class="btn small" type="button" data-isp-tab="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
+  sez('tabelloni', tr('d.tabelloni'), 'tavoli', tabelloni, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.tipo_base, id: x.id })}><img src="${mini(`/componenti/tabelloni/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.asset')}"><figcaption><b>${esc(x.nome)}</b><span>${tr('x.app.come_lista', { lista: esc((x.ispirato_a || []).join(', ')) })} · ${esc(x.giocatori || '')}</span><code>tabellone: ${esc(x.id)}</code><button class="btn small" type="button" data-isp-tab="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
   sez('plance', tr('d.stili_delle_plance'), 'tavoli', c.plance || [], (x) => `<figure ${q(x)}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)} · ${esc(x.per)}</span><code>${esc(x.id)}</code></figcaption></figure>`);
-  sez('temi', tr('d.temi'), 'tavoli', temi, (x) => `<figure ${q({ nome: x.nome, come: x.ambientazione, per: (x.giochi || []).join(' '), uso: x.atmosfera, id: x.id })}><img src="${mini(`/temi/${enc(x.id)}/ambiente.png`)}" alt="" loading="lazy" onerror="${vuoto}"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.atmosfera)} · ${esc((x.giochi || []).join(', '))}</span><code>${esc(x.id)}</code></figcaption></figure>`);
+  sez('temi', tr('d.temi'), 'tavoli', temi, (x) => `<figure ${q({ nome: x.nome, come: x.ambientazione, per: (x.giochi || []).join(' '), uso: x.atmosfera, id: x.id })}><img src="${mini(`/temi/${enc(x.id)}/ambiente.png`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.asset')}"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.atmosfera)} · ${esc((x.giochi || []).join(', '))}</span><code>${esc(x.id)}</code></figcaption></figure>`);
+  const [vesti, mat] = await cataloghiVesti();   // M76.4
+  const figVeste = (x) => `<figure ${q({ ...x, come: x.famiglia })}><img src="${mini(x.img)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b>${x.famiglia ? `<span>${tr(`ve.f.${x.famiglia}`)}</span>` : ''}<code>${esc(x.id)}</code></figcaption></figure>`;
+  if (vesti.length) sez('vesti', tr('ve.vesti'), 'tavoli', vesti, figVeste);
+  if (mat.length) sez('materiali', tr('ve.materiali'), 'tavoli', mat, figVeste);
   sez('tavoli', tr('d.tavoli_e_mappe'), 'tavoli', c.tavoli, (x) => `<figure ${q(x)}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)}</span><code>${esc(x.id)}</code></figcaption></figure>`);
   c.pezzi.forEach((cat, i) => sez(`pezzi-${i}`, cat.categoria, 'pezzi', cat.voci, (x) => `<figure title="${esc(x.uso)}" ${q({ ...x, come: cat.categoria })}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><code>${esc(x.id)}</code></figcaption></figure>`));
   page.innerHTML = `${head(tr('d.componenti'), tr('d.tutto_quello_che_puo_comparire_sul_tavol'))}
@@ -1023,7 +1065,7 @@ function grigliaModelli(modelli, conUsa = true) {
   return `<div class="dig-grid modelli">${modelli.map((m) => `<div class="dig-card modello">
     <img src="${mini(`/modelli/${enc(m.id)}.png`)}" alt="" loading="lazy">
     <div><h3>${esc(m.nome)}</h3><span class="stato-dig vuoto">${esc(m.genere)}</span><p class="muted small">${tr('tg.come', { come: esc(m.come), g: `<span class="mono">${esc(m.giocatori)}</span>` })}</p><p class="small">${esc(m.descrizione)}</p>
-    <div class="row"><button class="btn small" data-prova="${esc(m.id)}">${icon('play')}Prova</button>${conUsa ? `<button class="btn ink small" data-usa="${esc(m.id)}" data-nome-m="${esc(m.nome)}">${tr('d.usa_come_base')}</button>` : ''}</div></div></div>`).join('')}</div>`;
+    <div class="row"><button class="btn small" data-prova="${esc(m.id)}">${icon('play')}${tr('x.app.prova')}</button>${conUsa ? `<button class="btn ink small" data-usa="${esc(m.id)}" data-nome-m="${esc(m.nome)}">${tr('d.usa_come_base')}</button>` : ''}</div></div></div>`).join('')}</div>`;
 }
 /** Collega i bottoni dei modelli: Prova apre il modello in Godot; Usa lo copia nel progetto g (o in un progetto nuovo). */
 function collegaModelli(box, g, dopo) {
@@ -1048,7 +1090,7 @@ async function eliminaDigital(slug, nome, dopo) {
   const scelta = await scegli(tr('tg.elimina', { x: nome }), tr('tg.elimina.testo'),
     [{ id: 'solo', testo: tr('d.elimina'), pericolo: true }, { id: 'chat', testo: tr('d.elimina_anche_la_chat_digital'), pericolo: true }]);
   if (!scelta) return;
-  try { await api(`/api/digital?g=${enc(slug)}${scelta === 'chat' ? '&chat=1' : ''}`, { method: 'DELETE' }); toast('Versione digital nel cestino'); dopo?.(); } catch (e) { toast(e.message, true); }
+  try { await api(`/api/digital?g=${enc(slug)}${scelta === 'chat' ? '&chat=1' : ''}`, { method: 'DELETE' }); toast(tr('x.app.versione_cestino')); dopo?.(); } catch (e) { toast(e.message, true); }
 }
 
 /** Richiesta 22: il prototipo parte chiaro o scuro come lo studio ("sistema" si risolve qui). */
@@ -1105,7 +1147,7 @@ async function apriRitagli(slug) {
   document.body.append(dlg);
   dlg.addEventListener('close', () => dlg.remove());
   const griglia = () => {
-    dlg.innerHTML = `<header><h2>${tr('d.ritagli_delle_carte')}</h2><p class="hint">${r.carte.length} carte dal mockup. Se una è tagliata male, aprila e trascina i bordi.</p><button class="btn small ghost" data-chiudi>${tr('d.chiudi')}</button></header>
+    dlg.innerHTML = `<header><h2>${tr('d.ritagli_delle_carte')}</h2><p class="hint">${tr('x.app.ritagli_info', { n: r.carte.length })}</p><button class="btn small ghost" data-chiudi>${tr('d.chiudi')}</button></header>
       <div class="rit-griglia">${r.carte.map((c, i) => `<button type="button" data-carta="${i}"><img loading="lazy" src="${raw(slug, `digital/immagini/carte/${c.file}`)}&v=${v}" alt=""><span>${esc(c.titolo || c.file)}</span></button>`).join('')}</div>`;
     $('[data-chiudi]', dlg).addEventListener('click', () => dlg.close());
     $$('[data-carta]', dlg).forEach((b) => b.addEventListener('click', () => editor(Number(b.dataset.carta))));
@@ -1117,7 +1159,7 @@ async function apriRitagli(slug) {
     const [W, H] = r.misure[c.pagina - 1];
     let q = [c.rect[0] / W, c.rect[1] / H, c.rect[2] / W, c.rect[3] / H];   // il riquadro in frazioni della pagina
     dlg.innerHTML = `<header><h2>${esc(c.titolo || c.file)}</h2><p class="hint">${tr('d.trascina_gli_angoli_o_il_riquadro_intero')}</p></header>
-      <div class="rit-pagina"><img src="${raw(slug, pag.file)}" alt="Pagina ${c.pagina} del mockup" draggable="false"><div class="rit-box" data-box>${['nw', 'ne', 'sw', 'se'].map((h) => `<i data-h="${h}"></i>`).join('')}</div></div>
+      <div class="rit-pagina"><img src="${raw(slug, pag.file)}" alt="${tr('x.app.pagina_mockup', { n: c.pagina })}" draggable="false"><div class="rit-box" data-box>${['nw', 'ne', 'sw', 'se'].map((h) => `<i data-h="${h}"></i>`).join('')}</div></div>
       <footer><button class="btn small ghost" data-indietro>${tr('d.indietro')}</button><button class="btn small ink" data-salva>${tr('d.salva_il_ritaglio')}</button></footer>`;
     const area = $('.rit-pagina', dlg), box = $('[data-box]', dlg);
     const metti = () => Object.assign(box.style, { left: `${q[0] * 100}%`, top: `${q[1] * 100}%`, width: `${(q[2] - q[0]) * 100}%`, height: `${(q[3] - q[1]) * 100}%` });
@@ -1155,41 +1197,53 @@ async function apriRitagli(slug) {
 
 async function viewDigital(page, g) {
   $('#main').classList.add('flush');
-  page.innerHTML = `<div class="lovable"><section class="lov-chat"><div class="page" data-chat></div></section><div class="lov-divisore" role="separator" aria-orientation="vertical" aria-label="Larghezza della chat" tabindex="0" title="Trascina per allargare la chat o il gioco"></div><section class="lov-anteprima" data-anteprima></section>
-    <div class="seg lov-viste" role="group" aria-label="Cosa vedere">${[['chat', 'Solo chat'], ['entrambi', 'Chat e gioco'], ['gioco', 'Solo gioco']].map(([k, t]) => `<button type="button" data-vista="${k}">${t}</button>`).join('')}</div></div>`;
+  page.innerHTML = `<div class="lovable"><section class="lov-chat"><div class="page" data-chat></div></section><div class="lov-divisore" role="separator" aria-orientation="vertical" aria-label="${t('x.app.larghezza_chat')}" tabindex="0" title="${t('x.app.trascina_allargare')}"></div><section class="lov-anteprima" data-anteprima></section>
+    <div class="seg lov-viste" role="group" aria-label="${t('x.app.cosa_vedere')}">${[['chat', t('x.app.solo_chat')], ['entrambi', t('x.app.chat_e_gioco')], ['gioco', t('x.app.solo_gioco')]].map(([k, t]) => `<button type="button" data-vista="${k}">${t}</button>`).join('')}</div></div>`;
   vistaDivisa($('.lovable', page), g.slug);
   const box = $('[data-anteprima]', page);
   let chat = null, verificando = false;
+  let attesaWeb = 0;
+  // la versione web si sta facendo: si ridisegna solo quando arriva l'anteprima o il gioco
+  const guardaWeb = async (v) => {
+    if (!page.isConnected) return;
+    const d = await api(`/api/digital?g=${enc(g.slug)}`).catch(() => null);
+    if (!d || (d.in_preparazione && !d.web_qui && d.anteprima_v === v)) { attesaWeb = setTimeout(guardaWeb, 3000, v); return; }
+    paint();
+  };
   let ultimaAnteprima = null;   // quando l'anteprima cambia (dopo un cambio di componente) entra con una dissolvenza breve
   const modelli = await api('/api/digital/modelli').catch(() => []);
   const azione = async (url, msg) => { try { const r = await api(url, { method: 'POST' }); if (msg) toast(msg); return r; } catch (e) { toast(e.message, true); return null; } };
   const paint = async () => {
     const d = await api(`/api/digital?g=${enc(g.slug)}`).catch(() => ({ file: [], pronto: false }));
     const v = d.verifica;
-    const [st, cl] = verificando ? ['Il computer sta provando il gioco…', 'vuoto'] : statoDigitale(d);
+    const [st, cl] = verificando ? [t('x.app.provando'), 'vuoto'] : statoDigitale(d);
     const errori = v && !v.ok ? [...(v.risultato?.errori || []), ...(v.errori_script || [])].slice(0, 8) : [];
     const disab = d.pronto && v?.ok ? '' : 'disabled';
-    const secondari = (cl) => `<button class="btn small ${cl}" data-modelli title="Riparti da un modello di genere">Modelli</button>`;
+    const secondari = (cl) => `<button class="btn small ${cl}" data-modelli title="${tr('x.app.riparti_genere')}">${tr('x.app.modelli')}</button>`;
     box.innerHTML = `<div class="lov-barra">
         <b>${esc(nomeGioco(g))}</b><span class="stato-dig ${cl}">${verificando ? '<span class="dots"><i></i><i></i><i></i></span>' : ''}${st}</span><span class="spacer"></span>
-        ${d.web ? `<button class="btn small" data-apri-web aria-label="Apri sul web" title="${location.origin}/gioca/${g.slug}/${d.web_data ? ` · versione web del ${new Date(d.web_data).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}` : ''}">${icon('link-esterno')}<span class="lov-lbl">Apri sul web</span></button><button class="btn small" data-apri-intero title="Schermo intero · F">${ICONA_FS(false)}<span class="lov-lbl">Schermo intero</span></button>` : ''}
+        ${d.web ? `<button class="btn small" data-apri-web aria-label="${t('x.app.apri_web')}" title="${location.origin}/gioca/${g.slug}/${d.web_data ? ` · ${t('x.app.versione_web_del', { data: new Date(d.web_data).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) })}` : ''}">${icon('link-esterno')}<span class="lov-lbl">${t('x.app.apri_web')}</span></button><button class="btn small" data-apri-intero title="${t('x.app.schermo_intero')} · F">${ICONA_FS(false)}<span class="lov-lbl">${t('x.app.schermo_intero')}</span></button>` : ''}
         ${d.pronto ? `<a class="btn small" href="#/ai-playtest/${enc(g.slug)}/allena" title="${esc(t('ia.allena_le_ai'))}">${icon('bot')}<span class="lov-lbl">${t('ia.allena_le_ai')}</span></a>` : ''}
-        ${d.pronto && S.imp?.online ? `<button class="btn small" data-crea-link title="${tr('lk.crea_per_editore')}">${icon('link')}<span class="lov-lbl">${tr('lk.crea_per_editore')}</span></button><span data-riassunto-link></span><a class="btn small" href="#/vetrina/${enc(g.slug)}" title="Vetrina del gioco e catalogo">${icon('image')}<span class="lov-lbl">Vetrina</span></a>` : ''}
+        ${d.pronto && S.imp?.online ? `<button class="btn small" data-crea-link title="${tr('lk.crea_per_editore')}">${icon('link')}<span class="lov-lbl">${tr('lk.crea_per_editore')}</span></button><span data-riassunto-link></span><a class="btn small" href="#/vetrina/${enc(g.slug)}" title="${tr('x.app.vetrina_titolo')}">${icon('image')}<span class="lov-lbl">${tr('x.app.vetrina')}</span></a>` : ''}
         ${secondari('lov-sec')}
-        <details class="lov-altro"><summary class="btn small" aria-label="Altro" title="Altro">⋯</summary><div class="lov-pop">${secondari('lov-sec')}
-        ${d.ritagli ? '<button class="btn small" data-ritagli>Ritagli delle carte</button>' : ''}
-        ${d.pronto ? '<button class="btn small" data-partite>Partite giocate</button>' : ''}
-        ${d.collezioni ? `<fieldset class="lov-coll" data-coll><legend>Carte nel mazzo</legend>${[{ id: 'base', nome: 'Carte senza collezione' }, ...d.collezioni].map((c) => `<label><input type="checkbox" value="${esc(c.id)}"${!d.nel_mazzo.length || d.nel_mazzo.includes(c.id) ? ' checked' : ''}>${esc(c.nome)}</label>`).join('')}</fieldset>` : ''}
-        ${d.pronto ? `<button class="btn small ghost danger lov-elimina" data-elimina-dig>${icon('trash')}Elimina la Digital version</button>` : ''}</div></details></div>
-      <div class="comp-gettoni" data-gettoni aria-label="Componenti del gioco"></div>
-      ${d.web && (d.web_vecchia || d.da_applicare) ? `<p class="lov-nota lov-da-applicare">${icon('alert')}Ci sono modifiche non ancora nel gioco. <button type="button" class="btn small" data-applica>Aggiorna il gioco</button></p>` : ''}<div class="lov-schermo">${d.web ? `<iframe src="/gioca/${enc(g.slug)}/?interfaccia=${interfacciaStudio()}&designer=1" title="${esc(nomeGioco(g))}, versione digital" allow="fullscreen"></iframe>`
-        : d.anteprima ? `<img${ultimaAnteprima !== null && ultimaAnteprima !== d.anteprima_v ? ' class="dissolvi"' : ''} src="${raw(g.slug, d.anteprima)}&v=${d.anteprima_v}" alt="Anteprima della versione digital di ${esc(nomeGioco(g))}">`
-        : `<div class="lov-vuoto lov-modelli"><h2>Da dove parti?</h2><p>Scegli il modello del genere più vicino al tuo gioco: è già giocabile e il co-designer lo trasforma nel tuo. Oppure descrivi il gioco nella chat e si parte da zero.</p>${grigliaModelli(modelli)}</div>`}</div>
-      ${errori.length ? `<div class="lov-errori"><b>${icon('alert')}Da correggere</b><ul>${errori.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><button class="btn small" data-correggi>Chiedi al co-designer di correggere</button></div>` : ''}
-      <p class="lov-nota">${d.web && S.imp?.online ? `Per un link pubblico da mandare agli editori usa «Crea link»: si apre senza account.${d.web_vecchia ? ' La versione web è da aggiornare.' : ''}` : d.web ? `Link da mandare: <code>${location.origin}/gioca/${esc(g.slug)}/</code>${d.web_data ? ` · versione web del <span class="mono">${esc(new Date(d.web_data).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }))}</span>${d.web_vecchia ? ' (da aggiornare)' : ''}` : ''} · per un link pubblico la cartella <code>digital/build/web</code> va su un hosting gratuito (Netlify, itch.io).`
-        : d.anteprima ? 'Anteprima: uno scatto di una partita tra due AI, rifatto dopo ogni verifica. «Gioca» apre il gioco vero in una finestra.'
-        : ''} ${d.modelli_web ? '' : 'Per giocarlo qui dentro e avere il link web servono i modelli di esportazione di Godot (Editor → Gestisci modelli di esportazione).'}</p>`;
+        <details class="lov-altro"><summary class="btn small" aria-label="${tr('x.app.altro')}" title="${tr('x.app.altro')}">⋯</summary><div class="lov-pop">${secondari('lov-sec')}
+        ${d.ritagli ? `<button class="btn small" data-ritagli>${tr('x.app.ritagli_carte')}</button>` : ''}
+        ${d.pronto ? `<button class="btn small" data-partite>${tr('x.app.partite_giocate')}</button>` : ''}
+        ${d.collezioni ? `<fieldset class="lov-coll" data-coll><legend>${tr('x.app.carte_nel_mazzo')}</legend>${[{ id: 'base', nome: tr('x.app.carte_senza_coll') }, ...d.collezioni].map((c) => `<label><input type="checkbox" value="${esc(c.id)}"${!d.nel_mazzo.length || d.nel_mazzo.includes(c.id) ? ' checked' : ''}>${esc(c.nome)}</label>`).join('')}</fieldset>` : ''}
+        ${typeof d.suoni === 'boolean' ? `<fieldset class="lov-coll"><label><input type="checkbox" data-suoni${d.suoni ? ' checked' : ''}>${t('su.titolo')}</label><p class="lov-suoni-info">${t('su.info')}</p></fieldset>` : ''}
+        ${d.pronto ? `<button class="btn small ghost danger lov-elimina" data-elimina-dig>${icon('trash')}${tr('x.app.elimina_digital')}</button>` : ''}</div></details></div>
+      <div class="comp-gettoni" data-gettoni aria-label="${t('x.app.componenti_del_gioco')}"></div>
+      ${d.web && (d.web_vecchia || d.da_applicare) ? `<p class="lov-nota lov-da-applicare">${icon('alert')}${t('x.app.modifiche_non_nel_gioco')} <button type="button" class="btn small" data-applica>${t('x.app.aggiorna_gioco')}</button></p>` : ''}${d.in_preparazione && !d.web_qui ? `<p class="lov-nota" role="status"><span class="dots"><i></i><i></i><i></i></span> ${tr('dig.preparo_web')}</p>` : ''}<div class="lov-schermo">${d.web && d.web_qui ? `<iframe src="/gioca/${enc(g.slug)}/?interfaccia=${interfacciaStudio()}&designer=1" title="${t('x.app.versione_digital_di', { nome: esc(nomeGioco(g)) })}" allow="fullscreen"></iframe>`
+        : d.anteprima ? `<img${ultimaAnteprima !== null && ultimaAnteprima !== d.anteprima_v ? ' class="dissolvi"' : ''} src="${raw(g.slug, d.anteprima)}&v=${d.anteprima_v}" alt="${t('x.app.anteprima_digital_di', { nome: esc(nomeGioco(g)) })}">`
+        : d.in_preparazione ? '<div class="lov-vuoto"></div>'
+        : `<div class="lov-vuoto lov-modelli"><h2>${t('x.app.da_dove_parti')}</h2><p>${t('x.app.da_dove_parti_info')}</p>${grigliaModelli(modelli)}</div>`}</div>
+      ${errori.length ? `<div class="lov-errori"><b>${icon('alert')}${t('x.app.da_correggere')}</b><ul>${errori.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><button class="btn small" data-correggi>${t('x.app.chiedi_correggere')}</button></div>` : ''}
+      <p class="lov-nota">${d.web && S.imp?.online ? `${t('x.app.link_pubblico_crea')}${d.web_vecchia ? ` ${t('x.app.web_da_aggiornare_frase')}` : ''}` : d.web ? `${t('x.app.link_da_mandare')} <code>${location.origin}/gioca/${esc(g.slug)}/</code>${d.web_data ? ` · ${t('x.app.versione_web_del_2', { data: `<span class="mono">${esc(new Date(d.web_data).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span>` })}${d.web_vecchia ? ` ${t('x.app.da_aggiornare')}` : ''}` : ''} · ${t('x.app.link_hosting', { cartella: '<code>digital/build/web</code>' })}`
+        : d.anteprima ? t('x.app.anteprima_info')
+        : ''} ${d.modelli_web ? '' : t('x.app.servono_modelli')}</p>`;
     if (d.anteprima) ultimaAnteprima = d.anteprima_v;
+    clearTimeout(attesaWeb);
+    if (d.in_preparazione && !d.web_qui) attesaWeb = setTimeout(guardaWeb, 3000, d.anteprima_v);
     // la fila delle schede: sfumatura a destra finché c'è altro da scorrere
     const fila = $('[data-gettoni]', box);
     const sfuma = () => fila.classList.toggle('piu', fila.scrollLeft + fila.clientWidth < fila.scrollWidth - 1);
@@ -1207,7 +1261,7 @@ async function viewDigital(page, g) {
       const q = `interfaccia=${interfacciaStudio()}&designer=1${scelte()}${intero ? '&schermo=intero' : ''}`;   // M40.5: il designer vede Modifica anche nel link aperto
       const errore = (m) => { if (w) w.location = `/attesa-web.html?errore=${enc(m)}&g=${enc(g.slug)}&q=${enc(q)}`; toast(m, true); };
       try {
-        if (!(await applicaPrima(g.slug, d, true))) { errore('Il gioco non si è aggiornato con le ultime modifiche.'); return; }
+        if (!(await applicaPrima(g.slug, d, true))) { errore(t('x.app.non_aggiornato_modifiche')); return; }
         const r = await api(`/api/digital/web?g=${enc(g.slug)}`, { method: 'POST' });
         if (w) w.location = `${r.link}${r.link.includes('?') ? '&' : '?'}${q}`;   // M59.10: /motore/?pacchetto=… oppure /gioca/<g>/ (server non ancora riavviato)
         if (r.rifatta) paint();
@@ -1218,21 +1272,25 @@ async function viewDigital(page, g) {
     // l'anteprima nella scheda: se la build è vecchia si rifà da sola, poi si ridisegna
     // M40.1: niente rifacimenti in background; "Aggiorna il gioco" (o Prova il gioco, Gioca) applica le modifiche una volta
     $('[data-applica]', box)?.addEventListener('click', async () => { if (await applicaPrima(g.slug, d)) paint(); });
-    collegaModelli(box, g, (id, nome) => { paint(); chat?.scrivi(`Sono partito dal modello «${nome}» (digital/giochi/${id}). Leggi la guida del genere indicata in digital/modelli.json e trasforma il modello nel mio gioco: prima fammi le domande che servono.`); });
+    collegaModelli(box, g, (id, nome) => { paint(); chat?.scrivi(t('x.app.partito_modello', { nome, id })); });
     $('[data-ritagli]', box)?.addEventListener('click', () => apriRitagli(g.slug));
     // M57.8c: quali collezioni di carte vanno nel mazzo della Digital (tutte spuntate = nessun filtro)
     $('[data-coll]', box)?.addEventListener('change', async (e) => {
       const tutte = [...$('[data-coll]', box).querySelectorAll('input')], scelte = tutte.filter((x) => x.checked).map((x) => x.value);
-      if (!scelte.length) { e.target.checked = true; toast('Nel mazzo serve almeno una collezione', true); return; }
+      if (!scelte.length) { e.target.checked = true; toast(t('x.app.serve_collezione'), true); return; }
       try { await api(`/api/digital/scelte?g=${enc(g.slug)}`, { method: 'POST', body: JSON.stringify({ tavolo: { collezioni: scelte.length === tutte.length ? [] : scelte } }) }); }
       catch (err) { toast(err.message, true); return; }
       if (d.pronto) verifica();   // il mazzo cambia: si riprova e si riesporta, come dopo un cambio di componente
     });
-    $$('[data-modelli]', box).forEach((b) => b.addEventListener('click', () => { box.querySelector('.lov-schermo').innerHTML = `<div class="lov-vuoto lov-modelli"><h2>Modelli di partenza</h2><p>Ripartire da un modello sostituisce la versione digital attuale (che va nel cestino).</p>${grigliaModelli(modelli)}</div>`; collegaModelli(box, g, (id, nome) => { paint(); chat?.scrivi(`Sono ripartito dal modello «${nome}» (digital/giochi/${id}). Leggi la guida del genere indicata in digital/modelli.json e trasforma il modello nel mio gioco.`); }); }));
+    $('[data-suoni]', box)?.addEventListener('change', async (e) => {   // M77.3: niente verifica, le regole non cambiano; "Aggiorna il gioco" lo porta nell'anteprima
+      try { await accendiSuoni(g.slug, api, e.target.checked); } catch (err) { e.target.checked = !e.target.checked; toast(err.message, true); return; }
+      paint();
+    });
+    $$('[data-modelli]', box).forEach((b) => b.addEventListener('click', () => { box.querySelector('.lov-schermo').innerHTML = `<div class="lov-vuoto lov-modelli"><h2>${t('x.app.modelli_partenza')}</h2><p>${t('x.app.ripartire_modello_info')}</p>${grigliaModelli(modelli)}</div>`; collegaModelli(box, g, (id, nome) => { paint(); chat?.scrivi(t('x.app.ripartito_modello', { nome, id })); }); }));
     $('[data-elimina-dig]', box)?.addEventListener('click', () => eliminaDigital(g.slug, nomeGioco(g), paint));
     $('[data-partite]', box)?.addEventListener('click', () => partiteGiocate(g.slug, box.querySelector('.lov-schermo')));
     $$('.lov-pop button', box).forEach((b) => b.addEventListener('click', () => { b.closest('details').open = false; }));
-    $('[data-correggi]', box)?.addEventListener('click', () => chat?.scrivi(`La verifica della versione digital ha trovato questi problemi, correggili:\n${errori.map((e) => `- ${e}`).join('\n')}`));
+    $('[data-correggi]', box)?.addEventListener('click', () => chat?.scrivi(`${t('x.app.verifica_problemi')}\n${errori.map((e) => `- ${e}`).join('\n')}`));
   };
   let webInCorso = false;
   const verifica = async () => { verificando = true; await paint(); await azione(`/api/digital/verifica?g=${enc(g.slug)}`); verificando = false; paint(); };
@@ -1244,20 +1302,27 @@ async function viewDigital(page, g) {
 /** I cinque componenti del pannello: [tipo, titolo, chiave in aspetto.json]. */
 // le righe del pannello che si salvano in I miei asset: tipo della libreria e campo di aspetto.json che deve esserci
 const LIB_DA_RIGA = { tema: ['tema', 'tema'], mazzo: ['mazzo', 'carte'], plance: ['plancia', 'plance'] };
-const COMPONENTI = [['tema', 'Tema', 'tema'], ['mazzo', 'Carte', 'carte.mazzo'], ['dorso', 'Dorso', 'carte.dorso'], ['stile', 'Stile', 'carte.stile'], ['tabellone', 'Tabellone', 'tabellone.modello'], ['plance', 'Plance', 'plance.stile']];
-const IMG_IN_ARRIVO = `this.replaceWith(Object.assign(document.createElement('div'),{className:'dig-vuota',textContent:'Anteprima in arrivo'}))`;
+const COMPONENTI = [['tema', t('x.app.comp_tema'), 'tema'], ['mazzo', t('x.app.comp_carte'), 'carte.mazzo'], ['dorso', t('x.app.comp_dorso'), 'carte.dorso'], ['stile', t('x.app.comp_stile'), 'carte.stile'], ['tabellone', t('x.app.comp_tabellone'), 'tabellone.modello'], ['plance', t('x.app.comp_plance'), 'plance.stile']];
+// M76.4: facoltativi, fuori dal conteggio «n su 6»; senza catalogo (repo pubblico) non compaiono
+const VESTI = [['veste', 've.veste', 'interfaccia'], ['materiale', 've.materiale', 'materiale']];
+const vestiDi = (cat) => VESTI.filter(([k]) => cat[k].length).map(([k, n, c]) => [k, tr(n), c]);
+const cataloghiVesti = async () => (await Promise.all([getJSON('/componenti/interfacce/interfacce.json', {}), getJSON('/componenti/interfacce/materiali.json', {})])).map((d) => (loc(d).vesti || loc(d).materiali || []).filter((x) => !x.bozza)
+  .map((x) => ({ ...x, img: `/componenti/interfacce/${x.pezzi ? `${enc(x.id)}/${enc(x.anteprima)}` : `materiali/${enc(x.file)}`}` })));
 /** Le voci sceglibili di ogni componente, dai cataloghi (temi, componenti, mazzi, tabelloni). */
 async function catalogoComp() {
   if (S.catComp) return S.catComp;
+  const [vesti, mat] = await cataloghiVesti();
   const [temi, cat, mazzi, tab, stili] = await Promise.all([getJSON('/temi/temi.json', {}), api('/api/componenti').then(loc).catch(() => ({})),
     getJSON('/componenti/mazzi/mazzi.json', {}), getJSON('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
-  const come = (x) => `come ${(x.ispirato_a || []).join(', ')}`;
+  const come = (x) => tr('x.app.come_lista', { lista: (x.ispirato_a || []).join(', ') });
   return (S.catComp = {
+    veste: [{ id: '', nome: 'Mintboard', come: tr('ve.nessuna_veste') }, ...vesti.map((x) => ({ ...x, come: '' }))].filter((_, i, l) => l.length > 1),
+    materiale: [{ id: '', nome: tr('ve.nessuno'), come: tr('ve.nessun_materiale') }, ...mat.map((x) => ({ ...x, come: tr(`ve.f.${x.famiglia}`) }))].filter((_, i, l) => l.length > 1),
     tema: [...(temi.temi || []).map((x) => ({ id: x.id, nome: x.nome, come: x.atmosfera || '', img: `/temi/${enc(x.id)}/ambiente.png` })),
-      ...stili.basi.map((b) => ({ id: `base-${b.id}`, nome: b.nome, come: 'base di stile come sfondo del tavolo', img: b.base, base: b.base }))],   // D10
+      ...stili.basi.map((b) => ({ id: `base-${b.id}`, nome: b.nome, come: tr('x.app.base_sfondo'), img: b.base, base: b.base }))],   // D10
     mazzo: (mazzi.mazzi || []).map((x) => ({ id: x.id, nome: x.nome, come: come(x), img: `/componenti/mazzi/anteprime/${enc(x.id)}.png`, mazzo: x })),
     // M30.2: i dorsi dei mazzi del catalogo, da usare anche da soli
-    dorso: (mazzi.mazzi || []).filter((x) => x.dorso).map((x) => ({ id: x.id, nome: `Dorso ${x.nome}`, come: come(x), img: `/componenti/mazzi/${enc(x.dorso)}`, dorso: `res://componenti/mazzi/${x.dorso}` })),
+    dorso: (mazzi.mazzi || []).filter((x) => x.dorso).map((x) => ({ id: x.id, nome: tr('x.app.dorso_nome', { nome: x.nome }), come: come(x), img: `/componenti/mazzi/${enc(x.dorso)}`, dorso: `res://componenti/mazzi/${x.dorso}` })),
     stile: (cat.carte || []).map((x) => ({ id: x.id, nome: x.nome, come: x.come || '', img: `/componenti/carte/${enc(x.id)}.png` })),
     tabellone: (tab.tabelloni || []).map((x) => ({ id: x.id, nome: x.nome, come: come(x), img: `/componenti/tabelloni/anteprime/${enc(x.id)}.png`, tabellone: x })),
     plance: (cat.plance || []).map((x) => ({ id: x.id, nome: x.nome, come: x.come || '', img: `/componenti/plance/${enc(x.id)}.png` })),
@@ -1270,13 +1335,13 @@ const scriviScelta = (slug, chiave, id) => api(`/api/digital/scelte?g=${enc(slug
 /** Dialog per scegliere un componente dal catalogo: "Usa nel mio gioco" scrive subito aspetto.json. */
 async function scegliComponente(slug, tipo, dopo) {
   const cat = (await catalogoComp())[tipo] || [];
-  const [, titolo, chiave] = COMPONENTI.find((c) => c[0] === tipo);
+  const [, titolo, chiave] = [...COMPONENTI, ...vestiDi(await catalogoComp())].find((c) => c[0] === tipo);
   const d = document.createElement('dialog');
   d.className = 'mazzo-dialog comp-dialog';
-  d.innerHTML = `<header class="mazzo-testa"><div><h2>${esc(titolo)}: scegli per il tuo gioco</h2><p class="hint">Si scrive subito nel gioco: il co-designer e la Digital version lo trovano già scelto.${tipo === 'tema' ? ' La tua immagine va sul tavolo, al posto dell\'ambiente del tema.' : tipo === 'dorso' ? ' Il dorso si vede sui mazzi e sulle carte coperte.' : ''}</p></div>
-      ${tipo === 'tema' || tipo === 'dorso' ? `<label class="btn small">${icon('upload')}Carica immagine<input type="file" hidden accept="image/png,image/jpeg" data-carica></label>` : ''}<button class="btn ghost small" data-chiudi>Chiudi</button></header>
-    <div class="row mazzo-filtri"><label class="search">${icon('search')}<input type="search" placeholder="Cerca" aria-label="Cerca" data-cerca></label></div>
-    <div class="mazzo-corpo"><div class="comp-grid ${tipo === 'stile' || tipo === 'mazzo' ? 'carte' : 'tavoli'}">${cat.map((x) => `<figure data-q="${esc(`${x.nome} ${x.come} ${x.id}`.toLowerCase())}"><img src="${mini(`${x.img}`)}" alt="" loading="lazy" onerror="${IMG_IN_ARRIVO}"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)}</span><div class="row"><button class="btn ink small" data-usa="${esc(x.id)}">Usa nel mio gioco</button>${x.mazzo || x.tabellone ? `<button class="btn small" data-isp="${esc(x.id)}">Ispeziona</button>` : ''}</div></figcaption></figure>`).join('') || '<p class="hint">Il catalogo è vuoto.</p>'}</div></div>`;
+  d.innerHTML = `<header class="mazzo-testa"><div><h2>${t('x.app.scegli_per_gioco', { titolo: esc(titolo) })}</h2><p class="hint">${t('x.app.scegli_info')}${tipo === 'tema' ? ` ${t('x.app.scegli_info_tema')}` : tipo === 'dorso' ? ` ${t('x.app.scegli_info_dorso')}` : ''}</p></div>
+      ${tipo === 'tema' || tipo === 'dorso' ? `<label class="btn small">${icon('upload')}${t('x.app.carica_immagine')}<input type="file" hidden accept="image/png,image/jpeg" data-carica></label>` : ''}<button class="btn ghost small" data-chiudi>${t('x.app.chiudi')}</button></header>
+    <div class="row mazzo-filtri"><label class="search">${icon('search')}<input type="search" placeholder="${t('x.app.cerca')}" aria-label="${t('x.app.cerca')}" data-cerca></label></div>
+    <div class="mazzo-corpo"><div class="comp-grid ${tipo === 'stile' || tipo === 'mazzo' ? 'carte' : 'tavoli'}">${cat.map((x) => `<figure data-q="${esc(`${x.nome} ${x.come} ${x.id}`.toLowerCase())}">${x.id === '' ? '<div class="dig-vuota"></div>' : `<img src="${mini(`${x.img}`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.anteprima')}">`}<figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)}</span><div class="row"><button class="btn ink small" data-usa="${esc(x.id)}">${t('x.app.usa_nel_gioco')}</button>${x.mazzo || x.tabellone ? `<button class="btn small" data-isp="${esc(x.id)}">${t('x.app.ispeziona')}</button>` : ''}</div></figcaption></figure>`).join('') || `<p class="hint">${t('x.app.catalogo_vuoto')}</p>`}</div></div>`;
   document.body.append(d);
   $('[data-cerca]', d).addEventListener('input', (e) => { const v = e.target.value.trim().toLowerCase(); $$('figure', d).forEach((f) => { f.hidden = Boolean(v) && !f.dataset.q.includes(v); }); });
   d.addEventListener('click', async (e) => {
@@ -1296,10 +1361,10 @@ async function scegliComponente(slug, tipo, dopo) {
   $('[data-carica]', d)?.addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;
-    if (f.size > 30 * 1048576) { toast('Immagine troppo grande (max 30 MB)', true); return; }
+    if (f.size > 30 * 1048576) { toast(t('x.app.immagine_grande'), true); return; }
     try {
       await api(`/api/digital/immagine?g=${enc(slug)}&uso=${tipo === 'tema' ? 'tavolo' : 'dorso'}&est=${enc((f.name.split('.').pop() || 'png').toLowerCase())}`, { method: 'POST', body: f });
-      toast(tipo === 'tema' ? 'La tua immagine ora è il tavolo del gioco' : 'Il tuo dorso ora è sulle carte coperte'); d.close(); dopo?.();
+      toast(tipo === 'tema' ? t('x.app.immagine_tavolo') : t('x.app.dorso_coperte')); d.close(); dopo?.();
     } catch (err) { toast(err.message, true); }
   });
   const via = () => { if (d.open) d.close(); };
@@ -1309,7 +1374,7 @@ async function scegliComponente(slug, tipo, dopo) {
 }
 
 /* ---------- richiesta 24: il regolamento breve in cima al pannello ---------- */
-const VOCI_BREVE = [['scopo', 'Scopo'], ['preparazione', 'Prepara'], ['turno', 'Turno'], ['fine', 'Fine'], ['vittoria', 'Vince']];
+const VOCI_BREVE = [['scopo', t('x.app.br_scopo')], ['preparazione', t('x.app.br_prepara')], ['turno', t('x.app.br_turno')], ['fine', t('x.app.br_fine')], ['vittoria', t('x.app.br_vince')]];
 const breveInCorso = new Set();   // giochi con un riallineamento in corso (bottoni Aggiorna)
 const leggiLocale = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const scriviLocale = (k, v) => { try { localStorage.setItem(k, v); } catch { /* niente memoria: va bene */ } };
@@ -1317,41 +1382,41 @@ const scriviLocale = (k, v) => { try { localStorage.setItem(k, v); } catch { /* 
 function sezioneBreve(g, dati, modifica = false) {
   const b = dati.breve;
   if (!b) {
-    return `<section class="tdg-breve"><div class="tdg-breve-testa"><span class="nav-label">Regolamento</span></div>
-      ${dati.stato === 'manca' ? '<p class="hint">Il regolamento c\'è, ma manca la versione breve.</p><button class="btn small" data-breve-fai>Fai il riassunto</button>'
-        : '<p class="hint">Il regolamento nasce dall\'intervista: <a href="#" data-breve-chat>racconta al co-designer come si gioca</a>.</p>'}</section>`;
+    return `<section class="tdg-breve"><div class="tdg-breve-testa"><span class="nav-label">${t('x.app.regolamento')}</span></div>
+      ${dati.stato === 'manca' ? `<p class="hint">${t('x.app.br_manca')}</p><button class="btn small" data-breve-fai>${t('x.app.br_fai')}</button>`
+        : `<p class="hint">${t('x.app.br_intervista')} <a href="#" data-breve-chat>${t('x.app.br_racconta')}</a>.</p>`}</section>`;
   }
   const tutto = leggiLocale('reiner.breve.tutto', '1') === '1';
   const toccate = new Set(b.toccate || []);
-  const testa = `<div class="tdg-breve-testa"><span class="nav-label">Regolamento</span><span class="mono tdg-breve-info">${esc([b.giocatori && `${b.giocatori} giocatori`, b.durata].filter(Boolean).join(' · '))}</span></div>`;
+  const testa = `<div class="tdg-breve-testa"><span class="nav-label">${t('x.app.regolamento')}</span><span class="mono tdg-breve-info">${esc([b.giocatori && tr('x.app.br_giocatori', { n: b.giocatori }), b.durata].filter(Boolean).join(' · '))}</span></div>`;
   if (modifica) {
     return `<section class="tdg-breve modifica">${testa}<form data-breve-form>
       ${VOCI_BREVE.map(([k, t]) => `<label class="tdg-voce"><span class="nav-label">${t}</span>${k === 'turno'
-        ? `<span class="tdg-passi">${(b.turno || []).map((p, i) => `<span class="tdg-passo"><span class="mono">${i + 1}</span><textarea name="turno" rows="1">${esc(p)}</textarea><button type="button" class="btn ghost small icon" data-togli-passo aria-label="Togli il passo">${icon('trash')}</button></span>`).join('')}<button type="button" class="btn ghost small" data-aggiungi-passo>Aggiungi un passo</button></span>`
+        ? `<span class="tdg-passi">${(b.turno || []).map((p, i) => `<span class="tdg-passo"><span class="mono">${i + 1}</span><textarea name="turno" rows="1">${esc(p)}</textarea><button type="button" class="btn ghost small icon" data-togli-passo aria-label="${tr('x.app.br_togli_passo')}">${icon('trash')}</button></span>`).join('')}<button type="button" class="btn ghost small" data-aggiungi-passo>${tr('x.app.br_aggiungi_passo')}</button></span>`
         : `<textarea name="${k}" rows="1">${esc(b[k] || '')}</textarea>`}</label>`).join('')}
       <p class="mono tdg-conta" data-conta></p>
-      <p class="hint">Salva non scrive il regolamento: manda la modifica al co-designer, che allinea regolamento e prototipo.</p>
-      <div class="row"><button class="btn ink small" type="submit">Salva</button><button class="btn ghost small" type="button" data-breve-annulla>Annulla</button></div></form></section>`;
+      <p class="hint">${t('x.app.br_salva_info')}</p>
+      <div class="row"><button class="btn ink small" type="submit">${t('x.app.salva')}</button><button class="btn ghost small" type="button" data-breve-annulla>${t('x.app.annulla')}</button></div></form></section>`;
   }
   const voci = VOCI_BREVE.filter(([k]) => tutto || k === 'scopo' || k === 'turno');
   const o = dati.originale;
   const avviso = {
-    prototipo_indietro: ['Il prototipo gioca ancora le regole di prima.', 'Aggiorna il prototipo', 'proto'],
-    regolamento_indietro: ['Il prototipo ha regole che il regolamento non ha.', 'Aggiorna il regolamento', 'reg'],
-    breve_indietro: ['Il regolamento è cambiato dopo questo riassunto.', 'Rifai il riassunto', 'breve'],
+    prototipo_indietro: [t('x.app.av_proto'), t('x.app.av_proto_btn'), 'proto'],
+    regolamento_indietro: [t('x.app.av_reg'), t('x.app.av_reg_btn'), 'reg'],
+    breve_indietro: [t('x.app.av_breve'), t('x.app.av_breve_btn'), 'breve'],
   }[dati.stato];
   return `<section class="tdg-breve">${testa}
     ${chipOrigine(dati)}
-    <span class="nav-label tdg-riassunto">Riassunto</span>
-    ${(b.cambiato || []).length ? `<p class="tdg-cambiato">cambiato: ${esc(b.cambiato.join(' · '))}</p>` : ''}
+    <span class="nav-label tdg-riassunto">${t('x.app.br_riassunto')}</span>
+    ${(b.cambiato || []).length ? `<p class="tdg-cambiato">${t('x.app.br_cambiato', { cosa: esc(b.cambiato.join(' · ')) })}</p>` : ''}
     <dl class="tdg-voci">${voci.map(([k, t]) => `<div class="tdg-voce${toccate.has(k) ? ' toccata' : ''}" data-voce="${k}"><dt class="nav-label">${t}</dt><dd>${k === 'turno'
       ? `<ol>${(b.turno || []).map((p, i) => `<li><span class="mono">${i + 1}</span>${esc(p)}</li>`).join('')}</ol>` : esc(b[k] || '')}</dd></div>`).join('')}</dl>
-    <button class="btn ghost small tdg-mostra" data-breve-tutto>${tutto ? 'Mostra meno' : 'Mostra tutto'}</button>
-    ${dati.errori.length ? `<p class="hint" title="${esc(dati.errori.join('; '))}">Il breve sfora i limiti: il co-designer lo accorcia al prossimo messaggio.</p>` : ''}
-    ${breveInCorso.has(g.slug) ? '<p class="tdg-avviso"><span class="dots"><i></i><i></i><i></i></span> Aggiorno…</p>'
+    <button class="btn ghost small tdg-mostra" data-breve-tutto>${tutto ? t('x.app.br_meno') : t('x.app.br_tutto')}</button>
+    ${dati.errori.length ? `<p class="hint" title="${esc(dati.errori.join('; '))}">${t('x.app.br_sfora')}</p>` : ''}
+    ${breveInCorso.has(g.slug) ? `<p class="tdg-avviso"><span class="dots"><i></i><i></i><i></i></span> ${t('x.app.br_aggiorno')}</p>`
       : avviso ? `<p class="tdg-avviso">${avviso[0]} <button class="btn small" data-breve-allinea="${avviso[2]}">${avviso[1]}</button></p>` : ''}
-    <div class="row">${o ? '<button class="btn small" data-breve-apri="originale">Apri l\'originale</button><button class="btn ghost small" data-breve-apri="reiner">Versione di Mintboard</button>'
-      : '<button class="btn small" data-breve-apri="reiner">Apri il regolamento</button>'}<button class="btn ghost small" data-breve-modifica>Modifica</button></div></section>`;
+    <div class="row">${o ? `<button class="btn small" data-breve-apri="originale">${t('x.app.br_apri_originale')}</button><button class="btn ghost small" data-breve-apri="reiner">${t('x.app.versione_mb')}</button>`
+      : `<button class="btn small" data-breve-apri="reiner">${t('x.app.br_apri_regolamento')}</button>`}<button class="btn ghost small" data-breve-modifica>${t('x.app.modifica')}</button></div></section>`;
 }
 
 /** Da dove viene il regolamento: "▤ Originale · file · 12 pag." oppure "✎ Scritto in chat · aggiornato alle 14:32". */
@@ -1359,13 +1424,13 @@ function chipOrigine(dati) {
   const o = dati.originale;
   if (o) {
     const nome = o.file.split('/').pop();
-    return `<span class="tdg-origine" title="${esc(o.file)}">${icon(o.tipo === 'pdf' ? 'book' : 'note')}Originale · <span class="mono">${esc(nome)}${o.pagine && o.tipo === 'pdf' ? ` · ${o.pagine} pag.` : ''}</span></span>`;
+    return `<span class="tdg-origine" title="${esc(o.file)}">${icon(o.tipo === 'pdf' ? 'book' : 'note')}${tr('x.app.originale')} · <span class="mono">${esc(nome)}${o.pagine && o.tipo === 'pdf' ? ` · ${tr('x.app.pag', { n: o.pagine })}` : ''}</span></span>`;
   }
   if (!dati.aggiornato) return '';
   const d = new Date(dati.aggiornato);
   const oggi = d.toDateString() === new Date().toDateString();
-  const quando = oggi ? `alle ${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : `il ${d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`;
-  return `<span class="tdg-origine">${icon('chat')}Scritto in chat · <span class="mono">aggiornato ${quando}</span></span>`;
+  const quando = oggi ? tr('x.app.aggiornato_alle', { ora: d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) }) : tr('x.app.aggiornato_il', { data: d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) });
+  return `<span class="tdg-origine">${icon('chat')}${tr('x.app.scritto_in_chat')} · <span class="mono">${quando}</span></span>`;
 }
 
 /** Il regolamento in un foglio laterale di 560 px sopra la chat. In cima la fascia d'identità dice cosa si guarda:
@@ -1375,16 +1440,16 @@ async function foglioRegolamento(g, dati = {}, vista = 'reiner') {
   const o = dati.originale;
   if (!o) vista = 'reiner';
   const f = Object.assign(document.createElement('aside'), { className: 'foglio-reg' });
-  f.setAttribute('aria-label', 'Regolamento');
+  f.setAttribute('aria-label', t('x.app.regolamento'));
   const chiudi = () => f.remove();
   const disegna = async (v) => {
     const fascia = v === 'originale'
-      ? `<div class="reg-fascia orig">${icon(o.tipo === 'pdf' ? 'book' : 'note')}<span><b>Originale</b> · il file che hai caricato, così com'è <span class="mono">${esc(o.file.split('/').pop())}</span></span><span class="spacer"></span><a class="btn ghost small" href="${raw(g.slug, o.file)}" download>Scarica</a></div>`
-      : `<div class="reg-fascia reiner">${icon('note')}<span><b>Versione di Mintboard</b> · è quella che il prototipo gioca</span><span class="spacer"></span><a class="btn ghost small" href="#/g/${enc(g.slug)}/regolamento">Modifica a mano</a></div>`;
-    const tab = o ? `<div class="seg reg-tab" role="group" aria-label="Quale regolamento">${[['originale', 'Originale'], ['reiner', 'Versione di Mintboard']].map(([k, l]) => `<button data-reg-vista="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>` : '';
+      ? `<div class="reg-fascia orig">${icon(o.tipo === 'pdf' ? 'book' : 'note')}<span><b>${t('x.app.originale')}</b> · ${t('x.app.fascia_originale')} <span class="mono">${esc(o.file.split('/').pop())}</span></span><span class="spacer"></span><a class="btn ghost small" href="${raw(g.slug, o.file)}" download>${t('x.app.scarica')}</a></div>`
+      : `<div class="reg-fascia reiner">${icon('note')}<span><b>${t('x.app.versione_mb')}</b> · ${t('x.app.fascia_mb')}</span><span class="spacer"></span><a class="btn ghost small" href="#/g/${enc(g.slug)}/regolamento">${t('x.app.modifica_a_mano')}</a></div>`;
+    const tab = o ? `<div class="seg reg-tab" role="group" aria-label="${t('x.app.quale_regolamento')}">${[['originale', t('x.app.originale')], ['reiner', t('x.app.versione_mb')]].map(([k, l]) => `<button data-reg-vista="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>` : '';
     const diff = o && v === 'reiner' && dati.differenze > 0
-      ? `<p class="reg-diff">${dati.differenze === 1 ? 'C\'è 1 differenza' : `Ci sono ${dati.differenze} differenze`} dall'originale <a href="#" data-reg-diff>Vedi</a></p>` : '';
-    f.innerHTML = `<header><b>Regolamento</b>${tab}<span class="spacer"></span><button class="btn ghost small icon" data-chiudi aria-label="Chiudi">${icon('x')}</button></header>${fascia}${diff}<div class="reg-corpo"><p class="hint" style="padding:16px">Apro…</p></div>`;
+      ? `<p class="reg-diff">${dati.differenze === 1 ? t('x.app.diff_una') : t('x.app.diff_n', { n: dati.differenze })} <a href="#" data-reg-diff>${t('x.app.vedi')}</a></p>` : '';
+    f.innerHTML = `<header><b>${t('x.app.regolamento')}</b>${tab}<span class="spacer"></span><button class="btn ghost small icon" data-chiudi aria-label="${t('x.app.chiudi')}">${icon('x')}</button></header>${fascia}${diff}<div class="reg-corpo"><p class="hint" style="padding:16px">${t('x.app.apro')}</p></div>`;
     const corpo = $('.reg-corpo', f);
     corpo.innerHTML = v === 'originale' ? await vistaOriginale(g, o) : await vistaReiner(g);
     f.querySelector('[data-chiudi]').addEventListener('click', chiudi);
@@ -1409,10 +1474,10 @@ async function foglioRegolamento(g, dati = {}, vista = 'reiner') {
 /** L'Originale: il PDF nel visore del browser; Word (e gli altri) come documento in sola lettura impaginato dal server. */
 async function vistaOriginale(g, o) {
   const url = raw(g.slug, o.file);
-  if (o.tipo === 'pdf') return `<iframe class="reg-pdf" src="${url}#toolbar=1" title="Originale: ${esc(o.file)}"></iframe><p class="hint reg-nuova">Non si vede? <a href="${url}" target="_blank" rel="noopener">Apri in una nuova scheda</a></p>`;
+  if (o.tipo === 'pdf') return `<iframe class="reg-pdf" src="${url}#toolbar=1" title="${tr('x.app.originale_di', { file: esc(o.file) })}"></iframe><p class="hint reg-nuova">${tr('x.app.non_si_vede')} <a href="${url}" target="_blank" rel="noopener">${tr('x.app.apri_scheda')}</a></p>`;
   const r = await api(`/api/originale?g=${enc(g.slug)}`).catch(() => ({}));
-  if (!r.html) return `<p class="hint" style="padding:16px">Non riesco a mostrare questo file qui: <a href="${url}" download>Scaricalo</a>.</p>`;
-  return `<div class="reg-carta-fondo">${r.semplificata ? '<p class="hint reg-semplice">Vista semplificata del file Word: per l\'impaginazione esatta, Scarica.</p>' : ''}<article class="reg-carta word prose">${r.html}</article></div>`;
+  if (!r.html) return `<p class="hint" style="padding:16px">${tr('x.app.non_mostro')} <a href="${url}" download>${tr('x.app.scaricalo')}</a>.</p>`;
+  return `<div class="reg-carta-fondo">${r.semplificata ? `<p class="hint reg-semplice">${tr('x.app.vista_semplificata')}</p>` : ''}<article class="reg-carta word prose">${r.html}</article></div>`;
 }
 
 /** La Versione di Mintboard impaginata come un documento: sommario a sinistra, foglio di 68ch con capitoli numerati, Stampa. */
@@ -1425,15 +1490,15 @@ async function vistaReiner(g) {
   let n = 0, cap = 0;
   // i capitoli (##) prendono il numero; il titolo del gioco in display in cima al foglio
   const html = md(testo).replace(/<h([1-3])>/g, (m, l) => `<h${l} id="reg-${n++}">${l === '2' ? `<span class="mono reg-num">${++cap}</span>` : ''}`);
-  if (!testo.trim()) return '<p class="hint" style="padding:16px">Il regolamento è ancora vuoto.</p>';
+  if (!testo.trim()) return `<p class="hint" style="padding:16px">${tr('x.app.regolamento_vuoto')}</p>`;
   return `<div class="foglio-corpo"><nav>${titoli.map((x) => `<a href="#" data-vai="reg-${x.i}" class="liv${x.liv}">${esc(x.t)}</a>`).join('')}</nav>
-    <div class="reg-carta-fondo"><article class="reg-carta prose"><h1 class="reg-titolo">${esc(nomeGioco(g))}</h1>${html}<p class="reg-stampa"><button class="btn small" data-stampa>Stampa</button></p></article></div></div>`;
+    <div class="reg-carta-fondo"><article class="reg-carta prose"><h1 class="reg-titolo">${esc(nomeGioco(g))}</h1>${html}<p class="reg-stampa"><button class="btn small" data-stampa>${tr('x.app.stampa')}</button></p></article></div></div>`;
 }
 
 /** La chat Digital lavora in sottofondo (Aggiorna il prototipo): si legge lo stream fino alla fine. */
 async function chiediDigital(g, testo) {
   const r = await fetch(`/api/chat?g=${enc(g)}&modo=digital`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ testo }) });
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || 'La chat Digital non risponde');
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).errore || tr('x.app.chat_digital_muta'));
   const rd = r.body.getReader();
   while (!(await rd.read()).done) { /* aspetta la fine del turno */ }
 }
@@ -1448,7 +1513,7 @@ function collegaBreve(box, g, dati, chiedi, ridisegna) {
     scriviLocale(`reiner.breve.visto.${g.slug}`, b.aggiornato);
   }
   $('[data-breve-chat]', sez)?.addEventListener('click', (e) => { e.preventDefault(); $('textarea', box.closest('.page') || document)?.focus(); });
-  $('[data-breve-fai]', sez)?.addEventListener('click', () => chiedi('Scrivi regole-brevi.json dal regolamento, rispettando i limiti (guida regole-brevi.md).'));
+  $('[data-breve-fai]', sez)?.addEventListener('click', () => chiedi(t('x.app.br_scrivi_brevi')));
   $('[data-breve-tutto]', sez)?.addEventListener('click', () => { scriviLocale('reiner.breve.tutto', leggiLocale('reiner.breve.tutto', '1') === '1' ? '0' : '1'); ridisegna(); });
   $$('[data-breve-apri]', sez).forEach((x) => x.addEventListener('click', () => foglioRegolamento(g, dati, x.dataset.breveApri)));
   $('[data-breve-modifica]', sez)?.addEventListener('click', () => { sez.outerHTML = sezioneBreve(g, dati, true); collegaModifica(box, g, dati, chiedi, ridisegna); });
@@ -1457,9 +1522,9 @@ function collegaBreve(box, g, dati, chiedi, ridisegna) {
     breveInCorso.add(g.slug);
     ridisegna();
     try {
-      if (cosa === 'proto') await chiediDigital(g.slug, `Il regolamento è cambiato: aggiorna il prototipo (digital/regole.gd). Le differenze:\n${(b.cambiato || []).map((c) => `- ${c}`).join('\n') || '- vedi regolamento.md'}`);
-      else if (cosa === 'reg') await chiedi('Il prototipo (digital/regole.gd) ha regole che il regolamento non ha: leggilo, aggiorna regolamento.md e riscrivi regole-brevi.json con le differenze in "cambiato".');
-      else await chiedi('regolamento.md è cambiato dopo regole-brevi.json: riscrivi il breve, con le differenze in "cambiato".');
+      if (cosa === 'proto') await chiediDigital(g.slug, `${t('x.app.br_aggiorna_proto')}\n${(b.cambiato || []).map((c) => `- ${c}`).join('\n') || t('x.app.br_vedi_reg')}`);
+      else if (cosa === 'reg') await chiedi(t('x.app.br_aggiorna_reg'));
+      else await chiedi(t('x.app.br_riscrivi'));
     } catch (err) { toast(err.message, true); }
     breveInCorso.delete(g.slug);
     ridisegna();
@@ -1469,7 +1534,7 @@ function collegaBreve(box, g, dati, chiedi, ridisegna) {
 function collegaModifica(box, g, dati, chiedi, ridisegna) {
   const form = $('[data-breve-form]', box);
   const b = dati.breve;
-  const passo = () => `<span class="tdg-passo"><span class="mono">·</span><textarea name="turno" rows="1"></textarea><button type="button" class="btn ghost small icon" data-togli-passo aria-label="Togli il passo">${icon('trash')}</button></span>`;
+  const passo = () => `<span class="tdg-passo"><span class="mono">·</span><textarea name="turno" rows="1"></textarea><button type="button" class="btn ghost small icon" data-togli-passo aria-label="${tr('x.app.br_togli_passo')}">${icon('trash')}</button></span>`;
   form.addEventListener('click', (e) => {
     if (e.target.closest('[data-togli-passo]')) { e.target.closest('.tdg-passo').remove(); conta(); }
     if (e.target.closest('[data-aggiungi-passo]')) { e.target.closest('[data-aggiungi-passo]').insertAdjacentHTML('beforebegin', passo()); conta(); }
@@ -1480,7 +1545,7 @@ function collegaModifica(box, g, dati, chiedi, ridisegna) {
   const conta = () => {
     const n = $$('textarea', form).reduce((tot, t) => tot + t.value.trim().split(/\s+/).filter(Boolean).length, 0);
     const c = $('[data-conta]', form);
-    c.textContent = `${n} / 110 parole`;
+    c.textContent = tr('x.app.n_parole', { n });
     c.classList.toggle('oltre', n > 110);
   };
   form.addEventListener('input', (e) => { if (e.target.matches('textarea')) cresci(e.target); conta(); });
@@ -1494,8 +1559,9 @@ function collegaModifica(box, g, dati, chiedi, ridisegna) {
     for (const [k] of VOCI_BREVE) if (k !== 'turno') nuovo[k] = String(fd.get(k) || '').trim();
     const diff = VOCI_BREVE.filter(([k]) => JSON.stringify(nuovo[k]) !== JSON.stringify(b[k]));
     if (!diff.length) { ridisegna(); return; }
-    const righe = diff.map(([k, t]) => `Ho cambiato ${t.toLowerCase() === 'vince' ? 'la vittoria' : `${['scopo', 'turno'].includes(k) ? 'il' : 'la'} ${t.toLowerCase()}`}: «${k === 'turno' ? nuovo.turno.join(' / ') : nuovo[k]}».`);
-    chiedi(`${righe.join('\n')}\nAggiorna il regolamento e il prototipo.`);
+    const frase = { scopo: (v) => tr('x.app.cambiato_scopo', { v }), preparazione: (v) => tr('x.app.cambiato_preparazione', { v }), turno: (v) => tr('x.app.cambiato_turno', { v }), fine: (v) => tr('x.app.cambiato_fine', { v }), vittoria: (v) => tr('x.app.cambiato_vittoria', { v }) };
+    const righe = diff.map(([k]) => frase[k](k === 'turno' ? nuovo.turno.join(' / ') : nuovo[k]));
+    chiedi(`${righe.join('\n')}\n${tr('x.app.aggiorna_reg_proto')}`);
     ridisegna();
   });
 }
@@ -1509,12 +1575,13 @@ async function pannelloGioco(box, g, chiedi) {
   const nonApplicate = bozza && (!bozza.applicata || bozza.modificata > bozza.applicata);
   const temaSM = aspetto.tema === 'su-misura' ? await api(`/api/tema?g=${enc(g.slug)}`).catch(() => null) : null;
   const ambSM = temaSM?.righe?.find((r) => r.tipo === 'ambiente')?.file;
-  const righe = COMPONENTI.map(([tipo, titolo, chiave]) => {
+  const facoltativi = vestiDi(cat), eFac = (r) => facoltativi.some(([k]) => k === r.tipo);
+  const righe = [...COMPONENTI, ...facoltativi].map(([tipo, titolo, chiave]) => {
     let id = valoreComp(aspetto, chiave);
     // il dorso è {immagine}: un dorso del catalogo o un'immagine caricata dal designer
-    if (tipo === 'dorso') { const v = (cat.dorso || []).find((d) => d.dorso === id?.immagine); return { tipo, titolo, id: v?.id || (id?.immagine ? 'la tua immagine' : ''), x: v || (id?.immagine && !String(id.immagine).startsWith('res://') ? { nome: 'La tua immagine', img: raw(g.slug, `digital/${id.immagine}`) } : null) }; }
-    return { tipo, titolo, id, x:tipo === 'tema' && id === 'su-misura' ? { nome: temaSM?.voce?.nome || 'Tema su misura', sotto: `su misura · ${temaSM?.completi || 0} su 5`, img: ambSM ? raw(g.slug, ambSM) : temaSM?.riserva ? `/temi/${temaSM.riserva.id}/ambiente.png` : '' } : id ? (cat[tipo] || []).find((v) => v.id === id) : null }; });
-  const scelti = righe.filter((r) => r.id).length;
+    if (tipo === 'dorso') { const v = (cat.dorso || []).find((d) => d.dorso === id?.immagine); return { tipo, titolo, id: v?.id || (id?.immagine ? tr('x.app.tua_immagine') : ''), x: v || (id?.immagine && !String(id.immagine).startsWith('res://') ? { nome: tr('x.app.tua_immagine_m'), img: raw(g.slug, `digital/${id.immagine}`) } : null) }; }
+    return { tipo, titolo, id, x:tipo === 'tema' && id === 'su-misura' ? { nome: temaSM?.voce?.nome || tr('x.app.tema_su_misura'), sotto: tr('x.app.su_misura_n', { n: temaSM?.completi || 0 }), img: ambSM ? raw(g.slug, ambSM) : temaSM?.riserva ? `/temi/${temaSM.riserva.id}/ambiente.png` : '' } : id ? (cat[tipo] || []).find((v) => v.id === id) : null }; });
+  const scelti = righe.filter((r) => r.id && !eFac(r)).length;
   // quanto ha scritto davvero il co-designer: senza titoli, commenti e citazioni del modello della scheda
   const righeM = mecc.replace(/<!--[\s\S]*?-->/g, '').split('\n');
   const sep = (l) => /^\s*\|[\s|:-]+\|\s*$/.test(l || '');   // le intestazioni delle tabelle vuote del modello non contano
@@ -1522,51 +1589,52 @@ async function pannelloGioco(box, g, chiedi) {
   const regoleOk = scritto > 300 || Boolean(breve?.originale) || Boolean(breve?.stato && breve.stato !== 'vuoto');   // regolamento scritto o importato conta come regole fatte
   const pronto = regoleOk && aspetto.tema && (aspetto.carte?.mazzo || aspetto.carte?.stile);
   const stato = (ok, corso) => (ok ? 'fatto' : corso ? 'corso' : 'dafare');
-  box.innerHTML = `<h2 class="nav-label">Il tuo gioco</h2><p class="tdg-nome">${esc(nomeGioco(g))}</p>
+  box.innerHTML = `<h2 class="nav-label">${t('x.app.il_tuo_gioco')}</h2><p class="tdg-nome">${esc(nomeGioco(g))}</p>
     <ul class="tdg-stati">
-      <li class="${stato(regoleOk, scritto)}">Regole<b>${regoleOk ? 'fatte' : scritto ? 'in corso' : 'da fare'}</b></li>
-      <li class="${stato(scelti === COMPONENTI.length, scelti)}">Componenti<b>${scelti} su ${COMPONENTI.length}</b></li>
-      <li class="${stato(regole.trim(), pronto)}">Prototipo<b>${regole.trim() ? 'costruito' : pronto ? 'pronto ad aprire' : 'da fare'}</b></li></ul>
+      <li class="${stato(regoleOk, scritto)}">${t('x.app.tdg_regole')}<b>${regoleOk ? t('x.app.tdg_fatte') : scritto ? t('x.app.tdg_in_corso') : t('x.app.tdg_da_fare')}</b></li>
+      <li class="${stato(scelti === COMPONENTI.length, scelti)}">${t('x.app.tdg_componenti')}<b>${t('x.app.tdg_n_su', { n: scelti, tot: COMPONENTI.length })}</b></li>
+      <li class="${stato(regole.trim(), pronto)}">${t('x.app.tdg_prototipo')}<b>${regole.trim() ? t('x.app.tdg_costruito') : pronto ? t('x.app.tdg_pronto') : t('x.app.tdg_da_fare')}</b></li></ul>
     ${sezioneBreve(g, breve)}
     <div class="tdg-righe">${righe.map((r) => `<div class="tdg-riga${r.x?.sotto ? ' doppia' : ''}"><span class="nav-label">${esc(r.titolo)}</span>
-      <span class="tdg-cosa">${r.x ? `<img src="${mini(`${r.x.img}`)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tdg-vuota'}))">${r.x.sotto ? `<span class="tdg-due"><b title="${esc(r.x.nome)}">${esc(r.x.nome)}</b><small class="mono">${esc(r.x.sotto)}</small></span>` : `<b title="${esc(r.x.nome)}">${esc(r.x.nome)}</b>`}` : `<span class="tdg-vuota"></span><span class="tdg-manca"${r.id ? ` title="«${esc(r.id)}» non è nel catalogo"` : ''}>${r.id ? 'non c\'è ancora' : 'da scegliere'}</span>`}</span>
-      <span class="tdg-azioni">${r.id ? `<button class="btn ghost small" data-cambia="${r.tipo}">Cambia</button>${r.tipo === 'mazzo' && r.x ? `<button class="btn ghost small icon" data-isp-p="${esc(r.id)}" title="Ispeziona" aria-label="Ispeziona il mazzo">${icon('eye')}</button>` : ''}` : `<button class="btn small" data-proponi="${r.tipo}">Scegli</button>`}${r.x?.sotto ? `<button class="btn ghost small icon" data-asset2d title="Apri nell'Asset 2D" aria-label="Apri nell'Asset 2D">${icon('brush')}</button>` : ''}${LIB_DA_RIGA[r.tipo] && valoreComp(aspetto, LIB_DA_RIGA[r.tipo][1]) && !r.x?.sotto ? `<button class="btn ghost small icon" data-salva-asset="${LIB_DA_RIGA[r.tipo][0]}" title="Salva in I miei asset" aria-label="Salva ${esc(r.titolo)} in I miei asset">${icon('shelf')}</button>` : ''}</span></div>`).join('')}
-      <div class="tdg-riga${nCaselle || nBozza ? ' doppia' : ''}"><span class="nav-label">Caselle</span><span class="tdg-cosa">${nCaselle || nBozza ? `<span class="tdg-num${nonApplicate ? '' : ' tdg-ok'}"><b class="mono">${nonApplicate ? nBozza : nCaselle}</b> ${nonApplicate ? 'in bozza' : 'caselle'}</span>` : `<span class="tdg-manca">${soloCarte(g) ? 'nessuno (gioco di carte)' : 'da disegnare'}</span>`}</span>
-        <span class="tdg-azioni"><a class="btn ${nCaselle || nBozza ? 'ghost ' : ''}small" href="#/g/${enc(g.slug)}/caselle">${nCaselle || nBozza ? 'Modifica caselle' : soloCarte(g) ? 'Aggiungi un tabellone' : 'Disegna'}</a></span></div></div>
-    <a class="btn ink tdg-apri" href="#/g/${enc(g.slug)}/digital"${pronto || regole.trim() ? '' : ' aria-disabled="true" data-presto'}>${icon('play')}Apri il prototipo</a>
-    ${pronto || regole.trim() ? '' : `<p class="hint tdg-mancano">Mancano: ${[!regoleOk && 'le regole', !aspetto.tema && 'il tema', !(aspetto.carte?.mazzo || aspetto.carte?.stile) && 'le carte'].filter(Boolean).join(', ')}</p>`}`;
+      <span class="tdg-cosa">${r.x ? `<img src="${mini(`${r.x.img}`)}" alt="" data-err="vuota" data-err-classe="tdg-vuota">${r.x.sotto ? `<span class="tdg-due"><b title="${esc(r.x.nome)}">${esc(r.x.nome)}</b><small class="mono">${esc(r.x.sotto)}</small></span>` : `<b title="${esc(r.x.nome)}">${esc(r.x.nome)}</b>`}` : `<span class="tdg-vuota"></span><span class="tdg-manca"${r.id ? ` title="${t('x.app.tdg_non_catalogo', { id: esc(r.id) })}"` : ''}>${r.id ? t('x.app.tdg_non_ancora') : r.tipo === 'veste' ? 'Mintboard' : eFac(r) ? tr('ve.nessuno') : t('x.app.tdg_da_scegliere')}</span>`}</span>
+      <span class="tdg-azioni">${r.id || eFac(r) ? `<button class="btn ghost small" data-cambia="${r.tipo}">${t('x.app.cambia')}</button>${r.tipo === 'mazzo' && r.x ? `<button class="btn ghost small icon" data-isp-p="${esc(r.id)}" title="${t('x.app.ispeziona')}" aria-label="${t('x.app.ispeziona_mazzo')}">${icon('eye')}</button>` : ''}` : `<button class="btn small" data-proponi="${r.tipo}">${t('x.app.scegli')}</button>`}${r.x?.sotto ? `<button class="btn ghost small icon" data-asset2d title="${t('x.app.apri_asset2d')}" aria-label="${t('x.app.apri_asset2d')}">${icon('brush')}</button>` : ''}${LIB_DA_RIGA[r.tipo] && valoreComp(aspetto, LIB_DA_RIGA[r.tipo][1]) && !r.x?.sotto ? `<button class="btn ghost small icon" data-salva-asset="${LIB_DA_RIGA[r.tipo][0]}" title="${t('x.app.salva_asset_titolo')}" aria-label="${t('x.app.salva_asset_di', { nome: esc(r.titolo) })}">${icon('shelf')}</button>` : ''}</span></div>`).join('')}
+      <div class="tdg-riga${nCaselle || nBozza ? ' doppia' : ''}"><span class="nav-label">${t('x.app.caselle')}</span><span class="tdg-cosa">${nCaselle || nBozza ? `<span class="tdg-num${nonApplicate ? '' : ' tdg-ok'}"><b class="mono">${nonApplicate ? nBozza : nCaselle}</b> ${nonApplicate ? t('x.app.in_bozza') : t('x.app.n_caselle')}</span>` : `<span class="tdg-manca">${soloCarte(g) ? t('x.app.nessuno_carte') : t('x.app.da_disegnare')}</span>`}</span>
+        <span class="tdg-azioni"><a class="btn ${nCaselle || nBozza ? 'ghost ' : ''}small" href="#/g/${enc(g.slug)}/caselle">${nCaselle || nBozza ? t('x.app.modifica_caselle') : soloCarte(g) ? t('x.app.aggiungi_tabellone') : t('x.app.disegna')}</a></span></div></div>
+    <a class="btn ink tdg-apri" href="#/g/${enc(g.slug)}/digital"${pronto || regole.trim() ? '' : ' aria-disabled="true" data-presto'}>${icon('play')}${t('x.app.apri_prototipo')}</a>
+    ${pronto || regole.trim() ? '' : `<p class="hint tdg-mancano">${t('x.app.mancano', { cosa: [!regoleOk && t('x.app.manca_regole'), !aspetto.tema && t('x.app.manca_tema'), !(aspetto.carte?.mazzo || aspetto.carte?.stile) && t('x.app.manca_carte')].filter(Boolean).join(', ') })}</p>`}`;
   const ridisegna = () => pannelloGioco(box, g, chiedi);
   collegaBreve(box, g, breve, chiedi, ridisegna);
   const apri = $('.tdg-apri', box);
-  if (apri && breve.stato === 'prototipo_indietro') apri.title = 'Giochi la versione di prima: il prototipo non ha ancora le regole nuove';
+  if (apri && breve.stato === 'prototipo_indietro') apri.title = t('x.app.versione_di_prima');
   $$('[data-cambia]', box).forEach((b) => b.addEventListener('click', () => scegliComponente(g.slug, b.dataset.cambia, ridisegna)));
   $('[data-asset2d]', box)?.addEventListener('click', () => { sessionStorage.setItem('reiner.asset.gioco', g.slug); location.hash = '#/crea/2d/plance'; });
-  $$('[data-salva-asset]', box).forEach((b) => b.addEventListener('click', () => salvaInAsset(g.slug, b.dataset.salvaAsset, { nome: `${{ tema: 'Tema', mazzo: 'Mazzo', plancia: 'Plancia' }[b.dataset.salvaAsset]} di ${nomeGioco(g)}` })));
-  $$('[data-proponi]', box).forEach((b) => b.addEventListener('click', () => chiedi(`Proponimi 3-4 ${COMPONENTI.find((c) => c[0] === b.dataset.proponi)[1].toLowerCase()} dal catalogo, con le figure, coerenti con il mio gioco.`)));
+  $$('[data-salva-asset]', box).forEach((b) => b.addEventListener('click', () => salvaInAsset(g.slug, b.dataset.salvaAsset, { nome: { tema: tr('x.app.lib_tema', { nome: nomeGioco(g) }), mazzo: tr('x.app.lib_mazzo', { nome: nomeGioco(g) }), plancia: tr('x.app.lib_plancia', { nome: nomeGioco(g) }) }[b.dataset.salvaAsset] })));
+  $$('[data-proponi]', box).forEach((b) => b.addEventListener('click', () => { const n = [...COMPONENTI, ...facoltativi].find((c) => c[0] === b.dataset.proponi)[1]; chiedi(tr('x.app.proponimi', { cosa: lingua() === 'de' ? n : n.toLowerCase() })); }));
   $('[data-isp-p]', box)?.addEventListener('click', () => ispezionaMazzo(righe.find((r) => r.tipo === 'mazzo').x.mazzo));
-  $('[data-presto]', box)?.addEventListener('click', (e) => { e.preventDefault(); toast('Prima servono le regole di base (meccaniche) e almeno tema e carte'); });
+  $('[data-presto]', box)?.addEventListener('click', (e) => { e.preventDefault(); toast(t('x.app.prima_base')); });
 }
 
 /** I gettoni dei componenti sopra l'anteprima della Digital version: Cambia apre lo stesso dialog, poi si riverifica. */
 async function gettoniComponenti(box, g, dopo) {
   const [aspetto, cat] = await Promise.all([readJSON(g.slug, 'digital/aspetto.json', {}), catalogoComp()]);
-  box.innerHTML = COMPONENTI.map(([tipo, titolo, chiave]) => {
+  box.innerHTML = [...COMPONENTI, ...vestiDi(cat)].map(([tipo, titolo, chiave]) => {
     let id = valoreComp(aspetto, chiave);
     let x = id ? (cat[tipo] || []).find((v) => v.id === id) : null;
     // M30.1-2: il dorso è un oggetto {immagine}; il tema può essere sostituito da un'immagine del designer sul tavolo
     const propria = tipo === 'tema' ? aspetto.tavolo?.immagine : tipo === 'dorso' ? id?.immagine : '';
     if (tipo === 'dorso') { x = (cat.dorso || []).find((v) => v.dorso === id?.immagine) || null; id = x ? x.id : ''; }
-    if (!x && propria && !String(propria).startsWith('res://')) x = { nome: 'La tua immagine', img: raw(g.slug, `digital/${propria}`) };
-    return `<button type="button" class="gettone-comp" data-cambia="${tipo}" title="Cambia ${esc(titolo.toLowerCase())}">${x ? `<img src="${mini(`${x.img}`)}" alt="" onerror="this.remove()">` : ''}<span class="nav-label">${esc(titolo)}</span><span class="gc-v">${esc(x?.nome || id || 'da scegliere')}</span></button>`;
+    if (!x && propria && !String(propria).startsWith('res://')) x = { nome: tr('x.app.tua_immagine_m'), img: raw(g.slug, `digital/${propria}`) };
+    return `<button type="button" class="gettone-comp" data-cambia="${tipo}" title="${tr('x.app.cambia_cosa', { cosa: esc(lingua() === 'de' ? titolo : titolo.toLowerCase()) })}">${x ? `<img src="${mini(`${x.img}`)}" alt="" data-err="togli">` : ''}<span class="nav-label">${esc(titolo)}</span><span class="gc-v">${esc(x?.nome || id || (tipo === 'veste' ? 'Mintboard' : tipo === 'materiale' ? tr('ve.nessuno') : tr('x.app.tdg_da_scegliere')))}</span></button>`;
   }).join('');
   $$('[data-cambia]', box).forEach((b) => b.addEventListener('click', () => scegliComponente(g.slug, b.dataset.cambia, () => { gettoniComponenti(box, g, dopo); dopo?.(); })));
 }
 
 /* ---------- il gioco a cui va un componente (Ispeziona) ---------- */
 /** Le voci del menu del gioco: "Nuovo gioco" (predefinito), poi il gioco aperto, poi gli altri dal più recente. */
+const opzioneNuovo = () => `<option value="__nuovo__" selected>${tr('x.app.nuovo_gioco')}</option>`;
 function opzioniGiochi() {
   const altri = [...(S.giochi || [])].filter((g) => g.slug !== S.game?.slug).sort((x, y) => (y.aggiornato || '').localeCompare(x.aggiornato || ''));
-  return ['<option value="__nuovo__" selected>Nuovo gioco</option>', ...(S.game ? [S.game] : []), ...altri].map((g) => (typeof g === 'string' ? g : `<option value="${esc(g.slug)}">${esc(nomeGioco(g))}</option>`)).join('');
+  return [opzioneNuovo(), ...(S.game ? [S.game] : []), ...altri].map((g) => (typeof g === 'string' ? g : `<option value="${esc(g.slug)}">${esc(nomeGioco(g))}</option>`)).join('');
 }
 /** Lo slug del gioco scelto; con "Nuovo gioco" lo crea con quel nome. */
 async function giocoDestinazione(valore, nomeNuovo) {
@@ -1596,14 +1664,14 @@ function riquadroOriginale(go) {
  *  shortcut: elenco minimo nello schermo della Digital; il pannello «Allena l'AI» (M66.5) lo sostituisce. */
 async function partiteGiocate(slug, schermo) {
   const { partite } = await api(`/api/partite?g=${enc(slug)}`).catch(() => ({ partite: [] }));
-  const chi = (p) => p.posti.map((x) => esc(x.tipo === 'ai' ? `${x.nome} (AI ${x.livello})` : x.nome)).join(' · ');
-  schermo.innerHTML = `<div class="lov-vuoto lov-partite"><h2>Partite giocate</h2>${partite.length
-    ? `<ul>${partite.map((p) => `<li><button class="btn small ghost" data-f="${esc(p.file)}">${esc(p.data)} · ${p.mosse} mosse · punti ${esc(p.punti.join('–'))}</button> <span class="muted">${chi(p)}</span></li>`).join('')}</ul>`
-    : '<p>Nessuna partita ancora: quelle che finisci con «Gioca» finiscono qui, per studiare e allenare l\'AI.</p>'}<pre class="lov-cronaca" hidden></pre></div>`;
+  const chi = (p) => p.posti.map((x) => esc(x.tipo === 'ai' ? tr('x.app.p_ai', { nome: x.nome, livello: x.livello }) : x.nome)).join(' · ');
+  schermo.innerHTML = `<div class="lov-vuoto lov-partite"><h2>${tr('x.app.partite_giocate')}</h2>${partite.length
+    ? `<ul>${partite.map((p) => `<li><button class="btn small ghost" data-f="${esc(p.file)}">${tr('x.app.p_riga', { data: esc(p.data), mosse: p.mosse, punti: esc(p.punti.join('–')) })}</button> <span class="muted">${chi(p)}</span></li>`).join('')}</ul>`
+    : `<p>${tr('x.app.p_nessuna')}</p>`}<pre class="lov-cronaca" hidden></pre></div>`;
   const pre = schermo.querySelector('.lov-cronaca');
   schermo.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', async () => {
-    pre.hidden = false; pre.textContent = 'Rigioco la partita…';
-    try { const r = await api(`/api/partite/cronaca?g=${enc(slug)}&f=${enc(b.dataset.f)}`); pre.textContent = (r.ok ? '' : 'Attenzione: le regole sono cambiate, la partita si ferma qui.\n\n') + r.cronaca; }
+    pre.hidden = false; pre.textContent = tr('x.app.p_rigioco');
+    try { const r = await api(`/api/partite/cronaca?g=${enc(slug)}&f=${enc(b.dataset.f)}`); pre.textContent = (r.ok ? '' : `${tr('x.app.p_attenzione')}\n\n`) + r.cronaca; }
     catch (e) { pre.textContent = e.message; }
   }));
 }
@@ -1614,22 +1682,22 @@ function ispezionaTabellone(tb) {
   const d = document.createElement('dialog');
   d.className = 'mazzo-dialog';
   const spazi = (tb.spazi || []).map((s) => `<tr><td>${esc(String(s.tipo || '').replaceAll('_', ' '))}</td><td class="mono">${esc(String(s.quanti ?? ''))}</td><td>${esc(String(s.posti ?? ''))}</td><td>${esc(String(s.costo ?? '—'))}</td><td>${esc(String(s.premio ?? ''))}</td></tr>`).join('');
-  d.innerHTML = `<header class="mazzo-testa"><div><h2>${esc(tb.nome)}</h2><p class="hint">come ${esc((tb.ispirato_a || []).join(', '))} · base ${esc(tb.tipo_base)} · ${esc(tb.giocatori || '')} · <code>tabellone: ${esc(tb.id)}</code></p></div><button class="btn ghost small" data-chiudi>Chiudi</button></header>
+  d.innerHTML = `<header class="mazzo-testa"><div><h2>${esc(tb.nome)}</h2><p class="hint">${tr('x.app.come_lista', { lista: esc((tb.ispirato_a || []).join(', ')) })} · ${tr('x.app.tab_base', { tipo: esc(tb.tipo_base) })} · ${esc(tb.giocatori || '')} · <code>tabellone: ${esc(tb.id)}</code></p></div><button class="btn ghost small" data-chiudi>${tr('x.app.chiudi')}</button></header>
     <div class="mazzo-corpo tab-isp">
       ${riquadroOriginale(tb.gioco_originale)}
-      <img class="tab-grande" src="/componenti/tabelloni/anteprime/${enc(tb.id)}.png" alt="${esc(tb.nome)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dig-vuota',textContent:'Anteprima in arrivo'}))">
-      <h3 class="nav-label">Spazi</h3>
-      <div class="table-wrap"><table><thead><tr><th>Spazio</th><th>Quanti</th><th>Posti</th><th>Costo</th><th>Premio</th></tr></thead><tbody>${spazi}</tbody></table></div>
-      ${(tb.tracciati_bordo || []).length ? `<h3 class="nav-label">Tracciati sul bordo</h3><ul>${tb.tracciati_bordo.map((t) => `<li>${esc(t.tipo)} ${esc(String(t.da ?? ''))}–${esc(String(t.a ?? ''))}: ${esc(t.posizione || '')}</li>`).join('')}</ul>` : ''}
-      ${(tb.manca || []).length ? `<h3 class="nav-label">Non ancora nel motore</h3><ul class="hint">${tb.manca.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+      <img class="tab-grande" src="/componenti/tabelloni/anteprime/${enc(tb.id)}.png" alt="${esc(tb.nome)}" data-err="vuota" data-err-testo="${tr('tg.anteprima')}">
+      <h3 class="nav-label">${tr('x.app.spazi')}</h3>
+      <div class="table-wrap"><table><thead><tr><th>${tr('x.app.spazio')}</th><th>${tr('x.app.quanti')}</th><th>${tr('x.app.posti')}</th><th>${tr('x.app.costo')}</th><th>${tr('x.app.premio')}</th></tr></thead><tbody>${spazi}</tbody></table></div>
+      ${(tb.tracciati_bordo || []).length ? `<h3 class="nav-label">${tr('x.app.tracciati_bordo')}</h3><ul>${tb.tracciati_bordo.map((t) => `<li>${esc(t.tipo)} ${esc(String(t.da ?? ''))}–${esc(String(t.a ?? ''))}: ${esc(t.posizione || '')}</li>`).join('')}</ul>` : ''}
+      ${(tb.manca || []).length ? `<h3 class="nav-label">${tr('x.app.non_nel_motore')}</h3><ul class="hint">${tb.manca.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
     </div>
-    <footer class="row mazzo-piede"><select class="pill" data-gioco aria-label="Gioco">${opzioniGiochi()}</select>
-      <button class="btn ink" data-usa>Usa questo tabellone nel mio gioco</button></footer>`;
+    <footer class="row mazzo-piede"><select class="pill" data-gioco aria-label="${tr('x.app.gioco')}">${opzioniGiochi()}</select>
+      <button class="btn ink" data-usa>${tr('x.app.usa_tabellone')}</button></footer>`;
   document.body.append(d);
   d.addEventListener('click', async (e) => {
     if (e.target.closest('[data-chiudi]')) { d.close(); return; }
     if (e.target.closest('[data-usa]')) {
-      try { const g = await giocoDestinazione($('[data-gioco]', d).value, `Il mio gioco sul tabellone ${tb.nome}`); await api(`/api/digital/scelte?g=${enc(g)}`, { method: 'POST', body: JSON.stringify({ tabellone: { modello: tb.id } }) }); toast(`«${tb.nome}» è il tabellone di ${g}`); d.close(); } catch (err) { toast(err.message, true); }
+      try { const g = await giocoDestinazione($('[data-gioco]', d).value, tr('x.app.mio_tabellone', { nome: tb.nome })); await api(`/api/digital/scelte?g=${enc(g)}`, { method: 'POST', body: JSON.stringify({ tabellone: { modello: tb.id } }) }); toast(tr('x.app.tabellone_di', { nome: tb.nome, gioco: g })); d.close(); } catch (err) { toast(err.message, true); }
     }
   });
   const via = () => { if (d.open) d.close(); };
@@ -1643,7 +1711,7 @@ function ispezionaTabellone(tb) {
  *  digital/strumenti/catalogo.gd (componenti/mazzi/anteprime/<id>-carte.png e .json). Esc chiude. */
 async function ispezionaMazzo(m) {
   const [idx0, esempi] = await Promise.all([getJSON(`/componenti/mazzi/anteprime/${enc(m.id)}-carte.json`, null), esempiStile(m.id, api).catch(() => '')]);
-  if (!idx0 && !esempi) { toast('Le carte di questo mazzo non sono ancora state generate (catalogo dei componenti)', true); return; }
+  if (!idx0 && !esempi) { toast(tr('x.app.mazzo_non_generato'), true); return; }
   const idx = idx0 || { carte: [], v: 0 };   // D11: un pacchetto di stile può avere solo le carte d'esempio
   const foglio = `/componenti/mazzi/anteprime/${enc(m.id)}-carte.png?v=${idx.v || 0}`;   // v cambia a ogni rigenerazione: niente foglio vecchio in cache
   const nomeSeme = Object.fromEntries((m.semi || []).map((s) => [s[0], s[0]]));
@@ -1653,15 +1721,15 @@ async function ispezionaMazzo(m) {
   const d = document.createElement('dialog');
   d.className = 'mazzo-dialog';
   d.innerHTML = `<header class="mazzo-testa">
-      <img class="mazzo-dorso-grande" src="/componenti/mazzi/${enc(m.dorso || '')}" alt="Dorso" onerror="this.remove()">
-      <div><h2>${esc(m.nome)}</h2><p class="hint">come ${esc((m.ispirato_a || []).join(', '))} · ${idx.carte.length ? `${idx.carte.length} carte generate dal motore da una base e un dorso` : 'carte d\'esempio del pacchetto di stile'} · <code>mazzo: ${esc(m.id)}</code></p></div>
-      <button class="btn ghost small" data-chiudi aria-label="Chiudi">Chiudi</button></header>
+      <img class="mazzo-dorso-grande" src="/componenti/mazzi/${enc(m.dorso || '')}" alt="${tr('x.app.dorso')}" data-err="togli">
+      <div><h2>${esc(m.nome)}</h2><p class="hint">${tr('x.app.come_lista', { lista: esc((m.ispirato_a || []).join(', ')) })} · ${idx.carte.length ? tr('x.app.mazzo_generate', { n: idx.carte.length }) : tr('x.app.mazzo_esempio')} · <code>mazzo: ${esc(m.id)}</code></p></div>
+      <button class="btn ghost small" data-chiudi aria-label="${tr('x.app.chiudi')}">${tr('x.app.chiudi')}</button></header>
     ${riquadroOriginale(m.gioco_originale)}
-    <div class="row mazzo-filtri"${idx.carte.length ? '' : ' hidden'}><select class="pill" data-seme aria-label="Seme"><option value="">Tutti i semi</option>${semi.map((s) => `<option value="${esc(s)}">${esc(nomeSeme[s] ? s : `${s} (speciali)`)}</option>`).join('')}</select>
-      <label class="search">${icon('search')}<input type="search" placeholder="Valore" aria-label="Cerca per valore" data-valore></label></div>
-    <div class="mazzo-corpo">${esempi ? `<section class="mazzo-esempi-sez"><h3 class="nav-label">Carte d'esempio dello stile</h3><div class="mazzo-esempi">${esempi}</div></section>` : ''}${semi.map((s) => `<section data-sez="${esc(s)}"><h3 class="nav-label">${esc(nomeSeme[s] ? s : `Speciali · ${s}`)}</h3><div class="mazzo-riga" style="--cw:${(idx.carte[0]?.w || 110) / sc}px">${idx.carte.map((c, i) => (c.seme === s ? carta(c, i) : '')).join('')}</div></section>`).join('')}</div>
-    <footer class="row mazzo-piede"><select class="pill" data-gioco aria-label="Gioco">${opzioniGiochi()}</select>
-      <button class="btn ink" data-usa>Usa questo mazzo nel mio gioco</button></footer>
+    <div class="row mazzo-filtri"${idx.carte.length ? '' : ' hidden'}><select class="pill" data-seme aria-label="${tr('x.app.seme')}"><option value="">${tr('x.app.tutti_semi')}</option>${semi.map((s) => `<option value="${esc(s)}">${esc(nomeSeme[s] ? s : tr('x.app.speciali_suffisso', { seme: s }))}</option>`).join('')}</select>
+      <label class="search">${icon('search')}<input type="search" placeholder="${tr('x.app.valore')}" aria-label="${tr('x.app.cerca_valore')}" data-valore></label></div>
+    <div class="mazzo-corpo">${esempi ? `<section class="mazzo-esempi-sez"><h3 class="nav-label">${tr('x.app.esempi_stile')}</h3><div class="mazzo-esempi">${esempi}</div></section>` : ''}${semi.map((s) => `<section data-sez="${esc(s)}"><h3 class="nav-label">${esc(nomeSeme[s] ? s : tr('x.app.speciali_prefisso', { seme: s }))}</h3><div class="mazzo-riga" style="--cw:${(idx.carte[0]?.w || 110) / sc}px">${idx.carte.map((c, i) => (c.seme === s ? carta(c, i) : '')).join('')}</div></section>`).join('')}</div>
+    <footer class="row mazzo-piede"><select class="pill" data-gioco aria-label="${tr('x.app.gioco')}">${opzioniGiochi()}</select>
+      <button class="btn ink" data-usa>${tr('x.app.usa_mazzo')}</button></footer>
     <div class="mazzo-grande" hidden></div>`;
   document.body.append(d);
   const filtra = () => {
@@ -1679,7 +1747,7 @@ async function ispezionaMazzo(m) {
     const b = e.target.closest('.mazzo-corpo .mazzo-carta');
     if (b) { grande.innerHTML = b.outerHTML; grande.hidden = false; return; }
     if (e.target.closest('[data-usa]')) {
-      try { const g = await giocoDestinazione($('[data-gioco]', d).value, `Il mio gioco con il mazzo ${m.nome}`); await api(`/api/digital/mazzo?g=${enc(g)}&mazzo=${enc(m.id)}`, { method: 'POST' }); toast(`«${m.nome}» è il mazzo di ${g}: carte.mazzo scritto in aspetto.json`); d.close(); } catch (err) { toast(err.message, true); }
+      try { const g = await giocoDestinazione($('[data-gioco]', d).value, tr('x.app.mio_mazzo', { nome: m.nome })); await api(`/api/digital/mazzo?g=${enc(g)}&mazzo=${enc(m.id)}`, { method: 'POST' }); toast(tr('x.app.mazzo_di_scritto', { nome: m.nome, gioco: g })); d.close(); } catch (err) { toast(err.message, true); }
     }
   });
   const via = () => { if (d.open) d.close(); };   // cambiando pagina il dialog si chiude, non resta sopra il prossimo
@@ -1694,7 +1762,7 @@ function scegli(titolo, testo, opzioni) {
   return new Promise((resolve) => {
     const d = document.createElement('dialog');
     d.className = 'scelta-dialog';
-    d.innerHTML = `<h2>${esc(titolo)}</h2><p>${testo}</p><div class="row scelta-azioni"><button class="btn ghost" data-id="" autofocus>Annulla</button>${opzioni.map((o) => `<button class="btn ${o.pericolo ? 'pericolo' : ''}" data-id="${esc(o.id)}">${esc(o.testo)}</button>`).join('')}</div>`;
+    d.innerHTML = `<h2>${esc(titolo)}</h2><p>${testo}</p><div class="row scelta-azioni"><button class="btn ghost" data-id="" autofocus>${t('x.app.annulla')}</button>${opzioni.map((o) => `<button class="btn ${o.pericolo ? 'pericolo' : ''}" data-id="${esc(o.id)}">${esc(o.testo)}</button>`).join('')}</div>`;
     document.body.append(d);
     d.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { d.close(); d.remove(); resolve(b.dataset.id || null); } });
     d.addEventListener('cancel', () => { d.remove(); resolve(null); });
@@ -1704,21 +1772,21 @@ function scegli(titolo, testo, opzioni) {
 async function eliminaProgetto(slug, nome) {
   try {
     await api(`/api/giochi?g=${enc(slug)}`, { method: 'DELETE' });
-    toast(`«${nome}» spostato nel cestino`);
+    toast(t('x.app.nel_cestino', { nome }));
     if (S.game?.slug === slug || location.hash.includes(slug)) location.hash = '#/chat'; else render();
   } catch (e) { toast(e.message, true); }
 }
 /** Il cestino di una chat: con messaggi si sceglie se togliere solo la chat o tutto il progetto; senza messaggi c'è solo il progetto. */
 async function eliminaChat(slug, nome, haMessaggi = true) {
-  const scelta = await scegli(haMessaggi ? `Eliminare «${nome}»?` : `Eliminare il progetto «${nome}»?`,
-    haMessaggi ? 'Puoi eliminare <b>solo la chat</b> (il gioco resta con regolamento, meccaniche e materiali) oppure <b>tutto il progetto</b> (va nel cestino <code>.cestino/</code> e si può recuperare a mano).'
-      : 'Questa chat non ha messaggi: è un progetto creato in automatico. Eliminandolo la cartella del gioco va nel cestino <code>.cestino/</code> e si può recuperare a mano.',
-    haMessaggi ? [{ id: 'chat', testo: 'Elimina solo la chat' }, { id: 'progetto', testo: 'Elimina tutto il progetto', pericolo: true }] : [{ id: 'progetto', testo: 'Elimina il progetto', pericolo: true }]);
+  const scelta = await scegli(haMessaggi ? t('x.app.eliminare_q', { nome }) : t('x.app.eliminare_progetto_q', { nome }),
+    haMessaggi ? t('x.app.eliminare_scelta')
+      : t('x.app.eliminare_vuota'),
+    haMessaggi ? [{ id: 'chat', testo: t('x.app.elimina_solo_chat') }, { id: 'progetto', testo: t('x.app.elimina_tutto'), pericolo: true }] : [{ id: 'progetto', testo: t('x.app.elimina_progetto'), pericolo: true }]);
   if (scelta === 'progetto') return eliminaProgetto(slug, nome);
   if (scelta !== 'chat') return;
   try {
     await api(`/api/chat?g=${enc(slug)}&elimina=1`, { method: 'DELETE' });
-    toast('Chat eliminata');
+    toast(t('x.app.chat_eliminata'));
     if (location.hash === '#/chat') render(); else location.hash = '#/chat';
   } catch (e) { toast(e.message, true); }
 }
@@ -1735,58 +1803,58 @@ async function viewPanoramica(page, g) {
   const fontiN = fonti.filter((f) => !f.dir && f.name !== 'README.md').length;
   const finaliN = finali.filter((f) => !f.dir).length;
   const passi = [
-    ['fonti', 'Fonti caricate', fontiN > 0, `${fontiN} file`],
-    ['regolamento', 'Regolamento scritto', filled(reg) > 3, `${filled(reg)} righe`],
-    ['meccaniche', 'Meccaniche strutturate', filled(mec) > 3, daDecidere ? `${daDecidere} da decidere` : `${filled(mec)} righe`],
-    ['materiali', 'Materiali e carte', comp.length + nCarte > 0, `${comp.length} componenti · ${nCarte} carte`],
-    ['asset', 'Asset finali', finaliN > 0, `${finaliN} immagini`],
-    ['playtest', 'Primo report di playtest', report.length > 0, `${report.length} report`],
-    ['pitch', 'Pitch per gli editori', filled(pitch) > 3, ''],
+    ['fonti', t('x.app.fonti_caricate'), fontiN > 0, fontiN === 1 ? t('x.app.n_file1', { n: fontiN }) : t('x.app.n_file', { n: fontiN })],
+    ['regolamento', t('x.app.regolamento_scritto'), filled(reg) > 3, filled(reg) === 1 ? t('x.app.n_righe1', { n: 1 }) : t('x.app.n_righe', { n: filled(reg) })],
+    ['meccaniche', t('x.app.meccaniche_strutturate'), filled(mec) > 3, daDecidere ? t('x.app.n_da_decidere', { n: daDecidere }) : filled(mec) === 1 ? t('x.app.n_righe1', { n: 1 }) : t('x.app.n_righe', { n: filled(mec) })],
+    ['materiali', t('x.app.materiali_carte'), comp.length + nCarte > 0, t('x.app.comp_carte_n', { c: comp.length, k: nCarte })],
+    ['asset', t('x.app.asset_finali'), finaliN > 0, finaliN === 1 ? t('x.app.n_immagini1', { n: 1 }) : t('x.app.n_immagini', { n: finaliN })],
+    ['playtest', t('x.app.primo_report'), report.length > 0, report.length === 1 ? t('x.app.n_report1', { n: 1 }) : t('x.app.n_report', { n: report.length })],
+    ['pitch', t('x.app.pitch_editori'), filled(pitch) > 3, ''],
   ];
   const gi = scheda.giocatori || {};
   page.innerHTML = `
     <div class="overview">
-      <div class="cover">${g.copertina ? `<img src="${raw(g.slug, g.copertina)}" alt="Copertina di ${esc(nomeGioco(g))}">` : initial(g)}</div>
+      <div class="cover">${g.copertina ? `<img src="${raw(g.slug, g.copertina)}" alt="${t('x.app.copertina_di', { nome: esc(nomeGioco(g)) })}">` : initial(g)}</div>
       <div>
-        <div class="row">${statoTag(scheda.stato)}<span class="tag">${esc(scheda.tipo || 'tipo da definire')}</span></div>
+        <div class="row">${statoTag(scheda.stato)}<span class="tag">${esc(scheda.tipo ? nomeTipoGioco(scheda.tipo) : t('x.app.tipo_da_definire'))}</span></div>
         <h1 style="margin-top:12px">${esc(scheda.nome || g.slug)}</h1>
-        <p class="muted" style="max-width:62ch">${esc(scheda.pitch || 'Manca il pitch: una frase che dice cosa si prova a giocarlo.')}</p>
-        <dl class="stats"><div><dt>Giocatori</dt><dd>${range(scheda)}${gi.ideale ? ` <span class="muted">(${esc(gi.ideale)})</span>` : ''}</dd></div>
-          <div><dt>Durata</dt><dd>${esc(scheda.durata_minuti || '?')} min</dd></div><div><dt>Età</dt><dd>${scheda.eta_minima ? `${esc(scheda.eta_minima)}+` : '?'}</dd></div>
-          <div><dt>Versione</dt><dd>v${esc(scheda.versione || '0.1')}</dd></div></dl>
+        <p class="muted" style="max-width:62ch">${esc(scheda.pitch || t('x.app.manca_pitch'))}</p>
+        <dl class="stats"><div><dt>${t('x.app.giocatori')}</dt><dd>${range(scheda)}${gi.ideale ? ` <span class="muted">(${esc(gi.ideale)})</span>` : ''}</dd></div>
+          <div><dt>${t('x.app.durata')}</dt><dd>${esc(scheda.durata_minuti || '?')} min</dd></div><div><dt>${t('x.app.eta')}</dt><dd>${scheda.eta_minima ? `${esc(scheda.eta_minima)}+` : '?'}</dd></div>
+          <div><dt>${t('x.app.versione')}</dt><dd>v${esc(scheda.versione || '0.1')}</dd></div></dl>
         ${(scheda.meccaniche || []).length ? `<div class="chips">${scheda.meccaniche.map((m) => `<span class="tag">${esc(m)}</span>`).join('')}</div>` : ''}
-        <div class="row" style="margin-top:16px"><a class="btn ink" href="#/g/${g.slug}/chat">${icon('chat')}Continua in chat</a>
-          <a class="btn" href="#/digital/${g.slug}">${icon('play')}Digital version</a>
-          <button class="btn ghost danger" data-elimina-progetto>${icon('trash')}Elimina il progetto</button>
-          ${g.copertina ? '' : `<span class="hint">Copertina: carica <code>copertina.png</code> in <a href="#/g/${g.slug}/asset">Asset</a>.</span>`}</div>
+        <div class="row" style="margin-top:16px"><a class="btn ink" href="#/g/${g.slug}/chat">${icon('chat')}${t('x.app.continua_chat')}</a>
+          <a class="btn" href="#/digital/${g.slug}">${icon('play')}${t('nav.digital')}</a>
+          <button class="btn ghost danger" data-elimina-progetto>${icon('trash')}${t('x.app.elimina_progetto')}</button>
+          ${g.copertina ? '' : `<span class="hint">${t('x.app.copertina_carica', { asset: `<a href="#/g/${g.slug}/asset">${t('x.app.sez_asset')}</a>` })}</span>`}</div>
       </div>
     </div>
     <div class="grid-2" style="margin-top:28px">
       <form class="panel" data-scheda>
-        <h2>Scheda del gioco</h2>
+        <h2>${t('x.app.scheda_gioco')}</h2>
         <div class="form-grid">
-          <label class="field half">Nome<input name="nome" value="${esc(scheda.nome)}" required></label>
-          <label class="field">Stato<select name="stato">${STATI.map((s) => `<option${s === scheda.stato ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
-          <label class="field">Tipo<select name="tipo">${TIPI.map((s) => `<option${s === scheda.tipo ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
-          <label class="field wide">Pitch<textarea name="pitch" rows="2" placeholder="Una frase: cosa fai e cosa provi">${esc(scheda.pitch)}</textarea></label>
-          <label class="field">Min giocatori<input type="number" name="min" min="1" max="10" value="${esc(gi.min ?? 1)}"></label>
-          <label class="field">Max giocatori<input type="number" name="max" min="1" max="10" value="${esc(gi.max ?? 4)}"></label>
-          <label class="field">Ideali<input type="number" name="ideale" min="1" max="10" value="${esc(gi.ideale ?? '')}"></label>
-          <label class="field">Durata (min)<input type="number" name="durata_minuti" min="0" step="5" value="${esc(scheda.durata_minuti || '')}"></label>
-          <label class="field">Età minima<input type="number" name="eta_minima" min="0" value="${esc(scheda.eta_minima || '')}"></label>
-          <label class="field">Peso (1-5)<input type="number" name="peso" min="0" max="5" step="0.1" value="${esc(scheda.peso || '')}"></label>
-          <label class="field half">Versione<input name="versione" value="${esc(scheda.versione || '0.1')}" class="mono"></label>
-          <label class="field wide">Meccaniche, separate da virgola<input name="meccaniche" value="${esc((scheda.meccaniche || []).join(', '))}" placeholder="draft, piazzamento lavoratori"></label>
+          <label class="field half">${t('x.app.f_nome')}<input name="nome" value="${esc(scheda.nome)}" required></label>
+          <label class="field">${t('x.app.f_stato')}<select name="stato">${STATI.map((s) => `<option value="${s}"${s === scheda.stato ? ' selected' : ''}>${tr(`stato.${s}`)}</option>`).join('')}</select></label>
+          <label class="field">${t('x.app.f_tipo')}<select name="tipo">${TIPI.map((s) => `<option value="${s}"${s === scheda.tipo ? ' selected' : ''}>${nomeTipoGioco(s)}</option>`).join('')}</select></label>
+          <label class="field wide">Pitch<textarea name="pitch" rows="2" placeholder="${t('x.app.f_pitch_ph')}">${esc(scheda.pitch)}</textarea></label>
+          <label class="field">${t('x.app.f_min')}<input type="number" name="min" min="1" max="10" value="${esc(gi.min ?? 1)}"></label>
+          <label class="field">${t('x.app.f_max')}<input type="number" name="max" min="1" max="10" value="${esc(gi.max ?? 4)}"></label>
+          <label class="field">${t('x.app.f_ideali')}<input type="number" name="ideale" min="1" max="10" value="${esc(gi.ideale ?? '')}"></label>
+          <label class="field">${t('x.app.f_durata')}<input type="number" name="durata_minuti" min="0" step="5" value="${esc(scheda.durata_minuti || '')}"></label>
+          <label class="field">${t('x.app.f_eta')}<input type="number" name="eta_minima" min="0" value="${esc(scheda.eta_minima || '')}"></label>
+          <label class="field">${t('x.app.f_peso')}<input type="number" name="peso" min="0" max="5" step="0.1" value="${esc(scheda.peso || '')}"></label>
+          <label class="field half">${t('x.app.versione')}<input name="versione" value="${esc(scheda.versione || '0.1')}" class="mono"></label>
+          <label class="field wide">${t('x.app.f_meccaniche')}<input name="meccaniche" value="${esc((scheda.meccaniche || []).join(', '))}" placeholder="${t('x.app.f_meccaniche_ph')}"></label>
         </div>
-        <div class="row" style="margin-top:16px"><button class="btn ink">Salva la scheda</button><span class="hint">Scrive <code>gioco.json</code></span></div>
+        <div class="row" style="margin-top:16px"><button class="btn ink">${t('x.app.salva_scheda')}</button><span class="hint">${t('x.app.scrive_file', { file: '<code>gioco.json</code>' })}</span></div>
       </form>
       <div>
-        <section class="panel"><h2>Stato del lavoro</h2>
+        <section class="panel"><h2>${t('x.app.stato_lavoro')}</h2>
           <ul class="checklist">${passi.map(([id, label, ok, info]) => `<li class="${ok ? 'done' : ''}"><a href="#/g/${g.slug}/${id}"><span class="dot">${ok ? icon('check') : ''}</span>${label}<small>${info}</small></a></li>`).join('')}</ul>
         </section>
-        <section class="panel"><h2>Componenti</h2>
-          ${comp.length ? `<ul class="files" style="margin:0">${comp.slice(0, 8).map((c) => `<li><span>${esc(c.nome || c.id)}</span><small>${esc(c.tipo || '')} × ${esc(c.quantita ?? '?')}</small></li>`).join('')}</ul>${comp.length > 8 ? `<p class="hint">e altri ${comp.length - 8}</p>` : ''}`
-            : `<p class="hint">Nessun componente. Raccontali in <a href="#/g/${g.slug}/chat">chat</a> o aggiungili in <a href="#/g/${g.slug}/materiali">Materiali</a>.</p>`}
+        <section class="panel"><h2>${t('x.app.tdg_componenti')}</h2>
+          ${comp.length ? `<ul class="files" style="margin:0">${comp.slice(0, 8).map((c) => `<li><span>${esc(c.nome || c.id)}</span><small>${esc(c.tipo || '')} × ${esc(c.quantita ?? '?')}</small></li>`).join('')}</ul>${comp.length > 8 ? `<p class="hint">${t('x.app.e_altri', { n: comp.length - 8 })}</p>` : ''}`
+            : `<p class="hint">${t('x.app.nessun_componente', { chat: `<a href="#/g/${g.slug}/chat">${t('x.app.chat_min')}</a>`, materiali: `<a href="#/g/${g.slug}/materiali">${t('x.app.sez_materiali')}</a>` })}</p>`}
         </section>
       </div>
     </div>`;
@@ -1794,13 +1862,13 @@ async function viewPanoramica(page, g) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
     const num = (v) => (v === '' ? 0 : Number(v));
-    if (num(f.min) > num(f.max)) return toast('Il minimo di giocatori supera il massimo', true);
+    if (num(f.min) > num(f.max)) return toast(t('x.app.min_supera'), true);
     const next = {
       ...scheda, nome: f.nome.trim(), pitch: f.pitch.trim(), tipo: f.tipo, stato: f.stato, versione: f.versione.trim() || '0.1',
       giocatori: { min: num(f.min), max: num(f.max), ideale: num(f.ideale) }, durata_minuti: num(f.durata_minuti), eta_minima: num(f.eta_minima), peso: num(f.peso),
       meccaniche: f.meccaniche.split(',').map((s) => s.trim()).filter(Boolean), aggiornato: oggi(),
     };
-    try { await write(g.slug, 'gioco.json', JSON.stringify(next, null, 2) + '\n'); toast('Scheda salvata'); render(); } catch (err) { toast(err.message, true); }
+    try { await write(g.slug, 'gioco.json', JSON.stringify(next, null, 2) + '\n'); toast(t('x.app.scheda_salvata')); render(); } catch (err) { toast(err.message, true); }
   });
 }
 
@@ -1809,22 +1877,22 @@ async function mdEditor(page, base, p, { title, desc, top }) {
   let saved = await read(base, p), text = saved;
   page.innerHTML = `${head(title, desc)}<div data-top></div>
     <div class="editor"><div class="editor-bar"><div class="tabs" role="tablist">
-      <button role="tab" data-tab="view">Anteprima</button><button role="tab" data-tab="edit">Modifica</button></div>
-      <span class="status" data-status></span><button class="btn ink small" data-save disabled>Salva</button></div>
+      <button role="tab" data-tab="view">${t('x.app.md_anteprima')}</button><button role="tab" data-tab="edit">${t('x.app.modifica')}</button></div>
+      <span class="status" data-status></span><button class="btn ink small" data-save disabled>${t('x.app.salva')}</button></div>
       <div data-body></div></div>`;
   const body = $('[data-body]', page), status = $('[data-status]', page), save = $('[data-save]', page);
   const paintTop = () => { if (top) $('[data-top]', page).innerHTML = top(saved); };
-  const dirty = () => { S.dirty = text !== saved; save.disabled = !S.dirty; status.textContent = S.dirty ? 'Modifiche non salvate' : `Salvato in ${p}`; };
+  const dirty = () => { S.dirty = text !== saved; save.disabled = !S.dirty; status.textContent = S.dirty ? t('x.app.non_salvate') : t('x.app.salvato_in', { file: p }); };
   const show = (tab) => {
     $$('[data-tab]', page).forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
     if (tab === 'edit') {
-      body.innerHTML = '<textarea spellcheck="true" aria-label="Testo markdown"></textarea>';
+      body.innerHTML = `<textarea spellcheck="true" aria-label="${t('x.app.testo_md')}"></textarea>`;
       const ta = $('textarea', body); ta.value = text; ta.focus();
       ta.addEventListener('input', () => { text = ta.value; dirty(); });
-    } else body.innerHTML = `<div class="prose">${md(text) || '<p class="muted">Vuoto. Passa a Modifica per scrivere.</p>'}</div>`;
+    } else body.innerHTML = `<div class="prose">${md(text) || `<p class="muted">${t('x.app.md_vuoto')}</p>`}</div>`;
   };
   const doSave = async () => {
-    try { await write(base, p, text); saved = text; dirty(); paintTop(); toast('Salvato'); } catch (e) { toast(e.message, true); }
+    try { await write(base, p, text); saved = text; dirty(); paintTop(); toast(t('x.app.salvato')); } catch (e) { toast(e.message, true); }
   };
   $$('[data-tab]', page).forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   save.addEventListener('click', doSave);
@@ -1832,16 +1900,16 @@ async function mdEditor(page, base, p, { title, desc, top }) {
   paintTop(); dirty(); show(filled(text) > 3 ? 'view' : 'edit');
 }
 
-const chatLink = (g, label = 'Raccontalo in chat') => `<a class="btn small" href="#/g/${g.slug}/chat">${icon('chat')}${label}</a>`;
+const chatLink = (g, label = t('x.app.raccontalo')) => `<a class="btn small" href="#/g/${g.slug}/chat">${icon('chat')}${label}</a>`;
 // M24 (proposta 3): dopo un import la Versione di Mintboard completa non c'è ancora: si scrive la prima volta che il designer apre la pagina
 async function viewRegolamento(page, g) {
   const [reg, testo] = await Promise.all([read(g.slug, 'regolamento.md'), read(g.slug, 'import/testo.txt')]);
-  const apri = () => mdEditor(page, g.slug, 'regolamento.md', { title: 'Regolamento', desc: 'Il regolamento come lo leggerebbe un giocatore. Lo scrive il co-designer dalla chat; qui puoi correggerlo a mano.' });
+  const apri = () => mdEditor(page, g.slug, 'regolamento.md', { title: t('x.app.regolamento'), desc: t('x.app.reg_desc') });
   if (filled(reg) > 3 || !testo.trim()) return apri();
   let st = await api(`/api/regolamento/scrivi?g=${enc(g.slug)}`).catch(() => ({}));
   if (!st.in_corso) st = await api(`/api/regolamento/scrivi?g=${enc(g.slug)}`, { method: 'POST' }).catch((e) => { toast(e.message, true); return {}; });
   if (!st.in_corso) return apri();
-  page.innerHTML = `${head('Regolamento', 'Il regolamento come lo leggerebbe un giocatore.')}<p class="hint"><span class="dots"><i></i><i></i><i></i></span> Il co-designer sta scrivendo la Versione di Mintboard dal regolamento importato: un minuto circa. Le regole brevi sono già pronte.</p>`;
+  page.innerHTML = `${head(t('x.app.regolamento'), t('x.app.reg_desc_breve'))}<p class="hint"><span class="dots"><i></i><i></i><i></i></span> ${t('x.app.reg_scrivendo')}</p>`;
   const giro = setInterval(async () => {
     if (!page.isConnected) return clearInterval(giro);
     const s = await api(`/api/regolamento/scrivi?g=${enc(g.slug)}`).catch(() => ({}));
@@ -1849,14 +1917,14 @@ async function viewRegolamento(page, g) {
   }, 4000);
 }
 const viewMeccaniche = (page, g) => mdEditor(page, g.slug, 'meccaniche.md', {
-  title: 'Meccaniche', desc: "Le regole in forma strutturata, perché l'AI capisca e simuli il gioco.",
+  title: t('x.app.sez_meccaniche'), desc: t('x.app.mec_desc'),
   top: (t) => { const d = section(t, 'Da decidere'); return d && d.replace(/^\s*[-*]\s*$/gm, '').trim()
-    ? `<div class="callout"><h2>${icon('alert')}Da decidere</h2><div class="prose">${md(d)}</div><div class="row" style="margin-top:10px"><button class="btn small" data-decidi>${icon('chat')}Decidiamo in chat</button></div></div>` : ''; },
-}).then(() => page.addEventListener('click', (e) => { if (e.target.closest('[data-decidi]')) askAI(g.slug, 'Riprendiamo i punti "Da decidere" delle meccaniche, uno alla volta.'); }));
+    ? `<div class="callout"><h2>${icon('alert')}${tr('x.app.da_decidere')}</h2><div class="prose">${md(d)}</div><div class="row" style="margin-top:10px"><button class="btn small" data-decidi>${icon('chat')}${tr('x.app.decidiamo')}</button></div></div>` : ''; },
+}).then(() => page.addEventListener('click', (e) => { if (e.target.closest('[data-decidi]')) askAI(g.slug, t('x.app.riprendiamo')); }));
 async function viewPitch(page, g) {
-  await mdEditor(page, g.slug, 'pitch/pitch.md', { title: 'Pitch', desc: 'Il pitch per gli editori e i materiali che lo accompagnano.' });
+  await mdEditor(page, g.slug, 'pitch/pitch.md', { title: t('x.app.sez_pitch'), desc: t('x.app.pitch_desc') });
   const altri = (await ls(g.slug, 'pitch')).filter((f) => !f.dir && f.name !== 'pitch.md');
-  page.insertAdjacentHTML('beforeend', `<div class="section-head"><h2>Materiali del pitch</h2></div>${dropHTML('', 'PDF, immagini o video')}
+  page.insertAdjacentHTML('beforeend', `<div class="section-head"><h2>${t('x.app.materiali_pitch')}</h2></div>${dropHTML('', t('x.app.pdf_img_video'))}
     ${altri.length ? `<ul class="files">${altri.map((f) => `<li><a href="${raw(g.slug, `pitch/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${f.mtime}</small></li>`).join('')}</ul>` : ''}`);
   dropzone($('.drop', page), async (files) => { await uploadAll(g.slug, 'pitch', files); viewPitch(page, g); });
 }
@@ -1865,24 +1933,24 @@ async function viewPitch(page, g) {
 async function viewFonti(page, g) {
   const files = (await ls(g.slug, 'fonti')).filter((f) => !f.dir && f.name !== 'README.md');
   const orig = (await readJSON(g.slug, 'gioco.json', {})).regolamento_originale?.file || '';
-  page.innerHTML = `${head('Fonti', 'I documenti originali del gioco: si leggono, non si modificano mai. Il co-designer ne riporta il contenuto nelle schede.',
-    `<button class="btn ink" data-import ${files.length ? '' : 'disabled title="Carica prima un documento"'}>${icon('chat')}Fai leggere al co-designer</button>`)}
-    ${dropHTML('.pdf,.doc,.docx,.md,.txt,.odt,.rtf,.html', 'PDF, Word, Markdown o export di Google Doc')}
-    ${files.length ? `<ul class="files">${files.map((f) => `<li>${icon('fileUp')}<a href="${raw(g.slug, `fonti/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${(f.size / 1024).toFixed(0)} KB · ${f.mtime}</small>${orig === `fonti/${f.name}` ? '<span class="tdg-origine">Originale</span>'
-      : /\.(pdf|docx?|odt|md|txt)$/i.test(f.name) ? `<button class="btn ghost small" data-originale="${esc(f.name)}" title="Diventa l'Originale del regolamento: si mostra così com'è accanto alla Versione di Mintboard">È il regolamento</button>` : ''}</li>`).join('')}</ul>`
-      : '<p class="hint" style="margin-top:14px">Nessun documento ancora. Un file con lo stesso nome non sovrascrive mai l\'originale.</p>'}`;
+  page.innerHTML = `${head(t('x.app.sez_fonti'), t('x.app.fonti_desc'),
+    `<button class="btn ink" data-import ${files.length ? '' : `disabled title="${t('x.app.carica_prima')}"`}>${icon('chat')}${t('x.app.fai_leggere')}</button>`)}
+    ${dropHTML('.pdf,.doc,.docx,.md,.txt,.odt,.rtf,.html', t('x.app.fonti_formati'))}
+    ${files.length ? `<ul class="files">${files.map((f) => `<li>${icon('fileUp')}<a href="${raw(g.slug, `fonti/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${(f.size / 1024).toFixed(0)} KB · ${f.mtime}</small>${orig === `fonti/${f.name}` ? `<span class="tdg-origine">${t('x.app.originale')}</span>`
+      : /\.(pdf|docx?|odt|md|txt)$/i.test(f.name) ? `<button class="btn ghost small" data-originale="${esc(f.name)}" title="${tr('x.app.diventa_originale')}">${tr('x.app.e_regolamento')}</button>` : ''}</li>`).join('')}</ul>`
+      : `<p class="hint" style="margin-top:14px">${t('x.app.fonti_vuote')}</p>`}`;
   dropzone($('.drop', page), async (fs) => { await uploadAll(g.slug, 'fonti', fs); viewFonti(page, g); });
   $$('[data-originale]', page).forEach((b) => b.addEventListener('click', async () => {
-    try { await api(`/api/originale?g=${enc(g.slug)}&file=${enc(`fonti/${b.dataset.originale}`)}`, { method: 'POST' }); toast(`${b.dataset.originale} è l'Originale del regolamento`); viewFonti(page, g); } catch (e) { toast(e.message, true); }
+    try { await api(`/api/originale?g=${enc(g.slug)}&file=${enc(`fonti/${b.dataset.originale}`)}`, { method: 'POST' }); toast(t('x.app.ora_originale', { file: b.dataset.originale })); viewFonti(page, g); } catch (e) { toast(e.message, true); }
   }));
-  $('[data-import]', page).addEventListener('click', () => askAI(g.slug, 'Leggi i documenti in fonti/ e compila regolamento, meccaniche, materiali e memoria. Poi fammi le domande che servono, una o due alla volta.'));
+  $('[data-import]', page).addEventListener('click', () => askAI(g.slug, t('x.app.leggi_fonti')));
 }
 
 /* ---------- Materiali ---------- */
 function sheet(columns, rows, { thumb } = {}) {
-  return `<div class="sheet"><table><thead><tr>${thumb ? '<th></th>' : ''}${columns.map((c) => `<th>${esc(c)}</th>`).join('')}<th><span class="sr">Rimuovi</span></th></tr></thead>
+  return `<div class="sheet"><table><thead><tr>${thumb ? '<th></th>' : ''}${columns.map((c) => `<th>${esc(c)}</th>`).join('')}<th><span class="sr">${t('x.app.rimuovi')}</span></th></tr></thead>
     <tbody>${rows.map((r, i) => `<tr data-i="${i}">${thumb ? `<td class="thumb">${thumb(r)}</td>` : ''}${columns.map((c, j) => `<td><input aria-label="${esc(c)}" data-j="${j}" value="${esc(r[j])}"></td>`).join('')}
-      <td class="del"><button class="btn ghost icon" data-del aria-label="Rimuovi la riga">${icon('x')}</button></td></tr>`).join('')}</tbody></table></div>`;
+      <td class="del"><button class="btn ghost icon" data-del aria-label="${t('x.app.rimuovi_riga')}">${icon('x')}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 const readSheet = (el) => $$('tbody tr', el).map((tr) => $$('input', tr).map((i) => i.value));
 
@@ -1896,17 +1964,17 @@ async function viewMateriali(page, g) {
   const kcols = csv[0] || ['id', 'mazzo', 'nome', 'quantita', 'costo', 'effetto', 'testo', 'asset'];
   let krows = csv.slice(1);
   const ai = kcols.indexOf('asset');
-  const thumb = (r) => (r[ai] && IMG.test(r[ai]) ? `<img src="${mini(`${raw(g.slug, r[ai])}`)}" alt="" loading="lazy" onerror="this.remove()">` : '');
+  const thumb = (r) => (r[ai] && IMG.test(r[ai]) ? `<img src="${mini(`${raw(g.slug, r[ai])}`)}" alt="" loading="lazy" data-err="togli">` : '');
   const sync = () => { const c = $('[data-c] .sheet', page), k = $('[data-k] .sheet', page); if (c) crows = readSheet(c); if (k) krows = readSheet(k); };
 
   const paint = () => {
-    page.innerHTML = `${head('Materiali', 'Componenti fisici in <code>materiali.json</code>, carte in <code>carte.csv</code>. Il co-designer li compila dalla chat; il motore e la tipografia leggono questi file.', chatLink(g, 'Descrivi i componenti in chat'))}
-      <div class="section-head"><h2>Componenti <span class="muted mono">${crows.length}</span></h2>
-        <div class="row"><button class="btn small" data-add="c">${icon('plus')}Componente</button><button class="btn ink small" data-save="c">Salva componenti</button></div></div>
-      <div data-c>${crows.length ? sheet(ccols, crows) : '<p class="empty-line">Nessun componente: meeple, tabelloni, dadi, token.</p>'}</div>
-      <div class="section-head"><h2>Carte <span class="muted mono">${krows.length}</span></h2>
-        <div class="row"><button class="btn small" data-add="k">${icon('plus')}Carta</button><button class="btn ink small" data-save="k">Salva carte</button></div></div>
-      <div data-k>${krows.length ? sheet(kcols, krows, { thumb: ai >= 0 && thumb }) : '<p class="empty-line">Nessuna carta. La colonna <code>asset</code> collega l\'immagine (es. <code>asset/finali/carta-01.png</code>).</p>'}</div>`;
+    page.innerHTML = `${head(t('x.app.sez_materiali'), t('x.app.materiali_desc'), chatLink(g, t('x.app.descrivi_comp')))}
+      <div class="section-head"><h2>${t('x.app.tdg_componenti')} <span class="muted mono">${crows.length}</span></h2>
+        <div class="row"><button class="btn small" data-add="c">${icon('plus')}${t('x.app.componente')}</button><button class="btn ink small" data-save="c">${t('x.app.salva_componenti')}</button></div></div>
+      <div data-c>${crows.length ? sheet(ccols, crows) : `<p class="empty-line">${t('x.app.nessun_comp_vuoto')}</p>`}</div>
+      <div class="section-head"><h2>${t('nav.carte')} <span class="muted mono">${krows.length}</span></h2>
+        <div class="row"><button class="btn small" data-add="k">${icon('plus')}${t('x.app.carta')}</button><button class="btn ink small" data-save="k">${t('x.app.salva_carte')}</button></div></div>
+      <div data-k>${krows.length ? sheet(kcols, krows, { thumb: ai >= 0 && thumb }) : `<p class="empty-line">${t('x.app.nessuna_carta')}</p>`}</div>`;
     $$('[data-add]', page).forEach((b) => b.addEventListener('click', () => { sync(); if (b.dataset.add === 'c') crows.push(ccols.map(() => '')); else krows.push(kcols.map(() => '')); S.dirty = true; paint(); }));
     $$('[data-del]', page).forEach((b) => b.addEventListener('click', () => { sync(); (b.closest('[data-c]') ? crows : krows).splice(Number(b.closest('tr').dataset.i), 1); S.dirty = true; paint(); }));
     $$('input', page).forEach((i) => i.addEventListener('input', () => (S.dirty = true)));
@@ -1914,90 +1982,93 @@ async function viewMateriali(page, g) {
       sync();
       const out = crows.filter((r) => r.some(Boolean)).map((r) => Object.fromEntries(ccols.map((k, j) => [k, r[j]]).filter(([, v]) => v !== '')
         .map(([k, v]) => [k, arrayKeys.has(k) ? v.split(',').map((s) => s.trim()).filter(Boolean) : /^\d+$/.test(v) ? Number(v) : v])));
-      try { await write(g.slug, 'materiali/materiali.json', JSON.stringify({ ...mat, componenti: out }, null, 2) + '\n'); S.dirty = false; toast('Componenti salvati'); } catch (e) { toast(e.message, true); }
+      try { await write(g.slug, 'materiali/materiali.json', JSON.stringify({ ...mat, componenti: out }, null, 2) + '\n'); S.dirty = false; toast(t('x.app.componenti_salvati')); } catch (e) { toast(e.message, true); }
     });
     $('[data-save="k"]', page).addEventListener('click', async () => {
       sync();
-      try { await write(g.slug, 'materiali/carte.csv', toCSV([kcols, ...krows.filter((r) => r.some(Boolean))])); S.dirty = false; toast('Carte salvate'); } catch (e) { toast(e.message, true); }
+      try { await write(g.slug, 'materiali/carte.csv', toCSV([kcols, ...krows.filter((r) => r.some(Boolean))])); S.dirty = false; toast(t('x.app.carte_salvate')); } catch (e) { toast(e.message, true); }
     });
   };
   paint();
 }
 
 /* ---------- Asset ---------- */
-const CARTELLE = [['caricate', 'Caricate'], ['riferimenti', 'Riferimenti'], ['generate', 'Generate'], ['finali', 'Finali']];
+const CARTELLE = [['caricate', t('x.app.c_caricate')], ['riferimenti', t('x.app.c_riferimenti')], ['generate', t('x.app.c_generate')], ['finali', t('x.app.c_finali')]];
 async function viewAsset(page, g, cartella = 'caricate') {
   const [files, palette, fonts, registro] = await Promise.all([ls(g.slug, `asset/${cartella}`), readJSON(g.slug, 'asset/palette.json', {}), ls(g.slug, 'asset/font'), read(g.slug, 'asset/registro.md')]);
   const imgs = files.filter((f) => !f.dir && IMG.test(f.name)), altri = files.filter((f) => !f.dir && !IMG.test(f.name));
   const key = S.stato?.chiavi?.GEMINI_API_KEY;
   const gruppi = Object.keys(palette).length ? Object.keys(palette) : ['primari', 'secondari', 'giocatori'];
-  page.innerHTML = `${head('Asset', 'Le immagini del gioco. Gli originali in <em>caricate</em> non si toccano; le immagini AI restano prototipo.',
-    `<button class="btn" data-asset-ai>${icon('chat')}Chiedi un asset in chat</button>`)}
-    ${key ? '' : '<p class="hint" style="margin-top:-12px">Senza <code>GEMINI_API_KEY</code> il co-designer scrive il prompt da usare nell\'app Gemini; tu salvi l\'immagine in <em>generate</em>.</p>'}
+  page.innerHTML = `${head(t('x.app.sez_asset'), t('x.app.asset_desc'),
+    `<button class="btn" data-asset-ai>${icon('chat')}${t('x.app.chiedi_asset')}</button>`)}
+    ${key ? '' : `<p class="hint" style="margin-top:-12px">${t('x.app.senza_gemini')}</p>`}
     <div class="grid-2">
       <div>
-        <div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="Cartella">${CARTELLE.map(([id, l]) => `<button data-dir="${id}" aria-pressed="${id === cartella}">${l}</button>`).join('')}</div>
-          <span class="hint mono">${imgs.length} immagini</span></div>
-        <div style="margin-top:14px">${dropHTML('image/*', `immagini in <b>${cartella}</b>`)}</div>
+        <div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="${t('x.app.cartella')}">${CARTELLE.map(([id, l]) => `<button data-dir="${id}" aria-pressed="${id === cartella}">${l}</button>`).join('')}</div>
+          <span class="hint mono">${imgs.length === 1 ? t('x.app.n_immagini1', { n: 1 }) : t('x.app.n_immagini', { n: imgs.length })}</span></div>
+        <div style="margin-top:14px">${dropHTML('image/*', t('x.app.immagini_in', { cartella: `<b>${cartella}</b>` }))}</div>
         ${imgs.length ? `<div class="gallery">${imgs.map((f) => `<figure><a href="${raw(g.slug, `asset/${cartella}/${f.name}`)}" target="_blank"><img src="${mini(`${raw(g.slug, `asset/${cartella}/${f.name}`)}`)}" alt="${esc(f.name)}" loading="lazy"></a><figcaption title="${esc(f.name)}">${esc(f.name)}</figcaption></figure>`).join('')}</div>`
-          : '<p class="hint" style="margin-top:14px">Cartella vuota.</p>'}
+          : `<p class="hint" style="margin-top:14px">${t('x.app.cartella_vuota')}</p>`}
         ${altri.length ? `<ul class="files">${altri.map((f) => `<li><a href="${raw(g.slug, `asset/${cartella}/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${f.mtime}</small></li>`).join('')}</ul>` : ''}
       </div>
       <div>
         <section class="panel"><h2>Palette</h2>
-          ${gruppi.map((k) => `<div class="palette-label">${esc(k)}</div>
-            <div class="swatches">${(palette[k] || []).map((c, i) => `<button class="swatch" style="background:${esc(c)}" data-rm="${esc(k)}:${i}" aria-label="Rimuovi ${esc(c)}" title="${esc(c)}"></button>`).join('')}
-              <span class="swatch-add"><input type="color" value="#2547d0" aria-label="Colore da aggiungere a ${esc(k)}" data-color="${esc(k)}"><button class="btn small" data-addc="${esc(k)}">${icon('plus')}Aggiungi</button></span></div>`).join('')}
+          ${gruppi.map((k) => `<div class="palette-label">${esc({ primari: t('x.app.pal_primari'), secondari: t('x.app.pal_secondari'), giocatori: t('x.app.pal_giocatori') }[k] || k)}</div>
+            <div class="swatches">${(palette[k] || []).map((c, i) => `<button class="swatch" style="background:${esc(c)}" data-rm="${esc(k)}:${i}" aria-label="${t('x.app.rimuovi_colore', { colore: esc(c) })}" title="${esc(c)}"></button>`).join('')}
+              <span class="swatch-add"><input type="color" value="#2547d0" aria-label="${t('x.app.colore_da_aggiungere', { gruppo: esc(k) })}" data-color="${esc(k)}"><button class="btn small" data-addc="${esc(k)}">${icon('plus')}${t('x.app.aggiungi')}</button></span></div>`).join('')}
         </section>
         <section class="panel"><h2>Font</h2>
-          ${fonts.filter((f) => !f.dir).length ? `<ul class="files" style="margin:0 0 12px">${fonts.filter((f) => !f.dir).map((f) => `<li><span>${esc(f.name)}</span></li>`).join('')}</ul>` : '<p class="hint">Nessun font. Google Fonts ha licenza OFL, uso commerciale consentito.</p>'}
-          <div class="drop" data-fontdrop>${icon('upload')}<div>Font <label>sfoglia<input type="file" multiple hidden accept=".ttf,.otf,.woff,.woff2"></label></div></div>
+          ${fonts.filter((f) => !f.dir).length ? `<ul class="files" style="margin:0 0 12px">${fonts.filter((f) => !f.dir).map((f) => `<li><span>${esc(f.name)}</span></li>`).join('')}</ul>` : `<p class="hint">${t('x.app.nessun_font')}</p>`}
+          <div class="drop" data-fontdrop>${icon('upload')}<div>Font <label>${t('x.app.sfoglia')}<input type="file" multiple hidden accept=".ttf,.otf,.woff,.woff2"></label></div></div>
         </section>
       </div>
     </div>
-    ${filled(registro) ? `<div class="section-head"><h2>Registro</h2></div><div class="prose" style="padding:0;max-width:none">${md(registro.replace(/^# .*$/m, ''))}</div>` : ''}`;
+    ${filled(registro) ? `<div class="section-head"><h2>${t('x.app.registro')}</h2></div><div class="prose" style="padding:0;max-width:none">${md(registro.replace(/^# .*$/m, ''))}</div>` : ''}`;
   $$('[data-dir]', page).forEach((b) => b.addEventListener('click', () => viewAsset(page, g, b.dataset.dir)));
   dropzone($('.drop', page), async (fs) => { await uploadAll(g.slug, `asset/${cartella}`, fs.filter((f) => IMG.test(f.name))); viewAsset(page, g, cartella); });
   dropzone($('[data-fontdrop]', page), async (fs) => { await uploadAll(g.slug, 'asset/font', fs); viewAsset(page, g, cartella); });
   const savePalette = async () => { await write(g.slug, 'asset/palette.json', JSON.stringify(palette, null, 2) + '\n'); viewAsset(page, g, cartella); };
   $$('[data-addc]', page).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.addc; (palette[k] ||= []).push($(`[data-color="${k}"]`, page).value.toUpperCase()); savePalette(); }));
   $$('[data-rm]', page).forEach((b) => b.addEventListener('click', () => { const [k, i] = b.dataset.rm.split(':'); palette[k].splice(Number(i), 1); savePalette(); }));
-  $('[data-asset-ai]', page).addEventListener('click', () => askAI(g.slug, 'Mi serve un asset: ', false));
+  $('[data-asset-ai]', page).addEventListener('click', () => askAI(g.slug, t('x.app.mi_serve_asset'), false));
 }
 
 /* ---------- Note ---------- */
 async function viewNote(page, g) {
+  // i valori salvati nella tabella restano in italiano: qui solo le scritte
+  const scritte = { migliorare: tr('x.app.n_migliorare'), tenere: tr('x.app.n_tenere'), 'bug di regola': tr('x.app.n_bug'), idea: tr('x.app.n_idea'), domanda: tr('x.app.n_domanda'), design: tr('x.app.o_design'), playtest: tr('x.app.o_playtest'), aperta: tr('x.app.s_aperta'), 'in lavoro': tr('x.app.s_lavoro'), fatta: tr('x.app.s_fatta'), scartata: tr('x.app.s_scartata') };
+  const scritta = (v) => scritte[v] || v;
   const text = await read(g.slug, 'note.md');
   const t = findTable(text, 'ID');
-  if (!t) { page.innerHTML = `${head('Note')}<p>Non trovo la tabella in <code>note.md</code>. Deve iniziare con <code>| ID |</code>.</p>`; return; }
+  if (!t) { page.innerHTML = `${head(tr('x.app.sez_note'))}<p>${tr('x.app.note_no_tabella', { file: '<code>note.md</code>', inizio: '<code>| ID |</code>' })}</p>`; return; }
   const rows = t.rows.map((r) => Array.from({ length: 7 }, (_, i) => r[i] ?? ''));
   const save = async (msg) => { try { await write(g.slug, 'note.md', replaceTableRows(t, rows)); toast(msg); render(); } catch (e) { toast(e.message, true); } };
-  page.innerHTML = `${head('Note', 'Cosa migliorare, cosa tenere, idee e bug di regola. Scegli le note aperte e falle lavorare al co-designer.',
-    `<button class="btn ink" data-work>${icon('chat')}Lavora sulle note</button>`)}
+  page.innerHTML = `${head(tr('x.app.sez_note'), tr('x.app.note_desc'),
+    `<button class="btn ink" data-work>${icon('chat')}${tr('x.app.lavora_note')}</button>`)}
     <form class="note-form" data-add>
-      <label class="field">Nuova nota<input name="nota" required placeholder="Es. il turno 3 è troppo lungo con 4 giocatori"></label>
-      <label class="field">Tipo<select name="tipo">${['migliorare', 'tenere', 'bug di regola', 'idea', 'domanda'].map((s) => `<option>${s}</option>`).join('')}</select></label>
-      <label class="field">Origine<select name="origine"><option>design</option><option>playtest</option></select></label>
-      <button class="btn">${icon('plus')}Aggiungi</button>
+      <label class="field">${tr('x.app.nuova_nota')}<input name="nota" required placeholder="${tr('x.app.nota_ph')}"></label>
+      <label class="field">${tr('x.app.f_tipo')}<select name="tipo">${['migliorare', 'tenere', 'bug di regola', 'idea', 'domanda'].map((s) => `<option value="${s}">${scritta(s)}</option>`).join('')}</select></label>
+      <label class="field">${tr('x.app.origine')}<select name="origine">${['design', 'playtest'].map((s) => `<option value="${s}">${scritta(s)}</option>`).join('')}</select></label>
+      <button class="btn">${icon('plus')}${tr('x.app.aggiungi')}</button>
     </form>
     <div class="board">${NOTE_STATI.map((st) => { const list = rows.map((r, i) => [r, i]).filter(([r]) => (r[5] || 'aperta') === st);
-      return `<section class="col" aria-label="${st}"><h3>${st}<span>${list.length}</span></h3>
-        ${list.map(([r, i]) => `<article class="note"><div class="meta"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[3])}</span>${st === 'aperta' ? `<input type="checkbox" data-pick="${esc(r[0])}" aria-label="Scegli la nota ${esc(r[0])}">` : ''}</div>
+      return `<section class="col" aria-label="${scritta(st)}"><h3>${scritta(st)}<span>${list.length}</span></h3>
+        ${list.map(([r, i]) => `<article class="note"><div class="meta"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(scritta(r[3]))}</span>${st === 'aperta' ? `<input type="checkbox" data-pick="${esc(r[0])}" aria-label="${tr('x.app.scegli_nota', { id: esc(r[0]) })}">` : ''}</div>
           <p>${esc(r[4])}</p>
-          ${st === 'fatta' || st === 'scartata' ? `<input class="esito" data-esito="${i}" value="${esc(r[6])}" placeholder="${st === 'fatta' ? 'Versione, es. v0.3' : 'Motivo'}" aria-label="Esito">` : r[6] ? `<span class="esito">${esc(r[6])}</span>` : ''}
-          <select data-move="${i}" aria-label="Sposta la nota">${NOTE_STATI.map((s) => `<option${s === st ? ' selected' : ''}>${s}</option>`).join('')}</select></article>`).join('') || '<p class="hint" style="margin:4px">Nessuna nota.</p>'}</section>`; }).join('')}</div>`;
+          ${st === 'fatta' || st === 'scartata' ? `<input class="esito" data-esito="${i}" value="${esc(r[6])}" placeholder="${st === 'fatta' ? tr('x.app.versione_ph') : tr('x.app.motivo')}" aria-label="${tr('x.app.esito')}">` : r[6] ? `<span class="esito">${esc(r[6])}</span>` : ''}
+          <select data-move="${i}" aria-label="${tr('x.app.sposta_nota')}">${NOTE_STATI.map((s) => `<option value="${s}"${s === st ? ' selected' : ''}>${scritta(s)}</option>`).join('')}</select></article>`).join('') || `<p class="hint" style="margin:4px">${tr('x.app.nessuna_nota')}</p>`}</section>`; }).join('')}</div>`;
   $('[data-add]', page).addEventListener('submit', (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
     const next = Math.max(0, ...rows.map((r) => Number(String(r[0]).replace(/\D/g, '')) || 0)) + 1;
     rows.push([String(next), oggi(), f.origine, f.tipo, f.nota.trim(), 'aperta', '']);
-    save('Nota aggiunta');
+    save(tr('x.app.nota_aggiunta'));
   });
-  $$('[data-move]', page).forEach((s) => s.addEventListener('change', () => { rows[s.dataset.move][5] = s.value; save(`Nota spostata in "${s.value}"`); }));
-  $$('[data-esito]', page).forEach((s) => s.addEventListener('change', () => { rows[s.dataset.esito][6] = s.value; save('Esito salvato'); }));
+  $$('[data-move]', page).forEach((s) => s.addEventListener('change', () => { rows[s.dataset.move][5] = s.value; save(tr('x.app.nota_spostata', { stato: scritta(s.value) })); }));
+  $$('[data-esito]', page).forEach((s) => s.addEventListener('change', () => { rows[s.dataset.esito][6] = s.value; save(tr('x.app.esito_salvato')); }));
   $('[data-work]', page).addEventListener('click', () => {
     const ids = $$('[data-pick]:checked', page).map((c) => c.dataset.pick);
-    askAI(g.slug, `Lavora sulle note aperte${ids.length ? ` ${ids.join(', ')}` : ''} di note.md: per ognuna proponimi la modifica e applica solo quelle che approvo.`);
+    askAI(g.slug, tr('x.app.lavora_msg', { ids: ids.length ? ` ${ids.join(', ')}` : '' }));
   });
 }
 
@@ -2005,8 +2076,8 @@ async function viewNote(page, g) {
 async function personas() { return (S.personas ||= await api('/api/persone').catch(() => [])); }
 async function viewPlaytest(page, g) {
   const [pp, tavoliFiles, report, partite] = await Promise.all([personas(), ls(g.slug, 'playtest/tavoli'), ls(g.slug, 'playtest/report'), ls(g.slug, 'playtest/partite')]);
-  const locali = (await ls(g.slug, 'playtest/persone')).filter((f) => f.name.endsWith('.md')).map((f) => ({ slug: f.name.replace(/\.md$/, ''), nome: `${f.name.replace(/\.md$/, '')} (del gioco)` }));
-  const tutte = [{ slug: 'umano', nome: 'Tu (umano)' }, ...locali, ...[...pp].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''))];
+  const locali = (await ls(g.slug, 'playtest/persone')).filter((f) => f.name.endsWith('.md')).map((f) => ({ slug: f.name.replace(/\.md$/, ''), nome: tr('x.app.del_gioco', { nome: f.name.replace(/\.md$/, '') }) }));
+  const tutte = [{ slug: 'umano', nome: tr('x.app.tu_umano') }, ...locali, ...[...pp].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''))];
   const tavoli = await Promise.all(tavoliFiles.filter((f) => f.name.endsWith('.json')).map(async (f) => ({ file: f.name, ...(await readJSON(g.slug, `playtest/tavoli/${f.name}`, {})) })));
   const nomeP = (s) => tutte.find((p) => p.slug === s)?.nome || s;
   let posti = ['umano', 'novizio', 'novizio', 'casual-sociale'];
@@ -2014,32 +2085,32 @@ async function viewPlaytest(page, g) {
   const espandi = (t) => (t.posti || []).flatMap((p) => Array(p.quanti || 1).fill(p.persona));
   const descrivi = (t) => (t.posti || []).map((p) => `${p.quanti > 1 ? `${p.quanti}× ` : ''}${nomeP(p.persona)}`).join(', ');
 
-  page.innerHTML = `${head('Playtest', 'Scegli chi siede al tavolo tra le personas, poi gioca tu o fai simulare.')}
+  page.innerHTML = `${head(tr('x.app.sez_playtest'), tr('x.app.pt_desc'))}
     <div class="grid-2">
-      <form class="panel" data-builder><h2>Costruisci il tavolo</h2>
-        <div class="form-grid"><label class="field half">Nome del tavolo<input name="nome" required placeholder="Es. designer contro novizi"></label>
-          <div class="field half"><span>Posti</span><div class="range"><input type="range" min="1" max="10" name="n" value="${posti.length}" aria-label="Numero di posti"><output>${posti.length}</output></div></div></div>
-        <label class="row" style="margin-top:14px;font-size:.9rem"><input type="checkbox" name="uguali">Tutti uguali</label>
+      <form class="panel" data-builder><h2>${tr('x.app.costruisci_tavolo')}</h2>
+        <div class="form-grid"><label class="field half">${tr('x.app.nome_tavolo')}<input name="nome" required placeholder="${tr('x.app.tavolo_ph')}"></label>
+          <div class="field half"><span>${tr('x.app.posti')}</span><div class="range"><input type="range" min="1" max="10" name="n" value="${posti.length}" aria-label="${tr('x.app.num_posti')}"><output>${posti.length}</output></div></div></div>
+        <label class="row" style="margin-top:14px;font-size:.9rem"><input type="checkbox" name="uguali">${tr('x.app.tutti_uguali')}</label>
         <div class="seats" data-seats></div>
-        <div class="row"><button class="btn ink">Salva il tavolo</button><span class="hint">Scrive <code>playtest/tavoli/</code></span></div>
+        <div class="row"><button class="btn ink">${tr('x.app.salva_tavolo')}</button><span class="hint">${tr('x.app.scrive_file', { file: '<code>playtest/tavoli/</code>' })}</span></div>
       </form>
       <div>
-        <section class="panel"><h2>Gioca</h2>
-          <div class="row"><button class="btn ink" type="button" data-digital>${icon('play')}Prova nella Digital</button><button class="btn" data-pt type="button">${icon('chat')}Partita commentata in chat</button></div>
-          <p class="hint">Il gioco si prova nella Digital version, con le regole e l'AI. Il co-designer può anche raccontare una partita giocata dalle personas del tavolo.</p>
+        <section class="panel"><h2>${tr('x.app.gioca')}</h2>
+          <div class="row"><button class="btn ink" type="button" data-digital>${icon('play')}${tr('x.app.prova_digital')}</button><button class="btn" data-pt type="button">${icon('chat')}${tr('x.app.partita_commentata')}</button></div>
+          <p class="hint">${tr('x.app.pt_info')}</p>
         </section>
-        <section class="panel"><h2>Tavoli salvati</h2>
-          <div class="tavoli">${tavoli.map((t, i) => `<div class="tavolo"><div><b>${esc(t.nome || t.file)}</b><br><small>${esc(descrivi(t))}</small></div><button class="btn small" type="button" data-load="${i}">Carica</button></div>`).join('') || '<p class="hint">Nessun tavolo.</p>'}</div>
+        <section class="panel"><h2>${tr('x.app.tavoli_salvati')}</h2>
+          <div class="tavoli">${tavoli.map((t, i) => `<div class="tavolo"><div><b>${esc(t.nome || t.file)}</b><br><small>${esc(descrivi(t))}</small></div><button class="btn small" type="button" data-load="${i}">${tr('x.app.carica')}</button></div>`).join('') || `<p class="hint">${tr('x.app.nessun_tavolo')}</p>`}</div>
         </section>
       </div>
     </div>
-    <div class="section-head"><h2>Report</h2><span class="hint mono">${partite.filter((f) => !f.dir).length} partite registrate</span></div>
-    ${report.length ? `<ul class="files">${report.sort((a, b) => b.name.localeCompare(a.name)).map((f) => `<li><a href="${raw(g.slug, `playtest/report/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${f.mtime}</small></li>`).join('')}</ul>` : '<p class="empty-line">Nessun report ancora.</p>'}`;
+    <div class="section-head"><h2>${tr('x.app.report')}</h2><span class="hint mono">${partite.filter((f) => !f.dir).length === 1 ? tr('x.app.partite_registrate1', { n: 1 }) : tr('x.app.partite_registrate', { n: partite.filter((f) => !f.dir).length })}</span></div>
+    ${report.length ? `<ul class="files">${report.sort((a, b) => b.name.localeCompare(a.name)).map((f) => `<li><a href="${raw(g.slug, `playtest/report/${f.name}`)}" target="_blank">${esc(f.name)}</a><small>${f.mtime}</small></li>`).join('')}</ul>` : `<p class="empty-line">${tr('x.app.nessun_report')}</p>`}`;
 
   const form = $('[data-builder]', page), seats = $('[data-seats]', page);
   const paintSeats = () => {
-    seats.innerHTML = form.uguali.checked ? `<div class="seat" style="grid-column:1/-1"><b>${posti.length} posti, stessa persona</b><select data-seat="all" aria-label="Persona per tutti i posti">${opts(posti[0])}</select></div>`
-      : posti.map((p, i) => `<div class="seat"><b>Posto ${i + 1}</b><select data-seat="${i}" aria-label="Persona al posto ${i + 1}">${opts(p)}</select></div>`).join('');
+    seats.innerHTML = form.uguali.checked ? `<div class="seat" style="grid-column:1/-1"><b>${tr('x.app.posti_stessa', { n: posti.length })}</b><select data-seat="all" aria-label="${tr('x.app.persona_tutti')}">${opts(posti[0])}</select></div>`
+      : posti.map((p, i) => `<div class="seat"><b>${tr('x.app.posto_n', { n: i + 1 })}</b><select data-seat="${i}" aria-label="${tr('x.app.persona_posto', { n: i + 1 })}">${opts(p)}</select></div>`).join('');
     $$('[data-seat]', seats).forEach((s) => s.addEventListener('change', () => { if (s.dataset.seat === 'all') posti = posti.map(() => s.value); else posti[s.dataset.seat] = s.value; }));
   };
   form.n.addEventListener('input', () => { const n = Number(form.n.value); $('output', form).textContent = n; posti = Array.from({ length: n }, (_, i) => posti[i] ?? (form.uguali.checked ? posti[0] : 'novizio')); paintSeats(); });
@@ -2048,7 +2119,7 @@ async function viewPlaytest(page, g) {
     e.preventDefault();
     const compressi = posti.reduce((acc, p) => { const last = acc[acc.length - 1]; if (last && last.persona === p) last.quanti = (last.quanti || 1) + 1; else acc.push({ persona: p }); return acc; }, []);
     const file = `${slugify(form.nome.value) || 'tavolo'}.json`;
-    try { await write(g.slug, `playtest/tavoli/${file}`, JSON.stringify({ nome: form.nome.value.trim(), posti: compressi }) + '\n'); toast(`Tavolo salvato in ${file}`); viewPlaytest(page, g); } catch (err) { toast(err.message, true); }
+    try { await write(g.slug, `playtest/tavoli/${file}`, JSON.stringify({ nome: form.nome.value.trim(), posti: compressi }) + '\n'); toast(tr('x.app.tavolo_salvato', { file })); viewPlaytest(page, g); } catch (err) { toast(err.message, true); }
   });
   $$('[data-load]', page).forEach((b) => b.addEventListener('click', () => {
     const t = tavoli[b.dataset.load]; posti = espandi(t); if (!posti.length) posti = ['umano'];
@@ -2056,7 +2127,7 @@ async function viewPlaytest(page, g) {
     form.uguali.checked = new Set(posti).size === 1 && posti.length > 1; paintSeats();
   }));
   $('[data-digital]', page)?.addEventListener('click', () => giocaDigital(g.slug));
-  $('[data-pt]', page)?.addEventListener('click', () => askAI(g.slug, 'Simula a parole una partita con un tavolo di playtest/tavoli/ (chiedimi quale) come la giocherebbero quelle personas. Poi scrivi un breve report in playtest/report/ e aggiungi le note che emergono.'));
+  $('[data-pt]', page)?.addEventListener('click', () => askAI(g.slug, tr('x.app.simula_msg')));
   paintSeats();
 }
 
@@ -2064,40 +2135,40 @@ async function viewPlaytest(page, g) {
 /* ---------- Memoria e versioni ---------- */
 async function viewMemoria(page, g) {
   const [mem, versioni, scheda] = await Promise.all([read(g.slug, 'memoria.md'), api(`/api/versioni?g=${enc(g.slug)}`).catch(() => []), readJSON(g.slug, 'gioco.json', {})]);
-  page.innerHTML = `${head('Memoria e versioni', "Ciò che il co-designer ha capito e deciso con te. Si legge qui; la scrive l'AI.")}
+  page.innerHTML = `${head(t('x.app.sez_memoria'), t('x.app.memoria_desc'))}
     <div class="grid-2">
       <div class="panel" style="padding:0"><div class="prose">${md(mem.replace(/^# .*$/m, ''))}</div></div>
-      <section class="panel"><h2>Versioni</h2><p class="hint">Versione attuale <b class="mono">v${esc(scheda.versione || '0.1')}</b>. Ogni progresso è un commit git.</p>
-        ${versioni.length ? `<ul class="files">${versioni.map((v) => `<li><span class="mono hint">${esc(v.hash)}</span><span>${esc(v.msg)}</span><small>${esc(v.data)}</small></li>`).join('')}</ul>` : '<p class="hint">Nessun commit per questo gioco.</p>'}
+      <section class="panel"><h2>${t('x.app.versioni')}</h2><p class="hint">${t('x.app.versione_attuale', { v: `<b class="mono">v${esc(scheda.versione || '0.1')}</b>` })}</p>
+        ${versioni.length ? `<ul class="files">${versioni.map((v) => `<li><span class="mono hint">${esc(v.hash)}</span><span>${esc(v.msg)}</span><small>${esc(v.data)}</small></li>`).join('')}</ul>` : `<p class="hint">${t('x.app.nessun_commit')}</p>`}
       </section>
     </div>`;
 }
 
 /* ---------- Personas ---------- */
-const PARAMS = [['forza', 'Forza'], ['casualita', 'Casualità'], ['rischio', 'Rischio'], ['interazione', 'Interazione'], ['errori_regole', 'Errori']];
+const PARAMS = [['forza', t('x.app.par_forza')], ['casualita', t('x.app.par_casualita')], ['rischio', t('x.app.par_rischio')], ['interazione', t('x.app.par_interazione')], ['errori_regole', t('x.app.par_errori')]];
 async function viewPersonas(page) {
   S.personas = null;
   const pp = [...(await personas())].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
-  page.innerHTML = `${head('Personas', `${pp.length} giocatori sintetici comuni a tutti i giochi. I parametri guidano il bot; il testo guida l'AI quando commenta.`)}
-    <form class="row" data-new style="margin-bottom:22px"><input name="nome" required placeholder="Nome della nuova persona" aria-label="Nome della nuova persona" style="min-width:260px"><button class="btn ink">${icon('plus')}Nuova persona</button></form>
+  page.innerHTML = `${head('Personas', t('x.app.personas_desc', { n: pp.length }))}
+    <form class="row" data-new style="margin-bottom:22px"><input name="nome" required placeholder="${t('x.app.nome_persona_nuova')}" aria-label="${t('x.app.nome_persona_nuova')}" style="min-width:260px"><button class="btn ink">${icon('plus')}${t('x.app.nuova_persona')}</button></form>
     <div class="people">${pp.map((p) => `<a class="person" href="#/personas/${esc(p.slug)}"><header><h3>${esc(p.nome || p.slug)}</h3><span class="hint">${esc(p.eta || '')}</span></header>
       <div class="bars">${PARAMS.map(([k, l]) => { const v = Math.max(0, Math.min(1, Number(p[k]) || 0)); return `<div class="bar">${l}<i style="--v:${v * 100}%"></i><span>${v.toFixed(2)}</span></div>`; }).join('')}</div>
-      <span class="hint">${esc(p.esperienza ? `esperienza ${p.esperienza}` : '')}${p.secondi_per_mossa ? ` · ${esc(p.secondi_per_mossa)} s per mossa` : ''}</span></a>`).join('')}</div>`;
+      <span class="hint">${esc(p.esperienza ? tr('x.app.esperienza', { livello: { nessuna: tr('x.app.es_nessuna'), bassa: tr('x.app.es_bassa'), media: tr('x.app.es_media'), alta: tr('x.app.es_alta') }[p.esperienza] || p.esperienza }) : '')}${p.secondi_per_mossa ? ` · ${tr('x.app.s_per_mossa', { n: esc(p.secondi_per_mossa) })}` : ''}</span></a>`).join('')}</div>`;
   $('[data-new]', page).addEventListener('submit', async (e) => {
     e.preventDefault();
     const nome = e.target.nome.value.trim(), slug = slugify(nome);
     if (!slug) return;
-    if (pp.some((p) => p.slug === slug)) return toast(`Esiste già "${slug}"`, true);
+    if (pp.some((p) => p.slug === slug)) return toast(t('x.app.esiste_gia', { slug }), true);
     const base = await read('@persone', 'novizio.md');
     const text = base.replace(/^nome:.*$/m, `nome: ${nome}`).replace(/^# .*$/m, `# ${nome}`);
     try { await write('@persone', `${slug}.md`, text); location.hash = `#/personas/${slug}`; } catch (err) { toast(err.message, true); }
   });
 }
-const viewPersona = (page, slug) => mdEditor(page, '@persone', `${slug}.md`, { title: slug, desc: 'Il frontmatter (tra le righe <code>---</code>) guida il bot; il testo guida l\'AI quando commenta.' });
+const viewPersona = (page, slug) => mdEditor(page, '@persone', `${slug}.md`, { title: slug, desc: t('x.app.persona_desc') });
 
 /* ---------- Impostazioni ---------- */
 async function viewSettings(page) {
-  const tema = localStorage.getItem('reiner.tema') || 'sistema', piano = localStorage.getItem('reiner.piano') || 'free';
+  const tema = localStorage.getItem('reiner.tema') || 'sistema';
   const k = S.stato?.chiavi || {};
   const pill = (on) => `<span class="pill ${on ? 'on' : 'off'}">${on ? t('imp.trovata') : t('imp.assente')}</span>`;
   page.innerHTML = `${head(t('impostazioni'))}
@@ -2105,7 +2176,7 @@ async function viewSettings(page) {
       <section class="panel"><h2>${t('imp.aspetto')}</h2>
         <div class="set-row"><div><b>${t('imp.tema')}</b><p>${t('imp.tema.info')}</p></div>
           <div class="seg" role="group" aria-label="${t('imp.tema')}">${[['chiaro', t('imp.chiaro')], ['scuro', t('imp.scuro')], ['sistema', t('imp.sistema')]].map(([v, l]) => `<button data-tema="${v}" aria-pressed="${v === tema}">${l}</button>`).join('')}</div></div>
-        <div class="set-row"><div><b>${t('imp.lingua')}</b><p>${t('imp.lingua.info')}</p></div><select data-lingua aria-label="${t('imp.lingua')}">${[['it', 'Italiano'], ['en', 'English']].map(([v, l]) => `<option value="${v}"${v === lingua() ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div class="set-row"><div><b>${t('imp.lingua')}</b><p>${t('imp.lingua.info')}</p></div><select data-lingua aria-label="${t('imp.lingua')}">${LINGUE.map(([v, l]) => `<option value="${v}"${v === lingua() ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
       </section>
       <section class="panel" id="risparmio"><h2>${t('imp.risparmio')}</h2>
         <div class="set-row"><div><b>${t('imp.livello')}</b><p data-livinfo>${LIVELLI_INFO[S.imp.risparmio] || ''}</p></div>
@@ -2117,14 +2188,18 @@ async function viewSettings(page) {
         <p class="hint">${t('imp.risparmio.nota')}</p>
       </section>
       <section class="panel" id="modello"><h2>${t('imp.modello_ai')}</h2>
-        <div class="set-row"><div><b>${t('imp.modello')}</b><p>${esc(MODELLI_INFO[S.imp.modello || ''])}</p></div>
+        ${S.imp.online ? `<div class="set-row"><div><b>${t('x.app.modello_ragionamento')}</b></div><span class="mod-ai" data-modelli-ai hidden></span></div>` : `<div class="set-row"><div><b>${t('imp.modello')}</b><p>${esc(MODELLI_INFO[S.imp.modello || ''])}</p></div>
           <select data-modello aria-label="${t('imp.modello')}">${Object.keys(MODELLI_INFO).map((v) => `<option value="${v}"${v === (S.imp.modello || '') ? ' selected' : ''}>${MODELLI_NOME[v]}</option>`).join('')}</select></div>
         <div class="set-row"><div><b>Effort</b><p>${esc(EFFORT_INFO[S.imp.effort || ''])}</p></div>
           <div class="seg" role="group" aria-label="Effort">${Object.keys(EFFORT_INFO).map((v) => `<button data-effort="${v}" aria-pressed="${v === (S.imp.effort || '')}">${EFFORT_NOME[v]}</button>`).join('')}</div></div>
-        <p class="hint">${t('imp.modello.nota')}</p>
+        <p class="hint">${t('imp.modello.nota')}</p>`}
       </section>
+      ${typeof S.imp.suoni === 'boolean' ? `<section class="panel"><h2>${t('x.app.sez_playtest')}</h2>
+        <div class="set-row"><div><b>${t('su.nuovi')}</b><p>${t('su.nuovi.info')}</p></div>
+          <input type="checkbox" class="switch" data-suoni-nuovi aria-label="${t('su.nuovi')}"${S.imp.suoni ? ' checked' : ''}></div>
+      </section>` : ''}
       <section class="panel"><h2>${t('imp.consumo')}</h2><div data-consumo><p class="hint">${t('imp.calcolo')}</p></div></section>
-      <section class="panel"><h2>Co-designer</h2>
+      ${S.imp.online ? '' : `<section class="panel"><h2>Co-designer</h2>
         <div class="set-row"><div><b>${t('imp.locale')}</b><p>${t('imp.locale.info')}</p></div><span class="pill on">${t('imp.attivo')}</span></div>
       </section>
       <section class="panel"><h2>${t('imp.cartella')}</h2>
@@ -2134,15 +2209,13 @@ async function viewSettings(page) {
         <div class="set-row"><div><b>${t('imp.immagini_ai')}</b> <code>GEMINI_API_KEY</code><p>${t('imp.gemini.info')}</p></div>${pill(k.GEMINI_API_KEY)}</div>
         <div class="set-row"><div><b>${t('imp.chat_online')}</b> <code>ANTHROPIC_API_KEY</code><p>${t('imp.anthropic.info')}</p></div>${pill(k.ANTHROPIC_API_KEY)}</div>
         <p class="hint">${t('imp.chiavi.nota')}</p>
-      </section>
+      </section>`}
       <section class="panel"><h2>${t('imp.piano')}</h2>
-        <p class="hint">${t('imp.piano.finto')}</p>
-        <div class="plans">${PIANI.map((p) => `<div class="plan" aria-current="${p.id === piano}"><h3>${p.nome}</h3><div class="price">${p.prezzo}<small> ${t('imp.al_mese')}</small></div>
-          <div class="mono hint">${t('imp.crediti', { n: p.crediti.toLocaleString(locale()) })}</div><ul>${p.punti.map((x) => `<li>${x}</li>`).join('')}</ul>
-          <button class="btn small ${p.id === piano ? '' : 'ink'}" data-piano="${p.id}" ${p.id === piano ? 'disabled' : ''}>${p.id === piano ? t('imp.piano_attuale') : t('imp.passa_a', { nome: p.nome })}</button></div>`).join('')}</div>
+        <p class="hint">${t(S.imp.online ? 'imp.piano.online' : 'imp.piano.locale')}</p>
+        <div class="plans" data-piani>${schedePiani()}</div>
       </section>
-      <section class="panel"><h2>Account</h2>
-        <div class="set-row"><div><b>${t('imp.designer_locale')}</b><p>${t('imp.account.info')}</p></div></div>
+      <section class="panel"><h2>${t('x.app.account')}</h2>
+        ${S.imp.online ? `<div class="set-row"><div><b data-email>${esc(S.conto?.email || '')}</b><p>${t('imp.account.online')}</p></div><a class="btn small" href="/account">${t('side.account')}</a></div>` : `<div class="set-row"><div><b>${t('imp.designer_locale')}</b><p>${t('imp.account.info')}</p></div></div>`}
       </section>
     </div>`;
   $('[data-lingua]', page)?.addEventListener('change', (e) => { localStorage.setItem('reiner.lingua', e.target.value); location.reload(); });   // M61.1: ogni schermata si ridisegna nella lingua nuova
@@ -2152,7 +2225,9 @@ async function viewSettings(page) {
     $$('[data-liv]', page).forEach((x) => x.setAttribute('aria-pressed', x === b)); $('[data-livinfo]', page).textContent = LIVELLI_INFO[b.dataset.liv];
   }));
   $$('[data-stile]', page).forEach((c) => c.addEventListener('change', () => saveImp({ stili: { ...S.imp.stili, [c.dataset.stile]: c.checked } })));
-  $('[data-modello]', page).addEventListener('change', async (e) => { await saveImp({ modello: e.target.value }); e.target.closest('.set-row').querySelector('p').textContent = MODELLI_INFO[e.target.value]; renderTop(); });
+  $('[data-suoni-nuovi]', page)?.addEventListener('change', (e) => saveImp({ suoni: e.target.checked }));
+  if (S.imp.online) menuModelli(page);
+  $('[data-modello]', page)?.addEventListener('change', async (e) => { await saveImp({ modello: e.target.value }); e.target.closest('.set-row').querySelector('p').textContent = MODELLI_INFO[e.target.value]; renderTop(); });
   $$('[data-effort]', page).forEach((b) => b.addEventListener('click', async () => {
     await saveImp({ effort: b.dataset.effort });
     $$('[data-effort]', page).forEach((x) => x.setAttribute('aria-pressed', x === b)); b.closest('.set-row').querySelector('p').textContent = EFFORT_INFO[b.dataset.effort]; renderTop();
@@ -2163,52 +2238,51 @@ async function viewSettings(page) {
     $('[data-consumo]', page).innerHTML = usati.length ? `<div class="table-wrap"><table><thead><tr><th>${t('imp.c.gioco')}</th><th>${t('imp.c.risposte')}</th><th>${t('imp.c.letti')}</th><th>${t('imp.c.scritti')}</th><th>${t('imp.c.costo')}</th></tr></thead><tbody>
       ${usati.map((r) => `<tr><td>${esc(nomeGioco(S.giochi.find((g) => g.slug === r.slug) || r))}</td><td class="mono">${num(r.risposte)}</td><td class="mono">${num(contesto(r))}</td><td class="mono">${num(r.output)}</td><td class="mono">≈ ${usd(r.costo_usd)}</td></tr>`).join('')}
       <tr><td><b>${t('imp.c.totale')}</b></td><td class="mono"><b>${num(tot.risposte)}</b></td><td class="mono"><b>${num(tot.letti)}</b></td><td class="mono"><b>${num(tot.output)}</b></td><td class="mono"><b>≈ ${usd(tot.costo)}</b></td></tr></tbody></table></div>
-      <p class="hint">${t('imp.consumo.nota')}</p>`
+      <p class="hint">${t(S.imp?.online ? 'imp.consumo.nota.online' : 'imp.consumo.nota')}</p>`
       : `<p class="hint">${t('imp.consumo.vuoto')}</p>`;
   });
-  $$('[data-piano]', page).forEach((b) => b.addEventListener('click', () => { localStorage.setItem('reiner.piano', b.dataset.piano); toast(t('imp.piano.cambiato')); viewSettings(page); renderTop(); renderSide(); }));
 }
 
 /* ---------- Chat: tutte le conversazioni ---------- */
-const quando = (iso) => (iso ? new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '');
+const quando = (iso) => (iso ? new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) : '');
 async function nuovaChat(template = '') {
   try {
-    const slug = await createGame('Nuovo gioco', template);
-    askAI(slug, template ? `Voglio partire dalla meccanica «${(S.templates || []).find((t) => t.id === template)?.nome || template}». Intervistami per capire il mio gioco.` : 'Ciao! Voglio creare un gioco nuovo. ', Boolean(template));
+    const slug = await createGame(t('prog.nuovo_gioco'), template);
+    askAI(slug, template ? tr('x.app.parto_meccanica', { nome: (S.templates || []).find((x) => x.id === template)?.nome || template }) : t('home.ciao'), Boolean(template));
   } catch (e) { toast(e.message, true); }
 }
 async function viewChats(page) {
   const chats = S.chats || [];
-  page.innerHTML = `${head('Chat', 'Ogni progetto ha la sua conversazione con il co-designer. Una chat nuova crea un progetto nuovo. Con il cestino elimini la chat o tutto il progetto.', `<button class="btn ink" data-nuova>${icon('plus')}Nuova chat</button><a class="btn" href="#/componenti/template">${icon('shelf')}Da un template</a>`)}
+  page.innerHTML = `${head(t('nav.chat'), t('x.app.chats_desc'), `<button class="btn ink" data-nuova>${icon('plus')}${t('nav.nuova_chat')}</button><a class="btn" href="#/componenti/template">${icon('shelf')}${t('home.template')}</a>`)}
     ${chats.length ? `<div class="chat-list">${chats.map((c) => `<div class="chat-item"><a class="chat-row" href="#/g/${enc(c.slug)}/chat">
       <span class="chat-title">${esc(c.nome)}</span>
-      <span class="chat-prev">${c.ultimo ? `${c.ruolo === 'designer' ? 'Tu: ' : ''}${esc(c.ultimo.replace(/\s+/g, ' '))}` : '<span class="muted">Ancora nessun messaggio</span>'}</span>
-      <span class="chat-meta">${c.messaggi ? `${c.messaggi} messaggi · ${quando(c.quando)}` : ''}${c.archivio ? ` · ${c.archivio} archiviate` : ''}</span></a>
-      <button class="btn ghost icon danger" data-elimina="${esc(c.slug)}" data-nome="${esc(c.nome)}" data-messaggi="${c.messaggi || c.archivio ? 1 : 0}" aria-label="Elimina ${esc(c.nome)}" title="Elimina">${icon('trash')}</button></div>`).join('')}</div>`
-      : '<p class="empty-line">Ancora nessuna chat. Premi "Nuova chat" o parti da un template.</p>'}`;
+      <span class="chat-prev">${c.ultimo ? `${c.ruolo === 'designer' ? t('x.app.tu') : ''}${esc(c.ultimo.replace(/\s+/g, ' '))}` : `<span class="muted">${t('x.app.nessun_messaggio')}</span>`}</span>
+      <span class="chat-meta">${c.messaggi ? (c.messaggi === 1 ? t('x.app.n_messaggi1', { n: 1, quando: quando(c.quando) }) : t('x.app.n_messaggi', { n: c.messaggi, quando: quando(c.quando) })) : ''}${c.archivio ? ` · ${t('x.app.n_archiviate', { n: c.archivio })}` : ''}</span></a>
+      <button class="btn ghost icon danger" data-elimina="${esc(c.slug)}" data-nome="${esc(c.nome)}" data-messaggi="${c.messaggi || c.archivio ? 1 : 0}" aria-label="${t('x.app.elimina_nome', { nome: esc(c.nome) })}" title="${t('x.app.elimina')}">${icon('trash')}</button></div>`).join('')}</div>`
+      : `<p class="empty-line">${t('x.app.nessuna_chat')}</p>`}`;
   $('[data-nuova]', page).addEventListener('click', () => nuovaChat());
   $$('[data-elimina]', page).forEach((b) => b.addEventListener('click', () => eliminaChat(b.dataset.elimina, b.dataset.nome, b.dataset.messaggi === '1')));
 }
 
 /* ---------- Template: le schede delle meccaniche, e le categorie ---------- */
-const schedeTemplate = (attiva) => `<div class="tabs-pill" role="tablist"><a role="tab" href="#/meccaniche" aria-selected="${attiva === 'meccaniche'}">Meccaniche <span class="mono">200</span></a><a role="tab" href="#/categorie" aria-selected="${attiva === 'categorie'}">Categorie <span class="mono">85</span></a></div>`;
+const schedeTemplate = (attiva) => `<div class="tabs-pill" role="tablist"><a role="tab" href="#/meccaniche" aria-selected="${attiva === 'meccaniche'}">${t('x.app.sez_meccaniche')} <span class="mono">200</span></a><a role="tab" href="#/categorie" aria-selected="${attiva === 'categorie'}">${t('x.app.categorie')} <span class="mono">85</span></a></div>`;
 const immagineTpl = (t) => (t.immagine ? `<img class="tpl-img" src="${esc(t.immagine.url)}" alt="${esc(t.nome)}" loading="lazy">` : '');
 async function viewTemplates(page) {
   S.templates = (loc(await api('/api/template').catch(() => []))).sort((x, y) => (x.ordine ?? 0) - (y.ordine ?? 0));
   const famiglie = [...new Set(S.templates.map((t) => t.famiglia))];
-  page.innerHTML = `${head('Meccaniche', 'Una scheda per ognuna delle 200 meccaniche di BoardGameGeek: cos\'è, come funziona, i giochi principali che la usano, pregi e rischi. Da ogni scheda puoi far nascere un gioco: il co-designer parte da quella meccanica con le domande giuste.', `<a class="btn" href="#/meccaniche/tabella">${icon('book')}Tabella delle meccaniche</a>`)}
+  page.innerHTML = `${head(t('x.app.sez_meccaniche'), t('x.app.mecc_desc'), `<a class="btn" href="#/meccaniche/tabella">${icon('book')}${t('x.app.tabella_link')}</a>`)}
     ${schedeTemplate('meccaniche')}
-    <div class="row" style="margin:16px 0"><label class="search">${icon('search')}<input type="search" aria-label="Cerca meccaniche" data-cerca></label>
-      <select class="pill" data-fam aria-label="Famiglia"><option value="">Tutte le famiglie</option>${famiglie.map((f) => `<option>${esc(f)}</option>`).join('')}</select>
-      <label class="check"><input type="checkbox" data-avvio> Solo con avvio pronto per il tavolo</label><span class="hint mono" data-n></span></div>
+    <div class="row" style="margin:16px 0"><label class="search">${icon('search')}<input type="search" aria-label="${tr('x.app.cerca_meccaniche')}" data-cerca></label>
+      <select class="pill" data-fam aria-label="${tr('x.app.famiglia')}"><option value="">${tr('x.app.tutte_famiglie')}</option>${famiglie.map((f) => `<option>${esc(f)}</option>`).join('')}</select>
+      <label class="check"><input type="checkbox" data-avvio> ${t('x.app.solo_avvio')}</label><span class="hint mono" data-n></span></div>
     ${famiglie.map((f) => `<section class="tpl-fam" data-famiglia="${esc(f)}"><h2>${esc(f)}</h2><div class="tpl-grid">${S.templates.filter((t) => t.famiglia === f).map((t) => `<a class="tpl" href="#/meccaniche/${enc(t.id)}" data-q="${esc(`${t.nome} ${t.nome_bgg} ${t.descrizione} ${t.giochi.join(' ')}`.toLowerCase())}" data-avvio="${t.avvio ? 1 : 0}">
       ${immagineTpl(t)}
       <h3>${esc(t.nome)}</h3>
       <p class="mono muted">${esc(t.nome_bgg)}</p>
       <p>${esc(t.descrizione)}</p>
       <p class="muted">${esc(t.giochi.slice(0, 3).join(' · '))}</p>
-      ${t.avvio ? '<span class="tag">avvio pronto</span>' : ''}</a>`).join('')}</div></section>`).join('')}
-    <p class="hint" data-none hidden>Nessuna meccanica corrisponde alla ricerca.</p>`;
+      ${t.avvio ? `<span class="tag">${tr('x.app.avvio_pronto')}</span>` : ''}</a>`).join('')}</div></section>`).join('')}
+    <p class="hint" data-none hidden>${t('x.app.nessuna_meccanica')}</p>`;
   const cerca = $('[data-cerca]', page), fam = $('[data-fam]', page), avvio = $('[data-avvio]', page), n = $('[data-n]', page);
   const filtra = () => {
     const qv = cerca.value.trim().toLowerCase();
@@ -2216,7 +2290,7 @@ async function viewTemplates(page) {
     $$('.tpl', page).forEach((el) => { const ok = (!qv || el.dataset.q.includes(qv)) && (!avvio.checked || el.dataset.avvio === '1'); el.hidden = !ok; k += ok; });
     $$('.tpl-fam', page).forEach((s) => { s.hidden = (fam.value && s.dataset.famiglia !== fam.value) || !$$('.tpl', s).some((el) => !el.hidden); });
     k = $$('.tpl-fam:not([hidden]) .tpl:not([hidden])', page).length;
-    n.textContent = `${k} meccaniche`; $('[data-none]', page).hidden = k > 0;
+    n.textContent = k === 1 ? tr('x.app.n_meccaniche1', { n: 1 }) : tr('x.app.n_meccaniche', { n: k }); $('[data-none]', page).hidden = k > 0;
   };
   [cerca, fam, avvio].forEach((x) => x.addEventListener(x === cerca ? 'input' : 'change', filtra)); filtra();
 }
@@ -2226,42 +2300,43 @@ async function viewTemplate(page, id) {
   S.templates = S.templates || loc(await api('/api/template').catch(() => []));
   const t = S.templates.find((x) => x.id === id);
   renderTop();
-  if (!t) { page.innerHTML = `${head('Scheda non trovata', '')}<a class="btn" href="#/meccaniche">Tutte le meccaniche</a>`; return; }
+  if (!t) { page.innerHTML = `${head(tr('x.app.scheda_non_trovata'), '')}<a class="btn" href="#/meccaniche">${tr('x.app.tutte_meccaniche')}</a>`; return; }
   const { text } = await api(`/api/template/guida?id=${enc(id)}`).catch(() => ({ text: '' }));
-  page.innerHTML = `${head(t.nome, `${esc(t.nome_bgg)} · famiglia ${esc(t.famiglia)}`, `<button class="btn ink" data-crea>${icon('plus')}Crea un gioco con questa meccanica</button>`)}
+  page.innerHTML = `${head(t.nome, `${esc(t.nome_bgg)} · ${tr('x.app.famiglia_di', { nome: esc(t.famiglia) })}`, `<button class="btn ink" data-crea>${icon('plus')}${tr('x.app.crea_con_meccanica')}</button>`)}
     <div class="wiki">
       <div class="panel prose">${guidaMeccanica(text)}</div>
       <aside class="wiki-side">${immagineTpl(t)}
-        <h3>Collegate</h3><div class="chips">${t.collegate.map((k) => { const c = S.templates.find((x) => x.nome_bgg === k); return c ? `<a class="tag" href="#/meccaniche/${enc(c.id)}">${esc(c.nome)}</a>` : ''; }).join('')}</div>
-        <p class="hint">${t.avvio ? 'Creando un gioco da qui, il gioco parte con un flusso del turno tipico.' : 'Creando un gioco da qui, flusso e tavolo li costruisce il co-designer con l\'intervista.'}</p></aside>
+        <h3>${tr('x.app.collegate')}</h3><div class="chips">${t.collegate.map((k) => { const c = S.templates.find((x) => x.nome_bgg === k); return c ? `<a class="tag" href="#/meccaniche/${enc(c.id)}">${esc(c.nome)}</a>` : ''; }).join('')}</div>
+        <p class="hint">${t.avvio ? tr('x.app.avvio_si') : tr('x.app.avvio_no')}</p></aside>
     </div>`;
   $('[data-crea]', page).addEventListener('click', () => nuovaChat(id));
 }
 async function viewCategorie(page) {
   const cat = await api('/api/categorie').catch(() => []);
   const gruppi = [...new Set(cat.map((c) => c.gruppo))];
-  page.innerHTML = `${head('Categorie', 'Le 85 categorie di BoardGameGeek: dicono di cosa parla un gioco e a chi si rivolge (tema, genere, pubblico, formato). Le meccaniche invece dicono come si gioca.')}
+  page.innerHTML = `${head(t('x.app.categorie'), t('x.app.cat_desc'))}
     ${schedeTemplate('categorie')}
-    <div class="row" style="margin:16px 0"><label class="search">${icon('search')}<input type="search" aria-label="Cerca categorie" data-cerca></label><span class="hint mono" data-n></span></div>
+    <div class="row" style="margin:16px 0"><label class="search">${icon('search')}<input type="search" aria-label="${t('x.app.cerca_categorie')}" data-cerca></label><span class="hint mono" data-n></span></div>
     ${gruppi.map((g) => `<section class="tpl-fam"><h2>${esc(g)}</h2><div class="cat-grid">${cat.filter((c) => c.gruppo === g).map((c) => `<div class="cat" data-q="${esc(`${c.nome} ${c.nome_bgg} ${c.descrizione} ${c.esempi.join(' ')}`.toLowerCase())}">
       <h3>${esc(c.nome)}</h3><p class="mono muted">${esc(c.nome_bgg)}</p><p>${esc(c.descrizione)}</p><p class="muted">${esc(c.esempi.join(' · '))}</p>
-      <button class="btn small" data-nuovo="${esc(c.nome)}">${icon('plus')}Nuovo gioco</button></div>`).join('')}</div></section>`).join('')}`;
+      <button class="btn small" data-nuovo="${esc(c.nome)}">${icon('plus')}${tr('x.app.nuovo_gioco')}</button></div>`).join('')}</div></section>`).join('')}`;
   const cerca = $('[data-cerca]', page), n = $('[data-n]', page);
   const filtra = () => {
     const qv = cerca.value.trim().toLowerCase();
     $$('.cat', page).forEach((el) => { el.hidden = qv && !el.dataset.q.includes(qv); });
     $$('.tpl-fam', page).forEach((s) => { s.hidden = !$$('.cat', s).some((el) => !el.hidden); });
-    n.textContent = `${$$('.cat:not([hidden])', page).length} categorie`;
+    const k = $$('.cat:not([hidden])', page).length;
+    n.textContent = k === 1 ? tr('x.app.n_categorie1', { n: 1 }) : tr('x.app.n_categorie', { n: k });
   };
   cerca.addEventListener('input', filtra); filtra();
   $$('[data-nuovo]', page).forEach((b) => b.addEventListener('click', async () => {
-    try { const slug = await createGame('Nuovo gioco'); askAI(slug, `Voglio creare un gioco nella categoria «${b.dataset.nuovo}». Intervistami per capire meglio il gioco.`, true); } catch (e) { toast(e.message, true); }
+    try { const slug = await createGame(t('prog.nuovo_gioco')); askAI(slug, t('x.app.categoria_msg', { nome: b.dataset.nuovo }), true); } catch (e) { toast(e.message, true); }
   }));
 }
 async function viewConoscenza(page, cerca = '') {
   const { text } = await api('/api/conoscenza').catch(() => ({ text: '' }));
-  page.innerHTML = `${head('Tabella delle meccaniche', 'Le 200 meccaniche di BoardGameGeek in una tabella, con esempi, pregi e rischi. Ogni meccanica ha anche la sua scheda completa in Meccaniche.')}
-    <label class="search" style="margin-bottom:16px">${icon('search')}<input type="search" aria-label="Cerca meccaniche" placeholder="Cerca una meccanica" data-cerca value="${esc(cerca)}"></label>
+  page.innerHTML = `${head(t('x.app.tabella_link'), t('x.app.tabella_desc'))}
+    <label class="search" style="margin-bottom:16px">${icon('search')}<input type="search" aria-label="${t('x.app.cerca_meccaniche')}" placeholder="${t('x.app.cerca_meccanica_ph')}" data-cerca value="${esc(cerca)}"></label>
     <div class="prose" data-testo>${md(text.replace(/^[\s\S]*?(?=^## Famiglie)/m, ''))}</div>`;   // richiesta 27: l'introduzione e le note per il co-designer restano nel file
   const box = $('[data-testo]', page), input = $('[data-cerca]', page);
   const filtra = () => {
@@ -2273,8 +2348,9 @@ async function viewConoscenza(page, cerca = '') {
 
 
 /* ---------- Richiesta 21: il tema su misura nell'Asset 2D ---------- */
-const NOMI_TEMA = { ambiente: 'Ambiente', plancia: 'Plancia', dorso: 'Dorso', terreni: 'Terreni', segnalini: 'Segnalini' };
-const NOTE_TEMA = { ambiente: 'Il riferimento del tema: le altre lo usano come stile.', terreni: '4×2', segnalini: '4×2' };
+const NOMI_TEMA = { ambiente: t('x.app.tm_ambiente'), plancia: t('x.app.tm_plancia'), dorso: t('x.app.tm_dorso'), terreni: t('x.app.tm_terreni'), segnalini: t('x.app.tm_segnalini') };
+const NOTE_TEMA = { ambiente: t('x.app.tm_nota_ambiente'), terreni: '4×2', segnalini: '4×2' };
+const nomeStatoTema = (s) => ({ 'da fare': t('x.app.tm_da_fare'), 'in generazione': t('x.app.tm_in_gen'), 'da approvare': t('x.app.tm_da_approvare'), approvato: t('x.app.tm_approvato'), errore: t('x.app.tm_errore') })[s] || s;
 const ICONA_STATO = { 'da fare': '○', 'in generazione': '◌', 'da approvare': '◐', approvato: '✓', errore: '✕' };
 
 /** La sezione in cima all'Asset 2D per il gioco scelto: si vede se il gioco ha digital/tema/tema.json. */
@@ -2286,12 +2362,12 @@ async function sezioneTema(box, g) {
   const riserva = st.riserva ? st.riserva.nome : '';
   const mancanti = 5 - st.completi;
   box.innerHTML = `<section class="tema-sm${st.completi === 5 ? ' completo' : ''}">
-    <header class="tema-sm-testa"><h2>Tema su misura · ${esc(v.nome || v.id || '')}</h2><span class="spacer"></span>${riserva ? `<span class="hint">riserva: ${esc(riserva)}</span>` : ''}</header>
-    <div class="row tema-sm-sotto"><span class="tema-sm-atm">${esc(String(v.atmosfera || '').split(',').map((x) => x.trim()).filter(Boolean).join(' · '))}</span><span class="spacer"></span><button type="button" class="btn ghost small" data-voce>Modifica voce</button></div>
+    <header class="tema-sm-testa"><h2>${tr('x.app.tema_su_misura')} · ${esc(v.nome || v.id || '')}</h2><span class="spacer"></span>${riserva ? `<span class="hint">${tr('x.app.tm_riserva', { nome: esc(riserva) })}</span>` : ''}</header>
+    <div class="row tema-sm-sotto"><span class="tema-sm-atm">${esc(String(v.atmosfera || '').split(',').map((x) => x.trim()).filter(Boolean).join(' · '))}</span><span class="spacer"></span><button type="button" class="btn ghost small" data-voce>${tr('x.app.tm_modifica_voce')}</button></div>
     ${st.errori.length ? `<ul class="tema-sm-errori">${st.errori.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
     <div class="tema-righe">${st.righe.map((r) => rigaTema(g, r, { spento: st.errori.length > 0, occupata })).join('')}</div>
-    <footer class="row tema-sm-piede"><button type="button" class="btn${st.completi === 5 ? ' ink' : ''}" data-usa-tema ${st.completi ? '' : 'disabled title="Approva almeno l\'ambiente"'}>Usa nel prototipo</button>${st.completi === 5 ? '<span class="tema-sm-ok">✓ Tema completo</span>' : ''}<span class="hint"><span class="mono">${st.completi} su 5</span>${mancanti && riserva ? ` · i mancanti vengono da ${esc(riserva)}` : mancanti ? ' · i mancanti restano quelli del tavolo di oggi' : ''}</span>
-      <span class="spacer"></span>${st.completi === 5 ? '<button type="button" class="btn ghost" data-proponi-tema>Proponi al catalogo</button>' : ''}</footer>
+    <footer class="row tema-sm-piede"><button type="button" class="btn${st.completi === 5 ? ' ink' : ''}" data-usa-tema ${st.completi ? '' : `disabled title="${tr('x.app.tm_approva_prima')}"`}>${tr('x.app.tm_usa')}</button>${st.completi === 5 ? `<span class="tema-sm-ok">${tr('x.app.tm_completo')}</span>` : ''}<span class="hint"><span class="mono">${tr('x.app.tm_n_su_5', { n: st.completi })}</span>${mancanti && riserva ? ` · ${tr('x.app.tm_vengono', { nome: esc(riserva) })}` : mancanti ? ` · ${tr('x.app.tm_restano')}` : ''}</span>
+      <span class="spacer"></span>${st.completi === 5 ? `<button type="button" class="btn ghost" data-proponi-tema>${tr('x.app.tm_proponi')}</button>` : ''}</footer>
   </section>`;
   const ridisegna = () => sezioneTema(box, g);
   const chiama = async (url, opz = {}, msg = '') => {
@@ -2300,7 +2376,7 @@ async function sezioneTema(box, g) {
   };
   $$('[data-tema-genera]', box).forEach((b) => b.addEventListener('click', () => {
     const r = b.closest('[data-riga]');
-    r.querySelector('.tema-stato').innerHTML = `<span class="dots"><i></i><i></i><i></i></span> in generazione`;
+    r.querySelector('.tema-stato').innerHTML = `<span class="dots"><i></i><i></i><i></i></span> ${nomeStatoTema('in generazione')}`;
     $$('[data-tema-genera]', box).forEach((x) => { x.disabled = true; });
     chiama(`/api/tema/genera?g=${enc(g)}&tipo=${b.dataset.temaGenera}`);
   }));
@@ -2308,11 +2384,11 @@ async function sezioneTema(box, g) {
   $$('[data-tema-modifica]', box).forEach((b) => b.addEventListener('click', () => {
     const r = b.closest('[data-riga]');
     if (r.querySelector('.tema-mod')) return;
-    r.insertAdjacentHTML('beforeend', `<form class="row tema-mod"><input class="pill" name="m" placeholder="Una correzione, per esempio: make the center calmer" aria-label="Correzione per Gemini" required><button class="btn ink small">Invia</button><button type="button" class="btn ghost small" data-annulla-mod>Annulla</button></form>`);
+    r.insertAdjacentHTML('beforeend', `<form class="row tema-mod"><input class="pill" name="m" placeholder="${tr('x.app.tm_correzione_ph')}" aria-label="${tr('x.app.tm_correzione')}" required><button class="btn ink small">${tr('x.app.invia')}</button><button type="button" class="btn ghost small" data-annulla-mod>${tr('x.app.annulla')}</button></form>`);
     const f = r.querySelector('.tema-mod');
     f.m.focus();
     f.querySelector('[data-annulla-mod]').addEventListener('click', () => f.remove());
-    f.addEventListener('submit', (e) => { e.preventDefault(); r.querySelector('.tema-stato').innerHTML = '<span class="dots"><i></i><i></i><i></i></span> in generazione'; chiama(`/api/tema/genera?g=${enc(g)}&tipo=${b.dataset.temaModifica}&modifica=${enc(f.m.value)}`); });
+    f.addEventListener('submit', (e) => { e.preventDefault(); r.querySelector('.tema-stato').innerHTML = `<span class="dots"><i></i><i></i><i></i></span> ${nomeStatoTema('in generazione')}`; chiama(`/api/tema/genera?g=${enc(g)}&tipo=${b.dataset.temaModifica}&modifica=${enc(f.m.value)}`); });
   }));
   $$('[data-tema-prompt]', box).forEach((b) => b.addEventListener('click', () => {
     const r = b.closest('[data-riga]'), p = r.querySelector('.tema-prompt');
@@ -2328,22 +2404,22 @@ async function sezioneTema(box, g) {
     const url = URL.createObjectURL(file);
     const img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url; });
     URL.revokeObjectURL(url);
-    if (!img) { toast('Non riesco a leggere l\'immagine: serve un PNG o un JPG', true); return; }
+    if (!img) { toast(tr('x.app.tm_non_leggo'), true); return; }
     const [a, b] = FORMATI_TEMA_UI[tipo];
     const r = img.naturalWidth / img.naturalHeight;
-    const invia = () => chiama(`/api/tema/carica?g=${enc(g)}&tipo=${tipo}&est=${/jpe?g$/i.test(file.type) ? 'jpg' : 'png'}`, { body: file }, `${NOMI_TEMA[tipo]} caricato`);
+    const invia = () => chiama(`/api/tema/carica?g=${enc(g)}&tipo=${tipo}&est=${/jpe?g$/i.test(file.type) ? 'jpg' : 'png'}`, { body: file }, tr('x.app.tm_caricato', { nome: NOMI_TEMA[tipo] }));
     if (Math.abs(r / (a / b) - 1) <= 0.05) return invia();
     const riga = inp.closest('[data-riga]');
     riga.querySelector('.tema-avviso')?.remove();
-    riga.insertAdjacentHTML('beforeend', `<div class="tema-avviso">è ${formatoVicino(r)}, serve ${a}:${b}: il motore taglierà ai bordi <button type="button" class="btn small" data-stesso>Usa lo stesso</button><button type="button" class="btn ghost small" data-annulla-car>Annulla</button></div>`);
+    riga.insertAdjacentHTML('beforeend', `<div class="tema-avviso">${tr('x.app.tm_formato', { ha: formatoVicino(r), serve: `${a}:${b}` })} <button type="button" class="btn small" data-stesso>${tr('x.app.tm_usa_lo_stesso')}</button><button type="button" class="btn ghost small" data-annulla-car>${tr('x.app.annulla')}</button></div>`);
     riga.querySelector('[data-stesso]').addEventListener('click', invia);
     riga.querySelector('[data-annulla-car]').addEventListener('click', () => { riga.querySelector('.tema-avviso').remove(); inp.value = ''; });
   }));
   $('[data-voce]', box).addEventListener('click', () => moduloVoceTema(g, v, ridisegna));
   $('[data-usa-tema]', box).addEventListener('click', async () => {
-    try { await api(`/api/tema/usa?g=${enc(g)}`, { method: 'POST' }); toast('Il tema su misura veste il prototipo', false, { testo: 'Apri il prototipo', href: `#/g/${enc(g)}/digital` }); } catch (e) { toast(e.message, true); }
+    try { await api(`/api/tema/usa?g=${enc(g)}`, { method: 'POST' }); toast(tr('x.app.tm_veste'), false, { testo: tr('x.app.apri_prototipo'), href: `#/g/${enc(g)}/digital` }); } catch (e) { toast(e.message, true); }
   });
-  $('[data-proponi-tema]', box)?.addEventListener('click', () => chiama(`/api/tema/proponi?g=${enc(g)}`, {}, 'Proposto alla sessione Design per il catalogo'));
+  $('[data-proponi-tema]', box)?.addEventListener('click', () => chiama(`/api/tema/proponi?g=${enc(g)}`, {}, tr('x.app.tm_proposto')));
 }
 const FORMATI_TEMA_UI = { ambiente: [16, 9], plancia: [1, 1], dorso: [5, 7], terreni: [2, 1], segnalini: [2, 1] };
 const formatoVicino = (r) => [[16, 9], [4, 3], [3, 2], [1, 1], [2, 1], [5, 7], [3, 4], [2, 3], [9, 16]].reduce((m, [a, b]) => (Math.abs(a / b - r) < Math.abs(m[0] / m[1] - r) ? [a, b] : m)).join(':');
@@ -2352,14 +2428,14 @@ function rigaTema(g, r, { spento, occupata }) {
   const fermo = spento || (occupata && occupata.tipo !== r.tipo);   // un'immagine alla volta
   const img = r.file ? `<img src="${raw(g, r.file)}&v=${r.v}" alt="">` : '';
   const attesa = r.attesa && r.stato === 'da fare';
-  const stato = attesa ? 'in attesa dell\'ambiente' : `${ICONA_STATO[r.stato] || ''} ${r.stato}`;
-  const carica = `<label class="btn small${r.stato === 'da fare' ? '' : ' ghost'}">Carica<input type="file" accept="image/png,image/jpeg" data-tema-carica="${r.tipo}" hidden></label>`;
+  const stato = attesa ? tr('x.app.tm_attesa') : `${ICONA_STATO[r.stato] || ''} ${nomeStatoTema(r.stato)}`;
+  const carica = `<label class="btn small${r.stato === 'da fare' ? '' : ' ghost'}">${tr('x.app.carica_file')}<input type="file" accept="image/png,image/jpeg" data-tema-carica="${r.tipo}" hidden></label>`;
   let azioni = '';
   if (r.stato === 'in generazione') azioni = '';
   else if (attesa) azioni = carica;
-  else if (r.stato === 'da approvare') azioni = `<button type="button" class="btn ink small" data-tema-ok="${r.tipo}">Va bene</button><button type="button" class="btn small" data-tema-genera="${r.tipo}">Rifai</button><button type="button" class="btn ghost small" data-tema-modifica="${r.tipo}">Modifica…</button>`;
-  else if (r.stato === 'da fare') azioni = `<button type="button" class="btn ink small" data-tema-genera="${r.tipo}" ${fermo ? 'disabled' : ''}>Genera con Gemini</button>${carica}`;
-  else azioni = `<button type="button" class="btn small" data-tema-genera="${r.tipo}" ${fermo ? 'disabled' : ''}>Rifai</button>${carica}`;
+  else if (r.stato === 'da approvare') azioni = `<button type="button" class="btn ink small" data-tema-ok="${r.tipo}">${tr('x.app.tm_va_bene')}</button><button type="button" class="btn small" data-tema-genera="${r.tipo}">${tr('x.app.tm_rifai')}</button><button type="button" class="btn ghost small" data-tema-modifica="${r.tipo}">${tr('x.app.tm_modifica')}</button>`;
+  else if (r.stato === 'da fare') azioni = `<button type="button" class="btn ink small" data-tema-genera="${r.tipo}" ${fermo ? 'disabled' : ''}>${tr('x.app.tm_genera')}</button>${carica}`;
+  else azioni = `<button type="button" class="btn small" data-tema-genera="${r.tipo}" ${fermo ? 'disabled' : ''}>${tr('x.app.tm_rifai')}</button>${carica}`;
   if (r.prompt) azioni += `<button type="button" class="btn ghost small" data-tema-prompt aria-expanded="false">Prompt ▾</button>`;
   return `<div class="tema-riga" data-riga="${r.tipo}">
     <div class="tema-min${img ? '' : ' vuota'}">${img}</div>
@@ -2367,7 +2443,7 @@ function rigaTema(g, r, { spento, occupata }) {
       ${r.tipo === 'ambiente' ? `<p class="hint">${NOTE_TEMA.ambiente}</p>` : ''}
       ${r.errore ? `<p class="tema-err">${esc(r.errore)}</p>` : ''}</div>
     <div class="row tema-azioni">${azioni}</div>
-    ${r.prompt ? `<div class="tema-prompt" hidden><pre class="mono">${esc(r.prompt)}</pre><button type="button" class="btn small" data-copia-prompt="${r.tipo}">Copia</button></div>` : ''}
+    ${r.prompt ? `<div class="tema-prompt" hidden><pre class="mono">${esc(r.prompt)}</pre><button type="button" class="btn small" data-copia-prompt="${r.tipo}">${tr('x.app.copia')}</button></div>` : ''}
     ${r.ritagli.length ? `<div class="tema-ritagli${r.tipo === 'segnalini' ? ' scacchi' : ''}">${r.ritagli.map((x) => `<figure><img src="${raw(g, x.file)}&v=${r.v}" alt=""><figcaption>${esc(x.nome)}</figcaption></figure>`).join('')}</div>` : ''}
   </div>`;
 }
@@ -2377,12 +2453,12 @@ function moduloVoceTema(g, v, dopo) {
   const d = document.createElement('dialog');
   d.className = 'lib-dialog tema-voce';
   const campo = (k, t, area = false) => `<label class="nav-label" for="tv-${k}">${t}</label>${area ? `<textarea id="tv-${k}" name="${k}" rows="2">${esc(v[k] || '')}</textarea>` : `<input id="tv-${k}" class="pill" name="${k}" value="${esc(Array.isArray(v[k]) ? v[k].join(', ') : v[k] || '')}">`}`;
-  const coppie = (k) => `<label class="nav-label" for="tv-${k}">${k === 'terreni' ? 'Terreni' : 'Segnalini'} <span class="hint">8 righe: nome italiano | descrizione inglese</span></label><textarea id="tv-${k}" name="${k}" rows="8" class="mono">${esc((v[k] || []).map((c) => `${c[0]} | ${c[1]}`).join('\n'))}</textarea>`;
-  d.innerHTML = `<form method="dialog" data-f><h2>La voce del tema</h2>
-    ${campo('nome', 'Nome')}${campo('id', 'Id (kebab-case)')}${campo('riserva', 'Tema di riserva (id del catalogo)')}${campo('ambientazione', 'Ambientazione', true)}${campo('atmosfera', 'Atmosfera (3 parole)')}${campo('giochi', 'Giochi d\'esempio')}
-    ${campo('stile', 'Stile (inglese)', true)}${campo('palette', 'Palette (inglese)')}${campo('ambiente', 'Ambiente (inglese)', true)}${campo('plancia', 'Plancia (inglese)', true)}${campo('dorso', 'Dorso (inglese)', true)}
+  const coppie = (k) => `<label class="nav-label" for="tv-${k}">${k === 'terreni' ? tr('x.app.tm_terreni') : tr('x.app.tm_segnalini')} <span class="hint">${tr('x.app.tv_righe')}</span></label><textarea id="tv-${k}" name="${k}" rows="8" class="mono">${esc((v[k] || []).map((c) => `${c[0]} | ${c[1]}`).join('\n'))}</textarea>`;
+  d.innerHTML = `<form method="dialog" data-f><h2>${tr('x.app.tv_voce')}</h2>
+    ${campo('nome', tr('x.app.tv_nome'))}${campo('id', tr('x.app.tv_id'))}${campo('riserva', tr('x.app.tv_riserva'))}${campo('ambientazione', tr('x.app.tv_ambientazione'), true)}${campo('atmosfera', tr('x.app.tv_atmosfera'))}${campo('giochi', tr('x.app.tv_giochi'))}
+    ${campo('stile', tr('x.app.tv_stile'), true)}${campo('palette', tr('x.app.tv_palette'))}${campo('ambiente', tr('x.app.tv_ambiente'), true)}${campo('plancia', tr('x.app.tv_plancia'), true)}${campo('dorso', tr('x.app.tv_dorso'), true)}
     ${coppie('terreni')}${coppie('segnalini')}
-    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>Annulla</button><button class="btn ink">Salva</button></div></form>`;
+    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>${tr('x.app.annulla')}</button><button class="btn ink">${tr('x.app.salva')}</button></div></form>`;
   document.body.append(d);
   const f = $('[data-f]', d);
   $('[data-annulla]', d).addEventListener('click', () => d.close());
@@ -2394,18 +2470,18 @@ function moduloVoceTema(g, v, dopo) {
     for (const k of ['nome', 'id', 'riserva', 'ambientazione', 'atmosfera', 'stile', 'palette', 'ambiente', 'plancia', 'dorso']) voce[k] = String(fd.get(k) || '').trim();
     voce.giochi = String(fd.get('giochi') || '').split(',').map((x) => x.trim()).filter(Boolean);
     for (const k of ['terreni', 'segnalini']) voce[k] = String(fd.get(k) || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((c) => c[0]);
-    try { const st = await api(`/api/tema?g=${enc(g)}`, { method: 'PUT', body: JSON.stringify(voce) }); d.close(); toast(st.errori.length ? `La voce ha ancora ${st.errori.length} errori` : 'Voce del tema salvata', st.errori.length > 0); dopo(); } catch (err) { toast(err.message, true); }
+    try { const st = await api(`/api/tema?g=${enc(g)}`, { method: 'PUT', body: JSON.stringify(voce) }); d.close(); toast(st.errori.length === 1 ? tr('x.app.tv_errori1', { n: 1 }) : st.errori.length ? tr('x.app.tv_errori', { n: st.errori.length }) : tr('x.app.tv_salvata'), st.errori.length > 0); dopo(); } catch (err) { toast(err.message, true); }
   });
   d.showModal();
 }
 
 /* ---------- I miei asset (richiesta 23): la libreria personale con le categorie, più le immagini dei giochi ---------- */
-const TIPI_LIB = [['mappa', 'Mappe', 'Mappa'], ['mazzo', 'Mazzi', 'Mazzo'], ['tema', 'Temi', 'Tema'], ['plancia', 'Plance', 'Plancia'], ['immagine', 'Immagini', 'Immagine']];
+const TIPI_LIB = [['mappa', t('x.app.lib_mappe'), t('x.app.lib_mappa1')], ['mazzo', t('x.app.lib_mazzi'), t('x.app.lib_mazzo1')], ['tema', t('x.app.lib_temi'), t('x.app.lib_tema1')], ['plancia', t('x.app.lib_plance'), t('x.app.lib_plancia1')], ['immagine', t('x.app.lib_immagini'), t('x.app.lib_immagine1')]];
 const VUOTO_ASSET = {
-  mappa: 'Nessuna mappa: disegnala con <a href="#/crea/mappa">Mappe</a> o nell\'editor Caselle di un gioco, poi Salva in I miei asset.',
-  mazzo: 'Nessun mazzo: un mazzo su misura si salva dal pannello Il tuo gioco, con ⋯ sulla riga Mazzo.',
-  tema: 'Nessun tema: il tema di un gioco si salva dal pannello Il tuo gioco, con ⋯ sulla riga Tema.',
-  plancia: 'Nessuna plancia: la plancia di un gioco si salva dal pannello Il tuo gioco, con ⋯ sulla riga Plance.',
+  mappa: t('x.app.vuoto_mappa', { mappe: `<a href="#/crea/mappa">${t('nav.mappe')}</a>` }),
+  mazzo: t('x.app.vuoto_mazzo'),
+  tema: t('x.app.vuoto_tema'),
+  plancia: t('x.app.vuoto_plancia'),
 };
 const nomeTipo = (t) => (TIPI_LIB.find((x) => x[0] === t) || [, , t])[2];
 const giocoNome = (slug) => nomeGioco((S.giochi || []).find((g) => g.slug === slug) || { slug });
@@ -2460,21 +2536,21 @@ async function preparaAnteprima(v) {
 
 /** L'anteprima nel formato del tipo: mappa 16:10, mazzo a ventaglio, tema con l'ambiente, plancia, immagine. */
 function anteprimaAsset(v) {
-  if (v.mancante) return '<div class="asset-prev mancante"><span>file mancanti</span></div>';
-  if (v.tipo === 'mappa') return `<div class="asset-prev mappa">${v.anteprima ? `<img class="asset-base" src="${mini(v.anteprima)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${svgMappa(v.contenuto, !v.anteprima)}</div>`;   // M19.2: un progetto da un tabellone mostra la sua base
+  if (v.mancante) return `<div class="asset-prev mancante"><span>${tr('x.app.file_mancanti')}</span></div>`;
+  if (v.tipo === 'mappa') return `<div class="asset-prev mappa">${v.anteprima ? `<img class="asset-base" src="${mini(v.anteprima)}" alt="" loading="lazy" data-err="togli">` : ''}${svgMappa(v.contenuto, !v.anteprima)}</div>`;   // M19.2: un progetto da un tabellone mostra la sua base
   if (v.tipo === 'mazzo') return `<div class="asset-prev mazzo">${ventaglioMazzo(v.foglio) || '<span class="ventaglio"><i></i><i></i><i></i></span>'}</div>`;
-  return `<div class="asset-prev ${v.tipo}">${v.anteprima ? `<img src="${mini(v.anteprima)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('vuota');this.remove()">` : ''}</div>`;
+  return `<div class="asset-prev ${v.tipo}">${v.anteprima ? `<img src="${mini(v.anteprima)}" alt="" loading="lazy" data-err="padre">` : ''}</div>`;
 }
 
 function cardAsset(v) {
   const uso = v.usato_in?.length || 0;
   return `<article class="lib-card${v.mancante ? ' rotta' : ''}" data-lib="${esc(v.id)}" data-lib-tipo="${esc(v.tipo)}" data-q="${esc(`${v.nome} ${(v.tag || []).join(' ')} ${giocoNome(v.da_gioco || '')}`.toLowerCase())}">
     <a class="lib-card-img" href="#/asset/${enc(v.tipo)}/${enc(v.id)}" tabindex="-1">${anteprimaAsset(v)}</a>
-    <div class="lib-azioni"><button class="btn ink small" data-lib-usa ${v.mancante ? 'disabled' : ''}>Usa in un gioco</button><button class="btn small icon" data-lib-menu aria-label="Altre azioni" aria-haspopup="menu">⋯</button></div>
+    <div class="lib-azioni"><button class="btn ink small" data-lib-usa ${v.mancante ? 'disabled' : ''}>${t('x.app.usa_in_gioco')}</button><button class="btn small icon" data-lib-menu aria-label="${t('x.app.altre_azioni')}" aria-haspopup="menu">⋯</button></div>
     <div class="lib-card-testo"><div class="lib-card-titolo"><a href="#/asset/${enc(v.tipo)}/${enc(v.id)}"><b>${esc(v.nome)}</b></a><span class="nav-label">${esc(nomeTipo(v.tipo))}</span></div>
       <p class="mono lib-riassunto">${esc(v.riassunto || '')}</p>
-      ${v.mancante ? '<p class="lib-rotta">file mancanti</p>' : (v.da_gioco || v.origine?.gioco) ? `<p class="hint">da ${esc(giocoNome(v.da_gioco || v.origine?.gioco))}</p>` : ''}
-      <p class="mono lib-uso">${uso ? `usato in ${uso} ${uso === 1 ? 'gioco' : 'giochi'}` : 'non ancora usato'}</p></div></article>`;
+      ${v.mancante ? `<p class="lib-rotta">${t('x.app.file_mancanti')}</p>` : (v.da_gioco || v.origine?.gioco) ? `<p class="hint">${t('x.app.da_gioco', { nome: esc(giocoNome(v.da_gioco || v.origine?.gioco)) })}</p>` : ''}
+      <p class="mono lib-uso">${uso ? (uso === 1 ? t('x.app.usato_in_1', { n: uso }) : t('x.app.usato_in_n', { n: uso })) : t('x.app.non_usato')}</p></div></article>`;
 }
 
 /** Il menu ⋯ di una card o del dettaglio: Apri, Rinomina, Duplica, Apri nell'editor (mappe), Elimina. */
@@ -2482,7 +2558,7 @@ function menuAsset(btn, v, dopo) {
   document.querySelector('.lib-menu')?.remove();
   const m = Object.assign(document.createElement('div'), { className: 'lib-menu' });
   m.setAttribute('role', 'menu');
-  const voci = [['apri', 'Apri'], ['rinomina', 'Rinomina'], ['duplica', 'Duplica'], ...(v.tipo === 'mappa' && !v.mancante ? [['editor', 'Apri nell\'editor']] : []), ['elimina', 'Elimina']];
+  const voci = [['apri', tr('x.app.apri')], ['rinomina', tr('x.app.rinomina')], ['duplica', tr('x.app.duplica')], ...(v.tipo === 'mappa' && !v.mancante ? [['editor', tr('x.app.apri_editor')]] : []), ['elimina', tr('x.app.elimina')]];
   m.innerHTML = voci.map(([k, t]) => `<button role="menuitem" data-az="${k}"${k === 'elimina' ? ' class="pericolo"' : ''}>${t}</button>`).join('');
   document.body.append(m);
   const r = btn.getBoundingClientRect();
@@ -2498,13 +2574,13 @@ function menuAsset(btn, v, dopo) {
     const q = `id=${enc(v.id)}&tipo=${enc(v.tipo)}`;
     try {
       if (az === 'apri') location.hash = `#/asset/${enc(v.tipo)}/${enc(v.id)}`;
-      if (az === 'rinomina') { const n = prompt('Nuovo nome', v.nome); if (n?.trim()) { await api(`/api/libreria?${q}`, { method: 'PATCH', body: JSON.stringify({ nome: n }) }); toast(t('prog.rinominato')); dopo(); } }
-      if (az === 'duplica') { const c = await api(`/api/libreria/duplica?${q}`, { method: 'POST' }); toast(`${c.nome} è in I miei asset`); dopo(); }
+      if (az === 'rinomina') { const n = prompt(tr('x.app.nuovo_nome'), v.nome); if (n?.trim()) { await api(`/api/libreria?${q}`, { method: 'PATCH', body: JSON.stringify({ nome: n }) }); toast(t('prog.rinominato')); dopo(); } }
+      if (az === 'duplica') { const c = await api(`/api/libreria/duplica?${q}`, { method: 'POST' }); toast(tr('x.app.copia_in_asset', { nome: c.nome })); dopo(); }
       if (az === 'editor') apriMappaInEditor(v);
       if (az === 'elimina') {
         const n = v.usato_in?.length || 0;
-        if (confirm(n ? `È usato in ${n} ${n === 1 ? 'gioco' : 'giochi'}: quei giochi tengono la loro copia. Elimino ${v.nome}?` : `Elimino ${v.nome} da I miei asset?`)) {
-          await api(`/api/libreria?${q}`, { method: 'DELETE' }); toast('Eliminato da I miei asset');
+        if (confirm(n === 1 ? tr('x.app.conferma_usato_1', { n, nome: v.nome }) : n ? tr('x.app.conferma_usato_n', { n, nome: v.nome }) : tr('x.app.conferma_asset', { nome: v.nome }))) {
+          await api(`/api/libreria?${q}`, { method: 'DELETE' }); toast(tr('x.app.eliminato_asset'));
           if (location.hash.startsWith('#/asset/')) location.hash = '#/asset'; else dopo();
         }
       }
@@ -2524,26 +2600,26 @@ async function viewMieiAsset(page, route = []) {
   let cat = leggiLocale('reiner.asset.cat', 'tutti');
   let ordine = leggiLocale('reiner.asset.ordine', 'recenti');
   const giochi = [...new Map(tutti.map((a) => [a.g, a.gioco])).entries()];
-  const CART = { generate: 'Generati con l\'AI', finali: 'Finali', caricate: 'Caricati', riferimenti: 'Riferimenti' };
+  const CART = { generate: tr('x.app.g_generati'), finali: tr('x.app.c_finali'), caricate: tr('x.app.g_caricati'), riferimenti: tr('x.app.c_riferimenti') };
   const ridisegna = () => viewMieiAsset(page, route);
   const paint = () => {
     const ordinate = [...voci].sort(ordine === 'nome' ? (a, b) => a.nome.localeCompare(b.nome, 'it') : ordine === 'usati' ? (a, b) => (b.usato_in?.length || 0) - (a.usato_in?.length || 0) : (a, b) => (b.creato || '').localeCompare(a.creato || ''));
     const mostra = cat === 'tutti' ? ordinate : ordinate.filter((v) => v.tipo === cat);
     const immagini = cat === 'tutti' || cat === 'immagine';
-    page.innerHTML = `${head('I miei asset', 'Mappe, mazzi, temi e plance che hai salvato, più tutte le immagini dei tuoi giochi.', `<a class="btn ink" href="#/crea/2d/immagine">${icon('plus')}Crea asset</a>`)}
-      <div class="lib-barra"><div class="lib-cat" role="tablist" aria-label="Categorie">${[['tutti', 'Tutti'], ...TIPI_LIB.map(([t, p]) => [t, p])].map(([t, p]) => `<button role="tab" class="pill-tab" aria-selected="${t === cat}" data-cat="${t}">${p} <span class="mono">${t === 'tutti' ? voci.length + tutti.length : conta[t]}</span></button>`).join('')}</div>
-        <span class="spacer"></span><input type="search" class="pill" data-cerca placeholder="Cerca…" aria-label="Cerca per nome, tag o gioco">
-        <select class="pill" data-ordine aria-label="Ordine">${[['recenti', 'Recenti'], ['nome', 'Nome'], ['usati', 'Più usati']].map(([k, t]) => `<option value="${k}"${k === ordine ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-      ${cat !== 'immagine' ? (voci.length ? '' : '<div class="lib-invito">Salva qui mappe, mazzi e temi per riusarli in altri giochi: nell\'editor Caselle, nel pannello Il tuo gioco o in chat ("salva questa mappa come Valle del fiume").</div>') : ''}
+    page.innerHTML = `${head(t('nav.miei_asset'), t('x.app.asset_miei_desc'), `<a class="btn ink" href="#/crea/2d/immagine">${icon('plus')}${t('x.app.crea_asset')}</a>`)}
+      <div class="lib-barra"><div class="lib-cat" role="tablist" aria-label="${t('x.app.categorie')}">${[['tutti', t('x.app.tutti')], ...TIPI_LIB.map(([t, p]) => [t, p])].map(([t, p]) => `<button role="tab" class="pill-tab" aria-selected="${t === cat}" data-cat="${t}">${p} <span class="mono">${t === 'tutti' ? voci.length + tutti.length : conta[t]}</span></button>`).join('')}</div>
+        <span class="spacer"></span><input type="search" class="pill" data-cerca placeholder="${t('x.app.cerca_punti')}" aria-label="${t('x.app.cerca_nome_tag')}">
+        <select class="pill" data-ordine aria-label="${t('x.app.ordine')}">${[['recenti', t('x.app.o_recenti')], ['nome', t('x.app.tv_nome')], ['usati', t('x.app.o_usati')]].map(([k, l]) => `<option value="${k}"${k === ordine ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${cat !== 'immagine' ? (voci.length ? '' : `<div class="lib-invito">${t('x.app.lib_invito')}</div>`) : ''}
       ${cat !== 'immagine' && cat !== 'tutti' && !mostra.length ? `<p class="empty-line">${VUOTO_ASSET[cat]}</p>` : ''}
       ${mostra.length ? `<div class="lib-griglia">${mostra.map(cardAsset).join('')}</div>` : ''}
-      ${immagini ? `${cat === 'tutti' ? '<h2 class="sez-titolo">Immagini</h2>' : ''}<div class="row lib-filtri">
-        <select class="pill" data-g aria-label="Gioco"><option value="">Tutti i giochi</option>${giochi.map(([g, n]) => `<option value="${esc(g)}">${esc(n)}</option>`).join('')}</select>
-        <select class="pill" data-c aria-label="Cartella"><option value="">Tutte le cartelle</option>${Object.entries(CART).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+      ${immagini ? `${cat === 'tutti' ? `<h2 class="sez-titolo">${t('x.app.lib_immagini')}</h2>` : ''}<div class="row lib-filtri">
+        <select class="pill" data-g aria-label="${t('x.app.gioco')}"><option value="">${t('x.app.tutti_giochi')}</option>${giochi.map(([g, n]) => `<option value="${esc(g)}">${esc(n)}</option>`).join('')}</select>
+        <select class="pill" data-c aria-label="${t('x.app.cartella')}"><option value="">${t('x.app.tutte_cartelle')}</option>${Object.entries(CART).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
         <span class="hint mono" data-n></span></div>
         ${tutti.length ? `<div class="asset-grid">${tutti.map((a) => `<a class="asset-card" href="${raw(a.g, a.p)}" target="_blank" rel="noopener" data-g="${esc(a.g)}" data-c="${esc(a.cartella)}" data-q="${esc(`${a.nome} ${a.gioco}`.toLowerCase())}" title="${esc(a.nome)}">
           <img src="${mini(`${raw(a.g, a.p)}`)}" alt="${esc(a.nome)}" loading="lazy"><span>${esc(a.nome)}</span><small>${esc(a.gioco)} · ${esc(CART[a.cartella] || a.cartella)}</small></a>`).join('')}</div>`
-          : '<p class="empty-line">Ancora nessuna immagine. Caricale nella scheda Asset di un gioco o creale da "Crea asset".</p>'}` : ''}`;
+          : `<p class="empty-line">${t('x.app.asset_vuoto')}</p>`}` : ''}`;
     $$('[data-cat]', page).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; scriviLocale('reiner.asset.cat', cat); paint(); }));
     $('[data-ordine]', page).addEventListener('change', (e) => { ordine = e.target.value; scriviLocale('reiner.asset.ordine', ordine); paint(); });
     const sg = $('[data-g]', page), sc = $('[data-c]', page), n = $('[data-n]', page), cerca = $('[data-cerca]', page);
@@ -2552,7 +2628,7 @@ async function viewMieiAsset(page, route = []) {
       $$('.lib-card', page).forEach((el) => { el.hidden = Boolean(q) && !el.dataset.q.includes(q); });
       let k = 0;
       $$('.asset-card', page).forEach((el) => { const ok = (!sg?.value || el.dataset.g === sg.value) && (!sc?.value || el.dataset.c === sc.value) && (!q || el.dataset.q.includes(q)); el.hidden = !ok; k += ok; });
-      if (n) n.textContent = `${k} immagini`;
+      if (n) n.textContent = k === 1 ? tr('x.app.n_immagini1', { n: 1 }) : tr('x.app.n_immagini', { n: k });
     };
     sg?.addEventListener('change', filtra); sc?.addEventListener('change', filtra); cerca.addEventListener('input', filtra); filtra();
   };
@@ -2569,7 +2645,7 @@ async function viewMieiAsset(page, route = []) {
 /** Il dettaglio di un asset (#/asset/<tipo>/<id>): anteprima grande, nome e descrizione modificabili, tag, dove è usato. */
 async function viewDettaglioAsset(page, tipo, id) {
   const v = await preparaAnteprima(await api(`/api/libreria/voce?id=${enc(id)}&tipo=${enc(tipo)}`).catch(() => null));
-  if (!v) { page.innerHTML = `${head('Asset non trovato', '')}<a class="btn" href="#/asset">I miei asset</a>`; return; }
+  if (!v) { page.innerHTML = `${head(t('x.app.asset_non_trovato'), '')}<a class="btn" href="#/asset">${t('nav.miei_asset')}</a>`; return; }
   S.assetNome = v.nome;
   renderTop();
   const ridisegna = () => viewDettaglioAsset(page, tipo, id);
@@ -2580,20 +2656,20 @@ async function viewDettaglioAsset(page, tipo, id) {
     <div class="lib-dett-img">${anteprimaAsset(v)}</div>
     <div class="lib-dett-info">
       <span class="nav-label">${esc(nomeTipo(v.tipo))}</span>
-      <input class="lib-dett-nome" data-campo="nome" value="${esc(v.nome)}" aria-label="Nome">
-      <textarea class="lib-dett-desc" data-campo="descrizione" rows="2" placeholder="Una riga che dice cos'è (facoltativa)" aria-label="Descrizione">${esc(v.descrizione || '')}</textarea>
+      <input class="lib-dett-nome" data-campo="nome" value="${esc(v.nome)}" aria-label="${t('x.app.tv_nome')}">
+      <textarea class="lib-dett-desc" data-campo="descrizione" rows="2" placeholder="${t('x.app.desc_ph')}" aria-label="${t('x.app.descrizione')}">${esc(v.descrizione || '')}</textarea>
       <p class="mono lib-riassunto">${esc(v.riassunto || '')}</p>
       ${righe.length ? `<ul class="lib-equilibrio">${righe.map((r) => `<li class="${esc(r.stato)}">${esc(r.frase)}</li>`).join('')}</ul>` : ''}
-      <label class="nav-label" for="lib-tag">Tag</label><input id="lib-tag" class="pill" data-campo="tag" value="${esc((v.tag || []).join(', '))}" placeholder="territori, fantasy">
-      <p class="hint">Da ${esc(giocoNome(v.da_gioco || v.origine?.gioco || ''))}${v.creato ? `, ${new Date(v.creato).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}` : ''}</p>
-      <p class="nav-label">Usato in</p>
-      ${v.usato_in?.length ? `<ul class="lib-usato">${v.usato_in.map((g) => `<li><a href="#/g/${enc(g)}/digital">${esc(giocoNome(g))}</a></li>`).join('')}</ul>` : '<p class="hint">Non ancora usato.</p>'}
-      <div class="row"><button class="btn ink" data-lib-usa ${v.mancante ? 'disabled' : ''}>Usa in un gioco</button><button class="btn icon" data-lib-menu aria-label="Altre azioni">⋯</button></div>
+      <label class="nav-label" for="lib-tag">${t('x.app.tag')}</label><input id="lib-tag" class="pill" data-campo="tag" value="${esc((v.tag || []).join(', '))}" placeholder="${t('x.app.tag_ph')}">
+      <p class="hint">${t('x.app.da_maiusc', { nome: esc(giocoNome(v.da_gioco || v.origine?.gioco || '')) })}${v.creato ? `, ${new Date(v.creato).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}` : ''}</p>
+      <p class="nav-label">${t('x.app.usato_in_titolo')}</p>
+      ${v.usato_in?.length ? `<ul class="lib-usato">${v.usato_in.map((g) => `<li><a href="#/g/${enc(g)}/digital">${esc(giocoNome(g))}</a></li>`).join('')}</ul>` : `<p class="hint">${t('x.app.non_usato_frase')}</p>`}
+      <div class="row"><button class="btn ink" data-lib-usa ${v.mancante ? 'disabled' : ''}>${t('x.app.usa_in_gioco')}</button><button class="btn icon" data-lib-menu aria-label="${t('x.app.altre_azioni')}">⋯</button></div>
     </div></div>`;
   // nome, descrizione e tag si salvano quando si esce dal campo
   $$('[data-campo]', page).forEach((el) => el.addEventListener('change', async () => {
     const k = el.dataset.campo;
-    try { await api(`/api/libreria?id=${enc(id)}&tipo=${enc(tipo)}`, { method: 'PATCH', body: JSON.stringify({ [k]: k === 'tag' ? el.value.split(',') : el.value }) }); toast('Salvato'); } catch (err) { toast(err.message, true); }
+    try { await api(`/api/libreria?id=${enc(id)}&tipo=${enc(tipo)}`, { method: 'PATCH', body: JSON.stringify({ [k]: k === 'tag' ? el.value.split(',') : el.value }) }); toast(t('x.app.salvato')); } catch (err) { toast(err.message, true); }
   }));
   $('[data-lib-usa]', page).addEventListener('click', () => usaAssetDialog(v, { dopo: ridisegna }));
   $('[data-lib-menu]', page).addEventListener('click', (e) => menuAsset(e.currentTarget, v, ridisegna));
@@ -2603,12 +2679,12 @@ async function viewDettaglioAsset(page, tipo, id) {
 function salvaInAsset(slug, tipo, { nome = '', contenitore = '' } = {}) {
   const d = document.createElement('dialog');
   d.className = 'lib-dialog';
-  d.innerHTML = `<form method="dialog" data-f><h2>Salva in I miei asset</h2>
-    <label class="nav-label" for="la-nome">Nome</label><input id="la-nome" name="nome" class="pill" required value="${esc(nome)}">
-    <label class="nav-label" for="la-desc">Descrizione <span class="hint">facoltativa</span></label><input id="la-desc" name="descrizione" class="pill" placeholder="Una riga">
-    <label class="nav-label" for="la-tag">Tag <span class="hint">facoltativi, separati da virgola</span></label><input id="la-tag" name="tag" class="pill" placeholder="territori, fantasy">
+  d.innerHTML = `<form method="dialog" data-f><h2>${tr('x.app.salva_titolo')}</h2>
+    <label class="nav-label" for="la-nome">${tr('x.app.tv_nome')}</label><input id="la-nome" name="nome" class="pill" required value="${esc(nome)}">
+    <label class="nav-label" for="la-desc">${tr('x.app.descrizione')} <span class="hint">${tr('x.app.facoltativa')}</span></label><input id="la-desc" name="descrizione" class="pill" placeholder="${tr('x.app.una_riga')}">
+    <label class="nav-label" for="la-tag">${tr('x.app.tag')} <span class="hint">${tr('x.app.facoltativi_virgola')}</span></label><input id="la-tag" name="tag" class="pill" placeholder="${tr('x.app.tag_ph')}">
     <p class="lib-conflitto" data-conf hidden></p>
-    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>Annulla</button><span data-scelte></span><button class="btn ink" data-salva>Salva</button></div></form>`;
+    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>${tr('x.app.annulla')}</button><span data-scelte></span><button class="btn ink" data-salva>${tr('x.app.salva')}</button></div></form>`;
   document.body.append(d);
   const f = $('[data-f]', d);
   const invia = async (extra = '') => {
@@ -2618,16 +2694,16 @@ function salvaInAsset(slug, tipo, { nome = '', contenitore = '' } = {}) {
     const j = await r.json().catch(() => ({}));
     if (r.status === 409) {
       $('[data-conf]', d).hidden = false;
-      $('[data-conf]', d).textContent = j.errore || 'C\'è già un asset con questo nome.';
-      $('[data-scelte]', d).innerHTML = '<button type="button" class="btn" data-sost>Sostituisci</button><button type="button" class="btn" data-nuovo>Salva come nuovo</button>';
+      $('[data-conf]', d).textContent = j.errore || tr('x.app.gia_asset');
+      $('[data-scelte]', d).innerHTML = `<button type="button" class="btn" data-sost>${tr('x.app.sostituisci')}</button><button type="button" class="btn" data-nuovo>${tr('x.app.salva_nuovo')}</button>`;
       $('[data-salva]', d).hidden = true;
       $('[data-sost]', d).addEventListener('click', () => invia('&sostituisci=1'));
       $('[data-nuovo]', d).addEventListener('click', () => invia('&nuovo=1'));
       return;
     }
-    if (!r.ok) { toast(j.errore || 'Non riesco a salvarlo', true); return; }
+    if (!r.ok) { toast(j.errore || tr('x.app.non_salvo'), true); return; }
     d.close();
-    toast(`${j.nome} è in I miei asset`, false, { testo: 'Apri', href: `#/asset/${enc(j.tipo)}/${enc(j.id)}` });
+    toast(tr('x.app.copia_in_asset', { nome: j.nome }), false, { testo: tr('x.app.apri'), href: `#/asset/${enc(j.tipo)}/${enc(j.id)}` });
   };
   f.addEventListener('submit', (e) => { e.preventDefault(); invia(); });
   $('[data-annulla]', d).addEventListener('click', () => d.close());
@@ -2641,22 +2717,22 @@ async function usaAssetDialog(v, { dopo, poi, gioco } = {}) {
   const d = document.createElement('dialog');
   d.className = 'lib-dialog';
   const pre = gioco || S.game?.slug || '';
-  d.innerHTML = `<form method="dialog" data-f><h2>Usa «${esc(v.nome)}» in un gioco</h2>
-    <label class="nav-label" for="lu-g">Gioco</label>
-    <div class="row"><select id="lu-g" class="pill" data-g>${opzioniGiochi().replace('<option value="__nuovo__" selected>Nuovo gioco</option>', '').replace(pre ? `value="${esc(pre)}"` : '§', `value="${esc(pre)}" selected`)}<option value="__nuovo__">Un gioco nuovo…</option></select>
-      <input class="pill" data-nuovo-nome placeholder="Nome del gioco nuovo" aria-label="Nome del gioco nuovo" hidden></div>
-    ${v.tipo === 'mappa' ? `<p class="nav-label">Dove</p><div class="seg" role="group" aria-label="Dove">${[['tabellone', 'Tabellone comune'], ['plancia', 'Plancia del giocatore']].map(([k, t], i) => `<button type="button" data-dove="${k}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>` : ''}
+  d.innerHTML = `<form method="dialog" data-f><h2>${tr('x.app.usa_titolo', { nome: esc(v.nome) })}</h2>
+    <label class="nav-label" for="lu-g">${tr('x.app.gioco')}</label>
+    <div class="row"><select id="lu-g" class="pill" data-g>${opzioniGiochi().replace(opzioneNuovo(), '').replace(pre ? `value="${esc(pre)}"` : '§', `value="${esc(pre)}" selected`)}<option value="__nuovo__">${tr('x.app.gioco_nuovo_opz')}</option></select>
+      <input class="pill" data-nuovo-nome placeholder="${tr('x.app.nome_gioco_nuovo')}" aria-label="${tr('x.app.nome_gioco_nuovo')}" hidden></div>
+    ${v.tipo === 'mappa' ? `<p class="nav-label">${tr('x.app.dove')}</p><div class="seg" role="group" aria-label="${tr('x.app.dove')}">${[['tabellone', tr('x.app.tabellone_comune')], ['plancia', tr('x.app.plancia_giocatore')]].map(([k, l], i) => `<button type="button" data-dove="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>` : ''}
     <div class="lib-conflitto" data-conf hidden></div>
     <p class="hint" data-cosa></p>
-    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>Annulla</button><button class="btn ink" data-usa>Usa</button></div></form>`;
+    <div class="row lib-dialog-piede"><button type="button" class="btn ghost" data-annulla>${tr('x.app.annulla')}</button><button class="btn ink" data-usa>${tr('x.app.usa')}</button></div></form>`;
   document.body.append(d);
   let modo = 'sostituisci', dove = 'tabellone', conf = { ha: false };
   const sel = $('[data-g]', d), nn = $('[data-nuovo-nome]', d);
   const cosa = () => {
-    const dove_t = dove === 'plancia' ? 'la plancia del giocatore' : 'il tabellone';
+    const dove_t = dove === 'plancia' ? tr('x.app.la_plancia') : tr('x.app.il_tabellone');
     $('[data-cosa]', d).textContent = v.tipo === 'mappa'
-      ? `Scrive caselle-bozza.json e aspetto.json → ${modo === 'aggiungi' ? 'un contenitore in più' : dove_t} (${v.riassunto}), e la applica: il prototipo la gioca.`
-      : `Scrive aspetto.json → ${{ mazzo: 'carte', tema: 'tema', plancia: 'plance' }[v.tipo]} (${v.riassunto}).`;
+      ? tr('x.app.scrive_mappa', { dove: modo === 'aggiungi' ? tr('x.app.un_contenitore') : dove_t, riassunto: v.riassunto })
+      : tr('x.app.scrive_aspetto', { dove: { mazzo: 'carte', tema: 'tema', plancia: 'plance' }[v.tipo], riassunto: v.riassunto });
   };
   const controlla = async () => {
     const g = sel.value;
@@ -2666,7 +2742,7 @@ async function usaAssetDialog(v, { dopo, poi, gioco } = {}) {
     box.hidden = !conf.ha;
     if (conf.ha) {
       modo = v.tipo === 'mappa' ? 'aggiungi' : 'sostituisci';
-      box.innerHTML = `<p>⚠ ${esc(giocoNome(g))} ${esc(conf.testo)}.</p>${v.tipo === 'mappa' ? `<div class="seg" role="group" aria-label="Cosa fare">${[['sostituisci', 'Sostituisci'], ['aggiungi', 'Aggiungi come nuovo contenitore']].map(([k, t]) => `<button type="button" data-modo="${k}" aria-pressed="${k === modo}">${t}</button>`).join('')}</div>` : '<p class="hint">Si sostituisce: quello di prima resta in cronologia/ nel gioco.</p>'}`;
+      box.innerHTML = `<p>⚠ ${esc(giocoNome(g))} ${esc(conf.testo)}.</p>${v.tipo === 'mappa' ? `<div class="seg" role="group" aria-label="${tr('x.app.cosa_fare')}">${[['sostituisci', tr('x.app.sostituisci')], ['aggiungi', tr('x.app.aggiungi_contenitore')]].map(([k, l]) => `<button type="button" data-modo="${k}" aria-pressed="${k === modo}">${l}</button>`).join('')}</div>` : `<p class="hint">${tr('x.app.si_sostituisce')}</p>`}`;
       $$('[data-modo]', box).forEach((b) => b.addEventListener('click', () => { modo = b.dataset.modo; $$('[data-modo]', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); cosa(); }));
     } else modo = 'sostituisci';
     cosa();
@@ -2682,8 +2758,8 @@ async function usaAssetDialog(v, { dopo, poi, gioco } = {}) {
       const g = await giocoDestinazione(sel.value, nn.value.trim());
       const r = await api(`/api/libreria/usa?g=${enc(g)}&id=${enc(v.id)}&tipo=${enc(v.tipo)}&modo=${modo}${v.tipo === 'mappa' && modo !== 'aggiungi' ? `&dove=${dove}` : ''}`, { method: 'POST' });
       d.close();
-      if (r.applicata === false) toast(`${v.nome} è nell'editor di ${giocoNome(g)}: ${r.errori?.[0] || 'da sistemare'}`, true, { testo: 'Apri l\'editor', href: `#/g/${enc(g)}/caselle` });
-      else toast(`${v.nome} è in ${giocoNome(g)}`, false, { testo: 'Apri il prototipo', href: `#/g/${enc(g)}/digital` });
+      if (r.applicata === false) toast(tr('x.app.in_editor', { nome: v.nome, gioco: giocoNome(g), errore: r.errori?.[0] || tr('x.app.da_sistemare') }), true, { testo: tr('x.app.apri_leditor'), href: `#/g/${enc(g)}/caselle` });
+      else toast(tr('x.app.e_in_gioco', { nome: v.nome, gioco: giocoNome(g) }), false, { testo: tr('x.app.apri_prototipo'), href: `#/g/${enc(g)}/digital` });
       if (poi) poi(g); else dopo?.();
     } catch (err) { toast(err.message, true); }
   });
@@ -2700,9 +2776,9 @@ async function idrataTemi() {
     if (!st?.voce) { el.remove(); continue; }
     const v = st.voce;
     el.innerHTML = `${st.riserva ? `<img src="${mini(`/temi/${st.riserva.id}/ambiente.png`)}" alt="" loading="lazy">` : '<span class="tema-card-vuota"></span>'}
-      <span class="tema-card-testo"><span class="nav-label">Tema su misura</span><b>${esc(v.nome || v.id || '')}</b><span class="hint">${esc(String(v.atmosfera || '').split(',').map((x) => x.trim()).filter(Boolean).join(' · '))}</span>
-        ${st.riserva ? `<span class="mono hint">riserva: ${esc(st.riserva.nome)}</span>` : ''}${st.errori.length ? `<span class="tema-err">${st.errori.length} errori nella voce: il co-designer li corregge</span>` : ''}</span>
-      <button type="button" class="btn ink small" data-apri-asset>Apri nell'Asset 2D</button>`;
+      <span class="tema-card-testo"><span class="nav-label">${tr('x.app.tema_su_misura')}</span><b>${esc(v.nome || v.id || '')}</b><span class="hint">${esc(String(v.atmosfera || '').split(',').map((x) => x.trim()).filter(Boolean).join(' · '))}</span>
+        ${st.riserva ? `<span class="mono hint">${tr('x.app.tm_riserva', { nome: esc(st.riserva.nome) })}</span>` : ''}${st.errori.length ? `<span class="tema-err">${st.errori.length === 1 ? tr('x.app.card_errori1', { n: 1 }) : tr('x.app.card_errori', { n: st.errori.length })}</span>` : ''}</span>
+      <button type="button" class="btn ink small" data-apri-asset>${tr('x.app.apri_asset2d')}</button>`;
     el.querySelector('[data-apri-asset]').addEventListener('click', () => { sessionStorage.setItem('reiner.asset.gioco', g); location.hash = '#/crea/2d/plance'; });
   }
 }
@@ -2720,16 +2796,16 @@ async function idrataRisorse() {
       .map((v) => ({ lib: v.lib, id: v.id, nome: v.nome, stile: v.stile || '', src: `/componenti/${v.lib}/${v.file}`, q: [v.nome, v.id, ...(v.sinonimi || []), String(v.stile || '').replace(/-/g, ' ')].join(' ').toLowerCase() }))
       .sort((x, y) => x.nome.localeCompare(y.nome, 'it') || !!x.stile - !!y.stile || x.stile.localeCompare(y.stile));
     const di = (p) => `immagini/risorse/${p.lib}-${p.id}${p.stile ? `--${p.stile}` : ''}.png`;
-    const bottone = (r, p) => `<button type="button" class="ris-img" aria-pressed="${r.immagine === di(p)}" data-ris-k="${esc(r.k)}" data-ris-lib="${p.lib}" data-ris-id="${esc(p.id)}" data-ris-stile="${esc(p.stile)}" title="${esc(p.nome)} · libreria ${p.lib}${p.stile ? ` · stile ${esc(p.stile)}` : ''}"><img src="${mini(p.src)}" alt="" loading="lazy"><span>${esc(p.nome)}</span></button>`;
-    el.innerHTML = `<span class="nav-label">Immagini delle risorse dalla libreria</span>${righe.map((r, i) => `<div class="ris-riga" data-ris-riga="${i}"><span class="ris-nome">${r.immagine ? `<img src="${raw(g, `digital/${r.immagine}`)}" alt="" title="Quella di adesso">` : ''}<b>${esc(r.etichetta)}</b>
-        <input type="search" class="ris-cerca" placeholder="Cerca risorsa" aria-label="Cerca risorsa per ${esc(r.etichetta)}" data-ris-cerca></span>
+    const bottone = (r, p) => `<button type="button" class="ris-img" aria-pressed="${r.immagine === di(p)}" data-ris-k="${esc(r.k)}" data-ris-lib="${p.lib}" data-ris-id="${esc(p.id)}" data-ris-stile="${esc(p.stile)}" title="${tr('x.app.ris_titolo', { nome: esc(p.nome), lib: p.lib })}${p.stile ? ` · ${tr('x.app.ris_stile', { stile: esc(p.stile) })}` : ''}"><img src="${mini(p.src)}" alt="" loading="lazy"><span>${esc(p.nome)}</span></button>`;
+    el.innerHTML = `<span class="nav-label">${tr('x.app.ris_immagini')}</span>${righe.map((r, i) => `<div class="ris-riga" data-ris-riga="${i}"><span class="ris-nome">${r.immagine ? `<img src="${raw(g, `digital/${r.immagine}`)}" alt="" title="${tr('x.app.quella_adesso')}">` : ''}<b>${esc(r.etichetta)}</b>
+        <input type="search" class="ris-cerca" placeholder="${tr('x.app.cerca_risorsa')}" aria-label="${tr('x.app.cerca_risorsa_per', { nome: esc(r.etichetta) })}" data-ris-cerca></span>
       <div class="ris-opz">${r.proposte.map((p) => bottone(r, p)).join('')}</div></div>`).join('')}`;
     el.addEventListener('input', (e) => {
       const c = e.target.closest('[data-ris-cerca]');
       if (!c) return;
       const riga = c.closest('.ris-riga'), r = righe[+riga.dataset.risRiga], v = c.value.trim().toLowerCase();
       const lista = v ? tutte.filter((p) => p.q.includes(v)) : r.proposte;
-      riga.querySelector('.ris-opz').innerHTML = lista.slice(0, 24).map((p) => bottone(r, p)).join('') + (lista.length > 24 ? `<span class="hint">altre ${lista.length - 24}: scrivi di più</span>` : '') || '<span class="hint">Nessuna risorsa con questo nome</span>';
+      riga.querySelector('.ris-opz').innerHTML = lista.slice(0, 24).map((p) => bottone(r, p)).join('') + (lista.length > 24 ? `<span class="hint">${tr('x.app.ris_altre', { n: lista.length - 24 })}</span>` : '') || `<span class="hint">${tr('x.app.ris_nessuna')}</span>`;
     });
     el.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-ris-k]');
@@ -2741,8 +2817,8 @@ async function idrataRisorse() {
         $$('[data-ris-k]', riga).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         const nome = riga.querySelector('.ris-nome');
         nome.querySelector('img')?.remove();
-        nome.insertAdjacentHTML('afterbegin', `<img src="${raw(g, `digital/${r.immagine}`)}" alt="" title="Quella di adesso">`);
-        toast(`${riga.querySelector('b').textContent}: immagine scelta · sul tavolo alla prossima Prova il gioco`);
+        nome.insertAdjacentHTML('afterbegin', `<img src="${raw(g, `digital/${r.immagine}`)}" alt="" title="${tr('x.app.quella_adesso')}">`);
+        toast(tr('x.app.ris_scelta', { nome: riga.querySelector('b').textContent }));
       } catch (err) { toast(err.message, true); }
     });
   }
@@ -2760,9 +2836,9 @@ async function idrataFigure(root = document) {
   for (const el of $$('.lib-fig:not([data-pronta])', root)) {
     el.dataset.pronta = '1';
     const v = await preparaAnteprima(await vocePerFig(el.dataset.libFig));
-    if (!v) { el.classList.add('persa'); el.title = 'Non è più in I miei asset'; continue; }
+    if (!v) { el.classList.add('persa'); el.title = tr('x.app.non_piu_asset'); continue; }
     el.innerHTML = `${anteprimaAsset(v)}<span class="lib-fig-testo"><b>${esc(v.nome)}</b><span class="nav-label">${esc(nomeTipo(v.tipo))}</span><span class="mono">${esc(v.riassunto || '')}</span></span>
-      <span class="row"><button type="button" class="btn ink small" data-fig-usa ${v.mancante ? 'disabled' : ''}>Usa</button><a class="btn ghost small" href="#/asset/${enc(v.tipo)}/${enc(v.id)}">Ispeziona</a></span>`;
+      <span class="row"><button type="button" class="btn ink small" data-fig-usa ${v.mancante ? 'disabled' : ''}>${tr('x.app.usa')}</button><a class="btn ghost small" href="#/asset/${enc(v.tipo)}/${enc(v.id)}">${tr('x.app.ispeziona')}</a></span>`;
     $('[data-fig-usa]', el)?.addEventListener('click', () => usaAssetDialog(v, { gioco: S.game?.slug, dopo: () => _vociLib.clear() }));
   }
 }
@@ -2771,40 +2847,40 @@ new MutationObserver(() => { if (document.querySelector('.lib-fig:not([data-pron
 
 /* ---------- Crea mappa (M19.2): i progetti di mappa, cioè le mappe di I miei asset ---------- */
 const INIZIA_MAPPA = [
-  ['vuoto', 'Vuoto', 'tela bianca', '<rect x="5" y="6" width="22" height="20" rx="2"/>'],
-  ['griglia', 'Griglia', 'righe · colonne', '<path d="M5 6h22v20H5zM5 13h22M5 19h22M12 6v20M19 6v20"/>'],
-  ['esagoni', 'Esagoni', 'anelli', '<path d="M16 5l9 5v10l-9 5-9-5V10z"/>'],
-  ['territori', 'Territori', 'regioni', '<path d="M5 10l8-5 9 2 5 8-3 9-9 3-8-4-3-7zM13 5l2 9-10 1M15 14l9 9M15 14l11-2"/>'],
+  ['vuoto', t('x.app.mp_vuoto'), t('x.app.mp_tela'), '<rect x="5" y="6" width="22" height="20" rx="2"/>'],
+  ['griglia', t('x.app.mp_griglia'), t('x.app.mp_righe_col'), '<path d="M5 6h22v20H5zM5 13h22M5 19h22M12 6v20M19 6v20"/>'],
+  ['esagoni', t('x.app.mp_esagoni'), t('x.app.mp_anelli'), '<path d="M16 5l9 5v10l-9 5-9-5V10z"/>'],
+  ['territori', t('x.app.mp_territori'), t('x.app.mp_regioni'), '<path d="M5 10l8-5 9 2 5 8-3 9-9 3-8-4-3-7zM13 5l2 9-10 1M15 14l9 9M15 14l11-2"/>'],
 ];
 async function viewCreaMappa(page) {
   const [lib, cat, stili] = await Promise.all([api('/api/libreria').catch(() => ({ voci: [] })), getJSON('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
-  const tabelloni = [...(cat.tabelloni || []), ...stili.basi.map((b) => ({ id: b.id, nome: b.nome, tipo_base: 'base di stile' }))];   // D10
+  const tabelloni = [...(cat.tabelloni || []), ...stili.basi.map((b) => ({ id: b.id, nome: b.nome, tipo_base: t('x.app.base_di_stile') }))];   // D10
   let voci = await Promise.all(lib.voci.filter((v) => v.tipo === 'mappa').map(preparaAnteprima));
   let ordine = leggiLocale('reiner.mappe.ordine', 'recenti');
   let cerca = '', tutti = false, nuovo = '';
-  const data = (v) => new Date(v.modificato || v.creato || 0).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+  const data = (v) => new Date(v.modificato || v.creato || 0).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
   const card = (v) => {
     const uso = v.usato_in?.length || 0;
     return `<article class="lib-card mp-card${v.id === nuovo ? ' mp-nuovo' : ''}" data-prog="${esc(v.id)}">
       <a class="lib-card-img" href="#/crea/mappa/${enc(v.id)}" tabindex="-1">${anteprimaAsset(v)}</a>
-      <div class="lib-azioni"><a class="btn ink small" href="#/crea/mappa/${enc(v.id)}">Apri</a><button class="btn small icon" data-mp-menu aria-label="Altre azioni" aria-haspopup="menu">⋯</button></div>
-      <div class="lib-card-testo"><div class="lib-card-titolo"><b data-mp-titolo>${esc(v.nome)}</b><span class="nav-label">Mappa</span></div>
-        <p class="mono lib-riassunto">modificato ${esc(data(v))}</p>
-        <p class="mono lib-uso">${uso ? `usato in ${uso} ${uso === 1 ? 'gioco' : 'giochi'}` : 'non ancora usato'}</p></div></article>`;
+      <div class="lib-azioni"><a class="btn ink small" href="#/crea/mappa/${enc(v.id)}">${tr('x.app.apri')}</a><button class="btn small icon" data-mp-menu aria-label="${tr('x.app.altre_azioni')}" aria-haspopup="menu">⋯</button></div>
+      <div class="lib-card-testo"><div class="lib-card-titolo"><b data-mp-titolo>${esc(v.nome)}</b><span class="nav-label">${tr('x.app.lib_mappa1')}</span></div>
+        <p class="mono lib-riassunto">${tr('x.app.mp_modificato', { data: esc(data(v)) })}</p>
+        <p class="mono lib-uso">${uso ? (uso === 1 ? t('x.app.usato_in_1', { n: uso }) : t('x.app.usato_in_n', { n: uso })) : t('x.app.non_usato')}</p></div></article>`;
   };
   const paint = () => {
     const q = cerca.toLowerCase();
     const mostra = voci.filter((v) => !q || v.nome.toLowerCase().includes(q))
       .sort(ordine === 'nome' ? (a, b) => a.nome.localeCompare(b.nome, 'it') : (a, b) => (b.modificato || b.creato || '').localeCompare(a.modificato || a.creato || ''));
     if (nuovo) mostra.sort((a, b) => (b.id === nuovo) - (a.id === nuovo));
-    page.innerHTML = `${head('Mappe', 'I tuoi tabelloni e mappe: aprine uno o disegnane uno nuovo.', `<button class="btn ink" data-mp-avvio="vuoto">${icon('plus')}Nuovo progetto</button>`)}
-      <h2 class="nav-label mp-sez">Inizia</h2>
-      <div class="mp-inizia">${INIZIA_MAPPA.map(([id, n, d, svg], i) => `<button type="button" class="mp-tile${i ? '' : ' predefinito'}" data-mp-avvio="${id}"><svg viewBox="0 0 32 32" aria-hidden="true">${svg}</svg><b>${n}</b><span>${d}${i ? '' : '<br>(predefinito)'}</span></button>`).join('')}</div>
-      <div class="mp-sez-riga"><h2 class="nav-label mp-sez">Da un tabellone del catalogo</h2>${tutti ? '' : '<button class="btn ghost small icon mp-freccia" data-mp-scorri="-1" aria-label="Tabelloni precedenti">‹</button><button class="btn ghost small icon mp-freccia" data-mp-scorri="1" aria-label="Tabelloni successivi">›</button>'}<button class="btn ghost small" data-mp-tutti>${tutti ? 'Mostra meno' : `Vedi tutti (${tabelloni.length}) →`}</button></div>
-      <div class="mp-catalogo-box${tutti ? ' tutti' : ''}"><div class="mp-catalogo${tutti ? ' tutti' : ''}">${tabelloni.map((t) => `<button type="button" class="mp-tab" data-mp-da="${esc(t.id)}" title="Crea un progetto da «${esc(t.nome)}»: il catalogo resta com'è"><img src="${mini(`/componenti/tabelloni/${enc(t.id)}-base.jpg`)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${mini(`/componenti/tabelloni/anteprime/${enc(t.id)}.png`)}'"><b>${esc(t.nome)}</b><span class="mono">${esc(t.tipo_base || '')}</span></button>`).join('')}</div></div>
-      <div class="mp-sez-riga"><h2 class="nav-label mp-sez">I tuoi progetti <span class="mono">${voci.length}</span></h2>
-        ${voci.length ? `<input class="pill" type="search" data-mp-cerca placeholder="Cerca…" aria-label="Cerca tra i progetti" value="${esc(cerca)}"><select class="pill" data-mp-ordine aria-label="Ordine"><option value="recenti"${ordine === 'recenti' ? ' selected' : ''}>Recenti</option><option value="nome"${ordine === 'nome' ? ' selected' : ''}>Nome</option></select>` : ''}</div>
-      ${voci.length ? `<div class="lib-griglia">${mostra.map(card).join('')}</div>` : '<div class="mp-vuoto">I tuoi progetti appariranno qui</div>'}`;
+    page.innerHTML = `${head(tr('nav.mappe'), tr('x.app.mp_desc'), `<button class="btn ink" data-mp-avvio="vuoto">${icon('plus')}${tr('x.app.nuovo_progetto')}</button>`)}
+      <h2 class="nav-label mp-sez">${tr('x.app.mp_inizia')}</h2>
+      <div class="mp-inizia">${INIZIA_MAPPA.map(([id, n, d, svg], i) => `<button type="button" class="mp-tile${i ? '' : ' predefinito'}" data-mp-avvio="${id}"><svg viewBox="0 0 32 32" aria-hidden="true">${svg}</svg><b>${n}</b><span>${d}${i ? '' : `<br>${tr('x.app.mp_predefinito')}`}</span></button>`).join('')}</div>
+      <div class="mp-sez-riga"><h2 class="nav-label mp-sez">${tr('x.app.mp_da_tab')}</h2>${tutti ? '' : `<button class="btn ghost small icon mp-freccia" data-mp-scorri="-1" aria-label="${tr('x.app.mp_prec')}">‹</button><button class="btn ghost small icon mp-freccia" data-mp-scorri="1" aria-label="${tr('x.app.mp_succ')}">›</button>`}<button class="btn ghost small" data-mp-tutti>${tutti ? tr('x.app.br_meno') : tr('x.app.mp_vedi_tutti', { n: tabelloni.length })}</button></div>
+      <div class="mp-catalogo-box${tutti ? ' tutti' : ''}"><div class="mp-catalogo${tutti ? ' tutti' : ''}">${tabelloni.map((t) => `<button type="button" class="mp-tab" data-mp-da="${esc(t.id)}" title="${tr('x.app.mp_crea_da', { nome: esc(t.nome) })}"><img src="${mini(`/componenti/tabelloni/${enc(t.id)}-base.jpg`)}" alt="" loading="lazy" data-riserva="${mini(`/componenti/tabelloni/anteprime/${enc(t.id)}.png`)}"><b>${esc(t.nome)}</b><span class="mono">${esc(t.tipo_base || '')}</span></button>`).join('')}</div></div>
+      <div class="mp-sez-riga"><h2 class="nav-label mp-sez">${tr('x.app.mp_tuoi')} <span class="mono">${voci.length}</span></h2>
+        ${voci.length ? `<input class="pill" type="search" data-mp-cerca placeholder="${tr('x.app.cerca_punti')}" aria-label="${tr('x.app.mp_cerca')}" value="${esc(cerca)}"><select class="pill" data-mp-ordine aria-label="${tr('x.app.ordine')}"><option value="recenti"${ordine === 'recenti' ? ' selected' : ''}>${tr('x.app.o_recenti')}</option><option value="nome"${ordine === 'nome' ? ' selected' : ''}>${tr('x.app.tv_nome')}</option></select>` : ''}</div>
+      ${voci.length ? `<div class="lib-griglia">${mostra.map(card).join('')}</div>` : `<div class="mp-vuoto">${tr('x.app.mp_vuoto_lista')}</div>`}`;
     const riga = $('.mp-catalogo', page);
     const frecce = () => { const fine = riga.scrollLeft + riga.clientWidth >= riga.scrollWidth - 2; $('[data-mp-scorri="-1"]', page)?.toggleAttribute('disabled', riga.scrollLeft <= 2); $('[data-mp-scorri="1"]', page)?.toggleAttribute('disabled', fine); riga.parentNode.classList.toggle('alla-fine', fine); };
     riga.addEventListener('scroll', frecce, { passive: true }); frecce();
@@ -2818,7 +2894,7 @@ async function viewCreaMappa(page) {
   const rinomina = (v) => {
     const b = $(`[data-prog="${CSS.escape(v.id)}"] [data-mp-titolo]`, page);
     const inp = Object.assign(document.createElement('input'), { className: 'mp-rinomina', value: v.nome });
-    inp.setAttribute('aria-label', 'Nuovo nome');
+    inp.setAttribute('aria-label', tr('x.app.nuovo_nome'));
     b.replaceWith(inp); inp.focus(); inp.select();
     let fatto = false;
     const fine = async (salva) => {
@@ -2831,12 +2907,12 @@ async function viewCreaMappa(page) {
     inp.addEventListener('blur', () => fine(true));
   };
   const elimina = async (v) => {
-    const ok = await scegli(`Eliminare «${v.nome}»?`, `Sposto «${esc(v.nome)}» nel cestino. I giochi che la usano tengono la loro copia.`, [{ id: 'si', testo: 'Sposta nel cestino', pericolo: true }]);
+    const ok = await scegli(tr('x.app.eliminare_q', { nome: v.nome }), tr('x.app.mp_elimina_testo', { nome: esc(v.nome) }), [{ id: 'si', testo: tr('x.app.sposta_cestino'), pericolo: true }]);
     if (ok !== 'si') return;
     try {
       const r = await api(`/api/libreria?id=${enc(v.id)}&tipo=mappa`, { method: 'DELETE' });
       voci = voci.filter((x) => x !== v); paint();
-      toast(`«${v.nome}» nel cestino`, false, { testo: 'Annulla', durata: 5000, fn: async () => { try { await api(`/api/libreria/ripristina?cestino=${enc(r.cestino)}`, { method: 'POST' }); await ricarica(); } catch (e) { toast(e.message, true); } } });
+      toast(tr('x.app.nel_cestino_breve', { nome: v.nome }), false, { testo: tr('x.app.annulla_azione'), durata: 5000, fn: async () => { try { await api(`/api/libreria/ripristina?cestino=${enc(r.cestino)}`, { method: 'POST' }); await ricarica(); } catch (e) { toast(e.message, true); } } });
     } catch (e) { toast(e.message, true); }
   };
   const menu = (btn, v) => {
@@ -2891,7 +2967,7 @@ async function viewEsempi2d(page) {
   if (!page.isConnected) return;
   page.innerHTML = `${head(t('crumb.esempi'), t('es.info'), `<a class="btn" href="#/crea/2d/immagine">${t('nav.crea_immagine')}</a>`)}
     <div class="row" style="margin:8px 0"><select class="pill" data-gruppo aria-label="${t('es.fonte')}"><option value="">${t('crumb.esempi')}</option>${gruppi.map((x) => `<option>${esc(x)}</option>`).join('')}</select><span class="hint mono" data-n-es></span></div>
-    <div class="es-grid">${esempi.map((e, i) => `<button type="button" class="es-card" data-es="${i}" data-gruppo-es="${esc(e.gruppo)}"><img src="${mini(`${esc(e.anteprima)}`)}" alt="" loading="lazy" onerror="this.onerror=null;${e.anteprima2 ? `this.src='${esc(e.anteprima2)}'` : 'this.style.visibility=\'hidden\''}"><b>${esc(e.nome)}</b><span>${esc(e.gruppo)}</span></button>`).join('')}</div>`;
+    <div class="es-grid">${esempi.map((e, i) => `<button type="button" class="es-card" data-es="${i}" data-gruppo-es="${esc(e.gruppo)}"><img src="${mini(`${esc(e.anteprima)}`)}" alt="" loading="lazy" ${e.anteprima2 ? `data-riserva="${esc(e.anteprima2)}"` : 'data-err="nascondi"'}><b>${esc(e.nome)}</b><span>${esc(e.gruppo)}</span></button>`).join('')}</div>`;
   const filtra = () => { const gv = $('[data-gruppo]', page).value; let k = 0; $$('.es-card', page).forEach((b) => { b.hidden = Boolean(gv) && b.dataset.gruppoEs !== gv; k += !b.hidden; }); $('[data-n-es]', page).textContent = t('es.n', { n: k }); };
   $('[data-gruppo]', page).addEventListener('change', filtra); filtra();
   $$('[data-es]', page).forEach((b) => b.addEventListener('click', () => apriInEditor(esempi[Number(b.dataset.es)])));
@@ -3020,7 +3096,7 @@ async function viewCreaAsset(page, dim = '2d', cartella = '') {
     ${esempi.length ? `<section class="esempi"><h2 class="sez-titolo">${t('es.parti')}</h2>
       <p class="hint">${t('es.info.modulo')}</p>
       <div class="row" style="margin:8px 0"><select class="pill" data-gruppo aria-label="${t('es.fonte')}"><option value="">${t('crumb.esempi')}</option>${gruppi.map((x) => `<option>${esc(x)}</option>`).join('')}</select><span class="hint mono" data-n-es></span></div>
-      <div class="es-grid">${esempi.map((e, i) => `<button type="button" class="es-card" data-es="${i}" data-gruppo-es="${esc(e.gruppo)}"><img src="${mini(`${esc(e.anteprima)}`)}" alt="" loading="lazy" onerror="this.onerror=null;${e.anteprima2 ? `this.src='${esc(e.anteprima2)}'` : 'this.style.visibility=\'hidden\''}"><b>${esc(e.nome)}</b><span>${esc(e.gruppo)}</span></button>`).join('')}</div></section>` : ''}
+      <div class="es-grid">${esempi.map((e, i) => `<button type="button" class="es-card" data-es="${i}" data-gruppo-es="${esc(e.gruppo)}"><img src="${mini(`${esc(e.anteprima)}`)}" alt="" loading="lazy" ${e.anteprima2 ? `data-riserva="${esc(e.anteprima2)}"` : 'data-err="nascondi"'}><b>${esc(e.nome)}</b><span>${esc(e.gruppo)}</span></button>`).join('')}</div></section>` : ''}
     ${giochi.length ? `<form class="panel form-asset" data-form>
       <label${giochi.length > 1 ? '' : ' hidden'}>${t('asset.gioco')}<select name="g">${giochi.map((g) => `<option value="${esc(g.slug)}">${esc(nomeGioco(g))}</option>`).join('')}</select></label>
       <fieldset><legend>${t('asset.cosa')}</legend><div class="tipo-grid">${tipi.map(([id, n, d], i) => `<label class="tipo"><input type="radio" name="tipo" value="${id}"${i ? '' : ' checked'}><b>${n}</b><span>${d}</span></label>`).join('')}</div></fieldset>
@@ -3086,7 +3162,7 @@ async function viewCreaAsset(page, dim = '2d', cartella = '') {
   const coda = async () => {
     const lista = await readJSON(g(), 'asset/richieste.json', []);
     if (gemini) { const attesa = lista.find((r) => r.stato === 'da approvare'); ultima(attesa || null); }
-    $('[data-coda]', page).innerHTML = lista.length ? `<div class="table-wrap"><table><thead><tr><th>${t('asset.c.data')}</th><th>${t('asset.c.tipo')}</th><th>${t('asset.c.nome')}</th><th>${t('asset.c.stato')}</th></tr></thead><tbody>${[...lista].reverse().map((r) => `<tr><td>${esc(r.data)}</td><td>${esc(r.dimensione)} · ${esc(r.tipo)}</td><td>${esc(r.nome)}</td><td>${esc(r.stato)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="hint">${t('asset.no_richieste')}</p>`;
+    $('[data-coda]', page).innerHTML = lista.length ? `<div class="table-wrap"><table><thead><tr><th>${t('asset.c.data')}</th><th>${t('asset.c.tipo')}</th><th>${t('asset.c.nome')}</th><th>${t('asset.c.stato')}</th></tr></thead><tbody>${[...lista].reverse().map((r) => `<tr><td>${esc(r.data)}</td><td>${esc(r.dimensione)} · ${esc(r.tipo)}</td><td>${esc(r.nome)}</td><td>${esc({ 'in generazione': tr('x.app.rq_in_gen'), 'da approvare': tr('x.app.rq_da_approvare'), approvata: tr('x.app.rq_approvata'), approvato: tr('x.app.rq_approvata'), scartata: tr('x.app.rq_scartata'), 'in coda': tr('x.app.rq_in_coda'), 'prompt copiato: da generare fuori e caricare': tr('x.app.rq_copiato'), errore: tr('x.app.rq_errore') }[r.stato] || r.stato)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="hint">${t('asset.no_richieste')}</p>`;
   };
   const dati = () => ({ dimensione: dim.toUpperCase(), tipo: tipi.find((t) => t[0] === form.tipo.value)?.[1] || form.tipo.value, nome: form.nome.value.trim(), descrizione: form.descrizione.value.trim(), stile: form.stile.value.trim(), formato: form.formato.value.trim(), riferimenti: $$('input[name=rif]:checked', form).map((x) => x.value) });
   const tema = () => { const b = $('[data-tema-sm]', page); if (b) sezioneTema(b, g()); };
@@ -3146,28 +3222,30 @@ async function viewCreaAsset(page, dim = '2d', cartella = '') {
 /* ---------- Invita il team (gli inviti non partono ancora) ---------- */
 const RUOLI = ['co-designer', 'illustratore', 'grafico', 'playtester', 'editore', 'sviluppatore'];
 async function viewTeam(page) {
+  // ruoli e stato restano salvati in italiano: qui solo le scritte
+  const scritte = { 'co-designer': tr('x.app.r_codesigner'), illustratore: tr('x.app.r_illustratore'), grafico: tr('x.app.r_grafico'), playtester: tr('x.app.r_playtester'), editore: tr('x.app.r_editore'), sviluppatore: tr('x.app.r_sviluppatore'), 'invito da inviare': tr('x.app.tm_invito_da_inviare') };
   let team = await api('/api/team').catch(() => ({ membri: [] }));
   const salva = async () => { try { await api('/api/team', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(team) }); } catch (e) { toast(e.message, true); } };
   const paint = () => {
-    page.innerHTML = `${head('Invita membri del team', 'Le persone con cui creare il gioco: co-designer, illustratori, playtester, editori.')}
-      <p class="notice">${icon('alert')}<span>Gli inviti non partono ancora: la collaborazione in tempo reale arriverà con l'account online. Per ora l'elenco resta su questo computer (<code>dashboard/team.json</code>, escluso da git) e nessuna email viene inviata.</span></p>
+    page.innerHTML = `${head(tr('x.app.tm_invita'), tr('x.app.tm_invita_desc'))}
+      <p class="notice">${icon('alert')}<span>${tr('x.app.tm_avviso')}</span></p>
       <form class="panel form-asset" data-form>
-        <div class="grid-2"><label>Nome<input name="nome" placeholder="Nome e cognome"></label><label>Email<input name="email" type="email" required placeholder="nome@esempio.it"></label></div>
-        <div class="grid-2"><label>Ruolo<select name="ruolo">${RUOLI.map((r) => `<option>${r}</option>`).join('')}</select></label>
-          <label>Gioco<select name="gioco"><option value="">Tutti i giochi</option>${S.giochi.map((g) => `<option value="${esc(g.slug)}">${esc(nomeGioco(g))}</option>`).join('')}</select></label></div>
-        <label>Messaggio<textarea name="messaggio" rows="2" placeholder="Facoltativo"></textarea></label>
-        <div class="row"><button class="btn ink">${icon('plus')}Aggiungi all'elenco degli inviti</button></div>
+        <div class="grid-2"><label>${tr('x.app.tv_nome')}<input name="nome" placeholder="${tr('x.app.nome_cognome')}"></label><label>${tr('x.app.email')}<input name="email" type="email" required placeholder="${tr('x.app.email_ph')}"></label></div>
+        <div class="grid-2"><label>${tr('x.app.ruolo')}<select name="ruolo">${RUOLI.map((r) => `<option value="${r}">${scritte[r] || r}</option>`).join('')}</select></label>
+          <label>${tr('x.app.gioco')}<select name="gioco"><option value="">${tr('x.app.tutti_giochi')}</option>${S.giochi.map((g) => `<option value="${esc(g.slug)}">${esc(nomeGioco(g))}</option>`).join('')}</select></label></div>
+        <label>${tr('x.app.messaggio')}<textarea name="messaggio" rows="2" placeholder="${tr('x.app.facoltativo')}"></textarea></label>
+        <div class="row"><button class="btn ink">${icon('plus')}${tr('x.app.tm_aggiungi')}</button></div>
       </form>
-      <h2 style="margin-top:28px">Team <span class="muted mono">${team.membri.length}</span></h2>
-      ${team.membri.length ? `<div class="table-wrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Ruolo</th><th>Gioco</th><th>Stato</th><th></th></tr></thead><tbody>${team.membri.map((m, i) => `<tr><td>${esc(m.nome || '')}</td><td>${esc(m.email)}</td><td>${esc(m.ruolo)}</td><td>${esc(m.gioco ? (S.giochi.find((g) => g.slug === m.gioco)?.nome || m.gioco) : 'tutti')}</td><td>${esc(m.stato)}</td><td><button class="btn ghost small" data-togli="${i}">${icon('x')}Togli</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nessuno ancora.</p>'}`;
+      <h2 style="margin-top:28px">${tr('x.app.team')} <span class="muted mono">${team.membri.length}</span></h2>
+      ${team.membri.length ? `<div class="table-wrap"><table><thead><tr><th>${tr('x.app.tv_nome')}</th><th>${tr('x.app.email')}</th><th>${tr('x.app.ruolo')}</th><th>${tr('x.app.gioco')}</th><th>${tr('x.app.f_stato')}</th><th></th></tr></thead><tbody>${team.membri.map((m, i) => `<tr><td>${esc(m.nome || '')}</td><td>${esc(m.email)}</td><td>${esc(scritte[m.ruolo] || m.ruolo)}</td><td>${esc(m.gioco ? (S.giochi.find((g) => g.slug === m.gioco)?.nome || m.gioco) : tr('x.app.tm_tutti'))}</td><td>${esc(scritte[m.stato] || m.stato)}</td><td><button class="btn ghost small" data-togli="${i}">${icon('x')}${tr('x.app.togli')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="hint">${tr('x.app.tm_nessuno')}</p>`}`;
     const form = $('[data-form]', page);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       team.membri.push({ nome: form.nome.value.trim(), email: form.email.value.trim(), ruolo: form.ruolo.value, gioco: form.gioco.value, messaggio: form.messaggio.value.trim(), stato: 'invito da inviare', data: oggi() });
-      await salva(); toast('Aggiunto: l\'invito partirà quando la collaborazione sarà attiva'); paint();
+      await salva(); toast(tr('x.app.tm_aggiunto')); paint();
     });
     $$('[data-togli]', page).forEach((b) => b.addEventListener('click', async () => {
-      if (!confirm(`Togliere ${team.membri[b.dataset.togli].email} dall'elenco?`)) return;
+      if (!confirm(tr('x.app.tm_togliere', { email: team.membri[b.dataset.togli].email }))) return;
       team.membri.splice(Number(b.dataset.togli), 1); await salva(); paint();
     }));
   };
@@ -3178,11 +3256,12 @@ async function viewTeam(page) {
 /* ---------- M18 · richiesta 25: importa un regolamento ---------- */
 const _durate = {};
 const breveDurata = (g) => _durate[g.slug] || '';
-const PASSI = [['leggo', 'Leggo'], ['capisco', 'Capisco'], ['scelgo', 'Scelgo i componenti'], ['scrivo', 'Scrivo le regole'], ['provo', 'Provo']];
-const CHIP_R9 = [['gioco', 'gioco'], ['componenti', 'componenti'], ['preparazione', 'preparazione'], ['turno', 'turno'], ['azioni', 'azioni'], ['fine', 'fine'], ['punteggio', 'punteggio'], ['eccezioni', 'eccezioni'], ['carte', 'carte']];
-const SEGNO = { dafare: ['○', 'da fare'], corso: ['●', 'in corso'], fatto: ['✓', 'fatto'], avviso: ['⚠', 'avviso'] };
+const PASSI = [['leggo', t('x.app.pa_leggo')], ['capisco', t('x.app.pa_capisco')], ['scelgo', t('x.app.pa_scelgo')], ['scrivo', t('x.app.pa_scrivo')], ['provo', t('x.app.pa_provo')]];
+const CHIP_R9 = [['gioco', t('x.app.ch_gioco')], ['componenti', t('x.app.ch_componenti')], ['preparazione', t('x.app.ch_preparazione')], ['turno', t('x.app.ch_turno')], ['azioni', t('x.app.ch_azioni')], ['fine', t('x.app.ch_fine')], ['punteggio', t('x.app.ch_punteggio')], ['eccezioni', t('x.app.ch_eccezioni')], ['carte', t('x.app.ch_carte')]];
+const SEGNO = { dafare: ['○', t('x.app.sg_dafare')], corso: ['●', t('x.app.sg_corso')], fatto: ['✓', t('x.app.sg_fatto')], avviso: ['⚠', t('x.app.sg_avviso')] };
 const mmss = (n) => `${Math.floor((n || 0) / 60)}:${String((n || 0) % 60).padStart(2, '0')}`;
-const kTok = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)} M` : n >= 1000 ? `${(n / 1000).toFixed(1)} k` : String(n || 0)).replace('.', ',');
+const decimale = (x, c) => x.toLocaleString(locale(), { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: false });
+const kTok = (n) => (n >= 1e6 ? `${decimale(n / 1e6, 2)} M` : n >= 1000 ? `${decimale(n / 1000, 1)} k` : String(n || 0));
 
 /** Carica un file di regolamento (o un link Google Doc) in fonti/ e avvia l'import; poi apre la scheda Import. */
 async function avviaImportDa(slug, { file, gdoc }) {
@@ -3191,16 +3270,18 @@ async function avviaImportDa(slug, { file, gdoc }) {
     if (gdoc) rel = (await api(`/api/importa/gdoc?g=${enc(slug)}&url=${enc(gdoc)}`, { method: 'POST' })).file;
     else rel = `fonti/${(await upload(slug, 'fonti', file)).name}`;
     await api(`/api/importa?g=${enc(slug)}&file=${enc(rel)}`, { method: 'POST' });
-    location.hash = `#/g/${enc(slug)}/import`;
+    const h = `#/g/${enc(slug)}/import`;
+    if (location.hash === h) dispatchEvent(new HashChangeEvent('hashchange'));   // dalla Home si carica già nella scheda Import: si ridisegna
+    else location.hash = h;
   } catch (e) { toast(e.message, true); }
 }
 
 /** La card "Hai già un regolamento?" (prima card della chat di un gioco nuovo). */
 const cardImportHTML = () => `<section class="card-import" data-card-import>
-  <h2>${icon('upload')}Hai già un regolamento? Caricalo</h2>
-  <p>PDF, Word o un link a Google Doc. Lo leggo e ne faccio la versione digitale; ti chiedo al massimo 5 cose.</p>
-  <label class="drop-import" data-drop-import>Trascina qui il file <span>·</span> <span class="btn small">Scegli un file</span><input type="file" hidden accept=".pdf,.docx,.odt,.txt,.md"></label>
-  <div class="row"><button class="btn ghost small" data-gdoc>Incolla un link a Google Doc</button><span class="spacer"></span><button class="btn ghost small" data-racconto>No, lo racconto →</button></div>
+  <h2>${icon('upload')}${t('x.app.ci_titolo')}</h2>
+  <p>${t('x.app.ci_testo')}</p>
+  <label class="drop-import" data-drop-import>${t('x.app.ci_trascina')} <span>·</span> <span class="btn small">${t('x.app.ci_scegli')}</span><input type="file" hidden accept=".pdf,.docx,.odt,.txt,.md"></label>
+  <div class="row"><button class="btn ghost small" data-gdoc>${t('x.app.ci_gdoc')}</button><span class="spacer"></span><button class="btn ghost small" data-racconto>${t('x.app.ci_racconto')}</button></div>
 </section>`;
 
 function collegaCardImport(box, slug, chiudi) {
@@ -3211,7 +3292,7 @@ function collegaCardImport(box, slug, chiudi) {
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('sopra'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('sopra'));
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('sopra'); const f = e.dataTransfer.files[0]; if (f) avviaImportDa(slug, { file: f }); });
-  $('[data-gdoc]', c).addEventListener('click', () => { const u = prompt('Link al Google Doc (deve essere leggibile con il link)'); if (u) avviaImportDa(slug, { gdoc: u.trim() }); });
+  $('[data-gdoc]', c).addEventListener('click', () => { const u = prompt(t('x.app.ci_prompt')); if (u) avviaImportDa(slug, { gdoc: u.trim() }); });
   $('[data-racconto]', c).addEventListener('click', () => { scriviLocale(`reiner.import.no.${slug}`, '1'); c.remove(); chiudi?.(); });
 }
 
@@ -3220,9 +3301,9 @@ async function viewImport(page, g) {
   let timer = 0, aperto = '', domandaI = 0;
   const paint = async () => {
     if (!page.isConnected) return;
-    const { stato: st, in_corso } = await api(`/api/importa?g=${enc(g.slug)}`).catch(() => ({ stato: null }));
+    const { stato: st, in_corso, completa_in_corso } = await api(`/api/importa?g=${enc(g.slug)}`).catch(() => ({ stato: null }));
     if (!st) {
-      page.innerHTML = `${head('Importa un regolamento', 'Dal solo regolamento alla versione digitale giocabile.')}${cardImportHTML()}`;
+      page.innerHTML = `${head(tr('x.app.im_titolo'), tr('x.app.im_sotto'))}${cardImportHTML()}`;
       collegaCardImport(page, g.slug, () => { location.hash = `#/g/${enc(g.slug)}/chat`; });
       return;
     }
@@ -3232,57 +3313,68 @@ async function viewImport(page, g) {
     const finito = Boolean(st.fine);
     const chipTrovati = new Set(st.lettura?.chip || []);
     page.innerHTML = `<header class="imp-testa"><h1>${esc(nomeGioco(g))}</h1>
-        <p>importato da <b>${esc(st.file.split('/').pop())}</b>${st.lettura ? ` <span class="mono">(${st.lettura.pagine} ${st.lettura.pagine === 1 ? 'pagina' : 'pagine'})</span>` : ''}</p>
-        <p class="hint">Il regolamento resta nel tuo gioco, in Fonti.</p></header>
+        <p>${tr('x.app.im_importato', { file: `<b>${esc(st.file.split('/').pop())}</b>` })}${st.lettura ? ` <span class="mono">(${st.lettura.pagine === 1 ? tr('x.app.im_pagina', { n: 1 }) : tr('x.app.im_pagine', { n: st.lettura.pagine })})</span>` : ''}</p>
+        <p class="hint">${tr('x.app.im_resta')}</p></header>
       <div class="imp-cols"><div class="imp-sx">
-      ${finito && domande.length ? `<div class="imp-sospeso"><p><b class="mono">${domande.length}</b> ${domande.length === 1 ? 'domanda in sospeso' : 'domande in sospeso'}: rispondi prima di giocare, oppure lascia decidere a me.</p><div data-domanda-box></div></div>` : ''}
+      ${finito && domande.length ? `<div class="imp-sospeso"><p>${domande.length === 1 ? tr('x.app.im_sospesa', { n: '<b class="mono">1</b>' }) : tr('x.app.im_sospese', { n: `<b class="mono">${domande.length}</b>` })}</p><div data-domanda-box></div></div>` : ''}
+      ${completa_in_corso || st.completa ? `<p class="${st.completa === 'errori' && !completa_in_corso ? 'tdg-avviso' : 'hint'}" role="status">${tr(`imp.completa_${completa_in_corso ? 'corso' : st.completa}`)}</p>` : ''}
+      ${finito && st.riassunto ? riassuntoRegole(g, st.riassunto) : ''}
       ${st.fine === 'pronto' || st.fine === 'errori' ? rapportoImport(g, st, ex, await catalogoComp()) : ''}
-      <details class="imp-passi" ${st.fine === 'pronto' || st.fine === 'errori' ? '' : 'open'}><summary>${finito ? 'I passi dell\'import' : 'Cosa sto facendo'}</summary><ol>${PASSI.map(([id, nome]) => {
+      <details class="imp-passi" ${st.fine === 'pronto' || st.fine === 'errori' ? '' : 'open'}><summary>${finito ? tr('x.app.im_passi') : tr('x.app.im_facendo')}</summary><ol>${PASSI.map(([id, nome]) => {
         const p = st.passi[id];
         return `<li class="imp-passo ${p.stato}" data-passo="${id}"><button type="button" aria-expanded="${aperto === id}"><span class="imp-segno" aria-hidden="true">${SEGNO[p.stato][0]}</span><b>${nome}</b><span class="imp-stato">${SEGNO[p.stato][1]}</span><span class="mono imp-tempo">${p.secondi ? mmss(p.secondi) : ''}</span></button>
           <p class="imp-dett">${esc(p.dettaglio || '')}${id === 'leggo' && p.stato === 'fatto' ? '' : ''}</p>
           ${id === 'capisco' && st.lettura ? `<p class="imp-chip">${CHIP_R9.map(([c, n]) => `<span class="chip-r9${chipTrovati.has(c) || (c === 'gioco') ? '' : ' manca'}">${n}</span>`).join('')}</p>` : ''}
           ${aperto === id && p.righe.length ? `<ul class="imp-righe">${p.righe.map((r) => `<li class="mono">${esc(r)}</li>`).join('')}</ul>` : ''}</li>`;
       }).join('')}</ol></details>
-      ${st.fine === 'scansione' ? '<p class="tdg-avviso">È una scansione: servirebbe leggere le immagini delle pagine. Per ora carica un PDF con il testo, un Word o un Google Doc.</p>' : ''}
-      ${st.errore ? `<p class="tdg-avviso">Errore: ${esc(st.errore)}</p>` : ''}
-      <footer class="imp-piede">${domande.length && !finito ? `<button class="btn small imp-domande" data-domande><span class="mono">${domande.length}</span> ${domande.length === 1 ? 'domanda' : 'domande'} per te</button>` : ''}
-        <span class="spacer"></span><span class="mono hint">${kTok(st.token.letti + st.token.scritti)} token · ${mmss(st.secondi)}${st.token.usd ? ` · ≈ ${usd(st.token.usd)}` : ''}</span>
-        ${in_corso ? '<button class="btn ghost small" data-annulla-import>Annulla</button>' : ''}</footer>
+      ${st.fine === 'scansione' ? `<p class="tdg-avviso">${tr('x.app.im_scansione')}</p>` : ''}
+      ${st.errore ? `<p class="tdg-avviso">${tr('x.app.im_errore', { errore: esc(st.errore) })}</p>` : ''}
+      <footer class="imp-piede">${domande.length && !finito ? `<button class="btn small imp-domande" data-domande>${domande.length === 1 ? tr('x.app.im_domanda_te', { n: '<span class="mono">1</span>' }) : tr('x.app.im_domande_te', { n: `<span class="mono">${domande.length}</span>` })}</button>` : ''}
+        <span class="spacer"></span><span class="mono hint">${st.token.crediti != null ? `−${numCr(st.token.crediti)} ${lingua() === 'de' ? t('top.crediti') : t('top.crediti').toLowerCase()}` : tr('x.app.im_token', { n: kTok(st.token.letti + st.token.scritti) })} · ${mmss(st.secondi)}${st.token.usd ? ` · ≈ ${usd(st.token.usd)}` : ''}</span>
+        ${in_corso ? `<button class="btn ghost small" data-annulla-import>${tr('x.app.annulla')}</button>` : ''}</footer>
       ${finito ? '' : '<div data-domanda-box></div>'}
-      </div><aside class="imp-dx tuo-gioco" aria-label="Il tuo gioco"></aside></div>`;
+      </div><aside class="imp-dx tuo-gioco" aria-label="${tr('x.app.il_tuo_gioco')}"></aside></div>`;
     pannelloGioco($('.imp-dx', page), g, (t) => askAI(g.slug, t));
     $$('[data-passo] > button', page).forEach((b) => b.addEventListener('click', () => { const id = b.parentElement.dataset.passo; aperto = aperto === id ? '' : id; paint(); }));
-    $('[data-annulla-import]', page)?.addEventListener('click', async () => { await api(`/api/importa?g=${enc(g.slug)}`, { method: 'DELETE' }).catch(() => {}); toast('Mi fermo al passo in corso: quello che è fatto resta'); });
+    $('[data-annulla-import]', page)?.addEventListener('click', async () => { await api(`/api/importa?g=${enc(g.slug)}`, { method: 'DELETE' }).catch(() => {}); toast(tr('x.app.im_fermo')); });
     $('[data-domande]', page)?.addEventListener('click', () => mostraDomanda(domande));
     if (finito && domande.length) mostraDomanda(domande);
     collegaRapporto(page, g, ex);
     clearTimeout(timer);
     if (in_corso) timer = setTimeout(paint, 1500);
+    else if (completa_in_corso) timer = setTimeout(attendiCompleta, 3000);
+  };
+  // la pagina si ridisegna solo quando la verifica completa finisce: intanto il designer può rispondere alle domande
+  const attendiCompleta = async () => {
+    if (!page.isConnected) return;
+    const s = await api(`/api/importa?g=${enc(g.slug)}`).catch(() => null);
+    if (!s || s.completa_in_corso) { timer = setTimeout(attendiCompleta, 3000); return; }
+    if (s.stato?.completa && s.stato.completa !== 'bene') toast(tr(`imp.completa_${s.stato.completa}`), s.stato.completa === 'errori');
+    paint();
   };
   const mostraDomanda = (domande) => {
     const box = $('[data-domanda-box]', page);
     const d = domande[domandaI % domande.length];
     if (!d) { box.innerHTML = ''; return; }
-    box.innerHTML = `<section class="card-domanda"><p class="nav-label">Domanda ${(domandaI % domande.length) + 1} di ${domande.length}</p>
+    box.innerHTML = `<section class="card-domanda"><p class="nav-label">${tr('x.app.im_domanda_n', { n: (domandaI % domande.length) + 1, tot: domande.length })}</p>
       ${d.citazione ? `<blockquote>«${esc(d.citazione)}»${d.fonte ? ` <span class="hint">(${esc(d.fonte)})</span>` : ''}</blockquote>` : ''}
       <p class="domanda">${esc(d.domanda)}</p>
-      <div class="choices">${(d.opzioni || []).map((o, i) => `<button type="button" class="scelta" aria-pressed="false" data-opz="${i}">${esc(o)}${i === (d.predefinita ?? 0) ? ' <span class="hint">(predefinita)</span>' : ''}</button>`).join('')}</div>
-      ${d.strategia ? '<p class="hint">Facoltativa: le AI del gioco imparano da qui come giocare. Puoi aggiungerne altre dalla sezione Strategia.</p><textarea data-libera rows="4" placeholder="es. senza gallo, punta agli insetti presto…" aria-label="Le strategie per vincere"></textarea>' : '<input data-libera placeholder="scrivi tu…" aria-label="Risposta libera">'}
-      <div class="row"><button class="btn ghost small" data-salta>Salta tutte</button><span class="spacer"></span><button class="btn ghost small" data-decidi>${d.strategia ? 'Salta' : 'Decidi tu'}</button><button class="btn ink small" data-rispondi>Rispondi</button></div></section>`;
+      <div class="choices">${(d.opzioni || []).map((o, i) => `<button type="button" class="scelta" aria-pressed="false" data-opz="${i}">${esc(o)}${i === (d.predefinita ?? 0) ? ` <span class="hint">${tr('x.app.im_predefinita')}</span>` : ''}</button>`).join('')}</div>
+      ${d.strategia ? `<p class="hint">${tr('x.app.im_strategia_hint')}</p><textarea data-libera rows="4" placeholder="${tr('x.app.im_strategia_ph')}" aria-label="${tr('x.app.im_strategia_aria')}"></textarea>` : `<input data-libera placeholder="${tr('x.app.im_scrivi_tu')}" aria-label="${tr('x.app.im_libera')}">`}
+      <div class="row"><button class="btn ghost small" data-salta>${tr('x.app.im_salta_tutte')}</button><span class="spacer"></span><button class="btn ghost small" data-decidi>${d.strategia ? tr('x.app.salta') : tr('x.app.im_decidi')}</button><button class="btn ink small" data-rispondi>${tr('x.app.im_rispondi')}</button></div></section>`;
     let scelta = null;
     $$('[data-opz]', box).forEach((b) => b.addEventListener('click', () => { scelta = d.opzioni[+b.dataset.opz]; $$('[data-opz]', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     const manda = async (decidi, testo) => {
       try {
         const r = await api(`/api/importa/risposta?g=${enc(g.slug)}&id=${enc(d.id)}&decidi=${decidi ? 1 : 0}&risposta=${enc(testo || '')}`, { method: 'POST' });
-        if (r.strategia) toast('Le AI imparano le tue strategie: ci vuole qualche minuto');
-        else if (r.aggiorno) toast('Aggiorno le regole con la tua risposta');
+        if (r.strategia) toast(tr('x.app.im_imparano'));
+        else if (r.aggiorno) toast(tr('x.app.im_aggiorno'));
         domandaI = 0;
         paint();
       } catch (e) { toast(e.message, true); }
     };
     $('[data-decidi]', box).addEventListener('click', () => manda(true));
-    $('[data-rispondi]', box).addEventListener('click', () => { const t = $('[data-libera]', box).value.trim() || scelta; if (t) manda(false, t); else toast('Scegli una risposta o scrivila'); });
+    $('[data-rispondi]', box).addEventListener('click', () => { const t = $('[data-libera]', box).value.trim() || scelta; if (t) manda(false, t); else toast(tr('x.app.im_scegli_risposta')); });
     $('[data-salta]', box).addEventListener('click', async () => { for (const x of domande) await api(`/api/importa/risposta?g=${enc(g.slug)}&id=${enc(x.id)}&decidi=1`, { method: 'POST' }).catch(() => {}); paint(); });
   };
   await paint();
@@ -3294,12 +3386,19 @@ const FAMIGLIA_CAT = { carte: 'stile', mazzi: 'mazzo', temi: 'tema', tabelloni: 
 function voceCatalogo(id, cat) {
   const [fam, x] = String(id || '').split('/');
   const v = FAMIGLIA_CAT[fam] && x ? (cat[FAMIGLIA_CAT[fam]] || []).find((e) => e.id === x) : null;
-  if (v) return `<span class="rap-voce" title="${esc(id)}"><img src="${mini(v.img)}" alt="" onerror="this.remove()">${esc(v.nome)}</span>`;
-  return `<span class="rap-voce" title="${esc(id)}">nelle regole del prototipo</span>`;
+  if (v) return `<span class="rap-voce" title="${esc(id)}"><img src="${mini(v.img)}" alt="" data-err="togli">${esc(v.nome)}</span>`;
+  return `<span class="rap-voce" title="${esc(id)}">${tr('x.app.im_nelle_regole')}</span>`;
+}
+
+/** M81.4: le regole capite, dai dati del gioco: il designer le confronta con le sue prima di giocare. */
+function riassuntoRegole(g, r) {
+  return `<section class="imp-rapporto" aria-labelledby="rr-h"><h2 id="rr-h">${t('imp.capite')}</h2><p class="tdg-avviso">${t('imp.capite_nota')}</p>
+    ${(r[lingua()] || (lingua() === 'it' ? r.it : r.en) || r.it).map((x) => `<div class="rap-blocco"><h3>${esc(x.titolo)}</h3><ul>${x.righe.map((y) => `<li>${esc(y)}</li>`).join('')}</ul></div>`).join('')}
+    <div class="row"><a class="btn" href="#/digital/${enc(g.slug)}">${t('imp.capite_correggi')}</a></div></section>`;
 }
 
 function rapportoImport(g, st, ex, cat = {}) {
-  if (!ex) return '<p class="tdg-avviso">Il rapporto manca: import/estrazione.json non è stato scritto.</p>';
+  if (!ex) return `<p class="tdg-avviso">${tr('x.app.im_rapporto_manca')}</p>`;
   const regole = ['preparazione', 'turno', 'azioni', 'fine', 'punteggio', 'eccezioni'].flatMap((k) => (Array.isArray(ex[k]) ? ex[k] : []));
   const c = ex.conteggio || { capite: regole.filter((r) => r.stato === 'capita').length, approssimate: regole.filter((r) => r.stato === 'approssimata').length, totale: regole.length };
   const appr = ex.motore?.approssimazioni || [];
@@ -3307,39 +3406,39 @@ function rapportoImport(g, st, ex, cat = {}) {
   const mancano = regole.filter((r) => r.stato === 'manca');
   const gi = ex.gioco || {};
   const risposte = (ex.domande || []).filter((d) => d.risposta);
-  return `<section class="imp-rapporto"><h2>Ecco ${esc(gi.nome || nomeGioco(g))}</h2>
-    <div class="rap-blocco"><h3><span aria-hidden="true">✓</span> Ho capito <span class="mono">${(c.capite || 0) + (c.approssimate || 0)} regole su ${c.totale || regole.length}</span></h3>
-      <p class="hint">${esc([gi.giocatori && `${gi.giocatori} giocatori`, gi.durata || breveDurata(g), gi.eta && `dai ${gi.eta}`].filter(Boolean).join(' · '))}</p>
-      <p>Componenti: ${esc((ex.componenti || []).filter((x) => !/regolament|rulebook|rules/i.test(`${x.nome} ${x.tipo || ''}`)).map((x) => `${x.quantita ? `${x.quantita} ` : ''}${x.nome}`).join(', '))}</p></div>
-    <div class="rap-blocco" id="rap-differenze"><h3><span aria-hidden="true">≈</span> Ho approssimato con il catalogo</h3><ul>
-      ${appr.map((a) => `<li>${esc(a.originale)} → ${voceCatalogo(a.id, cat)} <span class="hint">${esc(a.perche || '')}</span> <button class="btn ghost small" data-cambia-appr="${esc(a.originale)}">Cambia</button></li>`).join('')}
-      ${generate ? `<li>${ex.carte.righe || ''} carte generate (origine "generata"): valori di prova, non quelli del gioco <button class="btn ghost small" data-carica-carte>Carica le vere</button></li>` : ''}
-      ${risposte.map((d) => `<li>${esc(d.id)}: ${d.decisa_da === 'co-designer' ? 'hai lasciato decidere a me' : 'hai risposto'} → «${esc(d.risposta)}» <button class="btn ghost small" data-riapri="${esc(d.id)}">Cambia</button></li>`).join('')}
-      ${appr.length || generate || risposte.length ? '' : '<li class="hint">Niente.</li>'}</ul></div>
-    <div class="rap-blocco"><h3><span aria-hidden="true">✗</span> Manca</h3><ul>
-      ${mancano.length ? mancano.map((r) => `<li>${esc(r.testo)}${r.fonte ? ` <span class="hint">(${esc(r.fonte)})</span>` : ''}</li>`).join('') : '<li>✓ Niente: il prototipo segue tutto il regolamento.</li>'}</ul></div>
-    ${st.fine === 'errori' ? '<p class="tdg-avviso">La prova ha trovato errori che non ho saputo correggere: la partita potrebbe bloccarsi.</p>' : ''}
-    <div class="row"><button class="btn ink" data-gioca-import ${st.fine === 'errori' ? 'title="potrebbe bloccarsi"' : ''}>${icon('play')}Gioca contro l'AI</button>
-      <a class="btn ghost" href="#/g/${enc(g.slug)}/regolamento">Rivedi il regolamento</a><a class="btn ghost" href="#/digital/${enc(g.slug)}">Correggi in chat</a></div></section>`;
+  return `<section class="imp-rapporto"><h2>${tr('x.app.im_ecco', { nome: esc(gi.nome || nomeGioco(g)) })}</h2>
+    <div class="rap-blocco"><h3><span aria-hidden="true">✓</span> ${tr('x.app.im_capito')} <span class="mono">${tr('x.app.im_n_regole', { n: (c.capite || 0) + (c.approssimate || 0), tot: c.totale || regole.length })}</span></h3>
+      <p class="hint">${esc([gi.giocatori && tr('x.app.br_giocatori', { n: gi.giocatori }), gi.durata || breveDurata(g), gi.eta && tr('x.app.im_dai', { eta: gi.eta })].filter(Boolean).join(' · '))}</p>
+      <p>${tr('x.app.im_componenti', { lista: esc((ex.componenti || []).filter((x) => !/regolament|rulebook|rules/i.test(`${x.nome} ${x.tipo || ''}`)).map((x) => `${x.quantita ? `${x.quantita} ` : ''}${x.nome}`).join(', ')) })}</p></div>
+    <div class="rap-blocco" id="rap-differenze"><h3><span aria-hidden="true">≈</span> ${tr('x.app.im_approssimato')}</h3><ul>
+      ${appr.map((a) => `<li>${esc(a.originale)} → ${voceCatalogo(a.id, cat)} <span class="hint">${esc(a.perche || '')}</span> <button class="btn ghost small" data-cambia-appr="${esc(a.originale)}">${tr('x.app.cambia')}</button></li>`).join('')}
+      ${generate ? `<li>${tr('x.app.im_generate', { n: ex.carte.righe || '' })} <button class="btn ghost small" data-carica-carte>${tr('x.app.im_carica_vere')}</button></li>` : ''}
+      ${risposte.map((d) => `<li>${esc(d.id)}: ${d.decisa_da === 'co-designer' ? tr('x.app.im_lasciato') : tr('x.app.im_risposto')} → «${esc(d.risposta)}» <button class="btn ghost small" data-riapri="${esc(d.id)}">${tr('x.app.cambia')}</button></li>`).join('')}
+      ${appr.length || generate || risposte.length ? '' : `<li class="hint">${tr('x.app.im_niente')}</li>`}</ul></div>
+    <div class="rap-blocco"><h3><span aria-hidden="true">✗</span> ${tr('x.app.im_manca')}</h3><ul>
+      ${mancano.length ? mancano.map((r) => `<li>${esc(r.testo)}${r.fonte ? ` <span class="hint">(${esc(r.fonte)})</span>` : ''}</li>`).join('') : `<li>${tr('x.app.im_completo')}</li>`}</ul></div>
+    ${st.fine === 'errori' ? `<p class="tdg-avviso">${tr('x.app.im_errori_prova')}</p>` : ''}
+    <div class="row"><button class="btn ink" data-gioca-import ${st.fine === 'errori' ? `title="${tr('x.app.im_potrebbe')}"` : ''}>${icon('play')}${tr('x.app.im_gioca')}</button>
+      <a class="btn ghost" href="#/g/${enc(g.slug)}/regolamento">${tr('x.app.im_rivedi')}</a><a class="btn ghost" href="#/digital/${enc(g.slug)}">${tr('imp.capite_correggi')}</a></div></section>`;
 }
 
 function collegaRapporto(page, g, ex) {
   $('[data-gioca-import]', page)?.addEventListener('click', async () => {
-    try { await api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(g.slug)}&modo=ai`, { method: 'POST' }); toast('La partita si apre in una finestra di Godot'); } catch (e) { toast(e.message, true); }
+    try { await api(`/api/digital/apri?interfaccia=${interfacciaStudio()}&g=${enc(g.slug)}&modo=ai`, { method: 'POST' }); toast(tr('x.app.im_partita_godot')); } catch (e) { toast(e.message, true); }
   });
-  $$('[data-cambia-appr]', page).forEach((b) => b.addEventListener('click', () => askAI(g.slug, `Nell'import hai approssimato «${b.dataset.cambiaAppr}». Proponimi 2-3 alternative dal catalogo.`, false)));
-  $('[data-carica-carte]', page)?.addEventListener('click', () => { location.hash = `#/g/${enc(g.slug)}/fonti`; toast('Carica qui l\'elenco o le foto delle carte, poi chiedi in chat di usarle'); });
-  $$('[data-riapri]', page).forEach((b) => b.addEventListener('click', () => askAI(g.slug, `Voglio cambiare la risposta alla domanda ${b.dataset.riapri} dell'import: `, false)));
+  $$('[data-cambia-appr]', page).forEach((b) => b.addEventListener('click', () => askAI(g.slug, t('x.app.im_msg_appr', { nome: b.dataset.cambiaAppr }), false)));
+  $('[data-carica-carte]', page)?.addEventListener('click', () => { location.hash = `#/g/${enc(g.slug)}/fonti`; toast(t('x.app.im_toast_fonti')); });
+  $$('[data-riapri]', page).forEach((b) => b.addEventListener('click', () => askAI(g.slug, t('x.app.im_msg_riapri', { id: b.dataset.riapri }), false)));
 }
 
 /* ---------- M44.1 Strategia: le fonti da cui le AI imparano a giocare (come NotebookLM) ---------- */
 const quandoRel = (iso) => {
   const g = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86400000);
-  return g <= 0 ? 'oggi' : g === 1 ? 'ieri' : g < 7 ? `${g} giorni fa` : new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+  return g <= 0 ? tr('x.app.oggi') : g === 1 ? tr('x.app.ieri') : g < 7 ? tr('x.app.giorni_fa', { n: g }) : new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 };
 /** M44.1 la Strategia della pagina del gioco: le fonti (pannelloFonti, lo stesso componente di AI Playtest). */
 async function viewStrategia(page, g) {
-  page.innerHTML = `${head('Strategia', 'Guide, appunti e trucchi per vincere: le AI del gioco digitale imparano da qui come giocare.', `<a class="btn ghost" href="#/ai-playtest/${enc(g.slug)}/trucchi">${t('ia.apri_in')}</a>`)}<div data-fonti></div>`;
+  page.innerHTML = `${head(t('x.app.sez_strategia'), t('x.app.str_desc'), `<a class="btn ghost" href="#/ai-playtest/${enc(g.slug)}/trucchi">${t('ia.apri_in')}</a>`)}<div data-fonti></div>`;
   await pannelloFonti($('[data-fonti]', page), g);
 }
 /** Le fonti di strategia di un gioco, a due colonne (M44.1). Restituisce quante sono. */
@@ -3347,23 +3446,23 @@ async function pannelloFonti(page, g, aperta) {
   const { fonti } = await api(`/api/strategia?g=${enc(g.slug)}`);
   const id = aperta && fonti.some((f) => f.id === aperta) ? aperta : fonti[0]?.id;
   const f = id ? await api(`/api/strategia/fonte?g=${enc(g.slug)}&id=${enc(id)}`) : null;
-  const stato = (x) => x.usata ? '<span class="str-pill ok">usata dalle AI</span>' : '<span class="str-pill attesa">in attesa</span>';
+  const stato = (x) => x.usata ? `<span class="str-pill ok">${tr('x.app.str_usata')}</span>` : `<span class="str-pill attesa">${tr('x.app.str_attesa')}</span>`;
   const tipoIcona = (t) => icon(t === 'testo' ? 'note' : 'testo');
   page.innerHTML = `<div class="str-cols">
       <aside class="str-lista">
-        <button class="btn${page.dataset.contorno ? '' : ' ink'}" data-aggiungi>${icon('plus')}Aggiungi fonte</button>
-        ${fonti.length ? `<ul>${fonti.map((x) => `<li class="${x.id === id ? 'on' : ''}"><button class="str-riga" data-apri="${esc(x.id)}">${tipoIcona(x.tipo)}<span><b>${esc(x.titolo)}</b><small>${x.parole.toLocaleString('it-IT')} parole · ${quandoRel(x.aggiunta)}</small></span>${stato(x)}</button>
-          <details class="str-menu"><summary class="btn ghost icon" aria-label="Altre azioni">⋯</summary><div><button class="btn ghost small pericolo-testo" data-elimina="${esc(x.id)}">Elimina</button></div></details></li>`).join('')}</ul>`
-          : '<p class="hint str-vuoto">Ancora nessuna fonte. Aggiungi guide, appunti o trucchi: le AI impareranno da qui.</p>'}
+        <button class="btn${page.dataset.contorno ? '' : ' ink'}" data-aggiungi>${icon('plus')}${tr('x.app.str_aggiungi')}</button>
+        ${fonti.length ? `<ul>${fonti.map((x) => `<li class="${x.id === id ? 'on' : ''}"><button class="str-riga" data-apri="${esc(x.id)}">${tipoIcona(x.tipo)}<span><b>${esc(x.titolo)}</b><small>${tr('x.app.str_parole', { n: x.parole.toLocaleString(locale()) })} · ${quandoRel(x.aggiunta)}</small></span>${stato(x)}</button>
+          <details class="str-menu"><summary class="btn ghost icon" aria-label="${tr('x.app.altre_azioni')}">⋯</summary><div><button class="btn ghost small pericolo-testo" data-elimina="${esc(x.id)}">${tr('x.app.elimina')}</button></div></details></li>`).join('')}</ul>`
+          : `<p class="hint str-vuoto">${tr('x.app.str_vuoto')}</p>`}
       </aside>
-      <article class="str-fonte">${f ? `<div class="str-fonte-testa"><div><h2>${esc(f.titolo)}</h2><small class="muted">${f.parole.toLocaleString('it-IT')} parole · ${quandoRel(f.aggiunta)}${f.file ? ` · <a href="${raw(g.slug, f.file)}" target="_blank">file originale</a>` : ''}</small></div>
-        <button class="btn ghost small pericolo-testo" data-elimina="${esc(f.id)}">Elimina</button></div><div class="prose">${md(f.tipo === 'testo' ? f.testo.replace(/\n(?!\n)/g, '\n\n') : f.testo)}</div>` : ''}</article>
+      <article class="str-fonte">${f ? `<div class="str-fonte-testa"><div><h2>${esc(f.titolo)}</h2><small class="muted">${tr('x.app.str_parole', { n: f.parole.toLocaleString(locale()) })} · ${quandoRel(f.aggiunta)}${f.file ? ` · <a href="${raw(g.slug, f.file)}" target="_blank">${tr('x.app.str_originale')}</a>` : ''}</small></div>
+        <button class="btn ghost small pericolo-testo" data-elimina="${esc(f.id)}">${tr('x.app.elimina')}</button></div><div class="prose">${md(f.tipo === 'testo' ? f.testo.replace(/\n(?!\n)/g, '\n\n') : f.testo)}</div>` : ''}</article>
     </div>`;
   $$('[data-apri]', page).forEach((b) => b.addEventListener('click', () => pannelloFonti(page, g, b.dataset.apri)));
   $$('[data-elimina]', page).forEach((b) => b.addEventListener('click', async () => {
     const x = fonti.find((y) => y.id === b.dataset.elimina);
-    if (!(await scegli(`Eliminare «${x.titolo}»?`, 'Le AI non la useranno più dalla prossima volta che imparano.', [{ id: 'si', testo: 'Elimina', pericolo: true }]))) return;
-    try { await api(`/api/strategia?g=${enc(g.slug)}&id=${enc(x.id)}`, { method: 'DELETE' }); toast('Fonte eliminata'); pannelloFonti(page, g); } catch (e) { toast(e.message, true); }
+    if (!(await scegli(tr('x.app.eliminare_q', { nome: x.titolo }), tr('x.app.str_conferma'), [{ id: 'si', testo: tr('x.app.elimina'), pericolo: true }]))) return;
+    try { await api(`/api/strategia?g=${enc(g.slug)}&id=${enc(x.id)}`, { method: 'DELETE' }); toast(tr('x.app.str_eliminata')); pannelloFonti(page, g); } catch (e) { toast(e.message, true); }
   }));
   $('[data-aggiungi]', page).addEventListener('click', () => aggiungiFonteStrategia(g, (nuova) => pannelloFonti(page, g, nuova)));
   return fonti.length;
@@ -3374,11 +3473,11 @@ function insegnaAI(slug) {
   const p = document.createElement('section');
   p.className = 'insegna-pan';
   p.setAttribute('role', 'dialog');
-  p.setAttribute('aria-label', 'Insegna alle AI');
-  p.innerHTML = `<header><h2>Insegna alle AI</h2><button class="ins-btn" data-chiudi>Chiudi</button></header><div class="ins-msg" aria-live="polite"></div>
-    <textarea rows="4" placeholder="Scrivi un trucco o una strategia (es. senza gallo, punta agli insetti presto)"></textarea><div class="ins-az"><button class="ins-btn pieno" data-invia>Invia</button></div>`;
+  p.setAttribute('aria-label', t('x.app.insegna'));
+  p.innerHTML = `<header><h2>${t('x.app.insegna')}</h2><button class="ins-btn" data-chiudi>${t('x.app.chiudi')}</button></header><div class="ins-msg" aria-live="polite"></div>
+    <textarea rows="4" placeholder="${t('x.app.ins_ph')}"></textarea><div class="ins-az"><button class="ins-btn pieno" data-invia>${t('x.app.invia')}</button></div>`;
   document.body.append(p);
-  motoreInsegna(p, slug, { ta: $('textarea', p), invia: $('[data-invia]', p), msg: $('.ins-msg', p), fine: 'Salvato nelle fonti: le AI lo useranno dalla prossima Prova il gioco' });
+  motoreInsegna(p, slug, { ta: $('textarea', p), invia: $('[data-invia]', p), msg: $('.ins-msg', p), fine: t('x.app.ins_salvato') });
   $('textarea', p).addEventListener('keydown', (e) => { if (e.key === 'Escape') p.remove(); });
   $('[data-chiudi]', p).addEventListener('click', () => p.remove());
   $('textarea', p).focus();
@@ -3392,18 +3491,18 @@ function motoreInsegna(p, slug, { ta, invia, msg, fine, dopo }) {
     if (st.attesa) return;
     const t = ta.value.trim();
     if (!st.testo) { if (!t) return; st.testo = t; riga(t, 'mio'); }
-    else if (salta) riga('Saltata', 'mio');
+    else if (salta) riga(tr('x.app.ins_saltata'), 'mio');
     else { if (!t) return; st.storia.at(-1).risposta = t; riga(t, 'mio'); }
     ta.value = ''; st.attesa = true; invia.disabled = true;
-    const pensa = riga('Ci penso…', 'pensa');
+    const pensa = riga(tr('x.app.ins_penso'), 'pensa');
     try {
       const r = await api(`/api/strategia/insegna?g=${enc(slug)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ testo: st.testo, storia: st.storia }) });
       pensa.remove();
       if (r.domanda) {
         st.storia.push({ domanda: r.domanda, risposta: '' });
-        riga(`Domanda ${st.storia.length} di 3`, 'num');
+        riga(tr('x.app.ins_domanda', { n: st.storia.length }), 'num');
         const d = riga(r.domanda, 'domanda');
-        const s = document.createElement('button'); s.className = msg.closest('.ai-domande') ? 'btn ghost small' : 'ins-btn'; s.textContent = 'Salta';
+        const s = document.createElement('button'); s.className = msg.closest('.ai-domande') ? 'btn ghost small' : 'ins-btn'; s.textContent = tr('x.app.salta');
         s.addEventListener('click', () => { s.disabled = true; manda(true); });
         d.append(s); ta.focus();
       } else { riga(fine, 'ok'); if (r.senza_domande) riga(tr('ia.senza_domande'), 'num'); ta.disabled = true; dopo?.(); return; }
@@ -3433,7 +3532,7 @@ async function viewAIPlaytest(page) {
     : x.su10 != null ? `<span class="stato-dig ok">${tr('ia.batte', { n: x.su10 })}</span>` : `<span class="stato-dig vuoto">${tr('ia.da_allenare')}</span>`);
   page.innerHTML = `${head(tr('nav.ai_playtest'), tr('ia.sottotitolo'))}
     ${pronti.length ? `<div class="dig-grid">${pronti.map((x) => `<div class="dig-card-w"><a class="dig-card ai-cartella" href="#/ai-playtest/${enc(x.slug)}">${img(x)}
-      <div><h3>${esc(x.nome)}</h3><p class="ai-conte${x.partite || x.archetipi || x.trucchi ? "" : " ai-conte-vuota"}">${[[x.partite, 'partita', 'partite'], [x.archetipi, 'archetipo', 'archetipi'], [x.trucchi, 'trucco', 'trucchi']].filter(([n]) => n).map(([n, a, b]) => plurale(n, a, b)).join(' · ') || tr('ia.niente')}</p>${pill(x)}</div></a></div>`).join('')}</div>`
+      <div><h3>${esc(x.nome)}</h3><p class="ai-conte${x.partite || x.archetipi || x.trucchi ? "" : " ai-conte-vuota"}">${[[x.partite, tr('x.app.pl_partita'), tr('x.app.pl_partite')], [x.archetipi, tr('x.app.pl_archetipo'), tr('x.app.pl_archetipi')], [x.trucchi, tr('x.app.pl_trucco'), tr('x.app.pl_trucchi')]].filter(([n]) => n).map(([n, a, b]) => plurale(n, a, b)).join(' · ') || tr('ia.niente')}</p>${pill(x)}</div></a></div>`).join('')}</div>`
     : `<div class="ai-vuoto"><p>${tr('ia.vuoto')}</p><a class="btn ink" href="#/digital">${tr('ia.vai_digital')}</a></div>`}
     ${altri.length ? `<h2 class="sez-titolo">${tr('ia.senza_digital')}</h2><div class="dig-grid">${altri.map((x) => `<div class="dig-card-w"><a class="dig-card ai-attenuata" href="#/digital/${enc(x.slug)}" title="${esc(tr('ia.prima_digital'))}">${img(x)}<div><h3>${esc(x.nome)}</h3></div></a></div>`).join('')}</div>` : ''}`;
 }
@@ -3445,7 +3544,7 @@ async function viewAIGioco(page, g, scheda) {
   const nome = nomeGioco(g);
   const tacche = (n) => `<span class="ai-tacche" aria-hidden="true">${[1, 2, 3].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`;
   const quando = ia.data ? new Date(ia.data).toLocaleDateString(locale(), { day: 'numeric', month: 'numeric' }) : '';
-  const livelli = [[1, 'Facile', tr('ia.facile')], [2, 'Normale', tr('ia.normale')], [3, 'Difficile', tr('ia.difficile')]];
+  const livelli = [[1, tr('x.app.liv_facile'), tr('ia.facile')], [2, tr('x.app.liv_normale'), tr('ia.normale')], [3, tr('x.app.liv_difficile'), tr('ia.difficile')]];
   const schede = [['partite', tr('ia.partite'), partite.length], ['trucchi', tr('ia.trucchi'), 0], ['archetipi', tr('ia.archetipi'), (ia.archetipi || []).length], ['allena', tr('ia.allena'), 0]];
   page.innerHTML = `${head(nome, tr('ia.gioca_insegna', { g: nome }), `<a class="btn" href="#/digital/${enc(g.slug)}">${icon('play')}${tr('ia.apri_digital')}</a><button class="btn ink" data-registra>${tr('ia.registra')}</button>`)}
     <div class="ai-livelli">${livelli.map(([n, l, spiega]) => `<div class="ai-livello">${tacche(n)}<div><b>${l}</b><p>${spiega}</p>${n === 3 ? (ia.su10 != null
@@ -3477,9 +3576,9 @@ function dialogRegistra(g, ia) {
   const disegna = () => {
     d.innerHTML = `<h2>${tr('ia.registra')}</h2><p class="muted">${tr('ia.registra_nota')}</p>
       <label class="campo">${tr('ia.giocatori')}<div class="seg">${[2, 3, 4].map((k) => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div></label>
-      <div class="ai-posti"><div class="ai-posto"><b>${tr('ia.tu')}</b></div>${Array.from({ length: n - 1 }, (_, i) => `<div class="ai-posto"><b>AI ${i + 1}</b>${liv === 'personalizzato'
-        ? `<select data-arch="${i}"><option value="">Equilibrato</option>${arch.map((a) => `<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>
-      <label class="campo">${tr('ia.livello_ai')}<div class="seg">${livelli.map((l) => `<button type="button" data-liv="${l}" aria-pressed="${l === liv}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></label>
+      <div class="ai-posti"><div class="ai-posto"><b>${tr('ia.tu')}</b></div>${Array.from({ length: n - 1 }, (_, i) => `<div class="ai-posto"><b>${tr('x.app.ai_n', { n: i + 1 })}</b>${liv === 'personalizzato'
+        ? `<select data-arch="${i}"><option value="">${tr('x.app.equilibrato')}</option>${arch.map((a) => `<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>
+      <label class="campo">${tr('ia.livello_ai')}<div class="seg">${livelli.map((l) => `<button type="button" data-liv="${l}" aria-pressed="${l === liv}">${{ facile: tr('x.app.liv_facile'), normale: tr('x.app.liv_normale'), difficile: tr('x.app.liv_difficile'), personalizzato: tr('x.app.liv_personalizzato') }[l]}</button>`).join('')}</div></label>
       <div class="row scelta-azioni"><button class="btn ghost" data-chiudi>${tr('ia.annulla')}</button><button class="btn ink" data-inizia>${tr('ia.inizia')}</button></div>`;
     $$('[data-n]', d).forEach((b) => b.addEventListener('click', () => { n = Number(b.dataset.n); disegna(); }));
     $$('[data-liv]', d).forEach((b) => b.addEventListener('click', () => { liv = b.dataset.liv; disegna(); }));
@@ -3507,24 +3606,24 @@ async function schedaPartite(box, g, partite, aperta) {
   }
   const f = aperta && partite.some((p) => p.file === aperta) ? aperta : partite[0].file;
   const chi = (p) => {
-    const ai = p.posti.filter((x) => x.tipo === 'ai'), liv = ai.map((x) => String(x.livello || '').replace(/^./, (c) => c.toUpperCase())).join(', ');
-    return `${p.posti.some((x) => x.tipo === 'umano') ? 'Tu contro ' : ''}${ai.length} AI: ${liv}`;
+    const ai = p.posti.filter((x) => x.tipo === 'ai'), liv = ai.map((x) => ({ facile: tr('x.app.liv_facile'), normale: tr('x.app.liv_normale'), difficile: tr('x.app.liv_difficile'), personalizzato: tr('x.app.liv_personalizzato') }[x.livello] || String(x.livello || '').replace(/^./, (c) => c.toUpperCase()))).join(', ');
+    return p.posti.some((x) => x.tipo === 'umano') ? tr('x.app.tu_contro', { n: ai.length, liv }) : tr('x.app.solo_ai', { n: ai.length, liv });
   };
   const esito = (p) => {
     const tu = p.posti.findIndex((x) => x.tipo === 'umano'), altri = p.punti.filter((_, i) => i !== tu);
-    if (p.vince < 0) return 'Pareggio';
-    if (p.vince === tu) return `Hai vinto ${p.punti[tu]}-${Math.max(...altri)}`;
-    return `Vince ${esc(p.posti[p.vince]?.nome || `AI ${p.vince}`)}`;
+    if (p.vince < 0) return tr('x.app.pareggio');
+    if (p.vince === tu) return tr('x.app.hai_vinto', { a: p.punti[tu], b: Math.max(...altri) });
+    return tr('x.app.vince_nome', { nome: esc(p.posti[p.vince]?.nome || tr('x.app.ai_n', { n: p.vince })) });
   };
   const analisi = (p) => (p.analisi === 'pronto' ? `<span class="stato-dig ok">${tr('ia.rapporto_pronto')}</span>`
     : p.analisi === 'errore' ? `<span class="stato-dig err">${tr('ia.analisi_ko')}</span>` : `<span class="stato-dig vuoto"><span class="dots"><i></i><i></i><i></i></span>${tr('ia.analisi')}</span>`);
   box.innerHTML = `<div class="str-cols ai-partite"><aside class="str-lista"><ul>${partite.map((p) => `<li class="${p.file === f ? 'on' : ''}"><button class="str-riga ai-riga" data-f="${esc(p.file)}">
-      <span><span class="ai-riga1"><span>${esc(new Date(p.ora).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span><b>${esito(p)}</b></span><span class="ai-riga2"><small>${esc(chi(p))} · ${p.mosse} mosse</small>${analisi(p)}</span></span></button>
-      <details class="str-menu"><summary class="btn ghost icon" aria-label="Altre azioni">⋯</summary><div><button class="btn ghost small pericolo-testo" data-elimina="${esc(p.file)}">Elimina</button></div></details></li>`).join('')}</ul></aside>
+      <span><span class="ai-riga1"><span>${esc(new Date(p.ora).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span><b>${esito(p)}</b></span><span class="ai-riga2"><small>${esc(chi(p))} · ${tr('x.app.n_mosse', { n: p.mosse })}</small>${analisi(p)}</span></span></button>
+      <details class="str-menu"><summary class="btn ghost icon" aria-label="${tr('x.app.altre_azioni')}">⋯</summary><div><button class="btn ghost small pericolo-testo" data-elimina="${esc(p.file)}">${tr('x.app.elimina')}</button></div></details></li>`).join('')}</ul></aside>
     <article class="ai-rapporto" data-rapporto aria-live="polite"></article></div>`;
   $$('[data-f]', box).forEach((b) => b.addEventListener('click', () => schedaPartite(box, g, partite, b.dataset.f)));
   $$('[data-elimina]', box).forEach((b) => b.addEventListener('click', async () => {
-    if (!(await scegli('Eliminare questa partita?', 'Si tolgono la partita e il suo rapporto. Le AI non la useranno più.', [{ id: 'si', testo: 'Elimina', pericolo: true }]))) return;
+    if (!(await scegli(tr('x.app.el_partita'), tr('x.app.el_partita_testo'), [{ id: 'si', testo: tr('x.app.elimina'), pericolo: true }]))) return;
     try { await api(`/api/partite/elimina?g=${enc(g.slug)}&f=${enc(b.dataset.elimina)}`, { method: 'POST' }); schedaPartite(box, g, partite.filter((p) => p.file !== b.dataset.elimina)); } catch (e) { toast(e.message, true); }
   }));
   rapportoPartita($('[data-rapporto]', box), g, partite.find((p) => p.file === f));
@@ -3569,11 +3668,10 @@ async function rapportoPartita(el, g, p) {
   $$('[data-manda]', el).forEach((b) => b.addEventListener('click', async () => {
     const [k, i] = b.dataset.manda.split(':'), x = voci[k][Number(i)];
     const quando = new Date(p.ora).toLocaleDateString(locale());
-    const testo = k === 'strategie'
-      ? `Strategia che ha funzionato (partita del ${quando}, ${x.chi}): ${x.testo}\nFanne un archetipo di AI che gioca così.`
-      : `${k === 'errori' ? "Errore dell'AI da evitare" : "L'AI poteva fare meglio"} (partita del ${quando}, turno ${x.turni ? x.turni.join(', ') : x.turno}, ${x.chi}): ${x.testo}`;
+    const dati = { data: quando, chi: x.chi, testo: x.testo, turni: x.turni ? x.turni.join(', ') : x.turno };
+    const testo = k === 'strategie' ? tr('x.app.src_strategia', dati) : k === 'errori' ? tr('x.app.src_errore', dati) : tr('x.app.src_meglio', dati);
     try {
-      await api(`/api/strategia/testo?g=${enc(g.slug)}&titolo=${enc(`${k === 'strategie' ? 'Archetipo' : 'Trucco'} dalla partita del ${quando}`)}`, { method: 'POST', body: testo });
+      await api(`/api/strategia/testo?g=${enc(g.slug)}&titolo=${enc(k === 'strategie' ? tr('x.app.tit_archetipo', { data: quando }) : tr('x.app.tit_trucco', { data: quando }))}`, { method: 'POST', body: testo });
       b.outerHTML = `<span class="ai-aggiunto">${icon('check')}${tr('ia.aggiunto')}</span>`;
     } catch (e) { toast(e.message, true); }
   }));
@@ -3581,7 +3679,7 @@ async function rapportoPartita(el, g, p) {
 
 /* ---------- M72.3: al tavolo vero (misure da tavolo_vero.gd, soglie da digital/tavolo-vero.json) ---------- */
 const ICONA_TV = { dado: 'dice', ripeti: 'refresh', attesa: 'clock', conteggio: 'note', manutenzione: 'history', memoria: 'book' };
-const lin = () => (lingua() === 'en' ? 1 : 0);
+const lin = () => (lingua() === 'it' ? 0 : 1);   // coppie [it, en] dei dati: in tedesco si mostra l'inglese
 const fraseTV = (r) => String(r.def.frase?.[lin()] || '').replace('{v}', formatoTV(r.valore, r.def.unita));
 /** Il testo che finisce nel campo della chat: l'avviso citato, il co-designer propone (poi Approva). */
 const citaTV = (r, rimedio) => `${tr('tv.cita')}: «${fraseTV(r)}» (${formatoTV(r.valore, r.def.unita)}, ${tr('tv.soglia_ind')} ${formatoTV(r.ok, r.def.unita)}).${rimedio ? `\n${tr('tv.prova_rimedio')}: ${rimedio}` : `\n${tr('tv.chiedi_rimedi')}`}`;
@@ -3671,7 +3769,7 @@ async function avvisiChatTV(page, g, ultimaDomanda = '') {
 /** Scheda Trucchi e strategie: il compositore (testo, dettatura, .md), le domande di Insegna alle AI, poi le fonti. */
 function schedaTrucchi(box, g) {
   const SR = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
-  box.innerHTML = `<div class="ai-compositore"><textarea rows="3" data-ta placeholder="Scrivi un trucco o una strategia (es. senza gallo, punta agli insetti presto)" aria-label="${tr('ia.trucchi')}"></textarea>
+  box.innerHTML = `<div class="ai-compositore"><textarea rows="3" data-ta placeholder="${tr('x.app.ins_ph')}" aria-label="${tr('ia.trucchi')}"></textarea>
       <p class="ai-ascolto muted" aria-live="polite" data-ascolto></p>
       <div class="row"><button class="btn ghost small" data-detta${SR ? '' : ` disabled title="${esc(tr('ia.detta_no'))}"`}>${icon('mic')}<span>${tr('ia.detta')}</span></button>
         <label class="btn ghost small">${icon('upload')}${tr('ia.carica_md')}<input type="file" hidden accept=".md,.txt,.docx" data-file></label><span class="spacer"></span><button class="btn ink" data-invia>${tr('ia.invia')}</button></div>
@@ -3687,7 +3785,7 @@ function schedaTrucchi(box, g) {
   motoreInsegna(box, g.slug, { ta, invia: $('[data-invia]', box), msg: $('.ai-domande', box), fine: tr('ia.salvato_fonti'), dopo: () => ridisegna() });
   $('[data-file]', box).addEventListener('change', async (e) => {
     for (const file of e.target.files) {
-      try { const j = await api(`/api/strategia/file?g=${enc(g.slug)}&name=${enc(file.name)}`, { method: 'POST', body: file }); toast(`Aggiunta «${j.titolo}»`); ridisegna(j.id); } catch (err) { toast(`${file.name}: ${err.message}`, true); }
+      try { const j = await api(`/api/strategia/file?g=${enc(g.slug)}&name=${enc(file.name)}`, { method: 'POST', body: file }); toast(tr('x.app.aggiunta', { titolo: j.titolo })); ridisegna(j.id); } catch (err) { toast(`${file.name}: ${err.message}`, true); }
     }
     e.target.value = '';
   });
@@ -3727,7 +3825,7 @@ function schedaArchetipi(box, g, ia) {
   const card = (a) => `<div class="ai-arch"><h3>${esc(a.nome)}${a.base ? icon('lock') : ''}</h3><p>${esc(a.descrizione)}</p>
     <div class="row">${a.base ? '' : `<span class="stato-dig">${tr('ia.da_fonte')}</span>`}${misura(a)}</div>
     ${a.base ? '' : `<a class="ai-fonte-link" href="#/ai-playtest/${enc(g.slug)}/trucchi">${tr('ia.mostra_fonte')}</a>`}</div>`;
-  box.innerHTML = `<p class="ai-nota">${tr('ia.arch_nota')}</p><div class="ai-arch-grid">${card({ nome: 'Equilibrato', descrizione: tr('ia.equilibrato'), base: true })}
+  box.innerHTML = `<p class="ai-nota">${tr('ia.arch_nota')}</p><div class="ai-arch-grid">${card({ nome: tr('x.app.equilibrato'), descrizione: tr('ia.equilibrato'), base: true })}
     ${arch.map((a) => card({ ...a, descrizione: a.competitivo ? tr('ia.competitivo') : tr('ia.da_trucchi') })).join('')}</div>
     ${arch.length ? '' : `<p class="muted">${tr('ia.arch_vuoto')} <a href="#/ai-playtest/${enc(g.slug)}/trucchi">${tr('ia.insegna_trucco')}</a></p>`}`;
 }
@@ -3736,7 +3834,7 @@ function schedaArchetipi(box, g, ia) {
 function schedaAllena(box, g, ia, nPartite) {
   const a = ia.allenamento;
   const nome = nomeGioco(g);
-  const chip = `<div class="row ai-chip"><span class="stato-dig">${plurale(nPartite, 'partita', 'partite')}</span><span class="stato-dig">${plurale((ia.archetipi || []).length, 'archetipo', 'archetipi')}</span><span class="stato-dig">${plurale(ia.trucchi || 0, 'trucco', 'trucchi')}</span></div>`;
+  const chip = `<div class="row ai-chip"><span class="stato-dig">${plurale(nPartite, tr('x.app.pl_partita'), tr('x.app.pl_partite'))}</span><span class="stato-dig">${plurale((ia.archetipi || []).length, tr('x.app.pl_archetipo'), tr('x.app.pl_archetipi'))}</span><span class="stato-dig">${plurale(ia.trucchi || 0, tr('x.app.pl_trucco'), tr('x.app.pl_trucchi'))}</span></div>`;
   const storia = (ia.storia || []).length ? `<h3 class="sez-titolo">${tr('ia.storico')}</h3><ul class="ai-storia">${ia.storia.map((s) => `<li><span>${esc(new Date(s.data).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span><span>${tr(s.salvato ? 'ia.storia_riga' : 'ia.storia_non_tenuto', { v: s.versione ?? 1, k: !s.passati ? tr('ia.versione_iniziale') : tr(s.passati === 1 ? 'ia.campione_passato' : 'ia.campioni_passati', { n: s.passati }), s: tr('ia.salvato_si') })}</span></li>`).join('')}</ul>` : '';
   let corpo;
   if (a?.in_corso) {
@@ -3781,11 +3879,11 @@ function schedaAllena(box, g, ia, nPartite) {
 function aggiungiFonteStrategia(g, dopo) {
   const d = document.createElement('dialog');
   d.className = 'scelta-dialog str-dialog';
-  d.innerHTML = `<h2>Aggiungi fonte</h2>
-    <div class="seg"><button data-tab="testo" aria-pressed="true">Incolla testo</button><button data-tab="file" aria-pressed="false">Carica file</button></div>
-    <div data-pan="testo"><label class="campo">Titolo<input data-titolo placeholder="Es. Strategie dal forum"></label><label class="campo">Testo<textarea data-testo rows="10" placeholder="Incolla qui guide, appunti, trucchi…"></textarea></label></div>
-    <div data-pan="file" hidden><label class="drop str-drop">${icon('upload')}<span>Trascina qui un file o <u>sceglilo</u></span><small>.md .txt .pdf .docx</small><input type="file" hidden accept=".md,.txt,.pdf,.docx"></label></div>
-    <div class="row scelta-azioni"><button class="btn ghost" data-chiudi>Annulla</button><button class="btn ink" data-salva>Aggiungi</button></div>`;
+  d.innerHTML = `<h2>${t('x.app.str_aggiungi')}</h2>
+    <div class="seg"><button data-tab="testo" aria-pressed="true">${t('x.app.str_incolla')}</button><button data-tab="file" aria-pressed="false">${t('x.app.str_carica_file')}</button></div>
+    <div data-pan="testo"><label class="campo">${t('x.app.str_titolo')}<input data-titolo placeholder="${t('x.app.str_titolo_ph')}"></label><label class="campo">${t('x.app.str_testo')}<textarea data-testo rows="10" placeholder="${t('x.app.str_testo_ph')}"></textarea></label></div>
+    <div data-pan="file" hidden><label class="drop str-drop">${icon('upload')}<span>${t('x.app.str_trascina', { scegli: `<u>${t('x.app.str_sceglilo')}</u>` })}</span><small>.md .txt .pdf .docx</small><input type="file" hidden accept=".md,.txt,.pdf,.docx"></label></div>
+    <div class="row scelta-azioni"><button class="btn ghost" data-chiudi>${t('x.app.annulla')}</button><button class="btn ink" data-salva>${t('x.app.aggiungi')}</button></div>`;
   document.body.append(d);
   let tab = 'testo';
   const chiudi = () => { d.close(); d.remove(); };
@@ -3799,7 +3897,7 @@ function aggiungiFonteStrategia(g, dopo) {
     for (const file of files) {
       try {
         const j = await api(`/api/strategia/file?g=${enc(g.slug)}&name=${enc(file.name)}`, { method: 'POST', body: file });
-        toast(`Aggiunta «${j.titolo}»`); chiudi(); dopo(j.id);
+        toast(tr('x.app.aggiunta', { titolo: j.titolo })); chiudi(); dopo(j.id);
       } catch (e) { toast(`${file.name}: ${e.message}`, true); }
     }
   };
@@ -3808,7 +3906,7 @@ function aggiungiFonteStrategia(g, dopo) {
   d.addEventListener('cancel', () => d.remove());
   $('[data-salva]', d).addEventListener('click', async () => {
     const testo = $('[data-testo]', d).value.trim();
-    if (!testo) { toast('Incolla prima il testo', true); return; }
+    if (!testo) { toast(t('x.app.str_prima'), true); return; }
     try { const j = await api(`/api/strategia/testo?g=${enc(g.slug)}&titolo=${enc($('[data-titolo]', d).value.trim())}`, { method: 'POST', body: testo }); chiudi(); dopo(j.id); } catch (e) { toast(e.message, true); }
   });
   d.showModal();
@@ -3837,7 +3935,7 @@ async function render() {
   // M57.2/M58.1/M58.6: nella schermata Carte la barra parte nascosta; il suo bottone la fa ricomparire come rotaia d'icone (scelta ricordata a parte)
   S.inCarte = a === 'crea' && b === '2d' && c === 'carte' && Boolean(S.route[3]);
   lato();
-  renderSide(); renderTop();
+  renderSide(); renderTop(); aggiornaConto();
   $('#side').classList.remove('open');
   const main = $('#main');
   main.classList.remove('flush', 'editor-pieno');
@@ -3846,11 +3944,11 @@ async function render() {
   aggiornaAllenando();   // M68: il pallino dell'allenamento nella barra
   try {
     if (a === 'g' && S.game) await (VIEWS[c] || viewChat)(page, S.game);
-    else if (a === 'g') page.innerHTML = `${head('Gioco non trovato', `Non esiste <code>giochi/${esc(b)}</code>.`)}<a class="btn" href="#/">Torna alla home</a>`;
+    else if (a === 'g') page.innerHTML = `${head(t('x.app.gioco_non_trovato'), t('x.app.non_esiste', { percorso: `<code>giochi/${esc(b)}</code>` }))}<a class="btn" href="#/">${t('x.app.torna_home')}</a>`;
     else if (a === 'personas') await (b ? viewPersona(page, b) : viewPersonas(page));
     else if (a === 'impostazioni') await viewSettings(page);
     else if (a === 'chat') await viewChats(page);
-    else if (a === 'digital' && b) { const gd = S.giochi.find((x) => x.slug === b); if (gd) await viewDigital(page, gd); else page.innerHTML = `${head('Progetto non trovato', '')}<a class="btn" href="#/digital">Torna alla Digital version</a>`; }
+    else if (a === 'digital' && b) { const gd = S.giochi.find((x) => x.slug === b); if (gd) await viewDigital(page, gd); else page.innerHTML = `${head(t('x.app.progetto_non_trovato'), '')}<a class="btn" href="#/digital">${t('x.app.torna_digital')}</a>`; }
     else if (a === 'digital') await viewDigitali(page);
     else if (a === 'ai-playtest') { const gd = b && S.giochi.find((x) => x.slug === b); await (gd ? viewAIGioco(page, gd, c || 'partite') : viewAIPlaytest(page)); }
     else if (a === 'componenti' && b === 'template') await (c ? viewDettaglioTG(page, c) : viewGalleriaTG(page));
@@ -3870,7 +3968,7 @@ async function render() {
     else await viewHome(page);
   } catch (e) {
     console.error(e);
-    page.innerHTML = `${head('Qualcosa non ha funzionato', esc(e.message))}<button class="btn" onclick="location.reload()">Ricarica</button>`;
+    page.innerHTML = `${head(t('x.app.qualcosa_ko'), esc(e.message))}<button class="btn" data-ricarica>${t('x.app.ricarica')}</button>`;
   }
   if (c !== 'chat' && !(a === 'g' && !c)) main.scrollTop = 0;
   document.title = `${S.game ? `${nomeGioco(S.game)} · ` : ''}Mintboard`;
@@ -3878,7 +3976,7 @@ async function render() {
 
 window.addEventListener('hashchange', () => {
   if ($('#toast .toast-az')) $('#toast').className = 'toast';   // un toast con un'azione (Annulla) vale solo nella sua schermata
-  if (S.dirty && !confirm('Ci sono modifiche non salvate. Uscire lo stesso?')) { history.replaceState(null, '', lastHash || '#/'); return; }
+  if (S.dirty && !confirm(t('x.app.uscire'))) { history.replaceState(null, '', lastHash || '#/'); return; }
   lastHash = location.hash; render();
 });
 window.addEventListener('beforeunload', (e) => { if (S.dirty) e.preventDefault(); });
@@ -3886,7 +3984,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-nuova-chat]')) { nuovaChat(); return; }
   if (e.target.closest('[data-elimina-progetto]') && S.game) {
     const g = S.game;
-    scegli(`Eliminare il progetto «${nomeGioco(g)}»?`, 'La cartella del gioco (regolamento, meccaniche, materiali, chat, versione digital) va nel cestino <code>.cestino/</code> e si può recuperare a mano.', [{ id: 'progetto', testo: 'Elimina il progetto', pericolo: true }]).then((x) => { if (x === 'progetto') eliminaProgetto(g.slug, nomeGioco(g)); });
+    scegli(t('x.app.eliminare_progetto_q', { nome: nomeGioco(g) }), t('x.app.el_progetto_testo'), [{ id: 'progetto', testo: t('x.app.elimina_progetto'), pericolo: true }]).then((x) => { if (x === 'progetto') eliminaProgetto(g.slug, nomeGioco(g)); });
     return;
   }
   if (!e.target.closest('[data-menu]')) return;

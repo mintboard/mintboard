@@ -1,5 +1,6 @@
 // M72.3: valuta le misure «al tavolo vero» (strumenti/tavolo_vero.gd) con le soglie di digital/tavolo-vero.json.
 // Un solo modulo per il rapporto di AI Playtest e la chat: le soglie sono indicative, si cambiano nel file di config.
+import { locale } from './lingua.js';
 
 /** Il target dal peso del gioco (scala BGG 1-5): senza peso vale il gioco medio, cioè le soglie così come sono. */
 export function target(peso, cfg) {
@@ -33,7 +34,7 @@ export function formato(v, unita) {
     const s = Math.round(v * 60);
     return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`;
   }
-  return (Math.round(v * 10) / 10).toLocaleString(globalThis.localStorage?.getItem('reiner.lingua') === 'en' ? 'en-US' : 'it-IT');
+  return (Math.round(v * 10) / 10).toLocaleString(locale());
 }
 
 /** Gli avvisi da mostrare: fuori soglia, non chiusi con «Non è un problema» (salvo peggioramento ≥ 25%), il più grave per primo. */

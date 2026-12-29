@@ -1,0 +1,155 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#2F4A3A"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Borgo sul fiume",
+    "giocatori": [
+      2,
+      5
+    ],
+    "descrizione": "Costruisci il tuo borgo scegliendo un edificio alla volta.",
+    "regole_brevi": "Scegli una carta e costruiscila pagando il costo, oppure scartala per 3 monete.\nCave e segherie davanti a te valgono pietra e legno a ogni pagamento.\nL'ultima carta di ogni mano si scarta. Tre epoche, il verso cambia ogni volta.\nPunti: il valore delle carte, 1 ogni 3 monete, 7 ogni tre semi diversi.",
+    "risorse": {
+      "monete": 3,
+      "legno": 0,
+      "pietra": 0
+    },
+    "mazzo": {
+      "semi": {
+        "natura": "#4C9A5B",
+        "mestieri": "#D9A62E",
+        "onore": "#3E6FB5",
+        "festa": "#DD7FA3"
+      },
+      "carte": [
+        {
+          "nome": "Segheria",
+          "seme": "natura",
+          "copie": 14
+        },
+        {
+          "nome": "Cava",
+          "seme": "natura",
+          "copie": 14
+        },
+        {
+          "nome": "Mercato",
+          "seme": "mestieri",
+          "valore": 1,
+          "copie": 12,
+          "testo": "Prendi 4 monete"
+        },
+        {
+          "nome": "Bottega",
+          "seme": "mestieri",
+          "valore": 2,
+          "costo": {
+            "legno": 1
+          },
+          "copie": 12,
+          "testo": "Prendi 2 monete"
+        },
+        {
+          "nome": "Torre",
+          "seme": "onore",
+          "valore": 4,
+          "costo": {
+            "pietra": 2
+          },
+          "copie": 12
+        },
+        {
+          "nome": "Palazzo",
+          "seme": "onore",
+          "valore": 6,
+          "costo": {
+            "pietra": 1,
+            "legno": 2
+          },
+          "copie": 12
+        },
+        {
+          "nome": "Fontana",
+          "seme": "onore",
+          "valore": 3,
+          "costo": {
+            "monete": 3
+          },
+          "copie": 12
+        },
+        {
+          "nome": "Sagra",
+          "seme": "festa",
+          "valore": 2,
+          "costo": {
+            "monete": 2
+          },
+          "copie": 12,
+          "testo": "Gli altri perdono 1 punto"
+        }
+      ]
+    },
+    "mano": 6,
+    "draft": {
+      "passa": "alterna",
+      "resto": 1
+    },
+    "scarto_rende": {
+      "monete": 3
+    },
+    "sconti": {
+      "Segheria": {
+        "legno": 1
+      },
+      "Cava": {
+        "pietra": 1
+      }
+    },
+    "poteri": {
+      "Mercato": [
+        {
+          "prendi": {
+            "monete": 4
+          }
+        }
+      ],
+      "Bottega": [
+        {
+          "prendi": {
+            "monete": 2
+          }
+        }
+      ],
+      "Sagra": [
+        {
+          "colpisce": 1
+        }
+      ]
+    },
+    "fine": [
+      {
+        "round": 3
+      }
+    ],
+    "punti": [
+      {
+        "valori": true
+      },
+      {
+        "risorsa": "monete",
+        "ogni": 3,
+        "punti": 1
+      },
+      {
+        "gruppo": "semi_diversi",
+        "quanti": 3,
+        "punti": 7
+      }
+    ]
+  }
+}

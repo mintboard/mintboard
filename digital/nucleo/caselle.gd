@@ -10,6 +10,8 @@ extends "res://nucleo/regole.gd"
 ##   ha più punti (punti delle azioni più uno ogni tre risorse avanzate).
 ## percorso: tiri il dado e avanzi lungo le caselle in ordine; l'azione della casella d'arrivo si applica (una sola per
 ##   mossa: "muovi" sposta e basta). Vince chi arriva per primo all'ultima casella.
+## M81.7, facoltative: giocatori [min, max] · dadi (quanti), facce, arrivo "rimbalza" | "fermo" (serve il numero esatto) ·
+##   azioni "fermo": n (salti n turni) e "ancora": true (ritiri) nel percorso · avanzo: ogni quante risorse un punto, 0 = mai.
 
 var _aspetto := {}
 
@@ -37,9 +39,9 @@ func _territori() -> bool:
 func info() -> Dictionary:
 	var pa := _partita()
 	var regole_brevi := "Tiri il dado e avanzi lungo il percorso: la casella d'arrivo fa quello che c'è scritto. Vince chi arriva per primo in fondo." if _percorso() \
-		else "Al tuo turno metti un meeple su una casella con un posto libero: paghi quello che chiede e ricevi quello che dà. Finiti i meeple chiudi il round. Dopo %d round vince chi ha più punti (uno ogni tre risorse avanzate)." % int(pa.get("round", 4))
-	return {"nome": str(pa.get("nome", "Gioco a caselle")), "giocatori": {"min": 2, "max": 4, "ipotesi": true},   # M19.1: il regolamento non lo dice
-		"descrizione": str(pa.get("descrizione", "Un gioco costruito con le caselle.")), "regole_brevi": regole_brevi}
+		else "Al tuo turno metti un meeple su una casella con un posto libero: paghi quello che chiede e ricevi quello che dà. Finiti i meeple chiudi il round. Dopo %d round vince chi ha più punti %s." % [int(pa.get("round", 4)), {0: "(le risorse avanzate non contano)", 3: "(uno ogni tre risorse avanzate)"}.get(int(pa.get("avanzo", 3)), "(uno ogni %d risorse avanzate)" % int(pa.get("avanzo", 3)))]
+	return {"nome": str(pa.get("nome", "Gioco a caselle")), "giocatori": {"min": int(pa.giocatori[0]), "max": int(pa.giocatori[1])} if pa.has("giocatori") else {"min": 2, "max": 4, "ipotesi": true},   # M19.1: il regolamento non lo dice
+		"descrizione": str(pa.get("descrizione", "Un gioco costruito con le caselle.")), "regole_brevi": str(pa.get("regole_brevi", regole_brevi))}
 
 ## Le caselle di un contenitore, copiate nello stato con i loro pezzi.
 func _caselle(contenitore: String) -> Array:
@@ -95,7 +97,7 @@ func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
 		stato["pedine"] = []
 		for g in giocatori.size():
 			stato.pedine.append(0)
-		stato["dadi"] = [{"facce": 6, "valore": 1, "colore": "#2A2F36"}]
+		stato["dadi"] = range(int(pa.get("dadi", 1))).map(func(_i): return {"facce": int(pa.get("facce", 6)), "valore": 1, "colore": "#2A2F36"})
 		stato["percorso"] = _ordine_percorso(stato.caselle)
 		_metti_pedine(stato)
 	scrivi(stato, "Si comincia.")
@@ -127,7 +129,7 @@ func _libera(c: Dictionary) -> bool:
 
 ## "una_volta": ognuno la usa al massimo una volta per round.
 func _gia_usata(stato: Dictionary, g: int, c: Dictionary) -> bool:
-	return bool(c.get("una_volta", false)) and str(c.get("id", "")) in stato.get("usate", [[]])[g]
+	return bool(c.get("una_volta", false)) and stato.has("usate") and str(c.get("id", "")) in stato.usate[g]
 
 func mosse(stato: Dictionary, g: int) -> Array:
 	if g != di_turno(stato) or finita(stato):
@@ -158,13 +160,23 @@ func applica(stato: Dictionary, mossa: Dictionary, rng: RandomNumberGenerator) -
 	var pl: Dictionary = stato.plance[g]
 	var nome := str(stato.giocatori[g].get("nome", "Giocatore %d" % (g + 1)))
 	if mossa.has("tira"):
-		var v := tira(rng, 6)
-		stato.dadi[0].valore = v
+		var v := 0
+		for d in stato.dadi:
+			d.valore = tira(rng, int(d.facce))
+			v += int(d.valore)
 		var ultima: int = stato.percorso.size() - 1
-		var pos := mini(int(stato.pedine[g]) + v, ultima)
-		var c: Dictionary = stato.caselle[stato.percorso[pos]]
-		var esito := applica_azione(pl, c.get("azione", {}))
+		var pos := int(stato.pedine[g]) + v
+		var arrivo := str(_partita().get("arrivo", ""))
 		stato.erase("salto")
+		if pos > ultima and arrivo == "fermo":
+			scrivi(stato, "%s tira %d: serve il numero esatto, resta dov'è." % [nome, v])
+			_turno_percorso(stato, g)
+			return
+		if pos > ultima:
+			pos = maxi(0, 2 * ultima - pos) if arrivo == "rimbalza" else ultima
+		var c: Dictionary = stato.caselle[stato.percorso[pos]]
+		var azione: Dictionary = c.get("azione", {}) if c.get("azione") is Dictionary else {}
+		var esito := applica_azione(pl, azione)
 		if int(esito.muovi) != 0 and pos < ultima:
 			stato["salto"] = {"da": stato.percorso[pos]}   # il tavolo mostra la curva per un attimo
 			pos = clampi(pos + int(esito.muovi), 0, ultima)   # una sola azione per mossa: niente catena
@@ -175,7 +187,12 @@ func applica(stato: Dictionary, mossa: Dictionary, rng: RandomNumberGenerator) -
 			stato.vincitore = g
 			scrivi(stato, "%s arriva in fondo e vince." % nome)
 			return
-		stato.turno = (g + 1) % stato.giocatori.size()
+		if int(azione.get("fermo", 0)) > 0:
+			if not stato.has("fermi"):
+				stato["fermi"] = stato.giocatori.map(func(_g): return 0)
+			stato.fermi[g] = int(azione.fermo)
+		if not azione.get("ancora", false):
+			_turno_percorso(stato, g)
 		return
 	if mossa.has("territorio"):
 		_applica_territori(stato, g, mossa, nome)
@@ -209,6 +226,14 @@ func applica(stato: Dictionary, mossa: Dictionary, rng: RandomNumberGenerator) -
 		if pl.pezzi.is_empty():
 			stato.passato[g] = true
 	_prossimo(stato)
+
+## Il turno passa al primo che non deve saltarlo.
+func _turno_percorso(stato: Dictionary, g: int) -> void:
+	stato.turno = (g + 1) % stato.giocatori.size()
+	while stato.has("fermi") and int(stato.fermi[stato.turno]) > 0:
+		stato.fermi[stato.turno] -= 1
+		scrivi(stato, "%s salta il turno." % str(stato.giocatori[stato.turno].nome))
+		stato.turno = (int(stato.turno) + 1) % stato.giocatori.size()
 
 func _prossimo(stato: Dictionary) -> void:
 	var n: int = stato.giocatori.size()
@@ -386,7 +411,8 @@ func punteggi(stato: Dictionary) -> Array:
 		var avanzo := 0
 		for k in pl.risorse:
 			avanzo += maxi(0, int(pl.risorse[k]))
-		return int(pl.punti) + avanzo / 3)
+		var ogni := int(_partita().get("avanzo", 3))
+		return int(pl.punti) + (avanzo / ogni if ogni > 0 else 0))
 
 func vincitore(stato: Dictionary) -> int:
 	return int(stato.get("vincitore", -1))

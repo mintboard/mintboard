@@ -1,0 +1,177 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#1F3F4A"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Relitti e correnti",
+    "giocatori": [
+      2,
+      4
+    ],
+    "descrizione": "Pesca tesori da una fila che cambia sempre e infastidisci gli altri palombari.",
+    "regole_brevi": "Hai 5 carte del tuo mazzo: giocale nell'ordine che vuoi e compra dalla fila quante carte puoi.\nLe carte comprate vanno nei tuoi scarti; la fila si riempie subito.\nA fine turno scarti tutto e peschi 5 carte.\nDopo 12 round contano i punti di tutte le tue carte, più quelli tolti e presi giocando.",
+    "risorse": {
+      "aria": 0
+    },
+    "mano": 5,
+    "fila": 5,
+    "mazzo": {
+      "semi": {
+        "corrente": "#3AA6A0",
+        "relitto": "#8A5F41",
+        "squalo": "#8A8F98"
+      },
+      "carte": [
+        {
+          "nome": "Bombola",
+          "seme": "corrente",
+          "costo": {
+            "aria": 2
+          },
+          "copie": 12,
+          "testo": "+2 aria"
+        },
+        {
+          "nome": "Campana",
+          "seme": "corrente",
+          "costo": {
+            "aria": 5
+          },
+          "copie": 8,
+          "testo": "+3 aria, +1 carta",
+          "valore": 1
+        },
+        {
+          "nome": "Anfora",
+          "seme": "relitto",
+          "valore": 2,
+          "costo": {
+            "aria": 3
+          },
+          "copie": 10,
+          "testo": "+1 punto"
+        },
+        {
+          "nome": "Polena",
+          "seme": "relitto",
+          "valore": 5,
+          "costo": {
+            "aria": 7
+          },
+          "copie": 8,
+          "testo": "+2 punti"
+        },
+        {
+          "nome": "Murena",
+          "seme": "squalo",
+          "valore": 1,
+          "costo": {
+            "aria": 4
+          },
+          "copie": 10,
+          "testo": "Togli 2 punti a chi vuoi"
+        },
+        {
+          "nome": "Rete rotta",
+          "seme": "corrente",
+          "costo": {
+            "aria": 3
+          },
+          "copie": 8,
+          "testo": "Pesca 2, poi scarta 1"
+        }
+      ]
+    },
+    "mazzetto": {
+      "carte": [
+        {
+          "nome": "Respiro",
+          "copie": 8,
+          "testo": "+1 aria",
+          "seme": "corrente"
+        },
+        {
+          "nome": "Zavorra",
+          "copie": 2,
+          "seme": "relitto"
+        }
+      ]
+    },
+    "turno": [
+      {
+        "scegli": [
+          "gioca",
+          "compra_fila"
+        ],
+        "volte": "libere"
+      }
+    ],
+    "poteri": {
+      "Respiro": [
+        {
+          "prendi": {
+            "aria": 1
+          }
+        }
+      ],
+      "Bombola": [
+        {
+          "prendi": {
+            "aria": 2
+          }
+        }
+      ],
+      "Campana": [
+        {
+          "prendi": {
+            "aria": 3
+          }
+        },
+        {
+          "pesca": 1
+        }
+      ],
+      "Anfora": [
+        {
+          "punti": 1
+        }
+      ],
+      "Polena": [
+        {
+          "punti": 2
+        }
+      ],
+      "Murena": [
+        {
+          "colpisce": 2,
+          "da": "scelto"
+        }
+      ],
+      "Rete rotta": [
+        {
+          "pesca": 2
+        },
+        {
+          "scarti": 1
+        }
+      ]
+    },
+    "fine": [
+      {
+        "round": 12
+      },
+      {
+        "mazzo_vuoto": true
+      }
+    ],
+    "punti": [
+      {
+        "valori": true
+      }
+    ]
+  }
+}

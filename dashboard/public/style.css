@@ -100,7 +100,8 @@ main.flush { padding-bottom: 0; }
 .side-game span { font: .74rem var(--mono); color: var(--faint); white-space: nowrap; }
 .side-card { margin-top: auto; background: var(--sunk); border-radius: 12px; padding: 14px; display: grid; gap: 6px; }
 .side-card b { font-size: .9rem; font-weight: 600; } .side-card p { margin: 0; font-size: .82rem; color: var(--muted); }
-.side-card .btn { justify-self: start; margin-top: 4px; }
+.side-conto { position: sticky; bottom: 0; flex: none; text-decoration: none; color: var(--text); } .side-conto:hover { background: var(--hover); }
+.side-conto span { font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Topbar */
 .topbar { display: flex; align-items: center; gap: 14px; padding: 0 24px 0 16px; border-bottom: 1px solid var(--border); background: var(--bg); min-height: 60px; }
@@ -326,14 +327,15 @@ tr:last-child td { border-bottom: 0; }
 .bar span { font-family: var(--mono); text-align: right; }
 
 /* Impostazioni */
-.settings { display: grid; gap: 16px; max-width: 880px; }
+.settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 880px; } .settings [data-consumo] { overflow-x: auto; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 0; }
 .set-row + .set-row { border-top: 1px solid var(--border); }
 .set-row p { margin: 2px 0 0; font-size: .85rem; color: var(--muted); }
 .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.plan { border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.plan { border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: grid; gap: 8px; grid-template-rows: auto auto auto 1fr auto; }
 .plan[aria-current="true"] { border-color: var(--text); }
 .plan .price { font: 600 1.4rem var(--sans); letter-spacing: -0.03em; } .plan .price small { font-size: .78rem; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+.plan-mio { font-size: .84rem; font-weight: 600; color: var(--accent); padding: 6px 0; }
 .plan ul { margin: 0; padding-left: 18px; font-size: .84rem; color: var(--muted); }
 .pill { font: 500 .76rem var(--sans); padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
 .pill.on { background: var(--ok-soft); color: var(--ok); } .pill.off { background: var(--sunk); color: var(--muted); }
@@ -534,6 +536,7 @@ tr:last-child td { border-bottom: 0; }
 .lov-errori .btn { justify-self: start; }
 .lov-nota { margin: 0; font-size: .8rem; color: var(--faint); }
 @media (max-width: 1000px) { .lovable, .lovable[data-vista] { grid-template-columns: 1fr; height: auto; } .lov-divisore, .lov-viste { display: none; } .lovable[data-vista] .lov-chat, .lovable[data-vista] .lov-anteprima { display: revert; } .lov-schermo { flex: none; aspect-ratio: 16 / 10; min-height: 260px; } }
+@media (max-width: 600px) { .lov-schermo { width: 100%; min-height: 0; } .lov-schermo:has(iframe) { aspect-ratio: auto; height: 78vh; height: 78svh; } }   /* telefono: il gioco nella sua forma verticale */
 
 /* ---------- finestra di scelta (eliminare chat e progetti) ---------- */
 .scelta-dialog { border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; max-width: 480px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lift); }
@@ -2450,6 +2453,7 @@ textarea.fg-edit { field-sizing: content; max-height: 200px; line-height: 1.4; p
 .lov-coll label { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; border-radius: 8px; font-size: .86rem; cursor: pointer; }
 .lov-coll label:hover { background: var(--hover); }
 .lov-coll input { accent-color: var(--accent); }
+.lov-suoni-info { margin: 0; padding: 0 6px 4px 34px; max-width: 260px; font-size: .76rem; line-height: 1.4; color: var(--muted); }
 /* M57.8b: plance, tappetini e segnapunti (richiesta 35): icona del componente nella barra, orientamento, tessere del chip Tavolo */
 .ce-coll-ic { vertical-align: -3px; margin-right: 5px; color: var(--ink); }
 .ce-coll-or { align-self: flex-start; }
@@ -2726,6 +2730,7 @@ a:not([class]):hover, .prose .wikilink:hover { color: var(--accent-hover); }
 .mod-scelta .i { width: 14px; height: 14px; flex: none; }
 .mod-menu { position: absolute; bottom: calc(100% + 8px); right: 0; z-index: 30; width: 300px; max-height: 60vh; overflow: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-lift); padding: 6px; display: grid; gap: 2px; }
 .mod-menu[hidden] { display: none; }
+.mod-menu.giu { bottom: auto; top: calc(100% + 8px); }
 .mod-gruppo { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 10px 0 2px 8px; }
 .mod-voce { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: 400 .86rem var(--sans); color: var(--text); background: none; border: 1px solid transparent; border-radius: 8px; padding: 7px 8px; cursor: pointer; }
 .mod-voce:hover:not(:disabled) { background: var(--hover); }
@@ -2733,8 +2738,8 @@ a:not([class]):hover, .prose .wikilink:hover { color: var(--accent-hover); }
 .mod-voce:disabled { cursor: not-allowed; color: var(--faint); }
 .mod-voce:disabled .ico-ai { opacity: .5; }
 .mod-nome { flex: 1; min-width: 0; }
-.ico-ai { width: 16px; height: 16px; flex: none; background: var(--ico) center / contain no-repeat; }
-.ico-ai.mono { background: var(--text); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+/* loghi dei produttori nella forma originale, tutti nel verde di Mintboard (come .ico nella pagina Account) */
+.ico-ai { width: 16px; height: 16px; flex: none; background: var(--accent); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .mod-costo { font: 500 .66rem var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 99px; white-space: nowrap; }
 .mod-costo.meno { color: var(--ok); background: var(--ok-soft); } .mod-costo.medio { color: var(--accent); background: var(--accent-soft); } .mod-costo.piu { color: var(--err); background: var(--err-soft); }
 .mod-lucchetto { font: 500 .66rem var(--mono); color: var(--muted); border: 1px solid var(--border-strong); border-radius: 99px; padding: 1px 6px; white-space: nowrap; }
@@ -2742,3 +2747,12 @@ a:not([class]):hover, .prose .wikilink:hover { color: var(--accent-hover); }
 .mod-sforzo button { font: 500 .8rem var(--sans); border: 1px solid var(--border); background: none; color: var(--muted); border-radius: 99px; padding: 5px 0; cursor: pointer; }
 .mod-sforzo button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 .mod-scelta:focus-visible, .mod-voce:focus-visible, .mod-sforzo button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* telefono: il testo della chat ha una riga tutta sua, i comandi stanno sotto; le righe delle Impostazioni vanno a capo */
+@media (max-width: 560px) {
+  .composer textarea { order: -1; flex: 1 0 100%; padding: 9px 12px; scrollbar-width: none; }
+  .composer .send { margin-left: auto; }
+  .set-row { flex-wrap: wrap; gap: 10px; }
+  .set-row > div:first-child { flex: 1 1 200px; min-width: 0; }
+  .set-row .seg { flex-wrap: wrap; border-radius: 18px; }
+  .set-row select { max-width: 100%; }
+}

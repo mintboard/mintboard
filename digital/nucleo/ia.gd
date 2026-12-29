@@ -59,6 +59,9 @@ static func scegli(regole, stato: Dictionary, g: int, livello: String, rng: Rand
 		var ammesse: Array = legali.filter(func(m): return not regole.vietata(stato, g, strategia, m))
 		if not ammesse.is_empty():
 			legali = ammesse
+	# M81.7: le mosse che un avversario sensato considera, se il gioco le dichiara (carte_dati.gd); il facile non le usa
+	if livello != "facile" and regole.has_method("mosse_ia"):
+		legali = regole.mosse_ia(stato, g)
 	if legali.size() == 1:
 		return legali[0]
 	var pr := profilo(livello, persona)
@@ -211,7 +214,7 @@ static func _simula(regole, s: Dictionary, g: int, rng: RandomNumberGenerator, p
 	var passi := 0
 	while not regole.finita(s) and passi < passi_max:
 		var chi: int = regole.di_turno(s)
-		var legali: Array = regole.mosse(s, chi)
+		var legali: Array = regole.mosse_ia(s, chi) if regole.has_method("mosse_ia") else regole.mosse(s, chi)
 		if legali.is_empty():
 			break
 		var i: int = rng.randi() % legali.size()

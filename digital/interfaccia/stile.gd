@@ -63,7 +63,143 @@ static func _carica_font(p: String) -> FontFile:
 
 static func imposta_scuro(on: bool) -> void:
 	scuro = on
-	ui = SCURO if on else CHIARO
+	ui = _tavolozza(SCURO if on else CHIARO)
+
+# ---------- la veste (M76): "interfaccia": "<id>" in aspetto.json, catalogo componenti/interfacce/ ----------
+const VESTI := "res://componenti/interfacce/"
+static var veste := {}       # la voce di interfacce.json; vuota = Mintboard, piatta come sempre
+static var materiale := {}   # la voce di materiali.json: il fondo dietro ai pannelli, anche senza veste
+
+## Dopo il caricamento del gioco; un id sconosciuto (o un catalogo che manca) resta Mintboard, mai un errore.
+static func scegli_veste(id: String, id_materiale := "") -> void:
+	veste = _voce("interfacce.json", "vesti", id)
+	materiale = _voce("materiali.json", "materiali", id_materiale)
+	imposta_scuro(scuro)
+
+static func _voce(file: String, lista: String, id: String) -> Dictionary:
+	if id == "" or not FileAccess.file_exists(VESTI + file):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(VESTI + file))
+	for v in (d.get(lista, []) if d is Dictionary else []):
+		if v is Dictionary and str(v.get("id", "")) == id:
+			return v
+	return {}
+
+## Un valore {chiaro, scuro} del catalogo nel modo di adesso.
+static func _modo(d, senza: Color) -> Color:
+	return Color(str(d.get("scuro" if scuro else "chiaro", ""))) if d is Dictionary and d.has("scuro" if scuro else "chiaro") else senza
+
+static func _img_pezzo(nome: String) -> Texture2D:
+	var p: Dictionary = (veste.get("pezzi", {}) as Dictionary).get(nome, {})
+	var file := str(p.get("file_scuro", p.get("file", ""))) if scuro else str(p.get("file", ""))
+	return texture(VESTI + "%s/%s" % [veste.id, file]) if file != "" else null
+
+## L'immagine che si ripete dietro ai pannelli: il materiale scelto, se no la trama della veste. null = fondo piatto.
+static func fondo() -> Texture2D:
+	return texture(VESTI + "materiali/" + str(materiale.file)) if not materiale.is_empty() else _img_pezzo("trama")
+
+static var _medie := {}
+## Il colore al centro di un'immagine: i riquadri piatti disegnati a mano prendono questo e si accordano con la veste.
+static func _centro_di(tex: Texture2D, senza: Color) -> Color:
+	if tex == null:
+		return senza
+	if not _medie.has(tex):
+		var i := tex.get_image()
+		if i.is_compressed():
+			i.decompress()
+		var m := i.get_region(Rect2i(i.get_size() / 4, i.get_size() / 2))
+		m.resize(1, 1, Image.INTERPOLATE_LANCZOS if m.get_width() < 2 else Image.INTERPOLATE_BILINEAR)
+		_medie[tex] = Color(m.get_pixel(0, 0), 1.0)
+	return _medie[tex]
+
+## La tavolozza con la veste: superfici dal centro dei pezzi, testo e tinte dal catalogo. Tutto ciò che legge Stile.ui si veste così.
+static func _tavolozza(base: Dictionary) -> Dictionary:
+	if veste.is_empty():
+		return base
+	var u := base.duplicate()
+	u.surface = _centro_di(_img_pezzo("pannello"), base.surface)
+	u.bg = u.surface
+	u.sunk = _centro_di(_img_pezzo("incassato"), base.sunk)
+	u.text = _modo(veste.get("testo"), base.text)
+	u.muted = u.text.lerp(u.surface, 0.2)
+	u.faint = u.text.lerp(u.surface, 0.3)
+	u.hover = u.surface.lerp(u.text, 0.1)
+	u.active = u.surface.lerp(u.text, 0.16)
+	u.border = u.surface.lerp(u.text, 0.22)
+	u.border_strong = u.surface.lerp(u.text, 0.42)
+	var primario: Dictionary = (veste.get("tinte", {}) as Dictionary).get("primario", {})
+	u.ink = _modo(primario, base.ink)
+	u.on_ink = _modo(primario.get("testo"), base.on_ink)
+	if not scuro:   # il menta sulle superfici colorate resta leggibile (4,5:1)
+		u.accent = base.accent_hover
+		u.accent_hover = base.accent_active
+	return u
+
+## Il pezzo della veste come scatola a nove parti; null se la veste non lo ha. contenuto: i margini del testo, se diversi dal catalogo.
+static func _pezzo(nome: String, contenuto := [], tinta := Color.WHITE) -> StyleBoxTexture:
+	var tex := _img_pezzo(nome)
+	if tex == null:
+		return null
+	var p: Dictionary = veste.pezzi[nome]
+	var b := StyleBoxTexture.new()
+	b.texture = tex
+	b.modulate_color = tinta
+	var m: Array = p.get("margini", [0, 0, 0, 0])
+	var c: Array = contenuto if not contenuto.is_empty() else p.get("contenuto", m)
+	for i in 4:
+		b.set_texture_margin([SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM][i], float(m[i]))
+		b.set_content_margin([SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM][i], float(c[i]))
+	return b
+
+## Mette i pezzi della veste nel tema già pronto: quello che la veste non ha resta piatto, con i colori della tavolozza.
+static func _vesti(t: Theme) -> void:
+	var metti := func(stato: String, tipo: String, b: StyleBox) -> void:
+		if b:
+			t.set_stylebox(stato, tipo, b)
+	for k in ["PanelContainer", "Panel", "Sollevato", "PopupPanel"]:
+		metti.call("panel", k, _pezzo("pannello"))
+	metti.call("panel", "PopupMenu", _pezzo("pannello", [20, 18, 20, 18]))
+	metti.call("panel", "Dialogo", _pezzo("dialogo"))
+	metti.call("panel", "Foglietto", _pezzo("foglietto"))
+	metti.call("panel", "Barra", _pezzo("incassato", [16, 0, 16, 0]))   # bassa: la cornice sottile lascia posto ai bottoni
+	metti.call("panel", "Segmentate", _pezzo("incassato", [7, 7, 7, 7]))
+	metti.call("panel", "Chip", _pezzo("scheda", [10, 3, 10, 3]))
+	metti.call("panel", "Pillola", _pezzo("scheda", [12, 5, 12, 5]))
+	metti.call("panel", "PillolaTurno", _pezzo("bottone", [12, 5, 12, 5], ui.surface.lerp(ui.accent, 0.35)))
+	metti.call("panel", "TooltipPanel", _pezzo("didascalia"))
+	t.set_color("font_color", "TooltipLabel", _modo((veste.get("pezzi", {}) as Dictionary).get("didascalia", {}).get("testo"), ui.on_ink))
+	for k in ["LineEdit", "OptionButton", "TextEdit"]:
+		for st in ["normal", "hover", "pressed"]:
+			metti.call(st, k, _pezzo("incassato", [16, 10, 16, 10]))
+	var tinte: Dictionary = veste.get("tinte", {})
+	var stati := {"normal": 0.0, "hover": 0.12, "pressed": -0.12, "hover_pressed": -0.12, "disabled": 0.0}
+	for k in ["Button", "Piccolo", "Icona", "Primario", "PrimarioPiccolo"]:
+		var tn: Dictionary = tinte.get("primario" if k.begins_with("Primario") else "bottone", {})
+		var tinta := _modo(tn, ui.surface)
+		for st in stati:
+			var x: float = stati[st]
+			var c := tinta.lightened(x) if x > 0 else tinta.darkened(-x)
+			var y := 6 if k in ["Piccolo", "Icona", "PrimarioPiccolo"] else 10
+			var lato := 9 if k == "Icona" else 13 if y == 6 else 18
+			var giu := 2 if x < 0 else 0   # premuto: 2 px più in basso
+			metti.call(st, k, _pezzo("bottone-icona" if k == "Icona" else "bottone", [lato, y + giu, lato, y - giu], Color(c, 0.45 if st == "disabled" else 1.0)))
+		var testo := _modo(tn.get("testo"), ui.text)
+		for c in ["font_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color", "font_hover_color"]:
+			t.set_color(c, k, testo)
+		for c in ["icon_normal_color", "icon_focus_color", "icon_pressed_color", "icon_hover_color"]:
+			t.set_color(c, k, Color.WHITE)
+		t.set_color("font_disabled_color", k, Color(testo, 0.55))
+	for st in stati:
+		metti.call(st, "TabAttiva", _pezzo("scheda", [8, 5, 8, 5]))
+		var piatta := StyleBoxFlat.new()   # larga come quella attiva; 8 px, perché la cornice toglie posto sul telefono
+		piatta.bg_color = Color(ui.hover, 1.0 if st == "hover" else 0.0)
+		piatta.set_corner_radius_all(4)
+		piatta.content_margin_left = 8
+		piatta.content_margin_right = 8
+		piatta.content_margin_top = 5
+		piatta.content_margin_bottom = 5
+		t.set_stylebox(st, "Tab", piatta)
+	metti.call("panel", "PillolaInk", _pezzo("bottone", [14, 7, 14, 7], ui.ink))
 
 static func _box(bg: Color, bordo: Color, raggio: int, mx := 16, my := 8) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()
@@ -82,10 +218,10 @@ static func _box(bg: Color, bordo: Color, raggio: int, mx := 16, my := 8) -> Sty
 static func _anello(raggio: int) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()
 	b.draw_center = false
-	b.border_color = ui.accent
+	b.border_color = _modo(veste.get("focus"), ui.accent)
 	b.set_border_width_all(2)
 	b.set_expand_margin_all(2)
-	b.set_corner_radius_all(raggio + 2)
+	b.set_corner_radius_all(raggio + 2 if veste.is_empty() else mini(raggio, 9) + 2)
 	return b
 
 ## Il Theme della Digital version, dalla tavolozza attiva (Stile.ui): gli stessi componenti dello studio.
@@ -207,6 +343,13 @@ static func tema() -> Theme:
 	t.set_stylebox("panel", "TooltipPanel", _box(u.ink, u.ink, 8, 10, 6))
 	t.set_stylebox("separator", "HSeparator", _linea(u.border))
 	t.set_constant("separation", "HSeparator", 1)
+	t.set_type_variation("Foglietto", "PanelContainer")
+	if not veste.is_empty():
+		_vesti(t)
+	if fondo():   # l'area attorno al tavolo: si vede la trama
+		var vuoto := StyleBoxEmpty.new()
+		vuoto.set_content_margin_all(14)
+		t.set_stylebox("panel", "Incassato", vuoto)
 	return t
 
 ## Un rettangolo con gli angoli arrotondati, come poligono (per immagini e cornici ritagliate).
@@ -248,6 +391,7 @@ static func bottone(padre: Node, testo: String, azione: Callable, primario = fal
 		b.theme_type_variation = "Primario"
 	elif primario is String:
 		b.theme_type_variation = primario
+	b.pressed.connect(preload("res://interfaccia/suoni.gd").suona.bind("bottone"))
 	b.pressed.connect(azione)
 	padre.add_child(b)
 	return b
@@ -264,6 +408,8 @@ static func bottone(padre: Node, testo: String, azione: Callable, primario = fal
 ## potenziato (Mage Knight): testo (effetto base), potenziato (effetto forte), colore_potenziato, di_lato.
 const STILI_CARTE := ["classica", "dominion", "magic", "hearthstone", "schizzo", "minimale", "progetto", "scheda", "avventura", "fazioni", "numerata", "duello", "biglietto", "due_meta", "potenziato", "centrale", "bordi", "luogo", "illustrata"]
 static var stile_carte := "classica"
+static var semi_tradizionali := true   # false: un gioco a dati con semi suoi, anche se uno si chiama «Fiori» o «Spade»
+static var carte_a_dati := false   # M81.4: carte di un gioco a dati senza uno stile scelto: numero grande, o il nome se non c'è numero
 static var carte_finite := false   # M30.3: aspetto.json "carte": {"finite": true}, le immagini sono carte già impaginate (mockup)
 static var veloce := false   # animazioni rapide (interruttore in partita)
 static var vista3d = null    # vista 3D scelta in partita (null = quella di aspetto.json)
@@ -417,10 +563,10 @@ static func carta(ci: CanvasItem, r: Rect2, c: Dictionary, evidenzia := false, a
 	var seme := str(c.get("seme", ""))
 	var valore := str(c.get("valore", ""))
 	var col: Color
-	if SEMI_NAP.has(seme):
+	if SEMI_NAP.has(seme) and semi_tradizionali:
 		col = SEMI_NAP[seme]
 		_napoletana(ci, r, seme, valore, Color(col, alfa), f)
-	elif SEMI_FR.has(seme):
+	elif SEMI_FR.has(seme) and semi_tradizionali:
 		col = SEMI_FR[seme]
 		_indice(ci, r, valore, Color(col, alfa), f)
 		_simbolo(ci, seme, r.get_center(), r.size.x * 0.22, Color(col, alfa))
@@ -434,6 +580,8 @@ static func carta(ci: CanvasItem, r: Rect2, c: Dictionary, evidenzia := false, a
 			var k := minf(r.size.x / ts.x, r.size.y / ts.y)
 			ci.draw_texture_rect(tex, Rect2(r.get_center() - ts * k / 2.0, ts * k), false, Color(1, 1, 1, alfa))
 			_sovrapposizioni(ci, r, c, alfa)
+		elif carte_a_dati and not tex and not c.has("stile"):
+			_carta_a_dati(ci, r, c, col, alfa, f)
 		elif stile_c == "illustrata":
 			_carta_illustrata(ci, r, c, col, tex, alfa, f)
 			_sovrapposizioni(ci, r, c, alfa)
@@ -2582,6 +2730,48 @@ static func _goccia(ci: CanvasItem, c: Vector2, s: float, col: Color, alfa: floa
 
 ## La carta a misura di mano (sotto i 120 px di larghezza): solo immagine, titolo, costo e numeri; il testo si legge
 ## sulla carta ingrandita al passaggio del mouse.
+## M81.4: una carta con seme e valore ha il numero grande e sotto il seme scritto (il colore da solo non basta a tutti);
+## una carta speciale, senza numero, ha il nome grande e il suo testo quando c'è posto.
+static func _carta_a_dati(ci: CanvasItem, r: Rect2, c: Dictionary, col: Color, alfa: float, f: Font) -> void:
+	var w := r.size.x
+	var h := r.size.y
+	var seme := str(c.get("seme", ""))
+	var titolo := str(c.get("titolo", ""))
+	var testo := str(c.get("testo", ""))
+	var numero := seme != "" and int(c.get("valore", 0)) != 0
+	var base := c.duplicate()
+	base.erase("simbolo")
+	if not numero:
+		base["valore"] = ""
+	_carta_stile(ci, r, base, "numerata", col, null, alfa, f)
+	var ink := Color(col.darkened(0.45), alfa)
+	if numero:
+		var nome := seme if titolo.begins_with(seme) else titolo
+		var fn := font_ui(600)
+		_testo_c(ci, fn, nome, r.position + Vector2(w * 0.44, h * 0.89), _adatta(fn, nome, w * 0.6, int(w * 0.17)), ink)
+	else:
+		var con_testo := testo != "" and w >= 120
+		var dim_t := _adatta(font_ui(600), _parola_lunga(titolo), w * 0.76, int(w * 0.26))
+		if dim_t < 10:   # carta piccola e nome lungo: sotto i 10 px _scrivi_testo tace, e la carta resterebbe vuota
+			var parti := titolo.split(" ", false)
+			for k in parti.size():
+				_testo_c(ci, font_ui(600), parti[k], r.get_center() + Vector2(0, (k - (parti.size() - 1) / 2.0) * dim_t * 1.25), dim_t, ink)
+		else:
+			_scrivi_testo(ci, font_ui(600), titolo, Rect2(r.position + Vector2(w * 0.06, h * (0.12 if con_testo else 0.25)), Vector2(w * 0.88, h * (0.3 if con_testo else 0.5))), dim_t, 7, ink, alfa, 0.06, true)
+		if con_testo:
+			_scrivi_testo(ci, f, testo, Rect2(r.position + Vector2(w * 0.08, h * 0.46), Vector2(w * 0.84, h * 0.44)), int(w * 0.1), 9, Color(CARTA_SCURA, alfa), alfa, 0.04, true)
+	if numero and testo != "" and w >= 120:   # la carta ingrandita: l'effetto si legge in una fascia sopra il seme
+		var fascia := Rect2(r.position + Vector2(w * 0.08, h * 0.62), Vector2(w * 0.84, h * 0.2))
+		_rett(ci, fascia, Color("#FBF6EA", 0.94 * alfa), w * 0.03)
+		_scrivi_testo(ci, f, testo, fascia, int(w * 0.085), 8, Color(CARTA_SCURA, alfa), alfa, 0.03, true)
+
+static func _parola_lunga(t: String) -> String:
+	var m := ""
+	for p in t.split(" "):
+		if p.length() > m.length():
+			m = p
+	return m
+
 static func _carta_piccola(ci: CanvasItem, r: Rect2, c: Dictionary, stile: String, col: Color, tex: Texture2D, alfa: float) -> void:
 	var w := r.size.x
 	var h := r.size.y

@@ -1,0 +1,67 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#6B2F2A"
+  },
+  "nascosto": false,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Il salto del gambero",
+    "giocatori": [
+      2,
+      6
+    ],
+    "descrizione": "Metti da parte i dadi buoni e decidi quando smettere.",
+    "regole_brevi": "Tira sei dadi e metti da parte almeno un dado che vale punti.\nPoi fermati e segna, oppure ritira gli altri: se nessuno vale, perdi i punti del turno.\nSe li metti da parte tutti, li ritiri tutti.\nI 1 valgono 100, i 5 valgono 50, tre uguali 100 per il numero (tre 1: 1000), la scala 1500. Si arriva a 4000.",
+    "dadi": {
+      "quanti": 6,
+      "sorte": {
+        "minimo": 300,
+        "vale": [
+          {
+            "faccia": 1,
+            "punti": 100
+          },
+          {
+            "faccia": 5,
+            "punti": 50
+          },
+          {
+            "uguali": 3,
+            "punti": [
+              1000,
+              200,
+              300,
+              400,
+              500,
+              600
+            ]
+          },
+          {
+            "uguali": 4,
+            "punti": 1200
+          },
+          {
+            "scala": 6,
+            "punti": 1500
+          },
+          {
+            "gruppi": [
+              2,
+              2,
+              2
+            ],
+            "punti": 1000
+          }
+        ]
+      }
+    },
+    "fine": [
+      {
+        "punti": 4000,
+        "fine_giro": true
+      }
+    ]
+  }
+}

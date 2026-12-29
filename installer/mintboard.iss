@@ -1,6 +1,6 @@
 ; Installer di Mintboard per Windows (Inno Setup 6). Compila: ISCC.exe installer\mintboard.iss
 ; Scarica al momento dell'installazione Node, il codice di Mintboard (tag v{#Versione}) e, se scelto, Godot.
-#define Versione "0.1.2"
+#define Versione "0.1.3"
 #define NodeVer "24.24.0"
 #define NodeSha "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 #define GodotUrl "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"

@@ -1,0 +1,166 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#4A2F22"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "La notte dei falò",
+    "giocatori": [
+      2,
+      5
+    ],
+    "descrizione": "Raccogli legna, accendi falò e soffia su quelli degli altri.",
+    "regole_brevi": "A inizio turno prendi 1 legna. Poi: prendi altre 2 legna, compra una carta dal centro o pesca.\nDopo puoi giocare una carta dalla mano pagandola, oppure passare.\nLe Cataste davanti a te valgono 1 legna a ogni pagamento.\nFinisce, a giro completo, quando qualcuno ha 7 carte davanti o 30 punti.",
+    "risorse": {
+      "legna": 2
+    },
+    "rendita": {
+      "legna": 1
+    },
+    "incasso": {
+      "legna": 2
+    },
+    "mazzo": {
+      "semi": {
+        "fuoco": "#C8443A",
+        "fumo": "#8A8F98",
+        "bosco": "#4C9A5B"
+      },
+      "valori": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "copie": 3,
+      "carte": [
+        {
+          "nome": "Catasta",
+          "seme": "bosco",
+          "copie": 6,
+          "costo": {
+            "legna": 2
+          },
+          "testo": "Vale 1 legna a ogni pagamento"
+        },
+        {
+          "nome": "Secchio",
+          "seme": "fumo",
+          "copie": 6,
+          "costo": {
+            "legna": 1
+          },
+          "testo": "Togli 3 punti a chi vuoi"
+        },
+        {
+          "nome": "Ladro di braci",
+          "seme": "fumo",
+          "copie": 5,
+          "costo": {
+            "legna": 1
+          },
+          "testo": "Ruba 1 carta a chi vuoi"
+        }
+      ]
+    },
+    "costi": {
+      "fuoco 1": {
+        "legna": 1
+      },
+      "fuoco 2": {
+        "legna": 2
+      },
+      "fuoco 3": {
+        "legna": 3
+      },
+      "fuoco 4": {
+        "legna": 5
+      },
+      "fumo": {
+        "legna": 2
+      },
+      "bosco": {
+        "legna": 2
+      }
+    },
+    "sconti": {
+      "Catasta": {
+        "legna": 1
+      }
+    },
+    "mano": 3,
+    "fila": 4,
+    "turno": [
+      {
+        "scegli": [
+          "incassa",
+          "compra_fila",
+          "pesca_mazzo"
+        ]
+      },
+      {
+        "scegli": [
+          "gioca",
+          "passa"
+        ]
+      }
+    ],
+    "poteri": {
+      "Secchio": [
+        {
+          "colpisce": 3,
+          "da": "scelto"
+        }
+      ],
+      "Ladro di braci": [
+        {
+          "ruba": 1,
+          "da": "scelto"
+        }
+      ],
+      "fuoco 4": [
+        {
+          "pesca": 1
+        }
+      ]
+    },
+    "fine": [
+      {
+        "davanti": 7,
+        "fine_giro": true
+      },
+      {
+        "punti": 30,
+        "fine_giro": true
+      },
+      {
+        "mazzo_vuoto": true
+      }
+    ],
+    "punti": [
+      {
+        "valori": true
+      },
+      {
+        "seme": "fuoco",
+        "punti": 2
+      },
+      {
+        "gruppo": "semi_diversi",
+        "quanti": 3,
+        "punti": 4
+      },
+      {
+        "risorsa": "legna",
+        "ogni": 3,
+        "punti": 1
+      }
+    ],
+    "pareggio": [
+      "piu_davanti"
+    ]
+  }
+}

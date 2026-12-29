@@ -2,8 +2,8 @@
  * La carta è un SVG in unità di 0,1 mm (63 × 88 mm = 630 × 880): la stessa funzione disegna la tela, le miniature e le esportazioni.
  * Dati e grafica sono legati: gli elementi con "campo" mostrano i Dati della carta (nome, tipo, costo, attacco, difesa, testo…).
  * Salva scrive nel gioco l'immagine (JPEG 300 dpi) e la voce di carte.json; il progetto resta in asset/carte/<id>.json. */
-import { esc, slugify } from './lib.js';
-import { t as tr, lingua } from './lingua.js';   // M61.5: in questo file «t» è il turno dell'AI editor
+import { esc, slugify, valoriSicuri } from './lib.js';
+import { t as tr, lingua, loc, locale } from './lingua.js';   // M61.5: in questo file «t» è il turno dell'AI editor
 import { apriStampa } from './stampa.js';
 import { foglio, popover as menuPop, chiudiPopover, testoCella, valoreDaTesto, leggiTSV, tipoColonna, TIPI } from './foglio.js';
 import { applicaOperazioni, ErroreOperazioni, contestoAI, catalogoAI, trovaImmagini } from './operazioni.js';
@@ -18,7 +18,7 @@ export { ARCHETIPI, FORMATI, dimFormato, segnaposto, COLLEZIONE, modelloTemplate
 const W = 630, H = 880, SNAP = 4, MAGNETE = 6, ABB = 30;   // abbondanza 3 mm
 const FONT = 'Schibsted Grotesk';
 const PAL0 = { primario: '#2F4B7C', secondario: '#B5482F', fondo: '#F4EFE6', testo: '#1B1B1F', accento: '#E8B93A', metallo: '#8A8F98' };
-const NOMI_PAL = [['primario', 'Primario'], ['secondario', 'Secondario'], ['fondo', 'Fondo'], ['testo', 'Testo'], ['accento', 'Accento'], ['metallo', 'Metallo']];
+const NOMI_PAL = [['primario', tr('x.carte.pal_primario')], ['secondario', tr('x.carte.pal_secondario')], ['fondo', tr('x.carte.pal_fondo')], ['testo', tr('d.testo')], ['accento', tr('x.carte.pal_accento')], ['metallo', tr('ve.f.metallo')]];
 /** M53.11: i font liberi del motore (digital/fonts, serviti da /fonts/) per i testi delle carte: famiglia → varianti (peso, «i» = corsivo). */
 export const FONTI = { 'Schibsted Grotesk': ['400', '500', '600'], Alegreya: ['400', '400i', '700'], 'Alegreya Sans': ['400', '700'], Anton: ['400'], Archivo: ['400', '400i', '500', '600', '700', '700i', '800', '800i'], 'Archivo Black': ['400'],
   Bangers: ['400'], Barlow: ['400', '600'], 'Barlow Condensed': ['500', '600', '700'], 'Barlow Semi Condensed': ['400', '600', '700', '700i'], 'Bebas Neue': ['400'], Bitter: ['600', '700'], Bungee: ['400'], 'Bungee Inline': ['400'],
@@ -36,7 +36,7 @@ const IC_OCCHIO = IC('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><c
 const IC_OCCHIO_NO = IC('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/>');
 /** M58.14: i bottoni tondi al passaggio del mouse (Duplica · Rinomina · Elimina, ⋯ se la miniatura è stretta) */
 const HOV_IC = { duplica: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', rinomina: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', elimina: '<path d="M6 6l12 12M18 6L6 18"/>', piu: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>' };
-export const hovAzioni = (azioni, chi) => `<div class="hov-az">${[...azioni, 'piu'].map((k) => { const t = { duplica: 'Duplica', rinomina: 'Rinomina', elimina: 'Elimina', piu: 'Altro' }[k]; return `<button type="button" class="hov-b${k === 'elimina' ? ' x' : k === 'piu' ? ' piu' : ''}" data-hov="${k}" data-tip="${t}" aria-label="${t} ${esc(chi)}"${k === 'piu' ? ' aria-haspopup="menu"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOV_IC[k]}</svg></button>`; }).join('')}</div>`;
+export const hovAzioni = (azioni, chi) => `<div class="hov-az">${[...azioni, 'piu'].map((k) => { const t = { duplica: tr('d.duplica'), rinomina: tr('d.rinomina'), elimina: tr('d.elimina'), piu: tr('ai.altro') }[k]; return `<button type="button" class="hov-b${k === 'elimina' ? ' x' : k === 'piu' ? ' piu' : ''}" data-hov="${k}" data-tip="${t}" aria-label="${t} ${esc(chi)}"${k === 'piu' ? ' aria-haspopup="menu"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOV_IC[k]}</svg></button>`; }).join('')}</div>`;
 export const hovStrette = (box) => box.querySelectorAll('.hov-host').forEach((n) => n.classList.toggle('stretta', n.offsetWidth > 0 && n.offsetWidth < 120));
 /** L'icona di costo da disegnare: la variante del tema del gioco (lib.tema) se esiste, altrimenti la generica. «moneta--western» scritto per esteso resta forzato. */
 export const iconaCosto = (lib, s) => (lib.tema && lib.costi[`${s}--${lib.tema}`]) || lib.costi[s];
@@ -179,7 +179,12 @@ export function applicaFazioni(mazzo, k, t) {
   (mazzo.coloriPer ||= {})[k] ||= { campo: 'fazione', valori: copia(t.fazioni) };
   return mazzo;
 }
-const colore = (c, pal) => (c && c.startsWith('@') ? pal[c.slice(1)] || '#000' : c || 'none');
+// i nomi mostrati dei tipi: nei dati e nei confronti restano le chiavi
+const TIPO_NOME = { testo: tr('x.carte.tipo_testo'), numero: tr('x.carte.tipo_numero'), elenco: tr('x.carte.tipo_elenco'), immagine: tr('x.carte.tipo_immagine'), lista: tr('x.carte.tipo_lista'), oggetto: tr('x.carte.tipo_oggetto'), forma: tr('x.carte.tipo_forma'), riquadro: tr('x.carte.tipo_riquadro'), linea: tr('x.carte.tipo_linea'), freccia: tr('x.carte.tipo_freccia'), simbolo: tr('x.carte.tipo_simbolo'), costo: tr('x.carte.tipo_costo'), ripeti: tr('x.carte.tipo_ripeti'), stat: tr('x.carte.tipo_stat'), zona: tr('x.carte.tipo_zona'), tracciato: tr('x.carte.tipo_tracciato'), spazio: tr('x.carte.tipo_spazio'), strato: tr('x.carte.tipo_strato') };
+const tipoNome = (t) => TIPO_NOME[t] || t;
+// in tedesco i nomi restano maiuscoli anche dentro la frase
+const minus = (s) => (lingua() === 'de' ? s : s.toLowerCase());
+const colore = (c, pal) => String(c && c.startsWith('@') ? pal[c.slice(1)] || '#000' : c || 'none').replace(/["'<>&]/g, '');
 const snap = (v) => Math.round(v / SNAP) * SNAP;
 const forme = {
   spada: 'M50 0 L74 20 L74 64 L97 64 L97 75 L59 75 L59 87 L65 93 L50 100 L35 93 L41 87 L41 75 L3 75 L3 64 L26 64 L26 20 Z',   // lama larga con la punta, elsa, impugnatura, pomo
@@ -272,18 +277,18 @@ let _modelli = null;
 const DETTA = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
 export function caricaModelli() {
   return (_modelli ||= (async () => {
-    const leggi = (p, json) => fetch(`/componenti/modelli/${p}`).then((x) => (x.ok ? (json ? x.json() : x.text()) : null)).catch(() => null);
     const modelli = {}, strati = {};
     // M54.7: i 12 della Collezione, poi i modelli dei pacchetti (un modello della Collezione in un pacchetto tiene i suoi esempi)
-    const pk = await fetch('/api/pacchetti').then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    const [pk, file] = await Promise.all(['/api/pacchetti', '/api/pacchetti/file'].map((u) => fetch(u).then((x) => (x.ok ? x.json() : null)).catch(() => null)));
+    const leggi = (p, json) => { try { return file?.[p] ? (json ? JSON.parse(file[p]) : file[p]) : null; } catch { return null; } };
     const lista = new Map(COLLEZIONE.map((m) => [m.id, m]));
     for (const m of (pk?.pacchetti || []).flatMap(modelliPacchetto)) lista.set(m.id, lista.has(m.id) ? { ...m, ...lista.get(m.id) } : m);
-    await Promise.all([...lista.values()].map(async (m) => {
-      const [slot, palette] = await Promise.all([leggi(`${m.id}/slot.json`, true), leggi(`${m.id}/palette.json`, true)]);
-      if (!slot) return;
+    for (const m of lista.values()) {
+      const slot = leggi(`${m.id}/slot.json`, true), palette = leggi(`${m.id}/palette.json`, true);
+      if (!slot) continue;
       modelli[m.id] = { m, slot, palette };
-      await Promise.all(stratiModello(m, slot, palette).map(async (n) => { const t = await leggi(`${n}.svg`); if (t) strati[n] = t; }));
-    }));
+      for (const n of stratiModello(m, slot, palette)) { const t = leggi(`${n}.svg`); if (t) strati[n] = t; }
+    }
     return { modelli, strati, pacchetti: pk?.pacchetti || [], esistenti: pk?.simboli ? new Set(pk.simboli) : null };
   })());
 }
@@ -363,6 +368,7 @@ function svgFreccia(el, c) {
   return `<path d="M${pts.map((p) => p.join(',')).join(' L')}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="${el.tratteggio ? 'butt' : 'round'}" stroke-linejoin="round"${el.tratteggio ? ` stroke-dasharray="${s * 3} ${s * 2}"` : ''}/>${teste}`;
 }
 function svgEl(el, d, pal, lib, u) {
+  el = valoriSicuri(el);
   const fx = effetti(el, pal, u), s = svgEl1(el, d, pal, lib, u, fx?.id);
   return fx && s ? fx.def + s : s;
 }
@@ -449,7 +455,7 @@ function svgEl1(el, d, pal, lib, u, fid) {
   }
   return '';
 }
-const FRECCE = [['dritta', tr('d.dritta'), '<path d="M4 12h15m-4-4 4 4-4 4"/>'], ['curva', 'Curva', '<path d="M4 18Q12 2 19 15m-4.8-.6 4.8.6.9-4.7"/>'], ['doppia', 'Doppia', '<path d="M5 12h14M8 8l-4 4 4 4m8-8 4 4-4 4"/>'], ['circolare', 'Circolare', '<path d="M12 4a8 8 0 1 1-8 8m-3-3 3 3 3-3"/>']];
+const FRECCE = [['dritta', tr('d.dritta'), '<path d="M4 12h15m-4-4 4 4-4 4"/>'], ['curva', tr('x.carte.fr_curva'), '<path d="M4 18Q12 2 19 15m-4.8-.6 4.8.6.9-4.7"/>'], ['doppia', tr('x.carte.fr_doppia'), '<path d="M5 12h14M8 8l-4 4 4 4m8-8 4 4-4 4"/>'], ['circolare', tr('x.carte.fr_circolare'), '<path d="M12 4a8 8 0 1 1-8 8m-3-3 3 3 3-3"/>']];
 const PUNTE = [['nessuna', tr('d.nessuna')], ['triangolo', tr('d.triangolo')], ['aperta', tr('d.aperta')], ['tonda', tr('d.tonda')]];
 const nuovaFreccia = (v) => ({ tipo: 'freccia', variante: v, colore: '@testo', spessore: 4, puntaI: v === 'doppia' ? 'triangolo' : 'nessuna', puntaF: 'triangolo', ...(v === 'circolare' ? { x: 235, y: 360, w: 160, h: 160, arco: 270 } : v === 'curva' ? { x: 165, y: 380, w: 300, h: 120, piega: { u: 0.5, v: 0 } } : { x: 165, y: 420, w: 300, h: 40 }) });
 /** La maniglia tonda della freccia curva (il punto di mezzo della curva) o circolare (la fine dell'arco). */
@@ -576,7 +582,8 @@ export async function librerie() {
   // icone a tema (stesso id, «stile» diverso): l'id resta la generica, la variante è «<id>--<stile>»; senza generica l'id prende la prima variante
   const costi = Object.fromEntries(ordina(c.costi || []).map((v) => [v.stile ? `${v.id}--${v.stile}` : v.id, v]));
   for (const v of c.costi || []) costi[v.id] ||= v;
-  return { costi, risorse: ordina(r.risorse || []), simboli, ...(({ strati, esistenti }) => ({ strati, esistenti }))(await caricaModelli()) };
+  const mat = await fetch('/componenti/interfacce/materiali.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));   // M76.4: assente nel repo pubblico
+  return { costi, risorse: ordina(r.risorse || []), materiali: (loc(mat).materiali || []).filter((v) => !v.bozza), simboli, ...(({ strati, esistenti }) => ({ strati, esistenti }))(await caricaModelli()) };
 }
 async function tuttiTemplate(api) {
   const [mazzi, salvati, basi, cornici] = await Promise.all([fetch('/componenti/mazzi/mazzi.json').then((x) => x.json()).catch(() => ({})), api('/api/carte-editor/template').catch(() => ({ template: [] })), api('/api/stili/basi').catch(() => ({ basi: [] })), fetch('/componenti/carte/cornici/cornici.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
@@ -618,7 +625,7 @@ export async function cartellaCarte(box, D, giochi) {
     box.innerHTML = `<div class="row ce-cartella-testa"><a class="btn ink" href="#/crea/2d/carte/${enc(g)}/nuova">${tr('d.nuova')}</a>
       ${giochi.length > 1 ? `<label class="hint">${tr('d.gioco')} <select class="pill" data-gioco>${giochi.map((x) => `<option value="${esc(x.slug)}"${x.slug === g ? ' selected' : ''}>${esc(x.nome || x.slug)}</option>`).join('')}</select></label>` : ''}
       <span class="spacer"></span>${dati.carte.length ? `<a class="btn ghost small" href="#/crea/2d/carte/${enc(g)}/nuova/mazzo">${tr('d.ispeziona_il_mazzo')}</a>` : ''}</div>
-      ${dati.carte.length ? `<div class="ce-griglia">${dati.carte.map((c) => `<a class="ce-mini" href="#/crea/2d/carte/${enc(g)}/${enc(c.id)}"><div class="ce-mini-img">${c.immagine ? `<img src="${mini(`${raw(g, c.immagine)}`)}" alt="" loading="lazy">` : `<span>${esc(c.nome)}</span>`}${c.retro ? `<img class="ce-retro" src="${mini(raw(g, c.retro))}" alt="Retro" loading="lazy"><span class="ce-badge-2" title="${tr('d.due_facce')}">2</span>` : ''}</div><b>${esc(c.nome)}</b><span class="mono">×${c.copie}</span></a>`).join('')}</div>`
+      ${dati.carte.length ? `<div class="ce-griglia">${dati.carte.map((c) => `<a class="ce-mini" href="#/crea/2d/carte/${enc(g)}/${enc(c.id)}"><div class="ce-mini-img">${c.immagine ? `<img src="${mini(`${raw(g, c.immagine)}`)}" alt="" loading="lazy">` : `<span>${esc(c.nome)}</span>`}${c.retro ? `<img class="ce-retro" src="${mini(raw(g, c.retro))}" alt="${tr('d.retro')}" loading="lazy"><span class="ce-badge-2" title="${tr('d.due_facce')}">2</span>` : ''}</div><b>${esc(c.nome)}</b><span class="mono">×${c.copie}</span></a>`).join('')}</div>`
         : `<div class="mp-vuoto">${tr('d.le_carte_del_gioco_appariranno_qui_crea_')}</div>`}`;
     box.querySelector('[data-gioco]')?.addEventListener('change', (e) => { g = e.target.value; sessionStorage.setItem('reiner.carte.gioco', g); paint(); });
   };
@@ -681,12 +688,12 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const scelta = (k, v, L) => `<label class="ce-num"><span>${L[0]}</span><select data-p="${k}">${L.slice(1).map(([x, n]) => `<option value="${x}"${(v ?? '') === x ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
   const numero = (k, n, v, a, b) => `<label class="ce-num"><span>${n}</span><input type="number" data-p="${k}" min="${a}" max="${b}" value="${v}"></label>`;
   const propTavolo = (e) => `<label class="ce-campo"><span>${tr('d.nome')}</span><input data-p="nome" maxlength="60" value="${esc(e.nome || '')}"></label><div class="ce-griglia2">${
-    e.tipo === 'zona' ? scelta('per', e.per || 'carte', [['Per'], ['carte', tr('d.carte')], ['segnalini', tr('d.segnalini')]]) + scelta('disposizione', e.disposizione || 'pila', [[tr('d.come_si_mettono')], ['pila', tr('d.pila')], ['fila', tr('d.in_fila')], ['ventaglio', tr('d.ventaglio')], ['griglia', tr('d.griglia')]])
+    e.tipo === 'zona' ? scelta('per', e.per || 'carte', [[tr('x.carte.per')], ['carte', tr('d.carte')], ['segnalini', tr('d.segnalini')]]) + scelta('disposizione', e.disposizione || 'pila', [[tr('d.come_si_mettono')], ['pila', tr('d.pila')], ['fila', tr('d.in_fila')], ['ventaglio', tr('d.ventaglio')], ['griglia', tr('d.griglia')]])
       + scelta('ruolo', e.ruolo || '', [[tr('d.ruolo')], ['', tr('d.libera')], ['mazzo', tr('d.mazzo')], ['scarti', tr('d.scarti')], ['comune', tr('d.comune')], ['giocatore', tr('d.del_giocatore')]]) + scelta('di', e.di || 'tutti', [[tr('d.chi_la_usa')], ['tutti', tr('d.di_tutti')], ['giocatore', tr('d.di_ogni_giocatore')]])
       + numero('max', tr('d.al_massimo_0_senza'), e.max || 0, 0, 999) + `</div><label class="ce-check"><input type="checkbox" data-p="coperte"${e.coperte ? ' checked' : ''}> ${tr('d.carte_coperte')}</label><div>`
-    : e.tipo === 'tracciato' ? numero('caselle', tr('d.caselle'), e.caselle || 10, 2, 200) + numero('da', 'Da', e.da ?? 0, -999, 999) + numero('passo', tr('d.passo'), e.passo || 1, -99, 99)
+    : e.tipo === 'tracciato' ? numero('caselle', tr('d.caselle'), e.caselle || 10, 2, 200) + numero('da', tr('x.carte.da_mai'), e.da ?? 0, -999, 999) + numero('passo', tr('d.passo'), e.passo || 1, -99, 99)
       + scelta('forma', e.forma || 'linea', [[tr('d.forma')], ['linea', tr('d.in_linea')], ['bordo', tr('d.lungo_il_bordo')], ['serpentina', tr('d.a_serpentina')]]) + scelta('senso', e.senso || 'orario', [[tr('d.senso')], ['orario', tr('d.orario')], ['antiorario', tr('d.antiorario')]])
-      + scelta('numeri', String(e.numeri || '1'), [[tr('d.numeri')], ['1', tr('d.tutti')], ['5', 'Ogni 5'], ['10', 'Ogni 10']]) + `</div><label class="ce-check"><input type="checkbox" data-p="punteggio"${e.punteggio ? ' checked' : ''}> ${tr('d.segue_il_punteggio')}</label><label class="ce-check"><input type="checkbox" data-p="alterna"${e.alterna ? ' checked' : ''}> ${tr('d.fondo_alternato')}</label><div>`
+      + scelta('numeri', String(e.numeri || '1'), [[tr('d.numeri')], ['1', tr('d.tutti')], ['5', tr('x.carte.ogni_5')], ['10', tr('x.carte.ogni_10')]]) + `</div><label class="ce-check"><input type="checkbox" data-p="punteggio"${e.punteggio ? ' checked' : ''}> ${tr('d.segue_il_punteggio')}</label><label class="ce-check"><input type="checkbox" data-p="alterna"${e.alterna ? ' checked' : ''}> ${tr('d.fondo_alternato')}</label><div>`
     : `<label class="ce-num"><span>${tr('d.risorsa')}</span><select data-p="risorsa"><option value="">—</option>${Object.values(lib.costi || {}).map((v) => `<option value="${esc(v.id)}"${e.risorsa === v.id ? ' selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>`
       + numero('posti', tr('d.quanti_posti'), e.posti || 1, 1, 50) + scelta('disposizione', e.disposizione || 'riga', [[tr('d.disposizione')], ['riga', tr('d.riga')], ['colonna', tr('d.colonna')], ['griglia', tr('d.griglia')]]) + numero('max', tr('d.valore_massimo'), e.max || 0, 0, 999)
   }</div>`;
@@ -695,7 +702,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   let modo = sessionStorage.getItem('reiner.carte.modo') || 'design', nuovoCampo = false;   // M57.5: si parte in Design, l'Anteprima è il bottone in alto
   // M57.7: la collezione attiva (le schede in fondo); '' = «Tutte le carte», le carte senza collezione
   const KC = `reiner.carte.coll.${g}`, collDi = (id) => (mazzo.collezioni || []).find((c) => c.id === id);
-  const NOMI_PLUR = lingua() === 'en' ? { carte: ['card', 'cards'], plancia: ['player board', 'player boards'], tappetino: ['playmat', 'playmats'], segnapunti: ['score track', 'score tracks'] } : { plancia: ['plancia', 'plance'], tappetino: ['tappetino', 'tappetini'], segnapunti: ['segnapunti', 'segnapunti'] };   // M57.8b: i nomi nella stampa
+  const NOMI_PLUR = lingua() === 'de' ? { carte: ['Karte', 'Karten'], plancia: ['Tableau', 'Tableaus'], tappetino: ['Spielmatte', 'Spielmatten'], segnapunti: ['Punkteleiste', 'Punkteleisten'] } : lingua() === 'en' ? { carte: ['card', 'cards'], plancia: ['player board', 'player boards'], tappetino: ['playmat', 'playmats'], segnapunti: ['score track', 'score tracks'] } : { plancia: ['plancia', 'plance'], tappetino: ['tappetino', 'tappetini'], segnapunti: ['segnapunti', 'segnapunti'] };   // M57.8b: i nomi nella stampa
   const parola = (n = 1) => (NOMI_PLUR[compDi(collAttiva)] || NOMI_PLUR.carte || ['carta', 'carte'])[n === 1 ? 0 : 1];   // richiesta asset: negli oggetti «carta» diventa il nome del componente
   const compDi = (id) => collDi(id)?.componente || 'carte', oggetto = () => compDi(collAttiva) !== 'carte';   // M57.8b
   const formatoCarte = () => (mazzo.collezioni || []).find((c) => (c.componente || 'carte') === 'carte')?.formato || mazzo.design?.fronti?.find((y) => !y.regola && !y.collezione)?.formato || 'poker';
@@ -770,7 +777,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     <div class="ce-testa" data-testa>
       <div class="seg ce-schede" role="group" aria-label="${tr('d.vista')}"><button type="button" data-vista="mazzo">${IC_TAB}${tr('d.dati')}</button><button type="button" data-vista="carta">${IC_LAY}Design</button></div>
       <span class="ce-filetto" aria-hidden="true"></span>
-      <div class="ce-testa-dati" data-solo="mazzo"><button type="button" class="btn ghost small" data-menu-top="file" aria-haspopup="menu">${IC('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>')}File</button><button type="button" class="btn ghost small" data-menu-top="vista" aria-haspopup="menu">${IC('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}${tr('d.vista')}</button><button type="button" class="btn ghost small" data-menu-top="pannello" aria-haspopup="menu">${IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>')}${tr('d.pannello')}</button></div>
+      <div class="ce-testa-dati" data-solo="mazzo"><button type="button" class="btn ghost small" data-menu-top="file" aria-haspopup="menu">${IC('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>')}${tr('d.file')}</button><button type="button" class="btn ghost small" data-menu-top="vista" aria-haspopup="menu">${IC('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}${tr('d.vista')}</button><button type="button" class="btn ghost small" data-menu-top="pannello" aria-haspopup="menu">${IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>')}${tr('d.pannello')}</button></div>
       <div class="ce-testa-design" data-solo="carta"><b class="ce-nome" data-nome-carta></b><span class="mono ce-formato" data-formato></span><div class="ce-versioni" data-versioni></div>
         <button type="button" class="btn ghost small icon" data-annulla title="${tr('d.annulla_ctrl_z')}" aria-label="${tr('d.annulla')}">${IC('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}</button><button type="button" class="btn ghost small icon" data-ripeti title="${tr('d.ripeti_ctrl_maiusc_z')}" aria-label="${tr('d.ripeti')}">${IC('<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>')}</button></div>
       <span class="spacer"></span>
@@ -811,7 +818,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const b = page.querySelector('[data-stato-salva]');
     if (!b) return;
     b.dataset.stato = s; b.disabled = s !== 'errore'; riprova = rifai;
-    b.textContent = s === 'salvo' ? tr('d.salvo') : s === 'errore' ? `Non salvato${msg ? ` · ${msg}` : ''} · Riprova` : tr('d.salvato');
+    b.textContent = s === 'salvo' ? tr('d.salvo') : s === 'errore' ? tr('x.carte.non_salvato', { msg: msg ? ` · ${msg}` : '' }) : tr('d.salvato');
     b.title = s === 'errore' ? msg : '';
     if (s === 'salvato') b.dataset.salvataggi = String(Number(b.dataset.salvataggi) + 1);
   };
@@ -820,7 +827,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     page.querySelector('[data-nome-carta]').textContent = deck() && faccia !== 'retro' ? designInModifica()?.nome || 'Design' : (retroMazzo() ? prog.dati : d()).nome || tr('d.nuova_carta');
     const f = dimFormato(ver().formato);
     const fe = page.querySelector('[data-formato]'), [nf, mm] = nomeFormato(f);
-    fe.textContent = nf; fe.title = `${mm} mm · ${Math.round(f.w * 300 / 25.4 / 10)} × ${Math.round(f.h * 300 / 25.4 / 10)} px a 300 dpi`;
+    fe.textContent = nf; fe.title = `${mm} mm · ${Math.round(f.w * 300 / 25.4 / 10)} × ${Math.round(f.h * 300 / 25.4 / 10)} px ${tr('x.carte.a_300_dpi')}`;
     page.querySelector('[data-versioni]').innerHTML = deck() && !(faccia === 'retro' && prog.retro) ? '' : `<details class="ce-ver-menu"><summary class="ce-pill" title="${tr('d.versioni_di_questa_carta')}">${tr('d.versioni')}${lato().versioni.length > 1 ? ` · v${lato().attiva + 1}` : ''}</summary><div class="ce-ver-pop">${lato().versioni.map((_, i) => `<button type="button" data-ver="${i}" aria-pressed="${i === lato().attiva}">${tr('d.versione_n', { n: i + 1 })}</button>`).join('')}<button type="button" data-ver-nuova>${tr('d.nuova_versione')}</button></div></details>`;
     page.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
     page.querySelectorAll('[data-solo]').forEach((x) => { x.hidden = x.dataset.solo !== vista; });
@@ -846,7 +853,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const impostaModo = (m) => { modo = m; sel = null; piu = new Set(); testa(); if (vista === 'carta' && corpo.querySelector('[data-tela]')) { destraPaint(); disegnaTela(); } };
   page.querySelector('[data-anteprima-top]').addEventListener('click', () => impostaModo(modo === 'anteprima' ? 'design' : 'anteprima'));
   page.querySelector('[data-condividi]').addEventListener('click', (ev) => {
-    const p = menuPop(ev.currentTarget, `<div class="fg-condividi"><b>Condividi le carte di ${esc(g)}</b><p class="hint">${tr('d.chi_ha_il_link_e_fa_parte_del_team_vede_')}</p><div class="row"><input readonly class="mono" value="${esc(location.href)}" aria-label="${tr('d.link')}" data-link><button type="button" class="btn small" data-copia>${tr('d.copia_link')}</button></div><a class="btn ghost small" href="#/team">${tr('d.invita_il_team')}</a></div>`, 340);
+    const p = menuPop(ev.currentTarget, `<div class="fg-condividi"><b>${tr('x.carte.condividi_di', { g: esc(g) })}</b><p class="hint">${tr('d.chi_ha_il_link_e_fa_parte_del_team_vede_')}</p><div class="row"><input readonly class="mono" value="${esc(location.href)}" aria-label="${tr('d.link')}" data-link><button type="button" class="btn small" data-copia>${tr('d.copia_link')}</button></div><a class="btn ghost small" href="#/team">${tr('d.invita_il_team')}</a></div>`, 340);
     p.querySelector('[data-copia]').addEventListener('click', () => { navigator.clipboard?.writeText(location.href).then(() => toast(tr('d.link_copiato')), () => p.querySelector('[data-link]').select()); });
   });
   /* --- M57.7: collezioni (richiesta 30 §1): + Nuova collezione con componente e formato; doppio clic rinomina; tasto destro Rinomina, Duplica, Elimina --- */
@@ -900,9 +907,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const dialogoColl = (b) => {   // M57.8b (richiesta 35 §1): Carte, Plance, Tappetini, Segnapunti; formati del componente, orientamento, modello base
     let comp = 'carte', fmt = 'poker', oriz = false;
     const quanti = (k) => (mazzo.collezioni || []).filter((c) => (c.componente || 'carte') === k).length;
-    const nomeProposto = () => (comp === 'carte' ? `Collezione ${(mazzo.collezioni || []).length + 2}` : `${NOMI_COMP[comp]}${quanti(comp) ? ` ${quanti(comp) + 1}` : ''}`);
+    const nomeProposto = () => (comp === 'carte' ? tr('x.carte.collezione_n', { n: (mazzo.collezioni || []).length + 2 }) : `${NOMI_COMP[comp]}${quanti(comp) ? ` ${quanti(comp) + 1}` : ''}`);
     const p = menuPop(b, `<form class="ce-coll-nuova"><b>${tr('d.nuova_collezione')}</b>
-      <div class="ce-coll-scelte" role="group" aria-label="${tr('d.componente')}" data-comp-lista>${COMPONENTI.map(([k, n]) => `<button type="button" data-comp="${k}" aria-pressed="${k === 'carte'}"${k ? '' : ' disabled title="Presto"'}>${n}</button>`).join('')}</div>
+      <div class="ce-coll-scelte" role="group" aria-label="${tr('d.componente')}" data-comp-lista>${COMPONENTI.map(([k, n]) => `<button type="button" data-comp="${k}" aria-pressed="${k === 'carte'}"${k ? '' : ` disabled title="${tr('x.carte.presto')}"`}>${n}</button>`).join('')}</div>
       <span class="nav-label">${tr('d.formato')}</span><div class="ce-coll-scelte" role="group" aria-label="${tr('d.formato')}" data-fmt-lista></div>
       <div class="seg ce-coll-or" role="group" aria-label="${tr('d.orientamento')}" hidden><button type="button" data-or="v" aria-pressed="true">${tr('d.verticale')}</button><button type="button" data-or="o" aria-pressed="false">${tr('d.orizzontale')}</button></div>
       <div class="ce-coll-mm" hidden><input name="w" type="number" min="20" max="1000" value="63" aria-label="${tr('d.larghezza_in_mm')}"> × <input name="h" type="number" min="20" max="1000" value="88" aria-label="${tr('d.altezza_in_mm')}"> mm</div>
@@ -951,10 +958,10 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       const az = ev.target.closest('[data-cm]')?.dataset.cm; if (!az) return;
       chiudiPopover();
       if (az === 'rinomina') rinominaColl(navColl.querySelector(`[data-coll="${CSS.escape(c.id)}"]`));
-      if (az === 'duplica') { if (collAttiva !== c.id) await vaiColl(c.id); creaColl({ nome: `${c.nome} copia`.slice(0, 60), formato: c.formato, componente: c.componente || 'carte', aggiungi: true }); }
+      if (az === 'duplica') { if (collAttiva !== c.id) await vaiColl(c.id); creaColl({ nome: tr('x.carte.nome_copia', { x: c.nome }).slice(0, 60), formato: c.formato, componente: c.componente || 'carte', aggiungi: true }); }
       if (az === 'elimina') {
         const ids = base.carte.map((x) => x.id).filter((id) => progDi(id).dati.collezione === c.id);
-        if (!confirm(`Eliminare la collezione «${c.nome}»${ids.length ? ` e le sue ${ids.length} carte` : ''}?`)) return;
+        if (!confirm(ids.length ? tr('x.carte.elimina_coll_carte', { nome: c.nome, n: ids.length }) : tr('x.carte.elimina_coll', { nome: c.nome }))) return;
         if (ids.length) await ctxFoglio().elimina(ids);
         if (mazzo.design) for (const k of ['fronti', 'dorsi']) mazzo.design[k] = (mazzo.design[k] || []).filter((x) => x.collezione !== c.id);
         mazzo.collezioni = mazzo.collezioni.filter((x) => x.id !== c.id);
@@ -987,8 +994,8 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const lista = designiColl(mazzo.design[k], collAttiva), n = quante(lista), fronte = k === 'fronti', attivo = fronte ? (faccia !== 'retro' ? designInModifica()?.id : null) : retroMazzo() ? dorsoInModifica().id : null;
     const mini = (x) => (fronte ? svgCarta(x.elementi, { ...DATI0, nome: x.nome, tipo: tr('d.tipo') }, palDi(x), lib, { formato: x.formato, angoli: true }) : (x.src || (x.regola ? '' : dorsoMazzo())) ? `<img src="${esc(x.src || (x.regola ? '' : dorsoMazzo()))}" alt="">` : `<span class="ce-dz-nessuno">${tr('d.nessun_dorso')}</span>`);
     const pop = (x) => `<li class="ce-dz-pop" data-dz-pop="${esc(x.id)}"><div class="ce-dz-quando"><span>${tr('d.quando')}</span><select data-dz-campo aria-label="${tr('d.campo_2')}">${campiRegola().map((c) => `<option value="${esc(c.k)}"${x.regola.campo === c.k ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select>
-      <select data-dz-op aria-label="${tr('d.condizione')}">${['è', 'non è'].map((o) => `<option${x.regola.op === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
-      <input data-dz-valore list="dz-v-${esc(x.id)}" value="${esc(x.regola.valore || '')}" aria-label="${tr('d.valore')}" placeholder="valore"><datalist id="dz-v-${esc(x.id)}">${valoriDi(x.regola.campo).map((v) => `<option value="${esc(v)}">`).join('')}</datalist></div>
+      <select data-dz-op aria-label="${tr('d.condizione')}">${[['è', tr('x.carte.op_e')], ['non è', tr('x.carte.op_non_e')]].map(([o, n]) => `<option value="${o}"${x.regola.op === o ? ' selected' : ''}>${n}</option>`).join('')}</select>
+      <input data-dz-valore list="dz-v-${esc(x.id)}" value="${esc(x.regola.valore || '')}" aria-label="${tr('d.valore')}" placeholder="${tr('x.carte.valore_min')}"><datalist id="dz-v-${esc(x.id)}">${valoriDi(x.regola.campo).map((v) => `<option value="${esc(v)}">`).join('')}</datalist></div>
       <label class="ce-campo"><span>${tr('d.nome')}</span><input data-dz-nome value="${esc(x.nome)}" maxlength="60"></label><div class="row"><button class="btn small ink" data-dz-fatto>${tr('d.fatto')}</button><span class="spacer"></span><button class="btn ghost small" data-dz-via>${tr('d.elimina')}</button></div></li>`;
     const riga = (x) => {
       const c = n.get(x.id) || 0, ris = !x.regola;
@@ -1015,7 +1022,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       if (!x) return;
       prima();
       if (az === 'duplica') {
-        const nuovo = { ...copia(x), id: `${k === 'fronti' ? 'd' : 'b'}${Date.now().toString(36)}`, nome: `${x.regola ? x.nome : tr('d.tutte_le_altre_carte')} copia`.slice(0, 60), regola: x.regola ? copia(x.regola) : nuovaRegola() };
+        const nuovo = { ...copia(x), id: `${k === 'fronti' ? 'd' : 'b'}${Date.now().toString(36)}`, nome: tr('x.carte.nome_copia', { x: x.regola ? x.nome : tr('d.tutte_le_altre_carte') }).slice(0, 60), regola: x.regola ? copia(x.regola) : nuovaRegola() };
         L.splice(x.regola ? L.indexOf(x) + 1 : L.length - 1, 0, nuovo);   // la Riserva resta ultima
         if (k === 'fronti') designSel = nuovo.id; tutto();
         requestAnimationFrame(() => page.querySelector(`[data-liv="${CSS.escape(nuovo.id)}"]`)?.classList.add('hov-acceso'));
@@ -1051,7 +1058,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       p.querySelector('[data-dz-nome]').addEventListener('change', (ev) => { cambia(() => { x.nome = ev.target.value.trim().slice(0, 60) || x.nome; }); tutto(); });
       p.querySelector('[data-dz-fatto]').addEventListener('click', () => { popover = null; tutto(); });
       p.querySelector('[data-dz-via]').addEventListener('click', () => {
-        if (!confirm(`Eliminare il design «${x.nome}»? Le sue carte passano alla regola successiva o a «Tutte le altre carte».`)) return;
+        if (!confirm(tr('x.carte.elimina_design', { nome: x.nome }))) return;
         prima();
         for (const k of ['fronti', 'dorsi']) mazzo.design[k] = mazzo.design[k].filter((y) => y !== x);
         if (designSel === x.id) designSel = null;
@@ -1070,7 +1077,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       l.querySelector('[data-dz-piu="dorsi"]').addEventListener('click', () => fd.click());
       leggiFile(fd, (src) => {
         prima();
-        const r = nuovaRegola(), nuovo = { id: `b${Date.now().toString(36)}`, nome: r.valore ? `Dorso ${r.valore}` : tr('d.nuovo_dorso'), regola: r, src };
+        const r = nuovaRegola(), nuovo = { id: `b${Date.now().toString(36)}`, nome: r.valore ? tr('x.carte.dorso_val', { v: r.valore }) : tr('d.nuovo_dorso'), regola: r, src };
         mazzo.design.dorsi.splice(mazzo.design.dorsi.length - 1, 0, nuovo);
         popover = nuovo.id; tutto();
       });
@@ -1093,7 +1100,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const trova = (s, q) => (q ? piega(s).indexOf(piega(q)) : -1);
   const evidenzia = (s, q) => { const i = trova(s, q); return i < 0 ? esc(s) : `${esc(s.slice(0, i))}<b>${esc(s.slice(i, i + q.length))}</b>${esc(s.slice(i + q.length))}`; };
   const palMini = (k, dati) => { const t = tpl[k]; return paletteCarta({ ...PAL0, ...(t.palette || {}), ...(mazzo.palette[k] || {}) }, t.fazioni ? { campo: dati.variante && t.fazioni[dati.variante] ? 'variante' : 'fazione', valori: t.fazioni } : null, dati); };   // i colori del design (la variante), anche se l'emblema è un altro
-  const datiBase = (k) => tpl[k].esempi?.[0] || { nome: tpl[k].nome, tipo: tr('d.tipo'), testo: 'Testo dell\'effetto della carta.', ambientazione: 'Una riga d\'ambientazione.' };
+  const datiBase = (k) => tpl[k].esempi?.[0] || { nome: tpl[k].nome, tipo: tr('d.tipo'), testo: tr('x.carte.esempio_testo'), ambientazione: tr('x.carte.esempio_amb') };
   const disegnaMini = (k, dati) => { const t = tpl[k], pp = palMini(k, dati); return svgCarta(t.elementi, { ...copia(DATI0), ...dati, illustrazione: dati.illustrazione || segnaposto(pp) }, pp, lib, { formato: t.formato, angoli: true }); };
   /* M55.1: 183 miniature disegnate tutte insieme bloccavano l'editor per secondi. Ora un segnaposto, disegnato quando entra in vista
    * (osservaMini dopo ogni innerHTML che ne contiene) e tenuto in cache per template, dati e palette del mazzo */
@@ -1127,18 +1134,18 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     q = q.trim();
     if (oggetto()) {   // richiesta 35: i template delle carte non stanno su un A4 o su un 600 × 350; solo il modello del componente e Vuoto
       const f = collDi(collAttiva).formato, c = compDi(collAttiva);
-      return `<div class="ce-tpl-ogg">${[['base', `${NOMI_COMP[c]} di base`, true], ['vuoto', tr('d.vuoto'), false]].filter(([, n]) => !q || trova(n, q) >= 0).map(([k, n, m]) => `<button type="button" class="ce-tpl-ogg-b" data-tpl-ogg="${k}"><span class="ce-tpl-ogg-svg">${svgCarta(elementiOggetto(c, f, m), {}, {}, lib, { formato: f })}</span><b>${esc(n)}</b></button>`).join('') || `<p class="hint">Nessun template per «${esc(q)}».</p>`}</div>`;
+      return `<div class="ce-tpl-ogg">${[['base', tr('x.carte.tpl_di_base', { x: NOMI_COMP[c] }), true], ['vuoto', tr('d.vuoto'), false]].filter(([, n]) => !q || trova(n, q) >= 0).map(([k, n, m]) => `<button type="button" class="ce-tpl-ogg-b" data-tpl-ogg="${k}"><span class="ce-tpl-ogg-svg">${svgCarta(elementiOggetto(c, f, m), {}, {}, lib, { formato: f })}</span><b>${esc(n)}</b></button>`).join('') || `<p class="hint">${tr('x.carte.nessun_tpl', { q: esc(q) })}</p>`}</div>`;
     }
     const base = diBase.filter((k) => !q || trova(tpl[k].nome, q) >= 0);
     const pk = pacchetti.map((p, i) => ({ p, i, ds: p.design.map((x, j) => ({ x, j })).filter(({ x }) => !q || trova(p.nome, q) >= 0 || trova(x.nome, q) >= 0) })).filter((r) => r.ds.length);
     const al = altri.filter((k) => !q || trova(tpl[k].nome, q) >= 0);
-    if (q && !base.length && !pk.length && !al.length) return `<p class="hint ce-tpl-nessuno">Nessun template per «${esc(q)}». <button type="button" class="link" data-sfoglia>${tr('d.sfoglia_tutti')}</button></p>`;
+    if (q && !base.length && !pk.length && !al.length) return `<p class="hint ce-tpl-nessuno">${tr('x.carte.nessun_tpl', { q: esc(q) })} <button type="button" class="link" data-sfoglia>${tr('d.sfoglia_tutti')}</button></p>`;
     let h = '';
     if (base.length) h += `<h3 class="ce-tpl-sez">${tr('d.di_base')} <span>(${base.length})</span></h3>${striscia(base.map((k) => miniBtn(k, datiBase(k), tpl[k].nome, `data-tpl="${esc(k)}"`)).join(''))}`;
     for (const { p, i, ds } of pk) {
       const d0 = p.design.findIndex((x) => x.dorso);
       h += `<div class="ce-pk"><div class="ce-pk-testa"><button type="button" class="ce-pk-nome" data-pk-apri="${i}">${evidenzia(p.nome, q)} <span>(${p.design.length})</span></button><button type="button" class="btn ghost small" data-pk-usa="${i}">${tr('d.usa_pacchetto')}</button></div>
-        ${striscia(ds.map(({ x, j }) => (x.dorso ? `<span class="ce-mini-dorso">${j === d0 ? '<span class="ce-mini-filetto" aria-hidden="true"></span>' : ''}<span class="ce-mini-col">${miniBtn(x.tpl, x.dati, `${x.nome} (dorso)`, `data-pk="${i}" data-ds="${j}"`)}<small>${tr('d.dorso_2')}</small></span></span>` : miniBtn(x.tpl, x.dati, x.nome, `data-pk="${i}" data-ds="${j}"`))).join(''))}</div>`;
+        ${striscia(ds.map(({ x, j }) => (x.dorso ? `<span class="ce-mini-dorso">${j === d0 ? '<span class="ce-mini-filetto" aria-hidden="true"></span>' : ''}<span class="ce-mini-col">${miniBtn(x.tpl, x.dati, tr('x.carte.nome_dorso', { x: x.nome }), `data-pk="${i}" data-ds="${j}"`)}<small>${tr('d.dorso_2')}</small></span></span>` : miniBtn(x.tpl, x.dati, x.nome, `data-pk="${i}" data-ds="${j}"`))).join(''))}</div>`;
     }
     if (al.length) h += `<h3 class="ce-tpl-sez">${tr('d.altri')} <span>(${al.length})</span></h3>${striscia(al.map((k) => miniBtn(k, datiBase(k), tpl[k].nome, `data-tpl="${esc(k)}"`)).join(''))}`;
     return h;
@@ -1171,7 +1178,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const dorsoDesign = async (pk, x, extra) => {
     const t = tpl[x.tpl], svg = svgCarta(t.elementi, { ...copia(DATI0), ...x.dati, illustrazione: '' }, palMini(x.tpl, x.dati), { ...lib, esporta: true }, { formato: t.formato });
     const r0 = await api(`/api/carte-editor/immagine?g=${enc(g)}`, { method: 'POST', body: await rasterizza(svg, pxDi({ formato: t.formato }), 'image/png', true) }), src = raw(g, r0.p);   // M55.1: il PNG va dritto al server, senza ridecodificarlo e ricodificarlo
-    const r = designDa(x.tpl, { nome: `${pk.nome} · ${(x.nome || 'dorso').replace(/^Dorso\b/, 'dorso')}`, src, dati: copia(x.dati), ...extra }); r.firma = firmaDorso(r); if (dorsoDellaCarta(r)) r.perCarta = true; return r;
+    const r = designDa(x.tpl, { nome: `${pk.nome} · ${(x.nome || tr('x.carte.dorso_min')).replace(/^Dorso\b/, 'dorso')}`, src, dati: copia(x.dati), ...extra }); r.firma = firmaDorso(r); if (dorsoDellaCarta(r)) r.perCarta = true; return r;
   };
   const dorsoAlMazzo = async (pk, x) => {
     const r = mazzo.design.dorsi.find((y) => !y.regola) || (mazzo.design.dorsi.push({ id: 'riserva-dorso', regola: null }), mazzo.design.dorsi.at(-1));
@@ -1218,7 +1225,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const finestraPacchetto = (i) => {
     const pk = pacchetti[i]; let scelto = null;
     const dlg = document.createElement('dialog'); dlg.className = 'ce-pk-dlg';
-    dlg.innerHTML = `<h2>${esc(pk.nome)}</h2><p class="hint">${pk.design.length} design. Scegline uno per usare solo quello, o usa il pacchetto per aggiungerli tutti.</p>
+    dlg.innerHTML = `<h2>${esc(pk.nome)}</h2><p class="hint">${tr('x.carte.pk_scegli', { n: pk.design.length })}</p>
       <div class="ce-pk-griglia">${pk.design.map((x, j) => `<button type="button" class="ce-pk-scheda" data-j="${j}" aria-pressed="false"><span class="ce-pk-svg${orizz(x.tpl) ? ' or' : ''}">${svgMini(x.tpl, x.dati)}</span><b>${esc(x.nome)}</b><span class="ce-chip">${x.dorso ? tr('d.dorso_2') : tr('d.fronte')}</span></button>`).join('')}</div>
       <div class="row ce-pk-azioni"><span class="spacer"></span><button type="button" class="btn ghost" data-chiudi>${tr('d.chiudi')}</button><button type="button" class="btn ink" data-usa>${tr('d.usa_pacchetto')}</button></div>`;
     document.body.append(dlg); osservaMini(dlg);
@@ -1235,13 +1242,13 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   /** Sfoglia tutti: la pagina intera al posto della tela */
   let sfoglia = null;
   const chiudiSfoglia = () => { if (!sfoglia) return; sfoglia = null; corpo.querySelector('[data-sfoglia-box]')?.remove(); };
-  const FILTRI = [['', 'Tutti i template'], ['base', tr('d.di_base')], ['pacchetti', tr('d.pacchetti')], ['poker', 'Verticali'], ['orizzontale', 'Orizzontali'], ['tarocco', 'Tarocco']];
+  const FILTRI = [['', tr('d.tutti_i_template')], ['base', tr('d.di_base')], ['pacchetti', tr('d.pacchetti')], ['poker', tr('x.carte.verticali')], ['orizzontale', tr('x.carte.orizzontali')], ['tarocco', tr('x.carte.fmt_tarocco')]];
   const sfogliaPaint = () => {
     let box = corpo.querySelector('[data-sfoglia-box]');
     if (!box) { box = Object.assign(document.createElement('section'), { className: 'ce-sfoglia' }); box.dataset.sfogliaBox = ''; corpo.append(box); }
     const { scheda, q, filtro } = sfoglia, fmt = (k) => tpl[k].formato || 'poker';
     const okF = (k) => !['poker', 'orizzontale', 'tarocco'].includes(filtro) || fmt(k) === filtro;
-    const schedaBase = (k) => `<button type="button" class="ce-sf-base" data-sf-tpl="${esc(k)}"><span class="ce-sf-svg${orizz(k) ? ' or' : ''}">${svgMini(k, datiBase(k))}</span><b>${evidenzia(tpl[k].nome, q)}</b><span class="ce-chip">Template</span><span class="hint">${esc(tpl[k].descrizione || `${FORMATI[fmt(k)].w / 10} × ${FORMATI[fmt(k)].h / 10} mm · ${tpl[k].elementi.length} elementi`)}</span></button>`;
+    const schedaBase = (k) => `<button type="button" class="ce-sf-base" data-sf-tpl="${esc(k)}"><span class="ce-sf-svg${orizz(k) ? ' or' : ''}">${svgMini(k, datiBase(k))}</span><b>${evidenzia(tpl[k].nome, q)}</b><span class="ce-chip">${tr('x.carte.template_uno')}</span><span class="hint">${esc(tpl[k].descrizione || tr('x.carte.mm_elementi', { w: FORMATI[fmt(k)].w / 10, h: FORMATI[fmt(k)].h / 10, n: tpl[k].elementi.length }))}</span></button>`;
     let h = '';
     if (scheda === 'layout') {
       const miei = Object.keys(tpl).filter((k) => k.startsWith('salvato-') && (!q || trova(tpl[k].nome, q) >= 0));
@@ -1252,9 +1259,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       if (base.length) h += `<h3 class="ce-tpl-sez">${tr('d.di_base')} <span>(${base.length})</span></h3><div class="ce-sf-griglia">${base.map(schedaBase).join('')}</div>`;
       if (pk.length) h += `<h3 class="ce-tpl-sez">${tr('d.pacchetti')} <span>(${pk.length})</span></h3><div class="ce-sf-griglia pk">${pk.map(({ p, i }) => { const fr = p.design.filter((x) => !x.dorso), dd = p.design.filter((x) => x.dorso), ven = [...fr.slice(0, 3), ...dd.slice(0, 1)];
         return `<button type="button" class="ce-sf-pk" data-pk-apri="${i}"><span class="ce-ventaglio">${ven.map((x, j) => `<span class="ce-sf-svg${orizz(x.tpl) ? ' or' : ''}" style="--r:${(j - (ven.length - 1) / 2) * 6}deg;--x:${(j - (ven.length - 1) / 2) * 34}px">${svgMini(x.tpl, x.dati)}</span>`).join('')}</span><b>${evidenzia(p.nome, q)}</b><span class="hint">${quantiFronti(fr)}${quantiDorsi(dd.length)}</span></button>`; }).join('')}</div>`;
-      if (!h) h = `<p class="hint">Nessun template per «${esc(q)}».</p>`;
+      if (!h) h = `<p class="hint">${tr('x.carte.nessun_tpl', { q: esc(q) })}</p>`;
     }
-    box.innerHTML = `<div class="ce-sf-testa"><button type="button" class="btn ghost small" data-sf-esci>${tr('d.torna_all_editor')}</button><div class="seg" role="group" aria-label="${tr('d.sfoglia')}">${[['template', 'Template'], ['layout', tr('d.i_tuoi_layout')]].map(([k, n]) => `<button type="button" data-sf-scheda="${k}" aria-pressed="${scheda === k}">${n}</button>`).join('')}</div>
+    box.innerHTML = `<div class="ce-sf-testa"><button type="button" class="btn ghost small" data-sf-esci>${tr('d.torna_all_editor')}</button><div class="seg" role="group" aria-label="${tr('d.sfoglia')}">${[['template', tr('d.template')], ['layout', tr('d.i_tuoi_layout')]].map(([k, n]) => `<button type="button" data-sf-scheda="${k}" aria-pressed="${scheda === k}">${n}</button>`).join('')}</div>
       <input class="pill ce-cerca" type="search" data-sf-cerca placeholder="${tr('d.cerca_template_e_pacchetti')}" aria-label="${tr('d.cerca_template_e_pacchetti')}" value="${esc(q)}"><select class="pill" data-sf-filtro aria-label="${tr('d.filtro')}">${FILTRI.map(([k, n]) => `<option value="${k}"${filtro === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div><div class="ce-sf-corpo">${h}</div>`;
     osservaMini(box);
     box.querySelector('[data-sf-esci]').addEventListener('click', chiudiSfoglia);
@@ -1277,7 +1284,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   };
   /* --- M58.5: AI editor (richiesta 31). Il modello risponde con operazioni (operazioni.js); qui si applicano in un solo passo di Ctrl+Z. --- */
   const ai = { filo: null, turni: [], lavoro: null, campo: '', correggi: null, ambito: null, el: null, solo: null };
-  const nomeEl = (e) => e.nome || (e.campo ? nomeCampo(e.campo, mazzo.campi) : e.tipo === 'costo' ? tr('d.costo') : { testo: tr('d.testo'), immagine: tr('d.immagine'), riquadro: tr('d.forma'), stat: tr('d.statistica'), ripeti: tr('d.icona_ripetuta') }[e.tipo] || e.tipo);
+  const nomeEl = (e) => e.nome || (e.campo ? nomeCampo(e.campo, mazzo.campi) : e.tipo === 'costo' ? tr('d.costo') : { testo: tr('d.testo'), immagine: tr('d.immagine'), riquadro: tr('d.forma'), stat: tr('d.statistica'), ripeti: tr('d.icona_ripetuta') }[e.tipo] || tipoNome(e.tipo));
   const nomeFronte = (v) => v.nome || (v.regola ? testoRegola(v.regola, mazzo.campi) : mazzo.design?.fronti?.length > 1 ? tr('d.tutte_le_altre') : tr('d.tutte_le_carte'));
   const colonneAI = () => (fg ? fg.colonne() : [...tuttiCampi(mazzo.campi).map((c) => ({ ...c, fonte: mazzo.campi.includes(c) ? 'mazzo' : 'base', stat: c.tipo === 'stat', tipo: tipoColonna(c.tipo) })),
     { k: 'copie', nome: tr('d.copie'), tipo: 'numero', fonte: 'base' }, ...schema.map((s) => ({ k: s.k, nome: s.k, tipo: s.scelte ? 'elenco' : tipoColonna(s.tipo), valori: s.scelte, fonte: 'gioco' }))]);
@@ -1323,7 +1330,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     if (domandeGenere.has(file)) return domandeGenere.get(file);
     domandeGenere.set(file, null);
     fetch(`/generi/carte/${file}.md`).then((r) => (r.ok ? r.text() : '')).then((md) => {
-      const blocco = (lingua() === 'en' && md.split(/^## Questions, in order/m)[1]?.split(/^## /m)[0]) || md.split(/^## Domande, in ordine/m)[1]?.split(/^## /m)[0] || '';   // M61.5: la tabella inglese, se c'è
+      const blocco = (lingua() !== 'it' && md.split(/^## Questions, in order/m)[1]?.split(/^## /m)[0]) || md.split(/^## Domande, in ordine/m)[1]?.split(/^## /m)[0] || '';   // M61.5: la tabella inglese, se c'è
       const righe = blocco.split('\n').map((r) => r.split('|').map((c) => c.trim())).filter((c) => /^\d+$/.test(c[1] || ''));
       domandeGenere.set(file, righe.slice(0, 3).map((c) => ({ testo: c[2], proposte: c[3].split(' · ').map((p) => p.trim()).filter(Boolean) })));
       if (aiVisibile()) sinistraPaint();
@@ -1442,7 +1449,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       ${d.altro ? `<button type="button" class="ce-ai-nessuna" data-gu-altro>${tr('guida.altro')}</button>` : ''}<button type="button" class="ce-ai-nessuna" data-gu-salta>${tr('guida.salta')}</button></div>`;
   };
   const leggiFilo = async () => { try { ai.filo = (await api(`/api/chat?g=${enc(g)}&modo=digital`)).storico.filter((m) => !m.interna); } catch { ai.filo = []; } if (aiVisibile()) sinistraPaint(); };
-  const fmtUso = (u) => (u ? `${u.modello === 'sonnet' ? tr('ai.accurato') : tr('ai.veloce')} · ${u.crediti > 0 ? `−${u.crediti} crediti${u.saldo != null ? ` · restano ${u.saldo}` : ''}` : u.costo_usd ? `${u.costo_usd.toFixed(4).replace('.', ',')} USD` : tr('ai.incluso')} · ${u.secondi} s` : '');
+  const fmtUso = (u) => (u ? `${u.modello === 'sonnet' ? tr('ai.accurato') : tr('ai.veloce')} · ${u.crediti > 0 ? tr('x.carte.uso_crediti', { n: u.crediti }) + (u.saldo != null ? tr('x.carte.uso_restano', { s: u.saldo }) : '') : u.costo_usd ? `${u.costo_usd.toLocaleString(locale(), { minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false })} USD` : tr('ai.incluso')} · ${u.secondi} s` : '');
   const miniAI = (v, dati, b) => `<div class="ce-ai-mini${b ? ' ritaglio' : ''}">${svgCarta(v.elementi, dati, palDi(v, dati), lib, { formato: v.formato }).replace(/viewBox="[^"]*"/, (m) => (b ? `viewBox="${b.x} ${b.y} ${b.w} ${b.h}"` : m))}</div>`;
   const riquadroAI = (L) => { if (!L.length) return null; const x0 = Math.min(...L.map((e) => e.x)), y0 = Math.min(...L.map((e) => e.y)), x1 = Math.max(...L.map((e) => e.x + e.w)), y1 = Math.max(...L.map((e) => e.y + e.h)), m = Math.max(x1 - x0, y1 - y0) * 0.15; return { x: Math.round(x0 - m), y: Math.round(y0 - m), w: Math.round(x1 - x0 + 2 * m), h: Math.round(y1 - y0 + 2 * m) }; };
   /* Il turno t è ancora «in cima» se dopo il suo passo ci sono solo passi vuoti (un clic che seleziona fa prima() senza cambiare nulla).
@@ -1480,7 +1487,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const d = t.domanda;
     if (!d) return t.vuota ? `<div class="ce-ai-scelte"><button type="button" class="btn ghost small" data-ai-lib="carica">${tr('ai.carica')}</button><button type="button" class="btn ghost small" data-ai-lib="apri">${tr('ai.apri_lib')}</button></div>` : '';
     if (t.scelto != null) { const o = d.opzioni[t.scelto]; return `<div class="ce-ai-scelto">${o.mini || ''}${!o.mini && srcOpz(o) ? `<img src="${esc(srcOpz(o))}" alt="" width="32" height="32">` : ''}<span>${tr('ai.scelto')} <b>${esc(o.nome)}</b></span></div>`; }
-    return `<div class="ce-ai-dom${t.scartata ? ' scartate' : ''}" data-ai-dom="${t.id}">${d.testo && d.testo !== t.risposta ? `<p>${esc(d.testo)}</p>` : ''}<div class="ce-ai-tessere">${d.opzioni.map((o, i) => `<div class="ce-ai-tw"><button type="button" class="ce-ai-tessera" data-ai-opz="${i}" data-ai-t="${t.id}"><span class="mono">${i + 1}</span>${o.mini || (srcOpz(o) ? `<img src="${esc(srcOpz(o))}" alt="" loading="lazy">` : '<i></i>')}<b>${esc(o.nome)}</b></button></div>`).join('')}</div>
+    return `<div class="ce-ai-dom${t.scartata ? ' scartate' : ''}" data-ai-dom="${esc(t.id)}">${d.testo && d.testo !== t.risposta ? `<p>${esc(d.testo)}</p>` : ''}<div class="ce-ai-tessere">${d.opzioni.map((o, i) => `<div class="ce-ai-tw"><button type="button" class="ce-ai-tessera" data-ai-opz="${i}" data-ai-t="${esc(t.id)}"><span class="mono">${i + 1}</span>${o.mini || (srcOpz(o) ? `<img src="${esc(srcOpz(o))}" alt="" loading="lazy">` : '<i></i>')}<b>${esc(o.nome)}</b></button></div>`).join('')}</div>
       ${t.scartata ? '' : `<button type="button" class="ce-ai-nessuna" data-ai-altre="${t.id}">${tr('ai.nessuna')}</button>`}</div>`;
   };
   /** I 3 fronti proposti: quello di una carta del mazzo (se ce ne sono) e i template di base; la miniatura è la carta nuova già resa. */
@@ -1494,7 +1501,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const menuRicordate = (ancora) => {
     const L = mazzo.scelteAI || [];
     const mini = (x) => (x.tipo === 'fronte' ? miniAI(x.valore, { ...copia(DATI0), nome: x.chiave }, null) : srcOpz({ [x.tipo]: x.valore }) ? `<img src="${esc(srcOpz({ [x.tipo]: x.valore }))}" alt="" width="32" height="32">` : '<i></i>');
-    const p = menuPop(ancora, `<div class="fg-menu ce-ai-ricordate" role="dialog" aria-label="${tr('ai.ricordate')}"><b>${tr('ai.ricordate')}</b>${L.length ? L.map((x, i) => `<div class="ce-ai-ric">${mini(x)}<span><b>${esc(x.chiave)}</b> · ${esc(x.nome)}</span><button type="button" class="btn ghost small icon" data-ric-via="${i}" aria-label="${tr('ai.dimentica', { x: esc(x.chiave) })}">✕</button></div>`).join('') : `<p class="hint">${tr('ai.ricordate.vuoto')}</p>`}</div>`, 300);
+    const p = menuPop(ancora, `<div class="fg-menu ce-ai-ricordate" role="dialog" aria-label="${tr('ai.ricordate')}"><b>${tr('ai.ricordate')}</b>${L.length ? L.map((x, i) => `<div class="ce-ai-ric">${mini(x)}<span><b>${esc(x.chiave === 'carte nuove' ? tr('x.carte.carte_nuove') : x.chiave)}</b> · ${esc(x.nome)}</span><button type="button" class="btn ghost small icon" data-ric-via="${i}" aria-label="${tr('ai.dimentica', { x: esc(x.chiave) })}">✕</button></div>`).join('') : `<p class="hint">${tr('ai.ricordate.vuoto')}</p>`}</div>`, 300);
     p?.querySelectorAll?.('[data-ric-via]').forEach((b) => b.addEventListener('click', () => { mazzo.scelteAI.splice(Number(b.dataset.ricVia), 1); salvaMazzo(); chiudiPopover(); menuRicordate(ancora); toast(tr('ai.dimenticata')); }));
   };
   const liAI = (r) => `<li>${esc(r).replace(/ · ricordato$/, ` <span class="ce-ai-ricordato">${tr('ai.ricordato')}</span>`)}</li>`;
@@ -1565,7 +1572,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const a = ambitoAI(), vuoto = !ai.filo.length && !ai.turni.length;
     const vecchi = ai.filo.filter((m) => m.ruolo !== 'stato').map((m) => (m.ruolo === 'designer' ? `<div class="ce-ai-d"><span>${esc(m.testo)}</span></div>` : rigaRisposta(m.testo, m.uso, m.origine === 'editor' ? '' : `<span class="mono ce-ai-da">${tr('ai.dalla_digital')}</span>`))).join('');
     return `<div class="ce-ai" data-ai>
-      <div class="ce-ai-testa"><b>AI editor</b><button type="button" class="ce-ai-ambito" data-ai-ambito aria-haspopup="menu">${esc(nomeAmbito(a))} ▾</button><span class="spacer"></span>
+      <div class="ce-ai-testa"><b>${tr('x.carte.ai_editor')}</b><button type="button" class="ce-ai-ambito" data-ai-ambito aria-haspopup="menu">${esc(nomeAmbito(a))} ▾</button><span class="spacer"></span>
         <button type="button" class="btn ghost small icon" data-ai-nuova title="${tr('ai.nuova_conv')}" aria-label="${tr('ai.nuova_conv')}">${IC('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}</button>
         <button type="button" class="btn ghost small icon" data-ai-menu aria-haspopup="menu" aria-label="${tr('ai.altro')}">⋯</button>
         <button type="button" class="btn ghost small icon" data-ai-chiudi aria-label="${tr('ai.chiudi')}">✕</button></div>
@@ -1605,7 +1612,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     page.querySelector('[data-sx="ai"]')?.classList.remove('al-lavoro');
     // una proposta approvata è già nel filo: dopo basta la riga di stato
     if (t.postato) { if (esito === 'applicate') statoAIsalva(t.id, 'applicate'); }
-    else api(`/api/ai-editor/storico?g=${enc(g)}`, { method: 'POST', body: JSON.stringify({ richiesta: t.richiesta, messaggio: t.risposta, riassunto: [...t.riassunto, ...(t.controllo ? [`Controllo · ${t.controllo.voci.filter((v) => v.ok).length} su ${t.controllo.voci.length}${t.controllo.correzioni.length ? ` · ${t.controllo.correzioni.length} correzioni` : ''}`] : [])], esito, uso: t.uso, ora: t.iso, turno: t.id, cambiate: t.cambiate?.length || 0 }) }).catch(() => {});
+    else api(`/api/ai-editor/storico?g=${enc(g)}`, { method: 'POST', body: JSON.stringify({ richiesta: t.richiesta, messaggio: t.risposta, riassunto: [...t.riassunto.map((x) => x.replace(/ · ricordato$/, ` · ${tr('ai.ricordato')}`)), ...(t.controllo ? [tr('ctrl.testa', { ok: t.controllo.voci.filter((v) => v.ok).length, n: t.controllo.voci.length }) + (t.controllo.correzioni.length ? tr('x.carte.controllo_filo_corr', { n: t.controllo.correzioni.length }) : '')] : [])], esito, uso: t.uso, ora: t.iso, turno: t.id, cambiate: t.cambiate?.length || 0 }) }).catch(() => {});
     t.postato = true;
     if (aiVisibile()) { sinistraPaint(); scriviAI(); }
   };
@@ -1723,8 +1730,8 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const lum = (hex) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return null; const [r, g2, b] = [0, 2, 4].map((i) => { const c = parseInt(m[1].slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g2 + 0.0722 * b; };
   const controlloCompleto = (ids) => {
     const L = ids.slice(0, 300).map((id) => ({ id, p: progDi(id) })).filter((x) => x.p), voci = [], correzioni = [], proposte = [];
-    const nomi = (a) => { const u = [...new Set(a)]; return `${u.slice(0, 3).map((n) => `«${n}»`).join(', ')}${u.length > 3 ? ` e altre ${u.length - 3}` : ''}`; };
-    const nome = (p) => p.dati.nome || 'carta';
+    const nomi = (a) => { const u = [...new Set(a)]; return `${u.slice(0, 3).map((n) => `«${n}»`).join(', ')}${u.length > 3 ? tr('x.carte.e_altre', { n: u.length - 3 }) : ''}`; };
+    const nome = (p) => p.dati.nome || tr('fg.carta');
     const pieno = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
     const icone = colonneAI().filter((c) => c.tipo === 'icone' || c.tipo === 'icona');
     const spazio = (v, k) => v.elementi.some((e) => e.tipo === 'costo' && (e.campo || 'costo') === k && !e.nascosto);
@@ -1756,10 +1763,10 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     for (const { p } of L) {
       const v = verDi(p), F = dimFormato(v.formato);
       const pieni = v.elementi.filter((e) => !e.nascosto && e.w > 0 && e.h > 0 && (e.tipo === 'testo' ? String(testoCampo(e, p.dati, lib) ?? '').trim() : e.tipo === 'costo' ? pieno(p.dati[e.campo || 'costo']) : e.tipo === 'stat' ? p.dati[e.campo]?.on : ['zona', 'tracciato', 'spazio'].includes(e.tipo) && e.w * e.h < F.w * F.h / 2));   // M57.8b: anche gli elementi del tavolo
-      for (const e of v.elementi) if (!e.nascosto && e.tipo !== 'strato' && e.w > 0 && (e.x < -1 || e.y < -1 || e.x + e.w > F.w + 1 || e.y + e.h > F.h + 1)) sopra.push(`${nomeEl(e)} fuori dalla carta su ${nome(p)}`);
+      for (const e of v.elementi) if (!e.nascosto && e.tipo !== 'strato' && e.w > 0 && (e.x < -1 || e.y < -1 || e.x + e.w > F.w + 1 || e.y + e.h > F.h + 1)) sopra.push(tr('x.carte.fuori_su', { el: nomeEl(e), carta: nome(p) }));
       for (let i = 0; i < pieni.length; i++) for (let j = i + 1; j < pieni.length; j++) {
         const a = pieni[i], b = pieni[j], w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-        if (w > 0 && h > 0 && w * h > 0.15 * Math.min(a.w * a.h, b.w * b.h)) sopra.push(`${nomeEl(a)} sopra ${nomeEl(b)} su ${nome(p)}`);
+        if (w > 0 && h > 0 && w * h > 0.15 * Math.min(a.w * a.h, b.w * b.h)) sopra.push(tr('x.carte.sopra_su', { a: nomeEl(a), b: nomeEl(b), carta: nome(p) }));
       }
     }
     voci.push(sopra.length ? { ok: false, t: tr('ctrl.fuori', { x: nomi(sopra) }) } : { ok: true, t: tr('ctrl.fuori_ok') });
@@ -1778,7 +1785,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         if (!sotto || sotto.tipo === 'immagine') return;
         const a = lum(colore(e.colore || '@testo', pal)), b = lum(colore(sotto.colore, pal));
         if (a == null || b == null) return;
-        if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 3) poco.push(`${nomeEl(e)} su ${nome(p)}`);
+        if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 3) poco.push(tr('ctrl.su', { a: nomeEl(e), b: nome(p) }));
       });
     }
     voci.push(poco.length ? { ok: false, t: tr('ctrl.contrasto', { x: nomi(poco) }) } : { ok: true, t: tr('ctrl.contrasto_ok') });
@@ -1891,7 +1898,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     if (ris.cambiate.size) out.push(tr(ris.cambiate.size === 1 ? 'ai.r.carta' : 'ai.r.carte', { n: ris.cambiate.size, x: [...new Set(celle.map((x) => x.split(' su ')[0]))].join(', ') || tr('ai.r.valori') }));
     if (ris.design) {
       const st = [...new Set(ops.filter((o) => o.op === 'stile').map((o) => nome(o.elemento)))];
-      const fatti = [...(st.length ? [tr('ai.r.stile', { x: st.join(', ') })] : []), ...ops.filter((o) => o.op === 'nuovo_elemento').map((o) => (o.tipo === 'riquadro' ? tr('ai.r.riquadro') : tr('ai.r.nuovo', { x: o.tipo }))), ...ops.filter((o) => o.op === 'elimina_elemento').map((o) => tr('ai.r.tolto', { x: nome(o.elemento) })), ...ops.filter((o) => o.op === 'collega').map((o) => (o.colonna ? tr('ai.r.mostra', { el: nome(o.elemento), c: o.colonna }) : tr('ai.r.uguale', { el: nome(o.elemento) })))];
+      const fatti = [...(st.length ? [tr('ai.r.stile', { x: st.join(', ') })] : []), ...ops.filter((o) => o.op === 'nuovo_elemento').map((o) => (o.tipo === 'riquadro' ? tr('ai.r.riquadro') : tr('ai.r.nuovo', { x: tipoNome(o.tipo) }))), ...ops.filter((o) => o.op === 'elimina_elemento').map((o) => tr('ai.r.tolto', { x: nome(o.elemento) })), ...ops.filter((o) => o.op === 'collega').map((o) => (o.colonna ? tr('ai.r.mostra', { el: nome(o.elemento), c: o.colonna }) : tr('ai.r.uguale', { el: nome(o.elemento) })))];
       out.push(tr('ai.r.fronte', { f: nomeFronte(v), x: fatti.join(', ') }));
     }
     if (nuove.length) out.push(tr('ai.r.colonne', { x: nuove.join(', ') }));
@@ -2025,7 +2032,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       try { await api(`/api/chat?g=${enc(g)}&modo=digital`, { method: 'DELETE' }); ai.filo = []; ai.turni = []; ai.el = null; sinistraPaint(); } catch (e) { toast(e.message, true); }
     });
     box.querySelector('[data-ai-menu]').addEventListener('click', (ev) => {
-      const p = menuPop(ev.currentTarget, `<div class="fg-menu"><button type="button" data-ai-ricordate>Scelte ricordate${mazzo.scelteAI?.length ? ` (${mazzo.scelteAI.length})` : ''}</button><button type="button" data-ai-digital>Apri nella chat della Digital</button><button type="button" class="pericolo" data-ai-cancella>Cancella conversazione</button></div>`, 240);
+      const p = menuPop(ev.currentTarget, `<div class="fg-menu"><button type="button" data-ai-ricordate>${tr('ai.ricordate')}${mazzo.scelteAI?.length ? ` (${mazzo.scelteAI.length})` : ''}</button><button type="button" data-ai-digital>${tr('x.carte.apri_digital')}</button><button type="button" class="pericolo" data-ai-cancella>${tr('x.carte.cancella_conv')}</button></div>`, 240);
       p?.querySelector?.('[data-ai-digital]')?.addEventListener('click', () => { chiudiPopover(); location.hash = `#/digital/${enc(g)}`; });
       p?.querySelector?.('[data-ai-ricordate]')?.addEventListener('click', () => { chiudiPopover(); menuRicordate(ev.currentTarget || box.querySelector('[data-ai-menu]')); });
       p?.querySelector?.('[data-ai-cancella]')?.addEventListener('click', () => { chiudiPopover(); cancellaFilo(); });
@@ -2050,14 +2057,14 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     if (ai.lavoro) return;
     const d = document.createElement('dialog');
     d.className = 'ce-ai-conferma';
-    d.innerHTML = '<p>Cancellare questa conversazione? Spariscono i messaggi, anche dalla chat della Digital. Le carte restano come sono.</p><div class="row"><button type="button" class="btn ghost small" data-no autofocus>Annulla</button><button type="button" class="btn small ce-pericolo" data-si>Cancella</button></div>';
+    d.innerHTML = `<p>${tr('x.carte.cancella_conv_q')}</p><div class="row"><button type="button" class="btn ghost small" data-no autofocus>${tr('ia.annulla')}</button><button type="button" class="btn small ce-pericolo" data-si>${tr('x.carte.cancella')}</button></div>`;
     document.body.append(d);
     const chiudi = () => { d.close(); d.remove(); };
     d.addEventListener('cancel', () => d.remove());
     d.querySelector('[data-no]').addEventListener('click', chiudi);
     d.querySelector('[data-si]').addEventListener('click', async () => {
       chiudi();
-      try { await api(`/api/chat?g=${enc(g)}&modo=digital&cancella=1`, { method: 'DELETE' }); ai.filo = []; ai.turni = []; ai.el = null; ai.correggi = null; sinistraPaint(); toast('Conversazione cancellata'); } catch (e) { toast(e.message, true); }
+      try { await api(`/api/chat?g=${enc(g)}&modo=digital&cancella=1`, { method: 'DELETE' }); ai.filo = []; ai.turni = []; ai.el = null; ai.correggi = null; sinistraPaint(); toast(tr('x.carte.conv_cancellata')); } catch (e) { toast(e.message, true); }
     });
     d.showModal();
   };
@@ -2073,7 +2080,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       const rec = new DETTA(), base = campo.value ? `${campo.value.replace(/\s+$/, '')} ` : '';
       let silenzio = null;
       const zitto = () => { clearTimeout(silenzio); silenzio = setTimeout(ferma, 2000); };
-      Object.assign(rec, { lang: 'it-IT', interimResults: true, continuous: true });
+      Object.assign(rec, { lang: lingua() === 'de' ? 'de-DE' : 'it-IT', interimResults: true, continuous: true });
       rec.onresult = (e) => {
         let chiuso = '', aperto = '';
         for (const x of e.results) (x.isFinal ? (chiuso += x[0].transcript) : (aperto += x[0].transcript));
@@ -2098,7 +2105,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     mb.innerHTML = `<button type="button" class="ce-mb-ai" data-mb-ai>${IC_AI}${tr('d.chiedi_all_ai')}</button><span class="ce-mb-sep" aria-hidden="true"></span>`
       + (multi ? '' : bt('blocca', e.bloccato ? tr('d.sblocca') : tr('d.blocca'), e.bloccato ? IC_LUCCHETTO : IC_APERTO, ` aria-pressed="${Boolean(e.bloccato)}"`))
       + bt('duplica', tr('d.duplica'), BI.duplica) + bt('elimina', tr('d.elimina_canc'), BI.elimina)
-      + '<button type="button" data-mb-altro title="Altro" aria-label="Altro" aria-haspopup="menu">⋯</button>';
+      + `<button type="button" data-mb-altro title="${tr('ai.altro')}" aria-label="${tr('ai.altro')}" aria-haspopup="menu">⋯</button>`;
     mb.hidden = false;
     if (!mb.offsetParent) return;
     const box = mb.offsetParent, r = svgEl_.getBoundingClientRect(), hr = box.getBoundingClientRect(), k = r.width / Wc();
@@ -2131,7 +2138,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const pl = corpo.querySelector('[data-pillola]'), box = pl?.offsetParent || pl?.parentElement;
     if (!pl || !box) return;
     const n = quante(mazzo.design.fronti).get(designInModifica().id) || 0;
-    pl.innerHTML = `<span class="ce-pl-uguale">Uguale su tutte · ${n} ${n === 1 ? 'carta' : 'carte'}</span>`;
+    pl.innerHTML = `<span class="ce-pl-uguale">${n === 1 ? tr('x.carte.uguale_1', { n }) : tr('x.carte.uguale_n', { n })}</span>`;
     pl.classList.add('avviso'); pl.hidden = false;
     const r = g_.getBoundingClientRect(), hr = box.getBoundingClientRect();
     pl.style.left = `${box.scrollLeft + Math.max(8, r.left - hr.left + r.width / 2 - pl.offsetWidth / 2)}px`;
@@ -2144,7 +2151,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     sessionStorage.setItem('reiner.carte.modo', modo); if (designSel) sessionStorage.setItem('reiner.carte.design', designSel);
     location.hash = `#/crea/2d/carte/${enc(g)}/${enc(id)}`;
   };
-  const copiaEl = () => { const L = ver().elementi.filter((x) => x.id === sel || piu.has(x.id)); if (L.length) { localStorage.setItem('reiner.carte.appunti', JSON.stringify(L)); toast(L.length === 1 ? tr('d.elemento_copiato') : `${L.length} elementi copiati`); } };
+  const copiaEl = () => { const L = ver().elementi.filter((x) => x.id === sel || piu.has(x.id)); if (L.length) { localStorage.setItem('reiner.carte.appunti', JSON.stringify(L)); toast(L.length === 1 ? tr('d.elemento_copiato') : tr('x.carte.copiati', { n: L.length })); } };
   const incollaEl = () => {
     const L = JSON.parse(localStorage.getItem('reiner.carte.appunti') || '[]');
     if (!L.length) return;
@@ -2175,9 +2182,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   /* --- colonna sinistra --- */
   const sinistra = () => {
     // M57.5 (31 §1): in Dati la stessa rotaia, con la sola voce AI editor
-    if (vista === 'mazzo') return `<div class="ce-sx-schede"><button data-sx="ai" aria-pressed="${aiDati}" title="AI editor">${IC_AI}AI editor</button></div>${aiDati ? `<div class="ce-sx-corpo">${pannelloAI()}</div>` : ''}`;
+    if (vista === 'mazzo') return `<div class="ce-sx-schede"><button data-sx="ai" aria-pressed="${aiDati}" title="${tr('x.carte.ai_editor')}">${IC_AI}${tr('x.carte.ai_editor')}</button></div>${aiDati ? `<div class="ce-sx-corpo">${pannelloAI()}</div>` : ''}`;
     // M57.5 (richiesta 32 §4): 6 voci; Costi e Risorse sono chip dentro Elementi
-    const sch = [['ai', 'AI editor', 'ai'], ['design', tr('d.fronti_e_dorsi'), 'design'], ['template', 'Template', 'layout'], ['elementi', tr('d.elementi'), 'plus'], ['caricati', tr('d.libreria'), 'image'], ['livelli', tr('d.livelli'), 'livelli']];
+    const sch = [['ai', tr('x.carte.ai_editor'), 'ai'], ['design', tr('d.fronti_e_dorsi'), 'design'], ['template', tr('d.template'), 'layout'], ['elementi', tr('d.elementi'), 'plus'], ['caricati', tr('d.libreria'), 'image'], ['livelli', tr('d.livelli'), 'livelli']];
     if (schedaSx === 'costi' || schedaSx === 'risorse') { elSeg = schedaSx; schedaSx = 'elementi'; }
     let html = `<div class="ce-sx-schede">${sch.map(([k, n, ic]) => `<button data-sx="${k}" aria-pressed="${k === schedaSx}">${ic === 'livelli' ? IC_LIVELLI : ic === 'design' ? IC_DESIGN : ic === 'ai' ? IC_AI : icon(ic)}${n}</button>`).join('')}</div><div class="ce-sx-corpo">`;
     if (schedaSx === 'ai') {
@@ -2188,7 +2195,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       // M62.12 (36 §7.1): i dorsi pronti (template, Libreria, caricati) anche qui, un clic li mette
       html += `<h3 class="ce-tpl-sez">${tr('d.dorsi_pronti')}</h3>${dorsiTema === null ? `<p class="hint">${tr('d.carico')}</p>` : `<div data-dr-corpo>${htmlDorsiGriglia()}</div>`}`;
     } else if (schedaSx === 'template') {
-      html += `<div class="ce-tpl-testa"><b>Template</b><button type="button" class="ce-tpl-x" data-tpl-chiudi aria-label="${tr('d.chiudi_il_pannello')}" title="${tr('d.chiudi_pannello')}">✕</button></div>
+      html += `<div class="ce-tpl-testa"><b>${tr('d.template')}</b><button type="button" class="ce-tpl-x" data-tpl-chiudi aria-label="${tr('d.chiudi_il_pannello')}" title="${tr('d.chiudi_pannello')}">✕</button></div>
         <input class="pill ce-cerca" type="search" data-tpl-cerca placeholder="${tr('d.cerca_template_e_pacchetti')}" aria-label="${tr('d.cerca_template_e_pacchetti')}" value="${esc(cercaTpl)}">
         <button type="button" class="btn small ce-sfoglia-btn" data-sfoglia${oggetto() ? ' hidden' : ''}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>${tr('d.sfoglia_tutti')}</button>
         <div class="ce-tpl-lista" data-tpl-lista>${listaTemplate(cercaTpl)}</div>`;
@@ -2197,22 +2204,23 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     } else if (schedaSx === 'caricati') {
       html += `${segLib()}<button class="ce-ghost" data-car-carica>${tr('d.carica')}</button><input type="file" hidden multiple accept="image/png,image/jpeg" data-car-file>
         <div class="ce-drop" data-car-drop>${tr('d.trascina_qui_immagini_png_o_jpg')}</div>
-        ${caricati === null ? `<p class="hint">${tr('d.carico')}</p>` : caricati.length ? `<div class="ce-car-griglia">${caricati.map((v) => `<div class="ce-car" draggable="true" data-car="${esc(v.id)}" data-img="/caricati/${esc(v.file)}" title="${esc(v.nome)}"><img src="/caricati/${esc(v.file)}" alt="" draggable="false"><span>${esc(v.nome)}</span><button class="ce-car-menu" data-car-menu aria-label="Altre azioni per ${esc(v.nome)}">⋯</button><div class="ce-car-pop" hidden><button data-car-az="rinomina">${tr('d.rinomina')}</button><button data-car-az="elimina">${tr('d.elimina')}</button></div></div>`).join('')}</div>` : `<p class="hint">${tr('d.le_immagini_che_carichi_restano_qui_per_')}</p>`}`;
+        ${caricati === null ? `<p class="hint">${tr('d.carico')}</p>` : caricati.length ? `<div class="ce-car-griglia">${caricati.map((v) => `<div class="ce-car" draggable="true" data-car="${esc(v.id)}" data-img="/caricati/${esc(v.file)}" title="${esc(v.nome)}"><img src="/caricati/${esc(v.file)}" alt="" draggable="false"><span>${esc(v.nome)}</span><button class="ce-car-menu" data-car-menu aria-label="${tr('x.carte.altre_azioni', { x: esc(v.nome) })}">⋯</button><div class="ce-car-pop" hidden><button data-car-az="rinomina">${tr('d.rinomina')}</button><button data-car-az="elimina">${tr('d.elimina')}</button></div></div>`).join('')}</div>` : `<p class="hint">${tr('d.le_immagini_che_carichi_restano_qui_per_')}</p>`}`;
     } else if (schedaSx === 'livelli') {
       // M47.3: dal davanti (in alto) al fondo; la cornice del template è l'ultima riga, bloccata
       html += `<ol class="ce-livelli" data-livelli>${[...ver().elementi].reverse().map((e, i) => { const fissa = e.id === 'base' && e.bloccato;
         return `<li class="ce-liv${sel === e.id || piu.has(e.id) ? ' attivo' : ''}" data-liv="${esc(e.id)}"${fissa ? '' : ' draggable="true"'}><span class="ce-liv-mini">${e.tipo === 'testo' ? '<b class="ce-liv-t" aria-hidden="true">T</b>' : `<svg viewBox="${e.x} ${e.y} ${Math.max(1, e.w)} ${Math.max(1, e.h)}" preserveAspectRatio="xMidYMid meet">${svgEl({ ...e, rot: 0, opacita: 1 }, d(), pal(), lib, `liv${i}`)}</svg>`}</span><span class="ce-liv-nome" title="${tr('d.doppio_clic_per_rinominare')}">${esc(nomeLiv(e))}</span>
-          ${((auto) => `<button class="ce-liv-b${e.nascosto ? ' on' : auto ? ' auto' : ''}" data-liv-occhio aria-pressed="${Boolean(e.nascosto)}" aria-label="${e.nascosto ? tr('d.mostra') : auto || tr('d.nascondi')}" title="${e.nascosto ? tr('d.mostra') : auto || tr('d.nascondi')}">${e.nascosto || auto ? IC_OCCHIO_NO : IC_OCCHIO}</button>`)(e.soloSePieno && e.campo && campoVuoto(d()[e.campo]) ? `Nascosto: ${esc(nomeCampo(e.campo, mazzo.campi))} è vuoto` : '')}
+          ${((auto) => `<button class="ce-liv-b${e.nascosto ? ' on' : auto ? ' auto' : ''}" data-liv-occhio aria-pressed="${Boolean(e.nascosto)}" aria-label="${e.nascosto ? tr('d.mostra') : auto || tr('d.nascondi')}" title="${e.nascosto ? tr('d.mostra') : auto || tr('d.nascondi')}">${e.nascosto || auto ? IC_OCCHIO_NO : IC_OCCHIO}</button>`)(e.soloSePieno && e.campo && campoVuoto(d()[e.campo]) ? tr('x.carte.nascosto_vuoto', { x: esc(nomeCampo(e.campo, mazzo.campi)) }) : '')}
           <button class="ce-liv-b${e.bloccato ? ' on' : ''}" data-liv-lucchetto aria-pressed="${Boolean(e.bloccato)}" aria-label="${e.bloccato ? tr('d.sblocca') : tr('d.blocca')}" title="${fissa ? tr('d.la_cornice_del_template_resta_bloccata') : e.bloccato ? tr('d.sblocca') : tr('d.blocca')}"${fissa ? ' disabled' : ''}>${e.bloccato ? IC_LUCCHETTO : IC_APERTO}</button></li>`; }).join('')}</ol><div class="ce-liv-linea" data-liv-linea hidden></div>`;
     } else if (schedaSx === 'elementi') {   // M58.4 (richiesta 32 §4): Testo · Forme · Icone · Costi · Risorse · Colonne
       const bt = (k, n) => `<button class="btn small" data-nuovo="${k}">${n}</button>`;
       html += chipEl() + ({
         costi: () => libCosti(),
         risorse: () => libRisorse(),
+        materiali: () => `<p class="hint">${tr('ve.sfondo')}</p><div class="ce-lib-griglia">${lib.materiali.map((v) => { const n = v.nome; return `<button class="ce-lib" data-materiale="${esc(v.file)}" title="${esc(n)}"><img src="/componenti/interfacce/materiali/${esc(v.file)}?w=480" alt="" loading="lazy"><span>${esc(n)}</span></button>`; }).join('')}</div>`,
         colonne: () => colonneEl(),
         tavolo: () => `<div class="ce-el-lista ce-el-tavolo">${[['zona', tr('d.zona')], ['tracciato', tr('d.tracciato_a_caselle')], ['spazio', tr('d.spazio_risorse')]].map(([k, n]) => { const F = { w: 600, h: 300 }, e = { ...nuovoOggetto(k, F), x: 0, y: 0 }; e.w = Math.min(e.w, 580); e.h = Math.min(e.h, 280); return `<button type="button" class="ce-tessera" data-nuovo="${k}"><svg viewBox="-10 -10 ${e.w + 20} ${e.h + 20}" width="96" height="48" aria-hidden="true">${svgOggetto(e, e.colore, e.bordo, '')}</svg>${n}</button>`; }).join('')}</div>`,
         forme: () => `<div class="ce-el-lista">${bt('forma', tr('d.forma'))}${bt('riquadro', tr('d.riquadro'))}${bt('linea', tr('d.linea'))}${bt('immagine', tr('d.immagine_caricata'))}<input type="file" hidden accept="image/png,image/jpeg,image/webp" data-file-el></div>
-        <h3 class="nav-label ce-sez">${tr('d.frecce')}</h3><div class="ce-lib-griglia ce-frecce">${FRECCE.map(([k, n, ic]) => `<button class="ce-lib" data-freccia="${k}" title="Freccia ${n.toLowerCase()}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${n}</span></button>`).join('')}</div>
+        <h3 class="nav-label ce-sez">${tr('d.frecce')}</h3><div class="ce-lib-griglia ce-frecce">${FRECCE.map(([k, n, ic]) => `<button class="ce-lib" data-freccia="${k}" title="${tr('x.carte.freccia_di', { x: minus(n) })}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${n}</span></button>`).join('')}</div>
         `,
         icone: () => `<div class="ce-el-lista">${bt('ripeti', tr('d.icona_ripetuta'))}</div>
         <h3 class="nav-label ce-sez">${tr('d.simboli_d_azione')}</h3>${Object.keys(lib.simboli || {}).length ? `<div class="ce-lib-griglia ce-simboli">${Object.values(lib.simboli).map((v) => `<button class="ce-lib" data-simbolo="${esc(v.id)}" title="${esc(v.nome)}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.corpo}</svg><span>${esc(v.nome)}</span></button>`).join('')}</div>` : `<p class="hint">${tr('d.i_simboli_d_azione_non_sono_ancora_in_li')}</p>`}`,
@@ -2229,7 +2237,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const val = (c) => String(c.tipo === 'immagine' ? (x[c.k] ? String(x[c.k]).split('/').pop() : '') : testoCella(c, x[c.k], lib) ?? '').slice(0, 28);
     return `<div class="ce-col-el">${cs.map((c) => `<button type="button" draggable="true" data-col-el="${esc(c.k)}" title="${tr('d.trascinala_sulla_carta')}"><b>${esc(c.nome)}</b>${val(c) ? `<span class="hint">${esc(val(c))}</span>` : ''}</button>`).join('')}</div>`;
   };
-  const chipEl = () => `<div class="ce-chip-el" role="group" aria-label="${tr('d.categoria')}">${[['testo', tr('d.testo')], ['forme', tr('d.forme')], ['icone', tr('d.icone')], ['costi', tr('d.costi')], ['risorse', tr('d.risorse')], ['colonne', tr('d.colonne')], ...(oggetto() ? [['tavolo', tr('d.tavolo')]] : [])].map(([k, n]) => `<button type="button" class="ce-chip" data-el-seg="${k}" aria-pressed="${elSeg === k}">${n}</button>`).join('')}</div>`;
+  const chipEl = () => `<div class="ce-chip-el" role="group" aria-label="${tr('d.categoria')}">${[['testo', tr('d.testo')], ['forme', tr('d.forme')], ['icone', tr('d.icone')], ['costi', tr('d.costi')], ['risorse', tr('d.risorse')], ...(lib.materiali?.length ? [['materiali', tr('ve.materiali')]] : []), ['colonne', tr('d.colonne')], ...(oggetto() ? [['tavolo', tr('d.tavolo')]] : [])].map(([k, n]) => `<button type="button" class="ce-chip" data-el-seg="${k}" aria-pressed="${elSeg === k}">${n}</button>`).join('')}</div>`;
   const libCosti = () => {
     const costi = Object.values(lib.costi);
     return `<input class="pill ce-cerca" type="search" placeholder="${tr('d.cerca_costo')}" aria-label="${tr('d.cerca_costo')}" data-cerca-lib>${costi.length ? `<div class="ce-lib-griglia">${costi.map((v) => `<button class="ce-lib" data-costo="${esc(v.id)}" data-q="${esc([v.nome, v.id, ...(v.sinonimi || [])].join(' ').toLowerCase())}" title="${esc(v.nome)}"><img src="/componenti/costi/${esc(v.file)}" alt=""><span>${esc(v.nome)}</span></button>`).join('')}</div>` : `<p class="hint">${tr('d.la_libreria_dei_costi_d12_e_in_arrivo_i_')}</p>`}`;
@@ -2243,7 +2251,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     let h = `<div class="ce-cpv"><label class="ce-check"><input type="checkbox" data-cpv${cp ? ' checked' : ''}> ${tr('d.colori_per_valore_di')}</label><select data-cpv-campo aria-label="${tr('d.campo_dei_colori')}"${cp ? '' : ' disabled'}>${campi.map((c) => `<option value="${esc(c.k)}"${(cp?.campo || campi[0]?.k) === c.k ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div>`;
     if (!cp) return h;
     const valori = valoriDi(cp.campo), vis = tuttiValori ? valori : valori.slice(0, 6);
-    h += valori.length ? `<div class="ce-cpv-tab">${vis.map((v) => `<div class="ce-cpv-riga">${NOMI_PAL.map(([k, n]) => `<input type="color" value="${cp.valori?.[v]?.[k] || base[k]}" data-cpv-val="${esc(v)}" data-cpv-k="${k}" aria-label="${esc(v)} · ${n}" title="${n}"${cp.valori?.[v]?.[k] ? ' class="mio"' : ''}>`).join('')}<span title="${esc(v)}">${esc(v)}</span></div>`).join('')}</div>${valori.length > 6 ? `<button type="button" class="btn ghost small" data-cpv-tutti>${tuttiValori ? tr('d.mostra_meno') : `Mostra tutti (${valori.length})`}</button>` : ''}`
+    h += valori.length ? `<div class="ce-cpv-tab">${vis.map((v) => `<div class="ce-cpv-riga">${NOMI_PAL.map(([k, n]) => `<input type="color" value="${cp.valori?.[v]?.[k] || base[k]}" data-cpv-val="${esc(v)}" data-cpv-k="${k}" aria-label="${esc(v)} · ${n}" title="${n}"${cp.valori?.[v]?.[k] ? ' class="mio"' : ''}>`).join('')}<span title="${esc(v)}">${esc(v)}</span></div>`).join('')}</div>${valori.length > 6 ? `<button type="button" class="btn ghost small" data-cpv-tutti>${tuttiValori ? tr('d.mostra_meno') : tr('x.carte.mostra_tutti_n', { n: valori.length })}</button>` : ''}`
       : `<p class="hint">${tr('d.nessun_valore_ancora_scrivilo_nelle_cart')}</p>`;
     return h;
   };
@@ -2251,17 +2259,17 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const datiCampi = () => {
     const x = d();
     const riga = (c) => {
-      const testa = `<span class="ce-campo-testa">${esc(c.nome)} <span class="hint">${c.tipo}</span><span class="ce-campo-menu"><button type="button" class="ce-campo-tre" data-campo-menu="${esc(c.k)}" aria-haspopup="menu" aria-expanded="${menuCampo === c.k}" aria-label="Azioni del campo ${esc(c.nome)}">⋯</button>${menuCampo === c.k ? `<span class="ce-campo-pop" role="menu"><button type="button" role="menuitem" data-campo-az="rinomina">${tr('d.rinomina')}</button>${c.tipo === 'elenco' ? `<button type="button" role="menuitem" data-campo-az="valori">${tr('d.modifica_valori')}</button>` : ''}<button type="button" role="menuitem" class="rosso" data-campo-az="elimina">${tr('d.elimina_campo')}</button></span>` : ''}</span></span>`;
+      const testa = `<span class="ce-campo-testa">${esc(c.nome)} <span class="hint">${tipoNome(c.tipo)}</span><span class="ce-campo-menu"><button type="button" class="ce-campo-tre" data-campo-menu="${esc(c.k)}" aria-haspopup="menu" aria-expanded="${menuCampo === c.k}" aria-label="${tr('x.carte.azioni_campo', { x: esc(c.nome) })}">⋯</button>${menuCampo === c.k ? `<span class="ce-campo-pop" role="menu"><button type="button" role="menuitem" data-campo-az="rinomina">${tr('d.rinomina')}</button>${c.tipo === 'elenco' ? `<button type="button" role="menuitem" data-campo-az="valori">${tr('d.modifica_valori')}</button>` : ''}<button type="button" role="menuitem" class="rosso" data-campo-az="elimina">${tr('d.elimina_campo')}</button></span>` : ''}</span></span>`;
       if (c.tipo === 'numero') return `<div class="ce-campo">${testa}<input type="number" data-d="${esc(c.k)}" value="${x[c.k] ?? ''}" aria-label="${esc(c.nome)}"></div>`;
       if (c.tipo === 'immagine') return `<div class="ce-campo">${testa}<div class="row"><button class="btn small" data-carica-campo="${esc(c.k)}">${x[c.k] ? tr('d.sostituisci') : tr('d.carica')}</button>${x[c.k] ? `<button class="btn ghost small" data-togli-campo="${esc(c.k)}">${tr('d.togli')}</button>` : ''}</div></div>`;
       if (c.tipo === 'elenco') return `<div class="ce-campo">${testa}<select data-d="${esc(c.k)}" aria-label="${esc(c.nome)}"><option value="">—</option>${(c.valori || []).map((v) => `<option${v === x[c.k] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
-        ${valoriAperti === c.k ? `<div class="ce-valori"><span class="hint">${tr('d.valori_del_mazzo')}</span>${(c.valori || []).map((v, i) => `<span class="ce-valore">${esc(v)}<button type="button" data-valore-via="${esc(c.k)}" data-i="${i}" aria-label="Togli il valore ${esc(v)}">×</button></span>`).join('')}<input class="ce-valore-nuovo" data-valore-nuovo="${esc(c.k)}" placeholder="${tr('d.valore')}" aria-label="Nuovo valore di ${esc(c.nome)}" maxlength="40"><button type="button" class="btn ghost small" data-valori-fatto>${tr('d.fatto')}</button></div>` : ''}</div>`;
+        ${valoriAperti === c.k ? `<div class="ce-valori"><span class="hint">${tr('d.valori_del_mazzo')}</span>${(c.valori || []).map((v, i) => `<span class="ce-valore">${esc(v)}<button type="button" data-valore-via="${esc(c.k)}" data-i="${i}" aria-label="${tr('x.carte.togli_valore', { x: esc(v) })}">×</button></span>`).join('')}<input class="ce-valore-nuovo" data-valore-nuovo="${esc(c.k)}" placeholder="${tr('d.valore')}" aria-label="${tr('x.carte.nuovo_valore', { x: esc(c.nome) })}" maxlength="40"><button type="button" class="btn ghost small" data-valori-fatto>${tr('d.fatto')}</button></div>` : ''}</div>`;
       if (['icone', 'icona', 'sino', 'colore'].includes(c.tipo)) return `<div class="ce-campo">${testa}<input data-dt="${esc(c.k)}" value="${esc(testoCella(c, x[c.k], lib))}" aria-label="${esc(c.nome)}"${c.tipo === 'icone' ? ` placeholder="${tr('d.2_legno_1_pietra')}"` : ''}></div>`;
       return `<div class="ce-campo">${testa}<input data-d="${esc(c.k)}" value="${esc(x[c.k] ?? '')}" aria-label="${esc(c.nome)}"></div>`;
     };
     return campiQui().map(riga).join('') + (nuovoCampo
-      ? `<div class="ce-nuovo-campo"><input data-nc-nome placeholder="${tr('d.nome_del_campo')}" aria-label="${tr('d.nome_del_campo')}" maxlength="40"><select data-nc-tipo aria-label="${tr('d.tipo_del_campo')}">${['testo', 'numero', 'elenco', 'immagine'].map((t) => `<option>${t}</option>`).join('')}</select><button class="btn small ink" data-nc-salva>${tr('d.salva')}</button><button class="btn ghost small" data-nc-annulla>${tr('d.annulla')}</button></div>`
-      : `<button class="btn ghost small ce-piu-campo" data-campo-nuovo title="${collAttiva ? `Un campo per le righe di «${esc(collDi(collAttiva)?.nome || '')}»` : 'Un campo per tutte le carte del progetto'}">${tr('d.campo')}</button>`);
+      ? `<div class="ce-nuovo-campo"><input data-nc-nome placeholder="${tr('d.nome_del_campo')}" aria-label="${tr('d.nome_del_campo')}" maxlength="40"><select data-nc-tipo aria-label="${tr('d.tipo_del_campo')}">${['testo', 'numero', 'elenco', 'immagine'].map((t) => `<option value="${t}">${tipoNome(t)}</option>`).join('')}</select><button class="btn small ink" data-nc-salva>${tr('d.salva')}</button><button class="btn ghost small" data-nc-annulla>${tr('d.annulla')}</button></div>`
+      : `<button class="btn ghost small ce-piu-campo" data-campo-nuovo title="${collAttiva ? tr('x.carte.campo_righe', { x: esc(collDi(collAttiva)?.nome || '') }) : tr('x.carte.campo_progetto')}">${tr('d.campo')}</button>`);
   };
   const effCol = (k, cur, n) => `<div class="ce-swatch">${NOMI_PAL.map(([c, nn]) => `<button style="background:${pal()[c]}" title="${nn}" aria-label="${n} ${nn}" aria-pressed="${cur === `@${c}`}" data-effcol="${k}" data-v="@${c}"></button>`).join('')}</div>`;
   const campoNum = (k, n, v) => `<label class="ce-num"><span>${n}</span><input type="number" data-p="${k}" value="${Math.round(v * 10) / 10}"></label>`;
@@ -2274,19 +2282,19 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       // testo: campi di testo; immagine: campi immagine; le forme si collegano a ogni campo, per la visibilità (la gemma della rarità)
       const collegabili = collegabiliDi(e);
       return `<button type="button" class="btn ghost small ce-torna" data-questa-carta>← ${{ plancia: tr('d.questa_plancia'), tappetino: tr('d.questo_tappetino'), segnapunti: tr('d.questo_segnapunti') }[compDi(collAttiva)] || tr('d.questa_carta')}</button><h3 class="nav-label">${tr('d.proprieta')} · ${esc(e.tipo === 'ripeti' ? tr('d.icona_ripetuta') : e.campo ? nomeCampo(e.campo, mazzo.campi) : { testo: tr('d.testo'), forma: tr('d.forma'), riquadro: tr('d.riquadro'), linea: tr('d.linea'), immagine: tr('d.immagine'), costo: tr('d.costo'), zona: tr('d.zona'), tracciato: tr('d.tracciato_a_caselle'), spazio: tr('d.spazio_risorse'), freccia: tr('d.freccia'), simbolo: lib.simboli?.[e.simbolo]?.nome || tr('d.simbolo'), stat: e.campo === 'attacco' ? tr('d.attacco') : tr('d.difesa') }[e.tipo])}</h3>
-        ${simboloMancante(e) ? `<p class="ce-avviso" role="status">Nessun simbolo per ${esc(nomeCampo(e.campo || 'fazione', mazzo.campi).toLowerCase())} «${esc(String(d()[e.campo] ?? ''))}»: il modello non ha ${esc(nomeStrato(e.src, d()).split('/').pop())}.svg, quindi qui non si vede niente.</p>` : ''}
+        ${simboloMancante(e) ? `<p class="ce-avviso" role="status">${tr('x.carte.nessun_simbolo', { campo: esc(minus(nomeCampo(e.campo || 'fazione', mazzo.campi))), v: esc(String(d()[e.campo] ?? '')), file: esc(nomeStrato(e.src, d()).split('/').pop()) })}</p>` : ''}
         ${sez('dati', tr('d.dati'), `${!['costo', 'stat'].includes(e.tipo) ? `<div class="ce-campo ce-collega">${segUC(e, 'uc-pannello')}</div>${e.campo ? `<label class="ce-check"><input type="checkbox" data-p="soloSePieno"${e.soloSePieno ? ' checked' : ''}> ${tr('d.mostra_solo_se_il_campo_ha_un_valore')}</label>` : ''}` : ''}
           ${tc ? (e.campo && mazzo.campi.find((c) => c.k === e.campo)?.tipo === 'elenco' ? `<label class="ce-campo"><span>${esc(nomeCampo(e.campo, mazzo.campi))}</span><select data-d="${esc(e.campo)}"><option value="">—</option>${mazzo.campi.find((c) => c.k === e.campo).valori.map((v) => `<option${v === d()[e.campo] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`
           : e.campo && (e.campo === 'numero' || mazzo.campi.find((c) => c.k === e.campo)?.tipo === 'numero') ? `<label class="ce-num"><span>${esc(nomeCampo(e.campo, mazzo.campi))}</span><input type="number" data-d="${esc(e.campo)}" value="${d()[e.campo] ?? ''}"></label>`
           : e.campo ? `<label class="ce-campo"><span>${esc(nomeCampo(e.campo, mazzo.campi))}</span><textarea rows="${e.campo === 'testo' ? 4 : e.campo === 'ambientazione' ? 2 : 1}" data-d="${esc(e.campo)}">${esc(d()[e.campo] ?? '')}</textarea></label>` : `<label class="ce-campo"><span>${tr('d.testo')}</span><textarea rows="3" data-p="testo">${esc(e.testo || '')}</textarea></label>`) : ''}`)}
         ${sez('aspetto', tr('d.aspetto'), `${e.tipo !== 'immagine' && e.tipo !== 'costo' ? `<div class="ce-campo"><span>${tr('d.colore')}</span><div class="ce-swatch">${NOMI_PAL.map(([k, n]) => `<button style="background:${p[k]}" title="${n}" aria-label="${n}" aria-pressed="${e.colore === `@${k}`}" data-col="@${k}"></button>`).join('')}<input type="color" value="${/^#/.test(colore(e.colore, p)) ? colore(e.colore, p) : '#000000'}" data-col-libero aria-label="${tr('d.colore_libero')}"></div></div>` : ''}
-        ${e.tipo === 'ripeti' ? `<label class="ce-campo"><span>${tr('d.icona')}</span><select data-p="icona">${Object.values(lib.costi).length ? `<optgroup label="Costi">${Object.values(lib.costi).map((v) => `<option value="costo:${esc(v.id)}"${e.icona === `costo:${v.id}` ? ' selected' : ''}>${esc(v.nome)}</option>`).join('')}</optgroup>` : ''}${Object.values(lib.simboli || {}).length ? `<optgroup label="Simboli d'azione">${Object.values(lib.simboli).map((v) => `<option value="simbolo:${esc(v.id)}"${e.icona === `simbolo:${v.id}` ? ' selected' : ''}>${esc(v.nome)}</option>`).join('')}</optgroup>` : ''}</select></label>
+        ${e.tipo === 'ripeti' ? `<label class="ce-campo"><span>${tr('d.icona')}</span><select data-p="icona">${Object.values(lib.costi).length ? `<optgroup label="${tr('d.costi')}">${Object.values(lib.costi).map((v) => `<option value="costo:${esc(v.id)}"${e.icona === `costo:${v.id}` ? ' selected' : ''}>${esc(v.nome)}</option>`).join('')}</optgroup>` : ''}${Object.values(lib.simboli || {}).length ? `<optgroup label="${tr('d.simboli_d_azione')}">${Object.values(lib.simboli).map((v) => `<option value="simbolo:${esc(v.id)}"${e.icona === `simbolo:${v.id}` ? ' selected' : ''}>${esc(v.nome)}</option>`).join('')}</optgroup>` : ''}</select></label>
           <div class="ce-griglia2"><label class="ce-num"><span>${tr('d.massimo')}</span><input type="number" min="1" max="10" data-p="max" value="${e.max || 5}"></label><label class="ce-num"><span>${tr('d.spaziatura')}</span><input type="number" min="0" max="80" data-p="gap" value="${e.gap ?? 8}"></label></div>
           <div class="ce-campo"><span>${tr('d.direzione')}</span><div class="seg">${[['riga', tr('d.riga')], ['colonna', tr('d.colonna')]].map(([v, n]) => `<button data-dir="${v}" aria-pressed="${(e.dir || 'riga') === v}">${n}</button>`).join('')}</div></div>
           <div class="ce-campo"><span>${tr('d.allinea')}</span><div class="seg">${(e.dir === 'colonna' ? [['left', tr('d.in_alto')], ['center', tr('d.centro')], ['right', tr('d.in_basso')]] : [['left', tr('d.sinistra')], ['center', tr('d.centro')], ['right', tr('d.destra')]]).map(([v, n]) => `<button data-allinea="${v}" aria-pressed="${(e.allinea || 'left') === v}">${n}</button>`).join('')}</div></div>
           <p class="hint">${tr('d.il_numero_del_campo_collegato_dice_quant')}</p>` : ''}
         ${e.tipo === 'freccia' ? `<div class="ce-campo"><span>${tr('d.tipo')}</span><div class="seg ce-seg-4">${FRECCE.map(([k, n]) => `<button data-variante="${k}" aria-pressed="${(e.variante || 'dritta') === k}">${n}</button>`).join('')}</div></div>
-          <label class="ce-campo"><span>Spessore ${e.spessore || 4} px</span><input type="range" min="1" max="12" step="1" value="${e.spessore || 4}" data-p="spessore"></label>
+          <label class="ce-campo"><span>${tr('d.spessore')} ${e.spessore || 4} px</span><input type="range" min="1" max="12" step="1" value="${e.spessore || 4}" data-p="spessore"></label>
           <div class="ce-griglia2">${[['puntaI', tr('d.punta_iniziale'), e.puntaI || 'nessuna'], ['puntaF', tr('d.punta_finale'), e.puntaF ?? 'triangolo']].map(([k, n, v]) => `<label class="ce-num"><span>${n}</span><select data-p="${k}">${PUNTE.map(([p, pn]) => `<option value="${p}"${v === p ? ' selected' : ''}>${pn}</option>`).join('')}</select></label>`).join('')}</div>
           <label class="ce-check"><input type="checkbox" data-p="tratteggio"${e.tratteggio ? ' checked' : ''}> ${tr('d.tratteggio')}</label>
           ${e.variante === 'curva' ? `<p class="hint">${tr('d.trascina_la_maniglia_tonda_per_piegare_l')}</p>` : e.variante === 'circolare' ? `<p class="hint">${tr('d.trascina_la_maniglia_tonda_per_allungare')}</p>` : ''}` : ''}`)}
@@ -2297,29 +2305,29 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
           <p class="hint">${tr('d.solo_su_una_parte_selezionala_nel_testo_')}</p>
           <div class="ce-campo"><span>${tr('d.riquadro_di_testo')}</span><div class="seg">${[['adatta', tr('d.adatta')], ['auto', tr('d.auto')], ['fisso', tr('d.fisso')]].map(([v, n]) => `<button data-modotesto="${v}" aria-pressed="${(e.modoTesto || 'fisso') === v}">${n}</button>`).join('')}</div></div>
           ${e.modoTesto === 'adatta' ? `<div class="ce-griglia2">${campoNum('corpoMin', tr('d.corpo_minimo'), e.corpoMin || 12)}</div><p class="hint">${tr('d.il_testo_lungo_si_rimpicciolisce_fino_al')}</p>` : e.modoTesto === 'auto' ? `<p class="hint">${tr('d.il_riquadro_si_allunga_verso_il_basso_co')}</p>` : ''}`) : ''}
-        ${e.tipo === 'immagine' ? sez('arte', tr('d.arte'), `<div class="ce-campo"><span>${tr('d.maschera')}</span><div class="ce-maschere">${MASCHERE.map(([k, n]) => `<button type="button" data-maschera="${k}" aria-pressed="${(e.maschera || (e.raggio ? 'arrotondato' : 'rettangolo')) === k}" title="${n}" aria-label="Maschera ${n.toLowerCase()}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${formaMaschera({ x: 3, y: 3, w: 18, h: 18, maschera: k, raggio: 5 }, 'fill="currentColor"')}</svg></button>`).join('')}</div></div>
+        ${e.tipo === 'immagine' ? sez('arte', tr('d.arte'), `<div class="ce-campo"><span>${tr('d.maschera')}</span><div class="ce-maschere">${MASCHERE.map(([k, n]) => `<button type="button" data-maschera="${k}" aria-pressed="${(e.maschera || (e.raggio ? 'arrotondato' : 'rettangolo')) === k}" title="${n}" aria-label="${tr('x.carte.maschera_di', { x: minus(n) })}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${formaMaschera({ x: 3, y: 3, w: 18, h: 18, maschera: k, raggio: 5 }, 'fill="currentColor"')}</svg></button>`).join('')}</div></div>
           ${e.campo === 'illustrazione' ? `<div class="ce-ghosts"><button class="ce-ghost" data-ill-sost>${tr('d.sostituisci_immagine')}</button>${d().illustrazione ? `<button class="ce-ghost" data-togli-ill>${tr('d.togli_immagine')}</button>` : ''}</div><input type="file" hidden accept="image/png,image/jpeg,image/webp" data-file-ill>
           <p class="hint">${tr('d.doppio_clic_sul_riquadro_per_spostare_e_')}</p>` : ''}
           ${e.tipo === 'immagine' && !e.campo ? `<button class="btn small" data-sostituisci>${tr('d.sostituisci_immagine')}</button><input type="file" hidden accept="image/png,image/jpeg,image/webp" data-file-sost>` : ''}`) : ''}
         ${tc || e.tipo === 'immagine' ? sez('riquadro', tr('d.riquadro'), `${tc ? `<div class="ce-griglia2">${campoNum('pad', tr('d.margine_interno'), e.pad ?? 20)}</div>
-          <div class="ce-campo"><span>${tr('d.sfondo')}</span><div class="ce-swatch"><button class="ce-sw-nessuno" data-sfondo="" aria-pressed="${!e.sfondo}" title="${tr('d.nessuno')}" aria-label="${tr('d.nessuno_sfondo')}"></button>${NOMI_PAL.map(([k, n]) => `<button style="background:${p[k]}" title="${n}" aria-label="Sfondo ${n}" aria-pressed="${e.sfondo === `@${k}`}" data-sfondo="@${k}"></button>`).join('')}</div></div>` : ''}
-          <div class="ce-campo"><span>${tr('d.bordo')}</span><div class="ce-swatch">${NOMI_PAL.map(([k, n]) => `<button style="background:${p[k]}" title="${n}" aria-label="Bordo ${n}" aria-pressed="${(e.bordo || '@testo') === `@${k}`}" data-bordo="@${k}"></button>`).join('')}</div></div>
-          <label class="ce-campo"><span>Spessore ${e.bordoW || 0} px</span><input type="range" min="0" max="12" step="1" value="${e.bordoW || 0}" data-p="bordoW"></label>
+          <div class="ce-campo"><span>${tr('d.sfondo')}</span><div class="ce-swatch"><button class="ce-sw-nessuno" data-sfondo="" aria-pressed="${!e.sfondo}" title="${tr('d.nessuno')}" aria-label="${tr('d.nessuno_sfondo')}"></button>${NOMI_PAL.map(([k, n]) => `<button style="background:${p[k]}" title="${n}" aria-label="${tr('d.sfondo')} ${n}" aria-pressed="${e.sfondo === `@${k}`}" data-sfondo="@${k}"></button>`).join('')}</div></div>` : ''}
+          <div class="ce-campo"><span>${tr('d.bordo')}</span><div class="ce-swatch">${NOMI_PAL.map(([k, n]) => `<button style="background:${p[k]}" title="${n}" aria-label="${tr('d.bordo')} ${n}" aria-pressed="${(e.bordo || '@testo') === `@${k}`}" data-bordo="@${k}"></button>`).join('')}</div></div>
+          <label class="ce-campo"><span>${tr('d.spessore')} ${e.bordoW || 0} px</span><input type="range" min="0" max="12" step="1" value="${e.bordoW || 0}" data-p="bordoW"></label>
           <div class="ce-campo"><span>${tr('d.tratto')}</span><div class="seg">${[['pieno', tr('d.pieno'), ''], ['tratteggio', tr('d.tratteggiato'), ' stroke-dasharray="5 3"'], ['punti', tr('d.puntinato'), ' stroke-dasharray="0 4" stroke-linecap="round"']].map(([v, n, a]) => `<button data-tratto="${v}" aria-pressed="${(e.tratto || 'pieno') === v}" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 8" width="24" height="8"><line x1="2" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="2"${a}/></svg></button>`).join('')}</div></div>
           <label class="ce-campo"><span>${tr('d.angoli')} <span class="mono">${e.raggio || 0}</span></span><input type="range" min="0" max="40" step="1" value="${e.raggio || 0}" data-p="raggio"></label>`) : ''}
         ${sez('effetti', tr('d.effetti'), `<label class="ce-check"><input type="checkbox" data-p="ombra"${e.ombra ? ' checked' : ''}> ${tr('d.ombra')}</label>
-          <label class="ce-campo"><span>Contorno ${e.contorno || 0} px</span><input type="range" min="0" max="12" step="1" value="${e.contorno || 0}" data-p="contorno"></label>
+          <label class="ce-campo"><span>${tr('d.contorno')} ${e.contorno || 0} px</span><input type="range" min="0" max="12" step="1" value="${e.contorno || 0}" data-p="contorno"></label>
           ${e.contorno ? effCol('contornoCol', e.contornoCol || contornoBase(e), tr('d.contorno')) : ''}
-          <label class="ce-campo"><span>Bagliore ${e.bagliore || 0} px</span><input type="range" min="0" max="30" step="1" value="${e.bagliore || 0}" data-p="bagliore"></label>
+          <label class="ce-campo"><span>${tr('d.bagliore')} ${e.bagliore || 0} px</span><input type="range" min="0" max="30" step="1" value="${e.bagliore || 0}" data-p="bagliore"></label>
           ${e.bagliore ? effCol('baglioreCol', e.baglioreCol || '@accento', tr('d.bagliore')) : ''}
           <label class="ce-campo"><span>${tr('d.opacita')} <span class="mono">${Math.round((e.opacita ?? 1) * 100)}%</span></span><input type="range" min="0" max="1" step="0.05" value="${e.opacita ?? 1}" data-p="opacita"></label>`)}
-        ${sez('posizione', tr('d.posizione'), `<div class="ce-griglia2">${campoNum('x', 'X', e.x)}${campoNum('y', 'Y', e.y)}${campoNum('w', 'L', e.w)}${campoNum('h', 'A', e.h)}${campoNum('rot', tr('d.rotazione'), e.rot || 0)}</div>
+        ${sez('posizione', tr('d.posizione'), `<div class="ce-griglia2">${campoNum('x', 'X', e.x)}${campoNum('y', 'Y', e.y)}${campoNum('w', tr('x.carte.larg_l'), e.w)}${campoNum('h', tr('x.carte.alt_a'), e.h)}${campoNum('rot', tr('d.rotazione'), e.rot || 0)}</div>
           <label class="ce-check"><input type="checkbox" data-p="bloccato"${e.bloccato ? ' checked' : ''}> ${tr('d.blocca')}</label>`)}`;
     }
     const x = d();
     const usati = new Set(ver().elementi.map((e) => e.campo).filter(Boolean));
     const p = pal();
-    return `<h3 class="nav-label">${{ plancia: tr('d.questa_plancia'), tappetino: tr('d.questo_tappetino'), segnapunti: tr('d.questo_segnapunti') }[compDi(collAttiva)] || tr('d.questa_carta')}${prog.retro ? ` · ${faccia === 'retro' ? tr('d.retro') : tr('d.fronte')}` : retroMazzo() ? ' · Retro del mazzo' : ''}</h3>
+    return `<h3 class="nav-label">${{ plancia: tr('d.questa_plancia'), tappetino: tr('d.questo_tappetino'), segnapunti: tr('d.questo_segnapunti') }[compDi(collAttiva)] || tr('d.questa_carta')}${prog.retro ? ` · ${faccia === 'retro' ? tr('d.retro') : tr('d.fronte')}` : retroMazzo() ? ' · ' + tr('x.carte.retro_mazzo') : ''}</h3>
       <label class="st-int ce-due"><input type="checkbox" role="switch" data-due-facce${prog.retro ? ' checked' : ''}><span>${tr('d.due_facce')}</span></label>
       <label class="ce-campo"><span>${tr('d.nome')}</span><input data-d="nome" value="${esc(x.nome || '')}"></label>
       ${oggetto() ? '' : `<label class="ce-campo"><span>${tr('d.tipo')}</span><input data-d="tipo" value="${esc(x.tipo || '')}" placeholder="${tr('d.es_creatura_drago')}"></label>
@@ -2343,9 +2351,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
           if (c.tipo === 'testo') return `<label class="ce-campo ce-g${err}"><span>${esc(c.k)}</span><input data-g="${esc(c.k)}" value="${esc(v ?? '')}"></label>`;
           return `<label class="ce-campo ce-g${err}"><span>${esc(c.k)} <span class="mono hint">${c.tipo}</span></span><textarea rows="2" class="mono" data-g="${esc(c.k)}" data-json placeholder="${esc(JSON.stringify(c.esempio))}">${vuoto(v) ? '' : esc(JSON.stringify(v))}</textarea></label>`;
         }).join('')}` : ''}
-      <div class="ce-campo"><span>${tr('d.palette_del_template')} <span class="hint">(ricolora tutte le ${parola(2)} con questo template)</span></span><div class="ce-swatch">${NOMI_PAL.map(([k, n]) => `<label title="${n}"><input type="color" value="${palBase(ver())[k]}" data-pal="${k}" aria-label="${n}"></label>`).join('')}</div>
+      <div class="ce-campo"><span>${tr('d.palette_del_template')} <span class="hint">${tr('x.carte.ricolora', { x: parola(2) })}</span></span><div class="ce-swatch">${NOMI_PAL.map(([k, n]) => `<label title="${n}"><input type="color" value="${palBase(ver())[k]}" data-pal="${k}" aria-label="${n}"></label>`).join('')}</div>
         ${coloriPerHTML()}
-        <button class="btn ghost small" data-aggiorna-tutte>Aggiorna tutte le ${parola(2)} salvate</button></div>`;
+        <button class="btn ghost small" data-aggiorna-tutte>${tr('x.carte.aggiorna_salvate', { x: parola(2) })}</button></div>`;
   };
 
   /* --- tela --- */
@@ -2398,7 +2406,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const sw = (attr, cur, n) => `<div class="ce-swatch">${NOMI_PAL.map(([k, nn]) => `<button type="button" style="background:${p[k]}" title="${nn}" aria-label="${n} ${nn}" aria-pressed="${cur === `@${k}`}" ${attr}="@${k}"></button>`).join('')}</div>`;
     if (piu.size) {   // selezione multipla: allinea, distribuisci, duplica, elimina
       const al = [['sx', tr('d.sinistra')], ['cx', tr('d.centro')], ['dx', tr('d.destra')], ['su', tr('d.in_alto')], ['cy', tr('d.al_centro')], ['giu', tr('d.in_basso')]];
-      return gr(`<span class="ce-bar-n">${piu.size + 1} elementi</span>`) + gr(menu('multi-allinea', BI.allinea, tr('d.allinea'), `<span class="nav-label">${tr('d.tra_loro')}</span><div class="ce-bm-griglia">${al.map(([k, n]) => `<button type="button" data-bar-multi="${k}">${n}</button>`).join('')}</div>`)
+      return gr(`<span class="ce-bar-n">${tr('ai.n_elementi', { n: piu.size + 1 })}</span>`) + gr(menu('multi-allinea', BI.allinea, tr('d.allinea'), `<span class="nav-label">${tr('d.tra_loro')}</span><div class="ce-bm-griglia">${al.map(([k, n]) => `<button type="button" data-bar-multi="${k}">${n}</button>`).join('')}</div>`)
         + (piu.size >= 2 ? menu('multi-distribuisci', BI.spazi, tr('d.distribuisci'), `<div class="ce-bm-griglia"><button type="button" data-bar-multi="dist-o">${tr('d.in_orizzontale')}</button><button type="button" data-bar-multi="dist-v">${tr('d.in_verticale')}</button></div>`) : ''))
         + gr(`<button type="button" data-bar-multi="duplica" title="${tr('d.duplica')}" aria-label="${tr('d.duplica')}">${BI.duplica}</button><button type="button" class="rosso" data-bar-multi="elimina" title="${tr('d.elimina_canc')}" aria-label="${tr('d.elimina')}">${BI.elimina}</button>`);
     }
@@ -2413,34 +2421,34 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       h += gr(`<select class="ce-bar-font" data-p="font" aria-label="${tr('d.font')}" title="${tr('d.font')}">${Object.keys(FONTI).map((n) => `<option value="${n === FONT ? '' : esc(n)}"${fontDi(e) === n ? ' selected' : ''} style="font-family:'${esc(n)}'">${esc(n)}</option>`).join('')}</select>
         <button type="button" data-bar-mis="-1" title="${tr('d.corpo_piu_piccolo')}" aria-label="${tr('d.corpo_piu_piccolo')}">${BI.meno}</button><input class="ce-bar-mis" type="number" min="6" max="200" data-p="misura" value="${e.misura || 24}" aria-label="${tr('d.corpo')}" title="${tr('d.corpo')}"><button type="button" data-bar-mis="1" title="${tr('d.corpo_piu_grande')}" aria-label="${tr('d.corpo_piu_grande')}">${BI.piu}</button>`);
       h += gr(coloreMenu(tr('d.colore_del_testo'), `<span class="ce-bar-a"><b>A</b><i style="background:${colore(e.colore, p)}"></i></span>`)
-        + tog('grassetto', '<b>G</b>', tr('d.grassetto_ctrl_b_sulla_parte_selezionata')) + tog('corsivo', '<i>C</i>', tr('d.corsivo_ctrl_i_sulla_parte_selezionata')) + tog('sottolineato', '<u>S</u>', tr('d.sottolineato_ctrl_u_sulla_parte_selezion')) + tog('barrato', '<s>B</s>', tr('d.barrato')) + tog('maiuscolo', 'Aa', tr('d.maiuscole')));
+        + tog('grassetto', `<b>${tr('x.carte.lettera_grassetto')}</b>`, tr('d.grassetto_ctrl_b_sulla_parte_selezionata')) + tog('corsivo', `<i>${tr('x.carte.lettera_corsivo')}</i>`, tr('d.corsivo_ctrl_i_sulla_parte_selezionata')) + tog('sottolineato', `<u>${tr('x.carte.lettera_sottolineato')}</u>`, tr('d.sottolineato_ctrl_u_sulla_parte_selezion')) + tog('barrato', `<s>${tr('x.carte.lettera_barrato')}</s>`, tr('d.barrato')) + tog('maiuscolo', 'Aa', tr('d.maiuscole')));
       poco += gr(menu('allinea', BI.allinea, tr('d.allinea_il_testo'), `<span class="nav-label">${tr('d.testo')}</span><div class="seg">${[['left', tr('d.sinistra')], ['center', tr('d.centro')], ['right', tr('d.destra')], ['justify', tr('d.giustifica')]].map(([v, n]) => `<button type="button" data-allinea="${v}" aria-pressed="${(e.allinea || 'left') === v}">${n}</button>`).join('')}</div><div class="seg">${set('vallinea', 'alto', tr('d.in_alto'))}${set('vallinea', '', tr('d.al_centro'))}${set('vallinea', 'basso', tr('d.in_basso'))}</div>`)
         + menu('spazi', BI.spazi, tr('d.interlinea_e_spaziatura'), range('interlinea', tr('d.interlinea'), 0.8, 2.5, 0.05, Number(e.interlinea) || 1.25) + range('spaziatura', tr('d.spaziatura'), 0, 0.5, 0.01, Number(e.spaziatura) || 0))
         + menu('riquadro', BI.riquadro, tr('d.riquadro_del_testo'), `<div class="seg">${[['adatta', tr('d.adatta')], ['auto', tr('d.auto')], ['fisso', tr('d.fisso')]].map(([v, n]) => `<button type="button" data-modotesto="${v}" aria-pressed="${(e.modoTesto || 'fisso') === v}">${n}</button>`).join('')}</div>${campoNum('pad', tr('d.margine_interno'), e.pad ?? 20)}<div class="ce-campo"><span>${tr('d.fondo')}</span><div class="ce-swatch"><button type="button" class="ce-sw-nessuno" data-sfondo="" aria-pressed="${!e.sfondo}" title="${tr('d.nessuno')}" aria-label="${tr('d.nessun_fondo')}"></button>${NOMI_PAL.map(([k, n]) => `<button type="button" style="background:${p[k]}" title="${n}" aria-label="Fondo ${n}" aria-pressed="${e.sfondo === `@${k}`}" data-sfondo="@${k}"></button>`).join('')}</div></div>`));
     } else if (im) {
       h += gr(e.campo === 'illustrazione' ? `<button type="button" data-ill-sost title="${tr('d.sostituisci_l_immagine_si_sceglie_nella_')}">${BI.immagini}<span>${tr('d.sostituisci')}</span></button><input type="file" hidden accept="image/png,image/jpeg,image/webp" data-file-ill>`
         : !e.campo ? `<button type="button" data-sostituisci title="${tr('d.sostituisci_l_immagine_si_sceglie_nella_')}">${BI.immagini}<span>${tr('d.sostituisci')}</span></button><input type="file" hidden accept="image/png,image/jpeg,image/webp" data-file-sost>` : '');
-      h += gr(menu('maschera', BI.maschera, tr('d.maschera'), `<div class="ce-maschere">${MASCHERE.map(([k, n]) => `<button type="button" data-maschera="${k}" aria-pressed="${(e.maschera || (e.raggio ? 'arrotondato' : 'rettangolo')) === k}" title="${n}" aria-label="Maschera ${n.toLowerCase()}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${formaMaschera({ x: 3, y: 3, w: 18, h: 18, maschera: k, raggio: 5 }, 'fill="currentColor"')}</svg></button>`).join('')}</div>`)
+      h += gr(menu('maschera', BI.maschera, tr('d.maschera'), `<div class="ce-maschere">${MASCHERE.map(([k, n]) => `<button type="button" data-maschera="${k}" aria-pressed="${(e.maschera || (e.raggio ? 'arrotondato' : 'rettangolo')) === k}" title="${n}" aria-label="${tr('x.carte.maschera_di', { x: minus(n) })}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${formaMaschera({ x: 3, y: 3, w: 18, h: 18, maschera: k, raggio: 5 }, 'fill="currentColor"')}</svg></button>`).join('')}</div>`)
         + menu('angoli', BI.angoli, tr('d.angoli'), range('raggio', tr('d.angoli'), 0, 40, 1, e.raggio || 0))
         + menu('adatta', BI.adatta, tr('d.adatta'), `<div class="seg">${set('adatta', '', tr('d.riempi'))}${set('adatta', 'intera', tr('d.contieni'))}${set('adatta', 'allunga', tr('d.allunga'))}</div>`));
       const rg = e.regola || {};
       poco += gr(menu('regola', BI.regola, tr('d.regola'), [['luminosita', tr('d.luminosita'), 0, 200], ['contrasto', tr('d.contrasto'), 0, 200], ['saturazione', tr('d.saturazione'), 0, 200], ['sfocatura', tr('d.sfocatura'), 0, 20]].map(([k, n, a, b]) => `<label class="ce-campo"><span>${n} <span class="mono">${rg[k] ?? (k === 'sfocatura' ? 0 : 100)}</span></span><input type="range" min="${a}" max="${b}" step="1" value="${rg[k] ?? (k === 'sfocatura' ? 0 : 100)}" data-bar-reg="${k}"></label>`).join('') + `<button type="button" class="btn ghost small" data-bar-reg-via>${tr('d.ripristina')}</button>`));
     } else if (casella() != null) {   // M57.8b: la casella selezionata del tracciato
       const sp = e.speciali?.[casella()] || {}, q = caselleTracciato(e)[casella()];
-      h += gr(`<span class="ce-bar-n">Casella ${q?.n ?? ''}</span><input class="ce-bar-nome" data-cas-testo maxlength="20" value="${esc(sp.testo ?? '')}" placeholder="${q?.n ?? ''}" aria-label="${tr('d.testo_della_casella')}" title="${tr('d.testo_della_casella')}">`)
-        + gr(menu('cas-colore', `<span class="ce-bar-a"><i class="pieno" style="background:${sp.colore || colore(e.colore, p)}"></i></span>`, tr('d.colore_della_casella'), `<div class="ce-cas-sws">${['#FFFFFF', '#E4E4E8', '#F6D98B', '#BFE3C8', '#C9D6F7', '#F2B8B5'].map((c) => `<button type="button" class="ce-cas-sw" style="background:${c}" data-cas-col="${c}" aria-label="Colore ${c}"></button>`).join('')}</div><button type="button" data-cas-col="">${tr('d.nessuno')}</button>`))
+      h += gr(`<span class="ce-bar-n">${tr('x.carte.casella_n', { n: q?.n ?? '' })}</span><input class="ce-bar-nome" data-cas-testo maxlength="20" value="${esc(sp.testo ?? '')}" placeholder="${q?.n ?? ''}" aria-label="${tr('d.testo_della_casella')}" title="${tr('d.testo_della_casella')}">`)
+        + gr(menu('cas-colore', `<span class="ce-bar-a"><i class="pieno" style="background:${sp.colore || colore(e.colore, p)}"></i></span>`, tr('d.colore_della_casella'), `<div class="ce-cas-sws">${['#FFFFFF', '#E4E4E8', '#F6D98B', '#BFE3C8', '#C9D6F7', '#F2B8B5'].map((c) => `<button type="button" class="ce-cas-sw" style="background:${c}" data-cas-col="${c}" aria-label="${tr('d.colore')} ${c}"></button>`).join('')}</div><button type="button" data-cas-col="">${tr('d.nessuno')}</button>`))
         + gr(`<button type="button" data-cas-esci title="${tr('d.torna_al_tracciato_esc')}">${tr('d.tracciato_intero')}</button>`);
     } else if (['zona', 'tracciato', 'spazio'].includes(e.tipo)) {   // M57.8b (35 §4): il primo livello per tipo
-      const piuMeno = (k, a, b, n) => `<button type="button" data-bar-piu="${k}|${a}|${b}|-1" aria-label="Meno ${n}" title="${tr('d.meno')}">${BI.meno}</button><input class="ce-bar-mis" type="number" min="${a}" max="${b}" data-p="${k}" value="${e[k] ?? a}" aria-label="${n}" title="${n}"><button type="button" data-bar-piu="${k}|${a}|${b}|1" aria-label="Più ${n}" title="${tr('d.piu')}">${BI.piu || '+'}</button>`;
+      const piuMeno = (k, a, b, n) => `<button type="button" data-bar-piu="${k}|${a}|${b}|-1" aria-label="${tr('x.carte.meno_di', { x: n })}" title="${tr('d.meno')}">${BI.meno}</button><input class="ce-bar-mis" type="number" min="${a}" max="${b}" data-p="${k}" value="${e[k] ?? a}" aria-label="${n}" title="${n}"><button type="button" data-bar-piu="${k}|${a}|${b}|1" aria-label="${tr('x.carte.piu_di', { x: n })}" title="${tr('d.piu')}">${BI.piu || '+'}</button>`;
       const seg = (k, L, cur) => `<div class="seg">${L.map(([v, n]) => set(k, v, n, cur)).join('')}</div>`;
-      const effetti = menu('effetti', BI.bordo, tr('d.effetti'), `${sw('data-col', e.colore, tr('d.fondo'))}${sw('data-bordo', e.bordo, tr('d.bordo'))}${e.tipo === 'zona' ? `<span class="nav-label">${tr('d.bordo')}</span>${seg('tratto', [['', tr('d.tratteggiato')], ['pieno', tr('d.pieno')]], '')}` : ''}${e.tipo === 'tracciato' ? `<span class="nav-label">${tr('d.numeri')}</span>${seg('numeri', [['', tr('d.tutti')], ['5', 'Ogni 5'], ['10', 'Ogni 10']], '')}<div class="ce-bm-griglia">${tog('alterna', tr('d.fondo_alternato'), tr('d.fondo_alternato'))}</div>` : ''}${range('spessore', tr('d.spessore'), 0, 20, 1, e.spessore ?? 4)}`);
+      const effetti = menu('effetti', BI.bordo, tr('d.effetti'), `${sw('data-col', e.colore, tr('d.fondo'))}${sw('data-bordo', e.bordo, tr('d.bordo'))}${e.tipo === 'zona' ? `<span class="nav-label">${tr('d.bordo')}</span>${seg('tratto', [['', tr('d.tratteggiato')], ['pieno', tr('d.pieno')]], '')}` : ''}${e.tipo === 'tracciato' ? `<span class="nav-label">${tr('d.numeri')}</span>${seg('numeri', [['', tr('d.tutti')], ['5', tr('x.carte.ogni_5')], ['10', tr('x.carte.ogni_10')]], '')}<div class="ce-bm-griglia">${tog('alterna', tr('d.fondo_alternato'), tr('d.fondo_alternato'))}</div>` : ''}${range('spessore', tr('d.spessore'), 0, 20, 1, e.spessore ?? 4)}`);
       if (e.tipo === 'zona') {
-        h += gr(menu('per', BI.forma, `Per · ${e.per === 'segnalini' ? tr('d.segnalini') : tr('d.carte')}`, seg('per', [['', tr('d.carte')], ['segnalini', tr('d.segnalini')]], ''))
+        h += gr(menu('per', BI.forma, tr('x.carte.per_x', { x: e.per === 'segnalini' ? tr('d.segnalini') : tr('d.carte') }), seg('per', [['', tr('d.carte')], ['segnalini', tr('d.segnalini')]], ''))
           + menu('disp', BI.spazi, `${{ fila: tr('d.in_fila'), ventaglio: tr('d.ventaglio'), griglia: tr('d.griglia') }[e.disposizione] || tr('d.pila')}`, seg('disposizione', [['', tr('d.pila')], ['fila', tr('d.in_fila')], ['ventaglio', tr('d.ventaglio')], ['griglia', tr('d.griglia')]], ''))
           + `<input class="ce-bar-nome" data-p="nome" maxlength="60" value="${esc(e.nome || '')}" aria-label="${tr('d.etichetta')}" title="${tr('d.etichetta')}">`);
         poco += gr(effetti + menu('zona-altro', BI.regola, tr('d.regole'), `${campoNum('max', tr('d.al_massimo_0_senza'), e.max || 0)}<span class="nav-label">${tr('d.chi_la_usa')}</span>${seg('di', [['', tr('d.di_tutti')], ['giocatore', tr('d.di_ogni_giocatore')]], '')}<span class="nav-label">${tr('d.ruolo')}</span>${seg('ruolo', [['', tr('d.libera')], ['mazzo', tr('d.mazzo')], ['scarti', tr('d.scarti')], ['comune', tr('d.comune')], ['giocatore', tr('d.del_giocatore')]], '')}<div class="ce-bm-griglia">${tog('coperte', tr('d.carte_coperte'), tr('d.carte_coperte'))}</div>`));
       } else if (e.tipo === 'tracciato') {
-        h += gr(`<span class="ce-bar-n">${tr('d.caselle')}</span>${piuMeno('caselle', 2, 200, tr('d.caselle'))}`) + gr(`<span class="ce-bar-n">da</span><input class="ce-bar-mis" type="number" data-p="da" value="${e.da ?? 0}" aria-label="Da" title="${tr('d.numero_di_partenza')}">`)
+        h += gr(`<span class="ce-bar-n">${tr('d.caselle')}</span>${piuMeno('caselle', 2, 200, tr('d.caselle'))}`) + gr(`<span class="ce-bar-n">${tr('x.carte.da_min')}</span><input class="ce-bar-mis" type="number" data-p="da" value="${e.da ?? 0}" aria-label="${tr('x.carte.da_mai')}" title="${tr('d.numero_di_partenza')}">`)
           + gr(menu('forma-tr', BI.forma, { bordo: tr('d.lungo_il_bordo'), serpentina: tr('d.a_serpentina') }[e.forma] || tr('d.in_linea'), seg('forma', [['', tr('d.in_linea')], ['bordo', tr('d.lungo_il_bordo')], ['serpentina', tr('d.a_serpentina')]], '')));
         poco += gr(effetti + menu('tr-altro', BI.regola, tr('d.passo_e_senso'), `${campoNum('passo', tr('d.passo'), e.passo || 1)}<span class="nav-label">${tr('d.senso')}</span>${seg('senso', [['', tr('d.orario')], ['antiorario', tr('d.antiorario')]], '')}<div class="ce-bm-griglia">${tog('punteggio', tr('d.segue_il_punteggio'), tr('d.il_segnalino_del_giocatore_segue_i_punti'))}</div><p class="hint">${tr('d.clic_su_una_casella_per_sceglierla_poi_d')}</p>`));
       } else {
@@ -2461,7 +2469,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       <button type="button" class="ce-bm-tutte" data-bar-tutte>${tr('d.tutte_le_proprieta')}</button>`;
     if (livello > 1) { poco = h + poco; h = ''; }
     h = gr(collega) + h + (stretta ? '' : poco);
-    h += gr(menu('altro', '⋯', im ? 'Altro' : 'Altre opzioni', (stretta && poco ? `<div class="ce-bm-sez ce-bm-poco">${poco}</div>` : '') + altro));
+    h += gr(menu('altro', '⋯', im ? tr('ai.altro') : tr('guida.altre'), (stretta && poco ? `<div class="ce-bm-sez ce-bm-poco">${poco}</div>` : '') + altro));
     h += gr(`<button type="button" data-az="stile" class="ce-pennello" aria-pressed="${Boolean(pennello)}" aria-label="${tr('d.copia_stile')}" title="${tr('d.copia_stile_clic_per_una_volta_doppio_cl')}">${IC_PENNELLO}</button>${im ? '' : `<button type="button" data-az="blocca" aria-pressed="${Boolean(e.bloccato)}" title="${e.bloccato ? tr('d.sblocca') : tr('d.blocca')}" aria-label="${e.bloccato ? tr('d.sblocca') : tr('d.blocca')}">${e.bloccato ? IC_LUCCHETTO : IC_APERTO}</button>`}<button type="button" data-az="duplica" title="${tr('d.duplica')}" aria-label="${tr('d.duplica')}">${BI.duplica}</button><button type="button" data-az="elimina" class="rosso" title="${tr('d.elimina_canc')}" aria-label="${tr('d.elimina')}">${BI.elimina}</button>`);
     return h;
   };
@@ -2565,7 +2573,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       const i = ids.indexOf(prog.id || '__questa');
       nav.hidden = modo !== 'anteprima' || !ids.length;
       corpo.classList.toggle('in-anteprima', modo === 'anteprima');
-      nav.innerHTML = `<span class="ce-nav-chip">${tr('d.anteprima')}</span><button type="button" class="ce-nav-va" data-nav-va="-1" aria-label="${tr('d.carta_precedente')}"${i <= 0 ? ' disabled' : ''}>‹</button><span class="ce-nav-quale"><span class="mono">CARTA ${i >= 0 ? i + 1 : '–'} DI ${ids.length}</span> ${esc(d().nome || '')}</span><button type="button" class="ce-nav-va" data-nav-va="1" aria-label="${tr('d.carta_successiva')}"${i >= ids.length - 1 ? ' disabled' : ''}>›</button><button type="button" class="btn ghost small" data-nav-esci title="${tr('d.esci_dall_anteprima_esc')}">${tr('d.esci')}</button>`;
+      nav.innerHTML = `<span class="ce-nav-chip">${tr('d.anteprima')}</span><button type="button" class="ce-nav-va" data-nav-va="-1" aria-label="${tr('d.carta_precedente')}"${i <= 0 ? ' disabled' : ''}>‹</button><span class="ce-nav-quale"><span class="mono">${tr('x.carte.carta_i_di', { i: i >= 0 ? i + 1 : '–', n: ids.length })}</span> ${esc(d().nome || '')}</span><button type="button" class="ce-nav-va" data-nav-va="1" aria-label="${tr('d.carta_successiva')}"${i >= ids.length - 1 ? ' disabled' : ''}>›</button><button type="button" class="btn ghost small" data-nav-esci title="${tr('d.esci_dall_anteprima_esc')}">${tr('d.esci')}</button>`;
       nav.dataset.ids = JSON.stringify(ids);
     }
     etichetteCampi();
@@ -2620,8 +2628,8 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     for (const f of lati.sotto || []) pos.push({ f, lato: 'sotto', y: oy + ch + 8, x: ox + cw / 2, w: COL, ax: ox + cw / 2, ay: oy + ch + 8 });
     const linea = (p) => { const f = p.f, px = Math.min(Math.max(p.ax, f.rx), f.rx + f.rw), py = Math.min(Math.max(p.ay, f.ry), f.ry + f.rh); return `<g data-k="${esc(f.k)}" class="${f.k === campoSu ? 'su' : campoSu ? 'spento' : ''}"><line x1="${p.ax}" y1="${p.ay}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="2"/></g>`; };
     lv.innerHTML = `<svg class="ce-campi-linee" width="${SW}" height="${SH}" aria-hidden="true">${pos.map(linea).join('')}</svg>`
-      + pos.map((p) => `<button type="button" class="ce-campo-et ${p.lato}${p.f.k === selK ? ' piena' : ''}${p.f.k === campoSu ? ' su' : campoSu ? ' spento' : ''}" data-campo-et="${esc(p.f.k)}" style="left:${p.x}px;top:${p.y}px;max-width:${p.w}px" title="${esc(p.f.n)}: clic per selezionarlo, Maiusc+clic per tutti i suoi elementi"><span>${esc(p.f.n)}</span></button>`).join('')
-      + (compatto && campi.length ? `<div class="ce-campi-chip" style="left:${box.scrollLeft + 12}px;top:${box.scrollTop + 80}px"><button type="button" class="ce-chip" data-campi-menu aria-expanded="${campiMenu}">Campi (${campi.length})</button>${campiMenu ? `<div class="ce-campi-lista" role="menu">${campi.map((f) => `<button type="button" role="menuitem" data-campo-et="${esc(f.k)}"${f.k === selK ? ' aria-current="true"' : ''}>${esc(f.n)}</button>`).join('')}</div>` : ''}</div>` : '');
+      + pos.map((p) => `<button type="button" class="ce-campo-et ${p.lato}${p.f.k === selK ? ' piena' : ''}${p.f.k === campoSu ? ' su' : campoSu ? ' spento' : ''}" data-campo-et="${esc(p.f.k)}" style="left:${p.x}px;top:${p.y}px;max-width:${p.w}px" title="${tr('x.carte.clic_campo', { x: esc(p.f.n) })}"><span>${esc(p.f.n)}</span></button>`).join('')
+      + (compatto && campi.length ? `<div class="ce-campi-chip" style="left:${box.scrollLeft + 12}px;top:${box.scrollTop + 80}px"><button type="button" class="ce-chip" data-campi-menu aria-expanded="${campiMenu}">${tr('x.carte.campi_n', { n: campi.length })}</button>${campiMenu ? `<div class="ce-campi-lista" role="menu">${campi.map((f) => `<button type="button" role="menuitem" data-campo-et="${esc(f.k)}"${f.k === selK ? ' aria-current="true"' : ''}>${esc(f.n)}</button>`).join('')}</div>` : ''}</div>` : '');
     lv.querySelectorAll('[data-campo-et]').forEach((b) => {
       b.addEventListener('pointerenter', () => { if (campoSu !== b.dataset.campoEt) { campoSu = b.dataset.campoEt; evidenziaCampo(); if (!b.closest('.ce-campi-lista')) aggiornaEt(); else etichetteSenzaMenu(); } });
       b.addEventListener('pointerleave', () => { campoSu = null; evidenziaCampo(); etichetteSenzaMenu(); });
@@ -2906,7 +2914,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     return out;
   };
   const brevi = (l) => l.map((x) => tr(`dv.breve.${x}`).toLowerCase()).join(', ');
-  const num1 = (x) => (Math.floor(x * 10) / 10).toLocaleString(lingua() === 'en' ? 'en-US' : 'it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const num1 = (x) => (Math.floor(x * 10) / 10).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nomeC = (h) => tr(`dv.c.${nomeColore(h)}`);
   /** Il bottone Vista (o la pillola della vista attiva) con il pallino dei problemi, e il suo menu che si apre verso l'alto. */
   const vistaPaint = (n) => {
@@ -2999,9 +3007,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     corpo.classList.toggle('dx-chiuso', s || pannello.dx);
     corpo.classList.toggle('dx-flottante', s && flott);
     for (const b of corpo.querySelectorAll('[data-pannello]')) {
-      const k = b.dataset.pannello, chiuso = k === 'sx' ? pannello.sx : dxChiuso, t = `${chiuso ? tr('d.apri') : tr('d.chiudi')} pannello ( ${k === 'sx' ? '[' : ']'} )`;
+      const k = b.dataset.pannello, chiuso = k === 'sx' ? pannello.sx : dxChiuso, t = chiuso ? tr('x.carte.apri_pannello_t', { k: k === 'sx' ? '[' : ']' }) : tr('x.carte.chiudi_pannello_t', { k: k === 'sx' ? '[' : ']' });
       b.textContent = (k === 'sx') === chiuso ? '›' : '‹';
-      b.title = t; b.setAttribute('aria-label', `${t.split(' (')[0]} ${k === 'sx' ? 'di sinistra' : tr('d.proprieta')}`); b.setAttribute('aria-expanded', String(!chiuso));
+      b.title = t; b.setAttribute('aria-label', k === 'sx' ? (chiuso ? tr('x.carte.apri_sx') : tr('x.carte.chiudi_sx')) : (chiuso ? tr('x.carte.apri_prop') : tr('x.carte.chiudi_prop'))); b.setAttribute('aria-expanded', String(!chiuso));
     }
   };
   const giraPannello = (k) => {
@@ -3047,6 +3055,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const dorsiF = { q: '', fonte: 'tutti', colore: '', altri: false };
   const coloriDorsi = JSON.parse(localStorage.getItem('reiner.carte.coloriDorsi') || '{}');   // colore dominante delle immagini, calcolato una volta
   const COLORI = [['rosso', '#D64545'], ['arancio', '#E8873A'], ['giallo', '#E8C93A'], ['verde', '#3FA35B'], ['blu', '#2F6FD6'], ['viola', '#8A4FC7'], ['marrone', '#8B5A2B'], ['neutri', '#A3A3A3']];
+  const NOMI_COLORE = { rosso: tr('x.carte.col_rosso'), arancio: tr('x.carte.col_arancio'), giallo: tr('x.carte.col_giallo'), verde: tr('x.carte.col_verde'), blu: tr('x.carte.col_blu'), viola: tr('x.carte.col_viola'), marrone: tr('x.carte.col_marrone'), neutri: tr('x.carte.col_neutri') };
   const FONTI_DORSI = [['pacchetti', tr('d.pacchetti')], ['tema', tr('d.mazzi_a_tema')], ['caricati', tr('d.caricati')], ['altri', tr('d.altri_mazzi')]];
   const famiglia = (r, g2, b) => {   // rgb 0-255 → uno degli 8 pallini
     const mx = Math.max(r, g2, b) / 255, mn = Math.min(r, g2, b) / 255, l = (mx + mn) / 2, dd = mx - mn, s = dd === 0 ? 0 : dd / (1 - Math.abs(2 * l - 1));
@@ -3068,11 +3077,11 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const out = [];
     for (const p of pacchetti) {
       const ds = p.design.filter((x) => x.dorso);   // nell'ordine dei suoi design
-      ds.forEach((x, i) => out.push({ k: `pk:${p.id}:${i}`, fonte: 'pacchetti', nome: `${p.nome} · dorso${ds.length > 1 ? ` ${i + 1}` : ''}`, sotto: `Pacchetto ${p.nome}`, formato: chiaveF(tpl[x.tpl].formato), tpl: x.tpl, dati: x.dati, pk: p, x, colore: coloriDorsi[`pk:${p.id}:${i}`] || famiglia(...hexRgb(palMini(x.tpl, x.dati).primario)) }));   // la palette finché la miniatura non è misurata
+      ds.forEach((x, i) => out.push({ k: `pk:${p.id}:${i}`, fonte: 'pacchetti', nome: `${tr('x.carte.punto_dorso', { x: p.nome })}${ds.length > 1 ? ` ${i + 1}` : ''}`, sotto: tr('x.carte.pacchetto_x', { x: p.nome }), formato: chiaveF(tpl[x.tpl].formato), tpl: x.tpl, dati: x.dati, pk: p, x, colore: coloriDorsi[`pk:${p.id}:${i}`] || famiglia(...hexRgb(palMini(x.tpl, x.dati).primario)) }));   // la palette finché la miniatura non è misurata
     }
-    for (const m of dorsiTema || []) if (m.dorso) out.push({ k: `tema:${m.id}`, fonte: 'tema', nome: `${m.nome} · dorso`, sotto: tr('d.mazzo_a_tema'), img: `/componenti/mazzi/${m.dorso}` });
+    for (const m of dorsiTema || []) if (m.dorso) out.push({ k: `tema:${m.id}`, fonte: 'tema', nome: tr('x.carte.punto_dorso', { x: m.nome }), sotto: tr('d.mazzo_a_tema'), img: `/componenti/mazzi/${m.dorso}` });
     for (const v of (caricati || []).filter((x) => x.dorso)) out.push({ k: `car:${v.id}`, fonte: 'caricati', nome: v.nome, sotto: tr('d.caricati'), img: `/caricati/${v.file}`, car: v });
-    for (const x of dorsiAltri || []) out.push({ k: `altri:${x.gioco}:${x.p}`, fonte: 'altri', nome: x.nome, sotto: `Gioco ${x.gioco}`, img: raw(x.gioco, x.p), formato: x.formato ? chiaveF(x.formato) : '' });
+    for (const x of dorsiAltri || []) out.push({ k: `altri:${x.gioco}:${x.p}`, fonte: 'altri', nome: x.nome, sotto: tr('x.carte.gioco_x', { x: x.gioco }), img: raw(x.gioco, x.p), formato: x.formato ? chiaveF(x.formato) : '' });
     for (const x of out) { x.formato ||= formatoMazzo(); x.colore ||= coloriDorsi[x.k] || ''; }   // le immagini sciolte valgono per il formato del mazzo
     return out;
   };
@@ -3112,7 +3121,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     let h = `<input class="pill ce-cerca" type="search" data-dr-cerca placeholder="${tr('d.cerca_dorsi')}" aria-label="${tr('d.cerca_dorsi')}" value="${esc(dorsiF.q)}">
       <div class="ce-dr-chip" role="group" aria-label="${tr('d.fonte')}">${[['tutti', tr('d.tutti')], ...FONTI_DORSI].map(([k, t]) => `<button type="button" class="ce-chip" data-dr-fonte="${k}" aria-pressed="${dorsiF.fonte === k}">${t} <span class="mono">${n(k)}</span></button>`).join('')}</div>
       ${dorsiF.fonte === 'caricati' && !n('caricati') ? `<p class="hint">${tr('d.carica_un_immagine_e_usala_come_dorso')}</p>` : ''}
-      <div class="ce-dr-colori" role="group" aria-label="${tr('d.colore')}">${COLORI.map(([k, c]) => `<button type="button" class="ce-dr-pallino" data-dr-colore="${k}" style="--c:${c}" aria-pressed="${dorsiF.colore === k}" aria-label="${k}" title="${k[0].toUpperCase()}${k.slice(1)}"></button>`).join('')}</div>
+      <div class="ce-dr-colori" role="group" aria-label="${tr('d.colore')}">${COLORI.map(([k, c]) => `<button type="button" class="ce-dr-pallino" data-dr-colore="${k}" style="--c:${c}" aria-pressed="${dorsiF.colore === k}" aria-label="${NOMI_COLORE[k]}" title="${NOMI_COLORE[k][0].toUpperCase()}${NOMI_COLORE[k].slice(1)}"></button>`).join('')}</div>
       ${grande ? '' : `<button type="button" class="btn small ce-sfoglia-btn" data-dr-sfoglia>${tr('d.sfoglia_tutti')}</button>`}`;
     if (!lista.length) h += `<p class="hint ce-tpl-nessuno">${tr('d.nessun_dorso_con_questi_filtri')} <button type="button" class="link" data-dr-togli>${tr('d.togli_i_filtri')}</button></p>`;
     for (const [f, titolo] of FONTI_DORSI) {
@@ -3121,18 +3130,18 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       h += `<h3 class="ce-tpl-sez">${titolo} <span>(${gr.length})</span></h3><div class="ce-dr-griglia${grande ? ' grande' : ''}">${gr.map((x) => {
         const [w, hh] = x.formato.split('×').map(Number);
         return `<div class="ce-dr${x.k === R?.libreria ? ' uso' : ''}" role="button" tabindex="0" data-dr="${esc(x.k)}" title="${esc(x.nome)}"><span class="ce-dr-img" style="aspect-ratio:${w} / ${hh}">${miniDorso(x)}<span class="ce-dr-applica">${tr('d.applica')}</span></span>${x.k === R?.libreria ? `<span class="ce-dr-ok" aria-label="${tr('d.in_uso')}">✓</span>` : conRegola.has(x.k) ? `<span class="ce-dr-reg">${tr('d.regola')}</span>` : ''}${x.formato !== fm ? `<span class="ce-dr-f mono">${x.formato}</span>` : ''}
-          <button type="button" class="ce-car-menu" data-dr-menu aria-label="Altre azioni per ${esc(x.nome)}">⋯</button><div class="ce-car-pop" hidden><button data-dr-az="applica">${tr('d.applica_a_tutto_il_mazzo')}</button><button data-dr-az="regola">${tr('d.applica_con_una_regola')}</button><button data-dr-az="grande">${tr('d.ingrandisci')}</button>${x.car ? `<button data-dr-az="rinomina">${tr('d.rinomina')}</button><button data-dr-az="elimina">${tr('d.elimina')}</button>` : ''}</div>${grande ? `<small>${esc(x.nome)}</small>` : ''}</div>`;
+          <button type="button" class="ce-car-menu" data-dr-menu aria-label="${tr('x.carte.altre_azioni', { x: esc(x.nome) })}">⋯</button><div class="ce-car-pop" hidden><button data-dr-az="applica">${tr('d.applica_a_tutto_il_mazzo')}</button><button data-dr-az="regola">${tr('d.applica_con_una_regola')}</button><button data-dr-az="grande">${tr('d.ingrandisci')}</button>${x.car ? `<button data-dr-az="rinomina">${tr('d.rinomina')}</button><button data-dr-az="elimina">${tr('d.elimina')}</button>` : ''}</div>${grande ? `<small>${esc(x.nome)}</small>` : ''}</div>`;
       }).join('')}</div>`;
     }
-    if (altriFormati) h += `<button type="button" class="link ce-dr-formati" data-dr-formati>${dorsiF.altri ? tr('d.solo_il_formato_del_mazzo') : `Mostra anche gli altri formati (${altriFormati})`}</button>`;
+    if (altriFormati) h += `<button type="button" class="link ce-dr-formati" data-dr-formati>${dorsiF.altri ? tr('d.solo_il_formato_del_mazzo') : tr('x.carte.altri_formati', { n: altriFormati })}</button>`;
     return h;
   };
   const htmlDorsi = () => {
     const R = riservaDorso(), nReg = (mazzo.design?.dorsi || []).filter((y) => y.regola).length, Fm = dimFormato(R?.formato);
     const img = R?.src ? `<img src="${esc(R.src)}" alt="">` : R?.elementi?.length ? svgCarta(R.elementi, { ...copia(DATI0), ...(R.dati || {}) }, palDi(R, R.dati || {}), lib, { formato: R.formato, angoli: true }) : dorsoMazzo() ? `<img src="${esc(dorsoMazzo())}" alt="">` : '';
-    const uso = img ? `<div class="ce-dr-uso"><span class="ce-dr-uso-img" style="aspect-ratio:${Fm.w} / ${Fm.h}">${img}</span><span><b>${esc(R?.nome || tr('d.dorso_del_tema'))}</b><small class="mono">${esc(R?.fonte || (R ? '' : 'Tema del gioco'))}</small>${R ? `<button type="button" class="link" data-dr-modifica>${tr('d.modifica')}</button>` : ''}</span></div>`
+    const uso = img ? `<div class="ce-dr-uso"><span class="ce-dr-uso-img" style="aspect-ratio:${Fm.w} / ${Fm.h}">${img}</span><span><b>${esc(R?.nome || tr('d.dorso_del_tema'))}</b><small class="mono">${esc(R?.fonte || (R ? '' : tr('x.carte.tema_gioco')))}</small>${R ? `<button type="button" class="link" data-dr-modifica>${tr('d.modifica')}</button>` : ''}</span></div>`
       : `<p class="hint ce-dr-uso">${tr('d.nessun_dorso_le_carte_coperte_mostrano_i')}</p>`;
-    return `<h3 class="ce-tpl-sez">${tr('d.in_uso')}</h3>${uso}${nReg ? `<p class="hint">+ ${nReg} ${nReg === 1 ? 'dorso' : 'dorsi'} con una regola</p>` : ''}
+    return `<h3 class="ce-tpl-sez">${tr('d.in_uso')}</h3>${uso}${nReg ? `<p class="hint">${nReg === 1 ? tr('x.carte.dorsi_regola_1', { n: nReg }) : tr('x.carte.dorsi_regola_n', { n: nReg })}</p>` : ''}
       <button class="ce-ghost" data-dr-carica>${tr('d.carica_un_dorso')}</button><input type="file" hidden accept="image/png,image/jpeg" data-dr-file>
       <div class="ce-drop" data-dr-drop>${tr('d.trascina_qui_un_dorso_png_o_jpg')}</div>
       <div data-dr-corpo>${htmlDorsiGriglia()}</div>`;
@@ -3176,12 +3185,12 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       salvaMazzo();
       if (regola) { dorsoSel = r.id; faccia = 'retro'; schedaSx = 'design'; }
       tutto();
-      toast(regola ? `Dorso ${x.nome}: scegli la regola in Design` : `Dorso del mazzo: ${x.nome}`, false, { testo: tr('d.annulla'), fn: () => { annulla(); salvaMazzo(); } });
+      toast(regola ? tr('x.carte.dorso_scegli', { x: x.nome }) : tr('av.dorso_mazzo', { x: x.nome }), false, { testo: tr('d.annulla'), fn: () => { annulla(); salvaMazzo(); } });
     } catch (e) { toast(e.message, true); }
   };
   const caricaDorso = async (files) => {
     const f = [...files].find((y) => /^image\/(png|jpeg)$/.test(y.type));
-    if (!f) { toast('Serve un\'immagine PNG o JPG', true); return; }
+    if (!f) { toast(tr('x.carte.serve_png'), true); return; }
     if (f.size > 15 * 1048576) { toast(tr('av.troppo_grande', { x: f.name }), true); return; }
     try {
       const v = await api(`/api/caricati?dorso=1&nome=${enc(f.name.replace(/\.[^.]+$/, ''))}`, { method: 'POST', body: f });
@@ -3210,7 +3219,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         try {
           if (az === 'grande') { const dl = document.createElement('dialog'); dl.className = 'ce-dr-grande'; dl.innerHTML = `<span style="aspect-ratio:${x.formato.replace('×', ' / ')}">${x.tpl ? disegnaMini(x.tpl, x.dati) : `<img src="${esc(x.img)}" alt="${esc(x.nome)}">`}</span><p>${esc(x.nome)}</p>`; dl.addEventListener('click', () => dl.close()); dl.addEventListener('close', () => dl.remove()); document.body.append(dl); dl.showModal(); return; }
           if (az === 'rinomina') { const nome = prompt(tr('d.nuovo_nome'), x.car.nome); if (nome?.trim()) { await api(`/api/caricati/rinomina?id=${enc(x.car.id)}&nome=${enc(nome.trim())}`, { method: 'POST' }); caricati = (await api('/api/caricati')).voci; ridisegna(); } return; }
-          if (az === 'elimina') { if (confirm(`Eliminare «${x.car.nome}» dalla Libreria? Il mazzo che lo usa ne tiene una copia.`)) { await api(`/api/caricati/elimina?id=${enc(x.car.id)}`, { method: 'POST' }); caricati = (await api('/api/caricati')).voci; ridisegna(); } return; }
+          if (az === 'elimina') { if (confirm(tr('x.carte.elimina_libreria', { x: x.car.nome }))) { await api(`/api/caricati/elimina?id=${enc(x.car.id)}`, { method: 'POST' }); caricati = (await api('/api/caricati')).voci; ridisegna(); } return; }
           root.closest('dialog')?.close();
           n.setAttribute('aria-busy', 'true');   // il dorso di un pacchetto si rasterizza: 0,2-0,3 s
           await applicaDorso(x, az === 'regola');
@@ -3232,7 +3241,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     document.body.append(dl); pinta(); dl.showModal();
   };
   let piu = new Set();   // M47.3: gli altri selezionati con Maiusc/Ctrl in Livelli
-  const nomeLiv = (e) => e.nome || (e.id === 'base' && e.bloccato ? tr('d.cornice') : e.campo ? nomeCampo(e.campo, mazzo.campi) : e.tipo === 'testo' ? String(e.testo || tr('d.testo')).slice(0, 30) : { forma: tr('d.forma'), riquadro: tr('d.riquadro'), linea: tr('d.linea'), immagine: tr('d.immagine'), costo: tr('d.costo'), stat: tr('d.statistica'), ripeti: tr('d.icona_ripetuta'), freccia: tr('d.freccia'), simbolo: lib.simboli?.[e.simbolo]?.nome || tr('d.simbolo') }[e.tipo] || e.tipo);
+  const nomeLiv = (e) => e.nome || (e.id === 'base' && e.bloccato ? tr('d.cornice') : e.campo ? nomeCampo(e.campo, mazzo.campi) : e.tipo === 'testo' ? String(e.testo || tr('d.testo')).slice(0, 30) : { forma: tr('d.forma'), riquadro: tr('d.riquadro'), linea: tr('d.linea'), immagine: tr('d.immagine'), costo: tr('d.costo'), stat: tr('d.statistica'), ripeti: tr('d.icona_ripetuta'), freccia: tr('d.freccia'), simbolo: lib.simboli?.[e.simbolo]?.nome || tr('d.simbolo') }[e.tipo] || tipoNome(e.tipo));
   const aggiungi = (e) => { prima(); e.id = `${e.tipo}-${Date.now().toString(36)}`; ver().elementi.push(e); sel = e.id; tutto(); };
   /** Un'immagine caricata diventa un file del gioco (max 1600 px; JPEG, o PNG se l'originale è PNG per la trasparenza): nel progetto resta il percorso. */
   const caricaImmagine = async (sorgente) => {
@@ -3322,7 +3331,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         const az = ev.target.closest('[data-car-az]')?.dataset.carAz;
         try {
           if (az === 'rinomina') { const nome = prompt(tr('d.nuovo_nome'), v.nome); if (nome?.trim()) { await api(`/api/caricati/rinomina?id=${enc(v.id)}&nome=${enc(nome.trim())}`, { method: 'POST' }); await leggiCaricati(); } return; }
-          if (az === 'elimina') { if (confirm(`Eliminare «${v.nome}» da Caricati? Le carte che la usano la tengono.`)) { await api(`/api/caricati/elimina?id=${enc(v.id)}`, { method: 'POST' }); await leggiCaricati(); } return; }
+          if (az === 'elimina') { if (confirm(tr('x.carte.elimina_caricati', { x: v.nome }))) { await api(`/api/caricati/elimina?id=${enc(v.id)}`, { method: 'POST' }); await leggiCaricati(); } return; }
           await posa(await nelGioco(n.dataset.img));
         } catch (e) { toast(e.message, true); }
       }));
@@ -3362,6 +3371,13 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       if (x) x.n = Math.min(9, (x.n || 1) + 1); else d().costo.push({ simbolo: b.dataset.costo, n: 1 });
       if (!ver().elementi.some((e) => e.tipo === 'costo')) ver().elementi.push({ id: `costo-${Date.now().toString(36)}`, tipo: 'costo', x: 24, y: 24, w: 420, h: 100 });
       tutto();
+    }));
+    // M76.4: un materiale per volta, sotto a tutto. shortcut: l'immagine (512 px) si allarga a tutta la carta; se sulle plance grandi sgrana, va ripetuta
+    l.querySelectorAll('[data-materiale]').forEach((b) => b.addEventListener('click', () => {
+      prima();
+      const v = ver(), via = v.elementi.filter((e) => e.id !== 'materiale'), dopoBase = via[0]?.id === 'base' && via[0].bloccato ? 1 : 0;
+      via.splice(dopoBase, 0, { id: 'materiale', tipo: 'immagine', src: `/componenti/interfacce/materiali/${b.dataset.materiale}`, x: 0, y: 0, w: Wc(), h: Hc(), bloccato: true });
+      v.elementi = via; tutto();
     }));
     l.querySelectorAll('[data-risorsa]').forEach((b) => b.addEventListener('click', () => aggiungi({ tipo: 'immagine', src: `/componenti/risorse/${b.dataset.risorsa}`, x: 275, y: 400, w: 80, h: 80, adatta: 'intera' })));
   };
@@ -3436,7 +3452,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       if (az === 'rinomina') { const n = prompt(tr('d.nuovo_nome_del_campo'), c.nome)?.trim().slice(0, 40); if (n) { c.nome = n; salvaMazzo(); } tutto(); return; }
       if (az === 'valori') { valoriAperti = c.k; destraPaint(); corpo.querySelector(`[data-valore-nuovo="${c.k}"]`)?.focus(); return; }
       const n = datiCarte().length;
-      if (!confirm(`Elimina il campo ${c.nome} da tutte le ${n} carte?`)) { destraPaint(); return; }
+      if (!confirm(tr('x.carte.elimina_campo_q', { x: c.nome, n }))) { destraPaint(); return; }
       prima();
       for (const v of [...prog.versioni, ...(prog.retro?.versioni || []), ...(mazzo.design?.fronti || [])]) for (const x of v.elementi) if (x.campo === c.k) { if (x.tipo === 'testo') x.testo = String(d()[c.k] ?? ''); else x.src = d()[c.k] || ''; delete x.campo; }
       mazzo.campi.splice(mazzo.campi.indexOf(c), 1);
@@ -3504,13 +3520,13 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         await api(`/api/carte-editor/mazzo?g=${enc(g)}`, { method: 'POST', body: JSON.stringify(mazzo) });
         let n = 0;
         for (const p of tutti) {
-          b.textContent = `Aggiorno ${++n} di ${tutti.length}…`;
+          b.textContent = tr('x.carte.aggiorno', { i: ++n, n: tutti.length });
           const v = verDi(p), immagine = await rasterizza(svgCarta(v.elementi, p.dati, palDi(v, p.dati), { ...lib, esporta: true }, { formato: v.formato }), pxDi(v));
           await api(`/api/carte-editor/salva?g=${enc(g)}`, { method: 'POST', body: JSON.stringify({ progetto: p, dati: datiPer(p), immagine }) });
         }
         toast(tr('av.palette', { n: tutti.length }));
       } catch (e) { toast(e.message, true); }
-      b.disabled = false; b.textContent = `Aggiorna tutte le ${parola(2)} salvate`;
+      b.disabled = false; b.textContent = tr('x.carte.aggiorna_salvate', { x: parola(2) });
     });
     r.querySelector('[data-cpv]')?.addEventListener('change', (ev) => {
       prima();
@@ -3596,7 +3612,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const adatta = () => { zoomFit = true; corpo.querySelector('[data-zoom-v]').setAttribute('aria-pressed', 'true'); localStorage.removeItem('reiner.carte.zoom.modo'); disegnaTela(); };
     const passoZoom = (su) => (su ? SCALA.find((x) => x > zoom) ?? 400 : [...SCALA].reverse().find((x) => x < zoom) ?? 10);
     corpo.querySelector('[data-zoom-v]').addEventListener('click', (ev) => {
-      const p = menuPop(ev.currentTarget, `<div class="fg-menu" role="menu"><button type="button" role="menuitem" data-zm="adatta">${tr('d.adatta_alla_finestra')} <kbd>Maiusc+1</kbd></button><button type="button" role="menuitem" data-zm="larghezza">${tr('d.adatta_alla_larghezza')}</button><hr>${[50, 100, 200].map((z) => `<button type="button" role="menuitem" data-zm="${z}">${z}%${z === 100 ? ' <kbd>Ctrl+0</kbd>' : ''}</button>`).join('')}<hr><button type="button" role="menuitemcheckbox" aria-checked="${griglia}" data-zm="griglia">${griglia ? '✓ ' : ''}Griglia ogni 5 mm</button></div>`, 220);
+      const p = menuPop(ev.currentTarget, `<div class="fg-menu" role="menu"><button type="button" role="menuitem" data-zm="adatta">${tr('d.adatta_alla_finestra')} <kbd>${tr('x.carte.maiusc_1')}</kbd></button><button type="button" role="menuitem" data-zm="larghezza">${tr('d.adatta_alla_larghezza')}</button><hr>${[50, 100, 200].map((z) => `<button type="button" role="menuitem" data-zm="${z}">${z}%${z === 100 ? ` <kbd>${tr('x.carte.ctrl_0')}</kbd>` : ''}</button>`).join('')}<hr><button type="button" role="menuitemcheckbox" aria-checked="${griglia}" data-zm="griglia">${griglia ? '✓ ' : ''}${tr('x.carte.griglia_5')}</button></div>`, 220);
       p.addEventListener('click', (e2) => {
         const k = e2.target.closest('[data-zm]')?.dataset.zm; if (!k) return;
         chiudiPopover();
@@ -3716,7 +3732,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const costiDi = (c) => (base.progetti[c.id]?.dati?.costo || []).map((x) => x.simbolo).concat(c.costo || []);
     const tipi = [...new Set(carte.map((c) => c.tipo).filter(Boolean))], simboli = [...new Set(carte.flatMap(costiDi))];
     const visibile = (c) => !nascoste.has(c.id) && (!filtroQ || c.nome.toLowerCase().includes(filtroQ)) && (!filtroTipo || c.tipo === filtroTipo) && (!filtroCosto || costiDi(c).includes(filtroCosto));
-    const carta = (c) => `<div class="ce-mz-carta hov-host${sceltiMz.has(c.id) ? ' scelta' : ''}" draggable="true" data-mz="${esc(c.id)}" aria-selected="${sceltiMz.has(c.id)}" title="${tr('d.doppio_clic_per_aprirla')}"${visibile(c) ? '' : ' hidden'}>${hovAzioni(['duplica', 'elimina'], c.nome)}<div class="ce-mini-img">${c.immagine ? `<img src="${raw(g, c.immagine)}" alt="" draggable="false">` : `<span>${esc(c.nome)}</span>`}${c.retro ? `<img class="ce-retro" src="${raw(g, c.retro)}" alt="Retro" draggable="false"><span class="ce-badge-2" title="${tr('d.due_facce')}">2</span>` : ''}</div><span class="ce-badge mono">×${c.copie}</span><b>${esc(c.nome)}</b></div>`;
+    const carta = (c) => `<div class="ce-mz-carta hov-host${sceltiMz.has(c.id) ? ' scelta' : ''}" draggable="true" data-mz="${esc(c.id)}" aria-selected="${sceltiMz.has(c.id)}" title="${tr('d.doppio_clic_per_aprirla')}"${visibile(c) ? '' : ' hidden'}>${hovAzioni(['duplica', 'elimina'], c.nome)}<div class="ce-mini-img">${c.immagine ? `<img src="${raw(g, c.immagine)}&w=480" alt="" draggable="false">` : `<span>${esc(c.nome)}</span>`}${c.retro ? `<img class="ce-retro" src="${raw(g, c.retro)}&w=480" alt="${tr('d.retro')}" draggable="false"><span class="ce-badge-2" title="${tr('d.due_facce')}">2</span>` : ''}</div><span class="ce-badge mono">×${c.copie}</span><b>${esc(c.nome)}</b></div>`;
     const visti = new Set();
     let html = '';
     for (const id of ordine) {
@@ -3727,17 +3743,17 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         ids.forEach((x) => visti.add(x));
         const n = ids.reduce((s, x) => s + (carte.find((c) => c.id === x)?.copie || 1), 0);
         const gi = mazzo.gruppi.indexOf(gr);
-        html += `<section class="ce-mz-gruppo${gr.chiuso ? ' chiuso' : ''}"><header><button class="ce-freccia" data-gr-chiudi="${gi}" aria-label="${gr.chiuso ? tr('d.apri') : tr('d.comprimi')} il gruppo" aria-expanded="${!gr.chiuso}">${gr.chiuso ? '▸' : '▾'}</button><input value="${esc(gr.nome)}" data-gr-nome="${gi}" aria-label="${tr('d.nome_del_gruppo')}"><span class="mono">· ${n}</span></header>${gr.chiuso ? '' : `<div class="ce-mz-righe">${ids.map((x) => carta(carte.find((c) => c.id === x))).join('')}</div>`}</section>`;
+        html += `<section class="ce-mz-gruppo${gr.chiuso ? ' chiuso' : ''}"><header><button class="ce-freccia" data-gr-chiudi="${gi}" aria-label="${gr.chiuso ? tr('x.carte.apri_gruppo') : tr('x.carte.comprimi_gruppo')}" aria-expanded="${!gr.chiuso}">${gr.chiuso ? '▸' : '▾'}</button><input value="${esc(gr.nome)}" data-gr-nome="${gi}" aria-label="${tr('d.nome_del_gruppo')}"><span class="mono">· ${n}</span></header>${gr.chiuso ? '' : `<div class="ce-mz-righe">${ids.map((x) => carta(carte.find((c) => c.id === x))).join('')}</div>`}</section>`;
       } else { visti.add(id); html += carta(carte.find((c) => c.id === id)); }
     }
     // M51.6: in testa il dorso del mazzo (aspetto.json carte.dorso), con Cambia dorso: libreria o immagine caricata
     const dorsoUrl = riservaDorso()?.src || (base.dorso ? (base.dorso.startsWith('res://') ? `/${base.dorso.slice(6)}` : raw(g, `digital/${base.dorso}`)) : '');
     if (!galleriaBox?.isConnected) return;
-    galleriaBox.innerHTML = `<section class="ce-mazzo"><div class="ce-mz-dorso"><div class="ce-dorso-img">${dorsoUrl ? `<img src="${esc(dorsoUrl)}" alt="Dorso del mazzo">` : `<span>${tr('d.nessun_dorso')}</span>`}</div><div><b>${tr('d.dorso_del_mazzo')}</b><p class="hint">${tr('d.sul_retro_delle_carte_a_una_faccia_in_gi')}</p><button type="button" class="btn ghost small" data-cambia-dorso>${tr('d.cambia_dorso')}</button>${((n) => (n ? ` <button type="button" class="btn small" data-genera-retri title="${tr('d.il_retro_coi_campi_di_ogni_carta_per_le_')}">Genera i retro (${n} ${n === 1 ? 'carta' : 'carte'})</button>` : ''))(generando ? 0 : retriDaFare().length)}</div></div><div class="row ce-mz-filtri"><input class="pill" type="search" placeholder="${tr('d.cerca')}" aria-label="${tr('d.cerca_nel_mazzo')}" data-mz-q value="${esc(filtroQ)}">
+    galleriaBox.innerHTML = `<section class="ce-mazzo"><div class="ce-mz-dorso"><div class="ce-dorso-img">${dorsoUrl ? `<img src="${esc(dorsoUrl)}" alt="${tr('d.dorso_del_mazzo')}">` : `<span>${tr('d.nessun_dorso')}</span>`}</div><div><b>${tr('d.dorso_del_mazzo')}</b><p class="hint">${tr('d.sul_retro_delle_carte_a_una_faccia_in_gi')}</p><button type="button" class="btn ghost small" data-cambia-dorso>${tr('d.cambia_dorso')}</button>${((n) => (n ? ` <button type="button" class="btn small" data-genera-retri title="${tr('d.il_retro_coi_campi_di_ogni_carta_per_le_')}">${n === 1 ? tr('x.carte.genera_retri_1', { n }) : tr('x.carte.genera_retri_n', { n })}</button>` : ''))(generando ? 0 : retriDaFare().length)}</div></div><div class="row ce-mz-filtri"><input class="pill" type="search" placeholder="${tr('d.cerca')}" aria-label="${tr('d.cerca_nel_mazzo')}" data-mz-q value="${esc(filtroQ)}">
       <select class="pill" data-mz-tipo aria-label="${tr('d.tipo')}"><option value="">${tr('d.tutti_i_tipi')}</option>${tipi.map((t) => `<option${t === filtroTipo ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
       <select class="pill" data-mz-costo aria-label="${tr('d.costo')}"><option value="">${tr('d.tutti_i_costi')}</option>${simboli.map((t) => `<option value="${esc(t)}"${t === filtroCosto ? ' selected' : ''}>${esc(lib.costi[t]?.nome || t)}</option>`).join('')}</select>
       <span class="spacer"></span><label class="hint">${tr('d.misura')} <input type="range" min="100" max="240" value="${misura}" data-mz-misura></label>
-      <span class="mono hint">${carte.reduce((s, c) => s + c.copie, 0)} carte</span></div>
+      <span class="mono hint">${tr('regola.n', { n: carte.reduce((s, c) => s + c.copie, 0) })}</span></div>
       <p class="hint">${tr('d.trascina_per_riordinare_trascina_una_car')}</p>
       <div class="ce-mz-griglia" style="--mz:${misura}px">${html || `<div class="mp-vuoto">${tr('d.nessuna_carta_nel_gioco')}</div>`}</div></section>`;
     const sx = galleriaBox;
@@ -3800,12 +3816,12 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const frontiDesign = () => (deck() ? mazzo.design.fronti : [verDi(prog)]);
   const designRiga = (id) => (id ? verDi(progDi(id)) : frontiDesign()[0]);
   const IMMAGINE_FISSA = (e) => e.tipo === 'immagine' && (e.bloccato || e.id === 'base');
-  const nomeStrato = (e) => e.nome || ({ testo: tr('d.riquadro_di_testo'), immagine: tr('d.immagine'), costo: tr('d.icone'), ripeti: tr('d.icona_ripetuta'), stat: tr('d.statistica'), riquadro: tr('d.forma') }[e.tipo] || e.tipo);
+  const nomeStrato = (e) => e.nome || ({ testo: tr('d.riquadro_di_testo'), immagine: tr('d.immagine'), costo: tr('d.icone'), ripeti: tr('d.icona_ripetuta'), stat: tr('d.statistica'), riquadro: tr('d.forma') }[e.tipo] || tipoNome(e.tipo));
   /** Salva una riga: l'immagine rifatta col suo design (i dati cambiano la carta), poi la voce di carte.json. */
   const salvaRiga = async (id, conImmagine = false) => {
     const p = progDi(id);
     const v = verDi(p);
-    if (!String(p.dati.nome || '').trim()) throw new Error('una carta senza nome');
+    if (!String(p.dati.nome || '').trim()) throw new Error(tr('x.carte.senza_nome'));
     // M58.16: una carta che c'è già salva subito i dati; l'immagine la rifà rifaiImmagini, in quiete (una carta nuova la deve avere subito)
     const differita = !conImmagine && !id.startsWith('__') && base.carte.some((c) => c.id === id);
     const immagine = differita ? undefined : await rasterizza(svgCarta(v.elementi, p.dati, palDi(v, p.dati), { ...lib, esporta: true }, { formato: v.formato }), pxDi(v));
@@ -3862,7 +3878,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const flushRighe = async () => { clearTimeout(tRighe); if (inAttesa.size || salvandoRighe) await salvaRighe(); };
   /** Mostra sulla carta: collega la colonna k a uno strato del design, o ne aggiunge uno adatto; il design cambia per tutte le sue carte. */
   const compatibile = (c, e) => (['icone', 'icona', 'costo'].includes(c.tipo) ? e.tipo === 'costo' : c.tipo === 'immagine' ? e.tipo === 'immagine' && !IMMAGINE_FISSA(e) : c.tipo === 'numero' ? ['testo', 'ripeti', 'stat'].includes(e.tipo) : e.tipo === 'testo');
-  const prop = (e) => ({ testo: 'contenuto', immagine: 'immagine', costo: 'icone', ripeti: 'quantità', stat: 'valore' }[e.tipo] || 'valore');
+  const prop = (e) => ({ testo: tr('x.carte.prop_contenuto'), immagine: tr('x.carte.tipo_immagine'), costo: tr('x.carte.prop_icone'), ripeti: tr('x.carte.prop_quantita'), stat: tr('x.carte.valore_min') }[e.tipo] || tr('x.carte.valore_min'));
   const toccaDesign = (fai) => {
     const att = fg?.attiva(), v = designRiga(att);
     // senza design del mazzo ogni carta ha il suo: cambia tutte quelle con lo stesso template della riga (e l'annullamento le salva tutte)
@@ -3891,19 +3907,19 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const spazioIcone = (v, c) => {
     const F = dimFormato(v.formato), W = F.w, H = F.h, costo = c.k === 'costo' || /cost/i.test(c.nome || ''), campo = c.k === 'costo' ? {} : { campo: c.k };
     const id = `${c.k}-${Date.now().toString(36)}`, t = tpl[v.template]?.spazi?.[costo ? 'costo' : 'risorse'];
-    if (t) return { el: { id, tipo: 'costo', ...campo, ...t }, dove: 'nello spazio del modello' };
+    if (t) return { el: { id, tipo: 'costo', ...campo, ...t }, dove: tr('x.carte.dove_modello') };
     const tocca = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     if (costo) {
       const h = Math.round(H * 0.075), w = Math.round(4 * (h + 6)), box = { x: Math.round(W * 0.95) - w, y: Math.round(H * 0.04), w, h };
       const sotto = v.elementi.filter((e) => e.tipo === 'testo' && !e.nascosto && tocca(e, box));
       if (sotto.length) box.y = Math.round(Math.max(...sotto.map((e) => e.y + e.h)) + H * 0.01);
       for (let i = 0; i < 6 && v.elementi.some((e) => e.tipo === 'costo' && tocca(e, box)); i++) box.y += Math.round(h + H * 0.01);   // un altro spazio di icone: si scende
-      return { el: { id, tipo: 'costo', ...campo, ...box, allinea: 'right', max: 6 }, dove: sotto.length ? 'in alto a destra, sotto il titolo' : 'in alto a destra' };
+      return { el: { id, tipo: 'costo', ...campo, ...box, allinea: 'right', max: 6 }, dove: sotto.length ? tr('x.carte.dove_adx_titolo') : tr('x.carte.dove_adx') };
     }
     const h = Math.round(H * 0.06), corpoT = v.elementi.find((e) => e.campo === 'testo'), box = { x: Math.round(W * 0.06), y: Math.round((corpoT ? corpoT.y : H * 0.72) - H * 0.015 - h), w: Math.round(W * 0.6), h };
     for (let i = 0; i < 6 && v.elementi.some((e) => e.tipo === 'costo' && tocca(e, box)); i++) box.y -= Math.round(h + H * 0.01);   // sopra le risorse che ci sono già
     const arte = v.elementi.some((e) => e.tipo === 'immagine' && e.campo === 'illustrazione' && tocca(e, box));
-    return { el: { id, tipo: 'costo', ...campo, ...box, allinea: 'left', max: 8, ...(arte ? { fondo: 'pillola' } : {}) }, dove: 'sopra il testo, a sinistra' };
+    return { el: { id, tipo: 'costo', ...campo, ...box, allinea: 'left', max: 8, ...(arte ? { fondo: 'pillola' } : {}) }, dove: tr('x.carte.dove_sopra') };
   };
   /** M58.4: dove va la colonna k rilasciata nel punto p di Design: l'elemento adatto sotto il puntatore, o un nuovo strato centrato lì. */
   const doveColonna = (k, p) => {
@@ -3941,13 +3957,13 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     svg: (id, retro) => {
       const p = progDi(id);
       if (retro && p.retro) { const v = p.retro.versioni[p.retro.attiva]; return svgCarta(v.elementi, p.retro.dati, palDi(v, p.retro.dati), lib, { formato: v.formato }); }
-      if (retro) { const x = deck() ? designPer(mazzo.design.dorsi, p.dati) : null; if (x && Array.isArray(x.elementi) && x.elementi.length) { const dx = dorsoDellaCarta(x) ? p.dati : x.dati || {}; return svgCarta(x.elementi, dx, palDi(x, dx), lib, { formato: x.formato }); } const s = x?.src || dorsoMazzo(); return s ? `<img src="${esc(s)}" alt="Dorso">` : `<div class="fg-senza-dorso">${tr('d.nessun_dorso')}</div>`; }
+      if (retro) { const x = deck() ? designPer(mazzo.design.dorsi, p.dati) : null; if (x && Array.isArray(x.elementi) && x.elementi.length) { const dx = dorsoDellaCarta(x) ? p.dati : x.dati || {}; return svgCarta(x.elementi, dx, palDi(x, dx), lib, { formato: x.formato }); } const s = x?.src || dorsoMazzo(); return s ? `<img src="${esc(s)}" alt="${tr('d.dorso_2')}">` : `<div class="fg-senza-dorso">${tr('d.nessun_dorso')}</div>`; }
       const v = verDi(p); return svgCarta(v.elementi, p.dati, palDi(v, p.dati), lib, { formato: v.formato });
     },
     rett: (id, retro) => { const p = progDi(id), v = retro ? (p.retro ? p.retro.versioni[p.retro.attiva] : { elementi: [] }) : verDi(p), F = dimFormato(v.formato); return { W: F.w, H: F.h, el: v.elementi.filter((e) => !e.nascosto).map((e) => (e.tipo === 'costo' && !e.campo ? { ...e, campo: 'costo' } : e)) }; },
     mini: (id) => { const c = base.carte.find((x) => x.id === id); if (!c?.immagine) return ''; const u = raw(g, c.immagine); return versioneImg[id] ? `${u}${u.includes('?') ? '&' : '?'}v=${versioneImg[id]}` : u; },
     palette: () => [...new Set(Object.values(palDi(designRiga(fg?.attiva()), {})).filter((x) => /^#[0-9a-f]{6}$/i.test(x)).map((x) => x.toUpperCase()))],
-    nomeDesign: () => { const v = designRiga(fg?.attiva()); return v.nome || tpl[v.template]?.nome || 'questo design'; },
+    nomeDesign: () => { const v = designRiga(fg?.attiva()); return v.nome || tpl[v.template]?.nome || tr('x.carte.questo_design'); },
     strati: (c) => designRiga(fg?.attiva()).elementi.filter((e) => compatibile(c, e)).map((e) => ({ id: e.id, nome: nomeStrato(e), prop: prop(e), campo: e.tipo === 'costo' ? e.campo || 'costo' : e.campo })),
     mostra: (k, elId, apri, pos) => {   // pos {x, y}: dove va il nuovo strato (M58.4, colonna trascinata sulla carta)
       const c = fg.colonne().find((x) => x.k === k && x.fonte !== 'gioco');
@@ -3975,7 +3991,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     },
     salvaMazzo,
     nuova: async ({ prepara, versione } = {}) => {
-      const n = base.carte.length + 1, p = { id: '', attiva: 0, versioni: [{ template: 'creatura', elementi: copia(TPL.creatura.elementi) }], dati: { ...datiVuoti(), nome: `Carta ${n}` } };
+      const n = base.carte.length + 1, p = { id: '', attiva: 0, versioni: [{ template: 'creatura', elementi: copia(TPL.creatura.elementi) }], dati: { ...datiVuoti(), nome: tr('mazzo.carta', { n }) } };
       if (!deck()) { const v = verDi(prog); p.versioni = [{ template: v.template, formato: v.formato, elementi: copia(v.elementi.filter((e) => !(e.tipo === 'immagine' && e.bloccato && e.id === 'base' && v.template === 'esistente'))) }]; if (!p.versioni[0].elementi.length) p.versioni = [{ template: 'creatura', elementi: copia(TPL.creatura.elementi) }]; }
       if (versione) p.versioni = [copia(versione)];   // M58.8: il fronte scelto nella domanda dei 3 template
       if (collAttiva) { p.dati.collezione = collAttiva; if (!deck()) p.versioni = p.versioni.map((v) => scalaVer(v, collDi(collAttiva)?.formato || v.formato)); }   // M57.7
@@ -3987,7 +4003,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       statoSalva('salvo');
       const nuovi = [];
       for (const id of ids) {
-        const p = copia(progDi(id)); p.id = ''; p.dati.nome = `${p.dati.nome} (copia)`.slice(0, 80);
+        const p = copia(progDi(id)); p.id = ''; p.dati.nome = tr('x.carte.nome_copia_par', { x: p.dati.nome }).slice(0, 80);
         const nid = await salvaRiga2(p), o = idsRighe().filter((x) => x !== nid);
         o.splice(o.indexOf(dopoDi || id) + 1, 0, nid); mazzo.ordine = ordineIntero(o); nuovi.push(nid);
       }
@@ -4058,7 +4074,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       facceMini = Object.fromEntries(['fronte', 'retro'].map((fa) => { const qui = faccia; faccia = fa; const v = ver(), x = svgCarta(v.elementi, d(), palDi(v, d()), lib, { formato: v.formato }); faccia = qui; return [fa, x]; }));
     } else { clearTimeout(facceAtt); facceAtt = setTimeout(() => { facceMini = null; if (page.isConnected) facce(); }, 1000 - (ora - facceT)); }
     const r = faccia === 'retro' && !prog.retro ? dorsoInModifica().regola : null;
-    const nota = faccia !== 'retro' ? '' : prog.retro || dorsoDellaCarta(dorsoInModifica()) ? 'Retro di questa carta' : r ? `Il retro delle carte con ${testoRegola(r, mazzo.campi)}` : tr('d.il_retro_e_uguale_per_tutte_le_carte_del');
+    const nota = faccia !== 'retro' ? '' : prog.retro || dorsoDellaCarta(dorsoInModifica()) ? tr('x.carte.retro_questa') : r ? tr('x.carte.retro_regola', { x: testoRegola(r, mazzo.campi) }) : tr('d.il_retro_e_uguale_per_tutte_le_carte_del');
     b.innerHTML = `${nota ? `<small class="ce-facce-nota">${esc(nota)}</small>` : ''}<div class="ce-facce-seg" role="group" aria-label="${tr('d.faccia')}">${[['fronte', tr('d.fronte')], ['retro', tr('d.retro')]].map(([k, n]) => `<button type="button" data-faccia="${k}" aria-pressed="${faccia === k}" title="${n} (Tab)"><span class="ce-facce-mini">${facceMini[k]}</span>${n}</button>`).join('')}</div>`;
     b.querySelectorAll('[data-faccia]').forEach((x) => x.addEventListener('click', () => { if (x.dataset.faccia !== faccia) giraFaccia(); }));
   };
@@ -4077,7 +4093,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     if (generando || !lista.length) return;
     const stato = generando = { annulla: false }, box = document.createElement('div');
     box.className = 'ce-retri'; box.setAttribute('role', 'status');
-    box.innerHTML = `<span data-r-testo>Retro 1 di ${lista.length}</span><progress max="${lista.length}" value="0"></progress><button type="button" class="btn ghost small" data-r-annulla>${tr('d.annulla')}</button>`;
+    box.innerHTML = `<span data-r-testo>${tr('x.carte.retro_i_di', { i: 1, n: lista.length })}</span><progress max="${lista.length}" value="0"></progress><button type="button" class="btn ghost small" data-r-annulla>${tr('d.annulla')}</button>`;
     box.querySelector('[data-r-annulla]').addEventListener('click', () => { stato.annulla = true; });
     page.append(box);
     let fatti = 0;
@@ -4086,13 +4102,13 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       await api(`/api/carte-editor/mazzo?g=${enc(g)}`, { method: 'POST', body: JSON.stringify(mazzo) });   // la firma che il server confronta
       for (const { id, dati, x } of lista) {
         if (stato.annulla) break;
-        box.querySelector('[data-r-testo]').textContent = `Retro ${fatti + 1} di ${lista.length}`;
+        box.querySelector('[data-r-testo]').textContent = tr('x.carte.retro_i_di', { i: fatti + 1, n: lista.length });
         const firma = firmaDorso(x), immagine = await rasterizza(svgCarta(x.elementi, dati, palDi(x, dati), { ...lib, esporta: true }, { formato: x.formato }), pxDi(x));
         await api(`/api/carte-editor/dorso-carta?g=${enc(g)}&id=${enc(id)}`, { method: 'POST', body: JSON.stringify({ dorso: { id: x.id, firma }, immagine }) });
         (base.dorsiCarta ||= {})[id] = { id: x.id, firma };
         box.querySelector('progress').value = ++fatti;
       }
-      toast(fatti < lista.length ? `Retro generati: ${fatti} di ${lista.length}. Gli altri con Genera i retro, nella vista Mazzo` : `Retro generati: ${fatti} · nel gioco alla prossima Prova il gioco`);
+      toast(fatti < lista.length ? tr('x.carte.retri_parziali', { a: fatti, n: lista.length }) : tr('x.carte.retri_fatti', { n: fatti }));
     } catch (e) { toast(tr('av.retro_no', { e: e.message }), true); } finally { box.remove(); generando = null; if (vista === 'mazzo') vistaMazzoPaint(); }
   };
   tutto();
@@ -4174,7 +4190,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   const salvaCarta = async (f = firma(), { immagini = false } = {}) => {
     if (salvandoCarta) return;
     salvata = f; gesto = false;
-    if (!prog.dati.nome?.trim()) { statoSalva('errore', 'manca il nome della carta', () => { salvata = ''; }); return; }
+    if (!prog.dati.nome?.trim()) { statoSalva('errore', tr('x.carte.manca_nome'), () => { salvata = ''; }); return; }
     const differita = !immagini && Boolean(prog.id) && base.carte.some((c) => c.id === prog.id);
     salvandoCarta = true; if (!immagini) statoSalva('salvo');
     try {
@@ -4234,12 +4250,12 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         const url = URL.createObjectURL(pdfDaJpeg(await rasterizza(svg(true), px), px, Math.round(px * (f.h + 2 * ABB) / (f.w + 2 * ABB)), f.w / 10, f.h / 10));
         scarica(url, `${nome}.pdf`); setTimeout(() => URL.revokeObjectURL(url), 5000);
       } else scarica(await rasterizza(svg(false), pxDi(v), k === 'png' ? 'image/png' : 'image/jpeg'), `${nome}.${k === 'png' ? 'png' : 'jpg'}`);
-      toast(k === 'pdf' ? tr('d.pdf_da_stampa_la_carta_piu_3_mm_di_abbon') : `Esportata in ${k.toUpperCase()}, 300 dpi`);
+      toast(k === 'pdf' ? tr('d.pdf_da_stampa_la_carta_piu_3_mm_di_abbon') : tr('x.carte.esportata', { k: k.toUpperCase() }));
     } catch (e) { toast(tr('av.export_no', { e: e.message }), true); }
   };
   const salvaComeTemplate = async () => {
     const v = designRiga(fg?.attiva()), dd = fg?.attiva() ? progDi(fg.attiva()).dati : d();
-    const nome = prompt(tr('d.nome_del_template'), `${v.nome || tpl[v.template]?.nome || 'Template'} · ${dd.nome}`);
+    const nome = prompt(tr('d.nome_del_template'), `${v.nome || tpl[v.template]?.nome || tr('x.carte.template_uno')} · ${dd.nome}`);
     if (!nome?.trim()) return;
     try {
       const t = await api('/api/carte-editor/template', { method: 'POST', body: JSON.stringify({ nome, elementi: v.elementi, palette: palDi(v, dd) }) });
@@ -4281,7 +4297,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     const ids = idsRighe(), nomi = nomiFile(ids), file = [], box = avanzamento('');
     try {
       for (const [i, id] of ids.entries()) {
-        box.textContent = `Carta ${i + 1} di ${ids.length}`;
+        box.textContent = tr('x.carte.carta_i_di_min', { i: i + 1, n: ids.length });
         const { svg, v } = svgFronte(id);
         file.push(k === 'svg' ? { nome: `${nomi[i]}.svg`, dati: await svgAutonomo(svg) } : { nome: `${nomi[i]}.${k === 'png' ? 'png' : 'jpg'}`, dati: await rasterizza(svg, pxDi(v), k === 'png' ? 'image/png' : 'image/jpeg', true) });
       }
@@ -4303,7 +4319,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         const cv = Object.assign(document.createElement('canvas'), { width: CW * 10, height: CH * 7 }), cx = cv.getContext('2d');
         cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cv.width, cv.height);
         for (const [i, id] of parte.entries()) {
-          box.textContent = `Tabletop Simulator: carta ${s * 69 + i + 1} di ${ids.length}`;
+          box.textContent = tr('x.carte.tts_carta', { i: s * 69 + i + 1, n: ids.length });
           await disegna(cx, await rasterizza(svgFronte(id).svg, CW, 'image/png', true), (i % 10) * CW, Math.floor(i / 10) * CH);
           const p = progDi(id), cid = (s + 1) * 100 + i;
           for (let n = 0; n < (p.dati.copie || 1); n++) { deckIds.push(cid); carte.push({ Name: 'Card', Nickname: p.dati.nome || '', Description: p.dati.testo || '', CardID: cid, Transform: { posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 180, rotZ: 180, scaleX: 1, scaleY: 1, scaleZ: 1 } }); }
@@ -4319,29 +4335,29 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       file.push({ nome: 'dorso.jpg', dati: await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.9)) });
       const nome = g;
       file.push({ nome: `${slugify(g) || 'mazzo'}.json`, dati: JSON.stringify({ SaveName: nome, ObjectStates: [{ Name: 'DeckCustom', Nickname: nome, Transform: { posX: 0, posY: 1, posZ: 0, rotX: 0, rotY: 180, rotZ: 180, scaleX: 1, scaleY: 1, scaleZ: 1 }, DeckIDs: deckIds, CustomDeck: deck, ContainedObjects: carte }] }, null, 2) });
-      file.push({ nome: 'LEGGIMI.txt', dati: [`Tabletop Simulator · ${nome} · ${deckIds.length} carte (${ids.length} diverse)`, '',
+      file.push({ nome: 'LEGGIMI.txt', dati: [tr('x.carte.tts_titolo', { nome, n: deckIds.length, d: ids.length }), '',
         tr('d.il_modo_piu_semplice_senza_toccare_file'),
-        `1. In Tabletop Simulator: Oggetti › Componenti › Personalizzati › Mazzo, e cliccalo sul tavolo.`,
-        `2. Faccia: carica fronti-1.jpg (con Carica › File locale, poi «Cloud»). Dorso: dorso.jpg.`,
-        `3. Larghezza 10, Altezza 7, Numero ${Math.min(69, ids.length)}. «Dorso nascosto» acceso. Importa.`,
-        ...(Object.keys(deck).length > 1 ? [`   Con più di 69 carte ci sono più fogli (fronti-2.jpg, …): un mazzo per foglio.`] : []), '',
+        tr('x.carte.tts_1'),
+        tr('x.carte.tts_2'),
+        tr('x.carte.tts_3', { n: Math.min(69, ids.length) }),
+        ...(Object.keys(deck).length > 1 ? [tr('x.carte.tts_fogli')] : []), '',
         tr('d.con_l_oggetto_salvato_le_copie_e_i_nomi_'),
-        `1. Carica fronti-*.jpg e dorso.jpg nel Cloud di Tabletop Simulator (o su un sito di immagini) e copia i loro link.`,
-        `2. Nel file ${slugify(g) || 'mazzo'}.json sostituisci "fronti-1.jpg" e "dorso.jpg" con quei link.`,
-        '3. Metti il file in Documenti/My Games/Tabletop Simulator/Saves/Saved Objects e aprilo da Oggetti › Oggetti salvati.', ''].join('\r\n') });
+        tr('x.carte.tts_o1'),
+        tr('x.carte.tts_o2', { f: slugify(g) || 'mazzo' }),
+        tr('x.carte.tts_o3'), ''].join('\r\n') });
       const url = URL.createObjectURL(await scriviZip(file));
       scarica(url, `${slugify(g) || 'carte'}-tabletop-simulator.zip`); setTimeout(() => URL.revokeObjectURL(url), 5000);
       toast(tr('av.tts', { n: deckIds.length }));
     } catch (e) { toast(tr('av.export_no', { e: e.message }), true); } finally { box.remove(); }
   };
   const menuZip = (b) => {
-    const p = menuPop(b, `<div class="fg-menu" role="menu"><span class="fg-menu-tit">${tr('d.immagini_delle_carte_in_zip')}</span>${voce('z-png', 'PNG <span class="hint">300 dpi, trasparenze</span>')}${voce('z-jpeg', 'JPEG <span class="hint">300 dpi, più leggere</span>')}${voce('z-svg', 'SVG <span class="hint">vettoriali, si modificano</span>')}</div>`, 260);
+    const p = menuPop(b, `<div class="fg-menu" role="menu"><span class="fg-menu-tit">${tr('d.immagini_delle_carte_in_zip')}</span>${voce('z-png', `PNG <span class="hint">${tr('x.carte.zip_png')}</span>`)}${voce('z-jpeg', `JPEG <span class="hint">${tr('x.carte.zip_jpeg')}</span>`)}${voce('z-svg', `SVG <span class="hint">${tr('x.carte.zip_svg')}</span>`)}</div>`, 260);
     p.addEventListener('click', (ev) => { const k = ev.target.closest('[data-mf]')?.dataset.mf; if (k) { chiudiPopover(); esportaZip(k.slice(2)); } });
   };
   const svuotaProgetto = async () => {
     const f = await inDati(), ids = idsRighe();
     if (!ids.length) { toast(tr('d.il_progetto_e_gia_vuoto')); return; }
-    if (!(await f.conferma(tr('d.svuota_il_progetto'), `Le ${ids.length} carte escono dal mazzo (restano recuperabili in asset/carte/_eliminate). Colonne e design restano.`, `Elimina ${ids.length} carte`))) return;
+    if (!(await f.conferma(tr('d.svuota_il_progetto'), tr('x.carte.svuota_testo', { n: ids.length }), tr('x.carte.elimina_n_carte', { n: ids.length })))) return;
     try { await flushRighe(); await ctxFoglio().elimina(ids); salvaMazzo(); f.paint(); toast(tr('av.eliminate', { n: ids.length })); } catch (e) { toast(e.message, true); }
   };
   const voce = (k, testo, extra = '') => `<button type="button" role="menuitem" data-mf="${k}"${extra}>${testo}</button>`;
@@ -4365,9 +4381,9 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   };
   const menuStampa = (b) => {
     const id = fg?.attiva();
-    const p = menuPop(b, `<div class="fg-menu" role="menu"><span class="fg-menu-tit">${tr('d.stampa')}</span>${voce('pdf', 'Foglio PDF <span class="hint">stampa e taglia a casa</span>')}
+    const p = menuPop(b, `<div class="fg-menu" role="menu"><span class="fg-menu-tit">${tr('d.stampa')}</span>${voce('pdf', `${tr('x.carte.foglio_pdf')} <span class="hint">${tr('x.carte.stampa_casa')}</span>`)}
       <hr><span class="fg-menu-tit">${tr('d.file')}</span>${voce('zip', tr('d.immagini_in_zip'))}${voce('tts', 'Tabletop Simulator')}
-      ${id ? `<span class="fg-menu-tit">Questa carta · ${esc(progDi(id).dati.nome || '')}</span>${voce('png', 'PNG')}${voce('jpeg', 'JPEG')}${voce('pdf1', 'PDF da stampa <span class="mono hint">abbondanza 3 mm · crocini</span>')}` : ''}
+      ${id ? `<span class="fg-menu-tit">${tr('d.questa_carta')} · ${esc(progDi(id).dati.nome || '')}</span>${voce('png', 'PNG')}${voce('jpeg', 'JPEG')}${voce('pdf1', `${tr('x.carte.pdf_stampa')} <span class="mono hint">${tr('x.carte.abb_crocini')}</span>`)}` : ''}
       <hr><span class="fg-menu-tit">${tr('d.online')}</span>${voce('digital', tr('d.gioca_nella_digital_version'))}</div>`, 300);
     p.addEventListener('click', (ev) => {
       const k = ev.target.closest('[data-mf]:not(:disabled)')?.dataset.mf;

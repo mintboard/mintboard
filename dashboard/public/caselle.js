@@ -1,26 +1,26 @@
 // M14: l'editor delle caselle (richiesta 18 di Design). Tela SVG con forme, tratte e percorsi; la bozza si salva da sola
 // in giochi/<g>/caselle-bozza.json e il motore la riceve solo con Applica (modello M13).
-import { esc, bozzaVuota, controllaBozza, righeEffetti, percorsoDi, TIPI_EFFETTO, grigliaPredefinita, chiaviGriglia, viciniGriglia, geometriaGriglia, celleAccese, distribuisci, numeriCatan, latoChiave, territoriVuoti, viciniTerritori, centroRegione, areaRegione, unisciRegioni, generaMappa, formaGruppi, infoGruppo, rapportoEquilibrio, collegaIsole, territoriDaMappa } from './lib.js';
+import { esc, bozzaVuota, controllaBozza, righeEffetti, percorsoDi, TIPI_EFFETTO, SOLO_PERCORSO, grigliaPredefinita, chiaviGriglia, viciniGriglia, geometriaGriglia, celleAccese, distribuisci, numeriCatan, latoChiave, territoriVuoti, viciniTerritori, centroRegione, areaRegione, unisciRegioni, generaMappa, formaGruppi, infoGruppo, rapportoEquilibrio, collegaIsole, territoriDaMappa, nomeEffetto, nomeForma } from './lib.js';
 import { allinea as allineaEls, barraAllinea } from './canva.js';
-import { t as tr } from './lingua.js';
+import { t as tr, locale } from './lingua.js';
 import { VISTE, simula, coppieConfuse, coloriSicuri, filtriSVG, nomeColore } from './daltonismo.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const GRIGLIA = 16;
 const snap = (v) => Math.round(v / GRIGLIA) * GRIGLIA;
-const NOMI_FORMA = { quadrato: 'quadrato', cerchio: 'cerchio', triangolo: 'triangolo', rettangolo: 'rettangolo' };
+
 const STRUMENTI = [
-  ['V', 'seleziona', 'Seleziona'], ['C', 'cerchio', 'Cerchio'], ['Q', 'quadrato', 'Quadrato'], ['T', 'triangolo', 'Triangolo'], ['R', 'rettangolo', 'Rettangolo'],
-  ['-'], ['L', 'collega', 'Collega due caselle (tratta)'], ['P', 'percorso', 'Caselle in fila (percorso)'], ['H', 'mano', 'Mano (o spazio tenuto premuto)'],
+  ['V', 'seleziona', tr('x.caselle.seleziona')], ['C', 'cerchio', tr('x.caselle.cerchio')], ['Q', 'quadrato', tr('x.caselle.quadrato')], ['T', 'triangolo', tr('x.caselle.triangolo')], ['R', 'rettangolo', tr('x.caselle.rettangolo')],
+  ['-'], ['L', 'collega', tr('x.caselle.collega')], ['P', 'percorso', tr('x.caselle.percorso_str')], ['H', 'mano', tr('x.caselle.mano')],
 ];
 const STRUMENTI_GRIGLIA = [
-  ['V', 'seleziona', 'Seleziona'], ['B', 'pennello', 'Pennello del terreno'], ['E', 'gomma', 'Gomma: spegne o riaccende una cella'], ['N', 'numero', 'Numero'], ['U', 'bonus', 'Bonus o azione'],
-  ['-'], ['L', 'lato', 'Chiudi un lato (muro, fiume)'], ['H', 'mano', 'Mano (o spazio tenuto premuto)'],
+  ['V', 'seleziona', tr('x.caselle.seleziona')], ['B', 'pennello', tr('x.caselle.pennello')], ['E', 'gomma', tr('x.caselle.gomma')], ['N', 'numero', tr('d.numero')], ['U', 'bonus', tr('x.caselle.bonus_azione')],
+  ['-'], ['L', 'lato', tr('x.caselle.lato')], ['H', 'mano', tr('x.caselle.mano')],
 ];
 const STRUMENTI_TERRITORI = [
-  ['V', 'seleziona', 'Seleziona (sposta i vertici)'], ['D', 'disegna', 'Disegna regione: clic per i vertici, doppio clic chiude'], ['K', 'dividi', 'Dividi: una linea attraverso una regione'], ['M', 'unisci', 'Unisci due regioni vicine'],
-  ['S', 'mare', 'Via mare: collega due regioni lontane'], ['G', 'gruppo', 'Gruppo: dipingi le regioni del gruppo scelto'], ['F', 'partenza', 'Partenza (Alt + clic toglie)'], ['-'], ['H', 'mano', 'Mano (o spazio tenuto premuto)'],
+  ['V', 'seleziona', tr('x.caselle.seleziona_v')], ['D', 'disegna', tr('x.caselle.disegna')], ['K', 'dividi', tr('x.caselle.dividi')], ['M', 'unisci', tr('x.caselle.unisci')],
+  ['S', 'mare', tr('x.caselle.mare')], ['G', 'gruppo', tr('x.caselle.gruppo_str')], ['F', 'partenza', tr('x.caselle.partenza_str')], ['-'], ['H', 'mano', tr('x.caselle.mano')],
 ];
 const ICONA_STRUMENTO = {
   disegna: '<path d="M4 18L9 5l7 4 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4" cy="18" r="1.8" fill="currentColor"/><circle cx="9" cy="5" r="1.8" fill="currentColor"/>',
@@ -73,19 +73,19 @@ export async function viewCaselle(page, g, D) {
   let appunti = null;
 
   page.innerHTML = `<div class="ec" data-ec>
-    <header class="ec-top">${prog ? `<a class="btn ghost small" href="#/crea/mappa">← Progetti</a><input class="ec-nome-prog" data-nome-prog value="${esc(g.nome || dati.progetto?.nome || '')}" aria-label="Nome del progetto" maxlength="80"><span class="mono hint" data-salvato>salvato</span>` : '<b class="ec-titolo">Caselle</b><span class="hint">la struttura del tabellone, prima di template e tema</span>'}
+    <header class="ec-top">${prog ? `<a class="btn ghost small" href="#/crea/mappa">${tr('x.caselle.progetti')}</a><input class="ec-nome-prog" data-nome-prog value="${esc(g.nome || dati.progetto?.nome || '')}" aria-label="${tr('x.caselle.nome_progetto')}" maxlength="80"><span class="mono hint" data-salvato>${tr('x.caselle.salvato')}</span>` : `<b class="ec-titolo">${tr('x.caselle.titolo')}</b><span class="hint">${tr('x.caselle.sottotitolo')}</span>`}
       <span class="spacer"></span>
-      <button class="btn ghost small icon" data-undo title="Annulla (Ctrl+Z)" aria-label="Annulla">↶</button>
-      <button class="btn ghost small icon" data-redo title="Rifai (Ctrl+Shift+Z)" aria-label="Rifai">↷</button>
+      <button class="btn ghost small icon" data-undo title="${tr('x.caselle.annulla_z')}" aria-label="${tr('d.annulla')}">↶</button>
+      <button class="btn ghost small icon" data-redo title="${tr('x.caselle.rifai_z')}" aria-label="${tr('x.caselle.rifai')}">↷</button>
       ${prog ? '' : `<span class="ec-stato" data-stato role="status"></span>
-      <button class="btn ghost small" data-salva-lib title="Salva il contenitore aperto (tabellone o plancia) in I miei asset, per usarlo in altri giochi">Salva in I miei asset</button>
-      <button class="btn ink" data-applica>Applica</button>`}</header>
+      <button class="btn ghost small" data-salva-lib title="${tr('x.caselle.salva_lib_nota')}">${tr('x.caselle.salva_lib')}</button>
+      <button class="btn ink" data-applica>${tr('d.applica')}</button>`}</header>
     <div class="ec-corpo">
-      <nav class="ec-strumenti" aria-label="Strumenti">${STRUMENTI.map(([k, id, nome]) => (k === '-' ? '<hr>' : `<button type="button" class="ec-str" data-tool="${id}" title="${nome} (${k === 'H' ? 'spazio' : k})" aria-label="${nome}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${ICONA_STRUMENTO[id]}</svg></button>`)).join('')}</nav>
+      <nav class="ec-strumenti" aria-label="${tr('x.caselle.strumenti')}">${STRUMENTI.map(([k, id, nome]) => (k === '-' ? '<hr>' : `<button type="button" class="ec-str" data-tool="${id}" title="${nome} (${k === 'H' ? tr('x.caselle.spazio_tasto') : k})" aria-label="${nome}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${ICONA_STRUMENTO[id]}</svg></button>`)).join('')}</nav>
       <section class="ec-tela-box">
-        <div class="ec-schede" role="tablist">${b.contenitori.map((k) => `<button role="tab" class="ec-scheda" data-cont="${k.id}">${esc(k.nome)}<i class="ec-modo" data-modo-chip="${k.id}"></i></button>`).join('')}<span class="ec-nota" data-nota-cont></span></div>
+        <div class="ec-schede" role="tablist">${b.contenitori.map((k) => `<button role="tab" class="ec-scheda" data-cont="${esc(k.id)}">${esc(k.nome)}<i class="ec-modo" data-modo-chip="${esc(k.id)}"></i></button>`).join('')}<span class="ec-nota" data-nota-cont></span></div>
         <div class="ec-banner" data-banner hidden></div>
-        <svg class="ec-tela" data-tela tabindex="-1" aria-label="Tela delle caselle"><defs>
+        <svg class="ec-tela" data-tela tabindex="-1" aria-label="${tr('x.caselle.tela')}"><defs>
           <pattern id="ec-punti" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="ec-punto"/></pattern>
           <marker id="ec-freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ec-freccia-punta"/></marker></defs>
           <rect class="ec-fondo" x="-5000" y="-5000" width="10000" height="10000" fill="url(#ec-punti)" data-fondo/>
@@ -93,14 +93,14 @@ export async function viewCaselle(page, g, D) {
         <div class="ec-vuoto" data-vuoto hidden></div>
         <div class="ec-vassoio" data-vassoio hidden></div>
         <span class="dv-etichetta dv-etichetta-basso mono" data-dv-etichetta hidden></span>
-        <div class="ec-zoom"><div class="dv-box" data-vista-box></div><button class="btn ghost small" data-zoom="-1" aria-label="Riduci">−</button><span class="mono" data-zoom-v>100 %</span><button class="btn ghost small" data-zoom="1" aria-label="Ingrandisci">+</button><button class="btn ghost small" data-adatta title="Adatta" aria-label="Adatta alla finestra">⤢</button></div>
+        <div class="ec-zoom"><div class="dv-box" data-vista-box></div><button class="btn ghost small" data-zoom="-1" aria-label="${tr('x.caselle.riduci')}">−</button><span class="mono" data-zoom-v>100 %</span><button class="btn ghost small" data-zoom="1" aria-label="${tr('x.caselle.ingrandisci')}">+</button><button class="btn ghost small" data-adatta title="${tr('x.caselle.adatta')}" aria-label="${tr('x.caselle.adatta_fin')}">⤢</button></div>
       </section>
-      <aside class="ec-pannello" data-pannello aria-label="Proprietà"></aside>
+      <aside class="ec-pannello" data-pannello aria-label="${tr('x.caselle.proprieta')}"></aside>
     </div>
-    <p class="ec-stretto">Apri su uno schermo più grande per modificare le caselle.</p></div>`;
+    <p class="ec-stretto">${tr('x.caselle.stretto')}</p></div>`;
   const svg = $('[data-tela]', page), mondo = $('[data-mondo]', page), pan = $('[data-pannello]', page);
   // M19.2: il nome del progetto si cambia nella testata (Invio o uscendo dal campo)
-  $('[data-nome-prog]', page)?.addEventListener('change', async (e) => { const nome = e.target.value.trim(); if (!nome) return; try { await api(`/api/libreria?id=${enc(g.progetto)}&tipo=mappa`, { method: 'PATCH', body: JSON.stringify({ nome }) }); salvato('salvato'); } catch (err) { toast(err.message, true); } });
+  $('[data-nome-prog]', page)?.addEventListener('change', async (e) => { const nome = e.target.value.trim(); if (!nome) return; try { await api(`/api/libreria?id=${enc(g.progetto)}&tipo=mappa`, { method: 'PATCH', body: JSON.stringify({ nome }) }); salvato(tr('x.caselle.salvato')); } catch (err) { toast(err.message, true); } });
   $('[data-nome-prog]', page)?.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); e.stopPropagation(); });
 
   // ---------- dati ----------
@@ -111,7 +111,7 @@ export async function viewCaselle(page, g, D) {
   const prima = () => { storia.push(JSON.stringify(b)); if (storia.length > 60) storia.shift(); futuro = []; };
   const cambiato = () => { sporca = true; b.modificata = new Date().toISOString(); banner = false; aggiorna(); };
   const salvato = (t) => { const el = $('[data-salvato]', page); if (el) el.textContent = t; };
-  const salva = async () => { if (!sporca) return; sporca = false; salvato('salvo…'); try { await api(`/api/caselle?${qp}`, { method: 'PUT', body: JSON.stringify(b) }); salvato('salvato'); } catch (e) { sporca = true; salvato('non salvato'); toast(e.message, true); } };
+  const salva = async () => { if (!sporca) return; sporca = false; salvato(tr('x.caselle.salvo')); try { await api(`/api/caselle?${qp}`, { method: 'PUT', body: JSON.stringify(b) }); salvato(tr('x.caselle.salvato')); } catch (e) { sporca = true; salvato(tr('x.caselle.non_salvato')); toast(e.message, true); } };
   const timer = setInterval(salva, 2000);   // la bozza si salva da sola ogni 2 s
   const via = () => { clearInterval(timer); salva(); window.removeEventListener('keydown', tasti); window.removeEventListener('keyup', suTasti); };
   window.addEventListener('hashchange', via, { once: true });
@@ -121,7 +121,7 @@ export async function viewCaselle(page, g, D) {
   // ---------- disegno della tela ----------
   const testoCasella = (c) => {
     const righe = righeEffetti(c.effetti);
-    return { nome: c.nome || '', righe: righe.length > 3 ? [...righe.slice(0, 3), `+${righe.length - 3} effetto`] : righe };
+    return { nome: c.nome || '', righe: righe.length > 3 ? [...righe.slice(0, 3), `${tr('x.caselle.piu_effetti', { n: righe.length - 3 })}`] : righe };
   };
   const tronca = (t, w, px = 7) => { const max = Math.max(3, Math.floor((w - 20) / px)); return t.length > max ? `${t.slice(0, max - 1)}…` : t; };
   const mono = (t) => esc(t).replace(/([+−-]?\d+)/g, '<tspan class="ec-mono">$1</tspan>');
@@ -151,16 +151,16 @@ export async function viewCaselle(page, g, D) {
     const py = c.y + c.h - (tri ? 12 : 14), px0 = tri || cer ? c.x + c.w / 2 - (Math.min(n, 6) - 1) * 8 : c.x + 16;
     const posti = n > 6 ? `<circle cx="${px0}" cy="${py}" r="6" class="ec-posto"/><text x="${px0 + 10}" y="${py + 4}" class="ec-mono ec-piccolo">×${n}</text>`
       : Array.from({ length: n }, (_, i) => `<circle cx="${px0 + i * 16}" cy="${py}" r="6" class="ec-posto"/>`).join('');
-    const chi = c.una_volta ? '1×round' : c.chi === 'proprietario' ? 'solo tu' : c.chi === 'primo' ? 'primo' : '';
+    const chi = c.una_volta ? '1×round' : c.chi === 'proprietario' ? tr('x.caselle.solo_tu') : c.chi === tr('x.caselle.primo') ? tr('x.caselle.primo') : '';
     // gli angoli: in alto a sinistra il puntino "senza azione", in alto a destra il numero d'ordine o il chip di chi la usa
     const sx = tri ? c.x + c.w * 0.5 - 10 : cer ? c.x + c.w * 0.2 : c.x + 9;
     const sy = tri ? c.y + c.h * 0.42 : cer ? c.y + c.h * 0.2 : c.y + 9;
-    const senza = (c.effetti || []).length ? '' : `<circle cx="${sx}" cy="${sy}" r="3.5" class="ec-ambra"><title>Senza azione (va bene per una casella di passaggio)</title></circle>`;
+    const senza = (c.effetti || []).length ? '' : `<circle cx="${sx}" cy="${sy}" r="3.5" class="ec-ambra"><title>${tr('x.caselle.senza_azione_t')}</title></circle>`;
     const p = (fila?.includes(c.id) ? { caselle: fila } : null) || percorsoDi(b, c.id);   // anche il percorso in costruzione
     const ox = tri ? c.x + c.w * 0.76 : cer ? c.x + c.w * 0.82 : c.x + c.w - 12, oy = tri ? c.y + c.h - 14 : cer ? c.y + c.h * 0.18 : c.y + 12;
-    const ord = p ? `<g class="ec-ordine"><circle cx="${ox}" cy="${oy}" r="10"/><text x="${ox}" y="${oy + 4}" text-anchor="middle" class="ec-mono">${p.caselle.indexOf(c.id)}</text></g>` : '';
+    const ord = p ? `<g class="ec-ordine"><circle cx="${ox}" cy="${oy}" r="10"/><text x="${ox}" y="${oy + 4}" text-anchor="middle" class="ec-mono">${(p.da || 0) + p.caselle.indexOf(c.id)}</text></g>` : '';
     const chip = chi ? `<text x="${p ? ox - 14 : c.x + c.w - 8}" y="${c.y + 15}" text-anchor="end" class="ec-mono ec-chip">${chi}</text>` : '';
-    const etichetta = `Casella ${c.nome || ''}, ${NOMI_FORMA[c.forma]}, ${righeEffetti(c.effetti).join(', ') || 'senza azione'}, ${n} ${n === 1 ? 'posto' : 'posti'}`;
+    const etichetta = tr(n === 1 ? 'x.caselle.aria_casella1' : 'x.caselle.aria_casella', { x: c.nome || '', f: nomeForma(c.forma), a: righeEffetti(c.effetti).join(', ') || tr('x.caselle.senza_azione'), n });
     const scelta = sel.has(c.id), alone = collegaDa === c.id || fila?.includes(c.id);
     return `<g class="ec-casella${scelta ? ' scelta' : ''}${alone ? ' alone' : ''}" data-c="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(etichetta)}"><title>${esc(c.nome || etichetta)}</title>${forma(c)}${righe.join('')}${posti}${chip}${senza}${ord}</g>`;
   };
@@ -203,7 +203,7 @@ export async function viewCaselle(page, g, D) {
     mondo.setAttribute('transform', `translate(${view.tx} ${view.ty}) scale(${view.z})`);
     const caselle = qui();
     mondo.innerHTML = k.modo === 'territori' ? svgTerritori(k) : k.modo === 'griglia' ? svgGriglia(k) : `<rect x="0" y="0" width="${k.w}" height="${k.h}" rx="12" class="ec-foglio${caselle.length ? '' : ' vuoto'}"/>${k.fondo ? `<image href="${esc(k.fondo)}" x="0" y="0" width="${k.w}" height="${k.h}" preserveAspectRatio="xMidYMid slice" class="ec-base" pointer-events="none"/>` : ''}
-      <rect x="${k.w - 10}" y="${k.h - 10}" width="14" height="14" class="ec-maniglia ec-angolo" data-angolo style="cursor:nwse-resize"><title>Trascina per cambiare la misura del ${esc(k.nome.toLowerCase())}</title></rect>
+      <rect x="${k.w - 10}" y="${k.h - 10}" width="14" height="14" class="ec-maniglia ec-angolo" data-angolo style="cursor:nwse-resize"><title>${tr('x.caselle.misura_del', { x: esc(k.nome.toLowerCase()) })}</title></rect>
       ${b.tratte.map(disegnaTratta).join('')}
       ${caselle.filter((c) => !c.da_posizionare).map(disegnaCasella).join('')}${disegnaPercorsi()}
       ${sel.size === 1 && casella([...sel][0]) && (casella([...sel][0]).contenitore || 'tabellone') === cont ? maniglie(casella([...sel][0])) : ''}
@@ -216,15 +216,15 @@ export async function viewCaselle(page, g, D) {
     vistaMappa();
     strumentiDelModo();
     $$('[data-tool]', page).forEach((x) => x.classList.toggle('attivo', x.dataset.tool === tool));
-    for (const x of b.contenitori) { const chip = $(`[data-modo-chip="${x.id}"]`, page); if (chip) chip.textContent = x.modo === 'griglia' ? 'griglia' : x.modo === 'territori' ? 'territori' : x.modo === 'libere' ? 'caselle' : ''; }
+    for (const x of b.contenitori) { const chip = $(`[data-modo-chip="${esc(x.id)}"]`, page); if (chip) chip.textContent = x.modo === tr('x.caselle.chip_griglia') ? tr('x.caselle.chip_griglia') : x.modo === tr('x.caselle.chip_territori') ? tr('x.caselle.chip_territori') : x.modo === 'libere' ? tr('x.caselle.caselle_min') : ''; }
     $$('[data-cont]', page).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.cont === cont)));
-    $('[data-nota-cont]', page).textContent = cont === 'plancia' ? 'una copia per ogni giocatore' : '';
+    $('[data-nota-cont]', page).textContent = cont === 'plancia' ? tr('x.caselle.copia_min') : '';
     svg.dataset.tool = spazio ? 'mano' : tool;
     // il vuoto: tre partenze e il link alla chat
     // M19.2: gli spazi senza posizione (da un tabellone del catalogo) aspettano nel vassoio sotto la tela
     const vass = $('[data-vassoio]', page), fuori = caselle.filter((c) => c.da_posizionare);
     vass.hidden = !fuori.length;
-    if (fuori.length) vass.innerHTML = `<button type="button" class="ec-vassoio-testa" data-vass-apri aria-expanded="${!vassoioChiuso}"><b>Da posizionare</b> <span class="mono">· ${fuori.length}</span><span class="hint">trascina sulla tela</span><i aria-hidden="true">${vassoioChiuso ? '▴' : '▾'}</i></button>
+    if (fuori.length) vass.innerHTML = `<button type="button" class="ec-vassoio-testa" data-vass-apri aria-expanded="${!vassoioChiuso}"><b>${tr('x.caselle.da_posizionare')}</b> <span class="mono">· ${fuori.length}</span><span class="hint">${tr('x.caselle.trascina_tela')}</span><i aria-hidden="true">${vassoioChiuso ? '▴' : '▾'}</i></button>
       ${vassoioChiuso ? '' : `<div class="ec-vassoio-riga">${fuori.map((c) => `<div class="ec-vass-pezzo" draggable="true" data-vass="${esc(c.id)}" title="${esc(c.nota || c.nome || '')}"><i class="${c.forma === 'cerchio' ? 'tondo' : ''}"></i><span>${esc(c.nome || '')}</span></div>`).join('')}</div>`}`;
     const vuoto = $('[data-vuoto]', page);
     const statoVuoto = !k.modo && !qui().length ? 'modo' : k.modo === 'territori' ? (k.territori?.regioni?.length || fileT ? '' : 'territori') : k.modo === 'griglia' ? (celleAccese(k).some((c) => k.celle?.[c]?.terreno) ? '' : 'griglia') : !b.caselle.length ? 'libere' : '';
@@ -234,106 +234,107 @@ export async function viewCaselle(page, g, D) {
     vuoto.dataset.stato = statoVuoto;
     if (statoVuoto === 'modo' && !vuoto.innerHTML) {
       const cons = dati.consiglio || {};
-      const card = (id, titolo, testo, figura, spento = '') => `<button type="button" class="ec-modo-card${cons.modo === id ? ' consigliato' : ''}" data-scegli-modo="${id}"${spento ? ' disabled' : ''}><svg viewBox="0 0 120 70" aria-hidden="true">${figura}</svg><b>${titolo}</b><span>${testo}</span>${cons.modo === id ? '<i class="ec-tag">consigliato</i>' : ''}${spento ? `<i class="ec-tag">${spento}</i>` : ''}</button>`;
+      const card = (id, titolo, testo, figura, spento = '') => `<button type="button" class="ec-modo-card${cons.modo === id ? ' consigliato' : ''}" data-scegli-modo="${id}"${spento ? ' disabled' : ''}><svg viewBox="0 0 120 70" aria-hidden="true">${figura}</svg><b>${titolo}</b><span>${testo}</span>${cons.modo === id ? `<i class="ec-tag">${tr('x.caselle.consigliato')}</i>` : ''}${spento ? `<i class="ec-tag">${spento}</i>` : ''}</button>`;
       const esa = (cx, cy) => `<path d="${Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i + Math.PI / 6; return `${i ? 'L' : 'M'}${cx + Math.cos(a) * 9} ${cy + Math.sin(a) * 9}`; }).join('')}Z"/>`;
-      vuoto.innerHTML = `<h2>Come è fatto il tuo tabellone?</h2>
-        <div class="ec-modi">${card('libere', 'Caselle libere', 'Spazi d\'azione, percorsi, reti', '<rect x="10" y="10" width="26" height="18" rx="3"/><circle cx="62" cy="19" r="9"/><path d="M90 28l9-16 9 16z"/><path d="M36 19h17"/><circle cx="20" cy="52" r="6"/><circle cx="44" cy="52" r="6"/><circle cx="68" cy="52" r="6"/><path d="M26 52h12M50 52h12"/>')}
-          ${card('griglia', 'Griglia', 'Esagoni, quadrati, settori circolari', [[45, 18], [60.6, 18], [76.2, 18], [37.2, 31.5], [52.8, 31.5], [68.4, 31.5], [84, 31.5], [45, 45], [60.6, 45], [76.2, 45]].map(([x, y]) => esa(x, y)).join(''))}
-          ${card('territori', 'Territori', 'Regioni con confini e continenti', '<path d="M14 20c10-12 30-8 36 0s-4 20-14 22-30-8-22-22z"/><path d="M50 20c12-10 34-6 40 6s-8 24-24 22-20-16-16-28z"/><path d="M36 42c10 0 22 4 24 14s-20 10-30 4-6-18 6-18z"/>')}</div>
-        ${cons.motivo ? `<p class="hint">${esc(cons.motivo)}</p>` : ''}<button type="button" class="btn ghost small" data-scegli-modo="libere">Decido dopo</button>`;
+      vuoto.innerHTML = `<h2>${tr('x.caselle.come_fatto')}</h2>
+        <div class="ec-modi">${card('libere', tr('x.caselle.libere'), tr('x.caselle.libere_d'), '<rect x="10" y="10" width="26" height="18" rx="3"/><circle cx="62" cy="19" r="9"/><path d="M90 28l9-16 9 16z"/><path d="M36 19h17"/><circle cx="20" cy="52" r="6"/><circle cx="44" cy="52" r="6"/><circle cx="68" cy="52" r="6"/><path d="M26 52h12M50 52h12"/>')}
+          ${card('griglia', tr('d.griglia'), tr('x.caselle.griglia_d'), [[45, 18], [60.6, 18], [76.2, 18], [37.2, 31.5], [52.8, 31.5], [68.4, 31.5], [84, 31.5], [45, 45], [60.6, 45], [76.2, 45]].map(([x, y]) => esa(x, y)).join(''))}
+          ${card('territori', tr('x.caselle.territori'), tr('x.caselle.territori_d'), '<path d="M14 20c10-12 30-8 36 0s-4 20-14 22-30-8-22-22z"/><path d="M50 20c12-10 34-6 40 6s-8 24-24 22-20-16-16-28z"/><path d="M36 42c10 0 22 4 24 14s-20 10-30 4-6-18 6-18z"/>')}</div>
+        ${cons.motivo ? `<p class="hint">${esc(cons.motivo)}</p>` : ''}<button type="button" class="btn ghost small" data-scegli-modo="libere">${tr('x.caselle.decido_dopo')}</button>`;
     } else if (statoVuoto === 'territori' && !vuoto.innerHTML) {
       const card = (id, titolo, testo, figura) => `<button type="button" class="ec-modo-card" data-partenza-t="${id}"><svg viewBox="0 0 120 70" aria-hidden="true">${figura}</svg><b>${titolo}</b><span>${testo}</span></button>`;
-      vuoto.innerHTML = `<h2>Da dove parte la tua mappa?</h2><div class="ec-modi">
-        ${card('vera', 'Una mappa vera', 'Mondo, nazione, regione', '<path d="M20 30c8-14 28-16 34-6s-6 14 4 20-10 18-24 12-22-12-14-26z"/><path d="M66 24c10-8 30-6 34 6s-6 20-18 18-22-12-16-24z"/>')}
-        ${card('inventata', 'Una mappa inventata', 'Dimmi giocatori e forma, la genero', '<path d="M16 20h30v20H16zM46 20h26v16H46zM72 20h30v28H72zM16 40h30v14H16zM46 36h26v18H46z"/>')}
-        ${card('disegno', 'Disegno io', 'Regione per regione', '<rect x="18" y="14" width="84" height="44" stroke-dasharray="5 4"/>')}</div>`;
+      vuoto.innerHTML = `<h2>${tr('x.caselle.da_dove')}</h2><div class="ec-modi">
+        ${card('vera', tr('x.caselle.mappa_vera'), tr('x.caselle.mappa_vera_d'), '<path d="M20 30c8-14 28-16 34-6s-6 14 4 20-10 18-24 12-22-12-14-26z"/><path d="M66 24c10-8 30-6 34 6s-6 20-18 18-22-12-16-24z"/>')}
+        ${card('inventata', tr('x.caselle.mappa_inv'), tr('x.caselle.mappa_inv_d'), '<path d="M16 20h30v20H16zM46 20h26v16H46zM72 20h30v28H72zM16 40h30v14H16zM46 36h26v18H46z"/>')}
+        ${card('disegno', tr('x.caselle.disegno_io'), tr('x.caselle.regione_per'), '<rect x="18" y="14" width="84" height="44" stroke-dasharray="5 4"/>')}</div>`;
     } else if (statoVuoto === 'griglia' && !vuoto.innerHTML) {
-      vuoto.innerHTML = '<p class="ec-suggerimento">Dipingi i terreni o usa <b>Distribuisci</b> nel pannello.</p>';
+      vuoto.innerHTML = `<p class="ec-suggerimento">${tr('x.caselle.dipingi_o')} <b>${tr('x.caselle.distribuisci')}</b>${tr('x.caselle.nel_pannello')}</p>`;
     } else if (statoVuoto === 'libere' && !vuoto.innerHTML) {
-      vuoto.innerHTML = `<h2>Disegna la prima casella</h2><p class="hint">Scegli una forma a sinistra e clicca sul foglio, oppure parti da qui:</p>
-        <div class="ec-partenze">${[['azioni', 'Spazi d\'azione', '4 rettangoli in fila con +1 risorsa'], ['percorso', 'Percorso', '20 cerchi a serpentina'], ['rete', 'Rete', '6 nodi e 7 tratte']].map(([id, t, s]) => `<button type="button" class="ec-partenza" data-partenza="${id}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
-        ${prog ? '' : `<a href="#/g/${enc(g.slug)}/chat" class="ec-chat">Oppure descrivila al co-designer</a>`}`;
+      vuoto.innerHTML = `<h2>${tr('x.caselle.prima_casella')}</h2><p class="hint">${tr('x.caselle.scegli_forma')}</p>
+        <div class="ec-partenze">${[['azioni', tr('x.caselle.p_azioni'), tr('x.caselle.p_azioni_d')], ['percorso', tr('x.caselle.percorso'), tr('x.caselle.p_percorso_d')], ['rete', tr('x.caselle.p_rete'), tr('x.caselle.p_rete_d')]].map(([id, t, s]) => `<button type="button" class="ec-partenza" data-partenza="${id}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+        ${prog ? '' : `<a href="#/g/${enc(g.slug)}/chat" class="ec-chat">${tr('x.caselle.descrivila')}</a>`}`;
     }
     const st = $('.ec-stato[data-stato]', page) || document.createElement('span');
     const non = !b.applicata || (b.modificata && b.modificata > b.applicata);
-    st.innerHTML = non ? '<i class="ec-pallino ambra"></i>Non applicato' : `<span class="ec-ok">✓</span> Applicato alle <span class="mono">${new Date(b.applicata).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span>`;
+    st.innerHTML = non ? `<i class="ec-pallino ambra"></i>${tr('x.caselle.non_applicato')}` : `<span class="ec-ok">✓</span> ${tr('x.caselle.applicato_alle')} <span class="mono">${new Date(b.applicata).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })}</span>`;
     $('[data-undo]', page).disabled = !storia.length;
     $('[data-redo]', page).disabled = !futuro.length;
     const ban = $('[data-banner]', page);
     ban.hidden = !banner;
-    if (banner) ban.innerHTML = `<b>Le caselle sono nel gioco.</b>${dati.vestito.tema ? ` <span class="hint">Tema: ${esc(dati.vestito.tema)}</span>` : ''}<span class="spacer"></span><a class="btn small ink" href="#/digital/${enc(g.slug)}">Prova nel prototipo</a><a class="btn small" href="#/componenti/template">Vesti con un template</a><button class="btn small" data-vesti-tema>${dati.vestito.tema ? 'Cambia tema' : 'Vesti con un tema'}</button><button class="btn small" data-salva-lib>Salva in I miei asset</button>`;
+    if (banner) ban.innerHTML = `<b>${tr('x.caselle.nel_gioco')}</b>${dati.vestito.tema ? ` <span class="hint">${tr('x.caselle.tema_nome', { x: esc(dati.vestito.tema) })}</span>` : ''}<span class="spacer"></span><a class="btn small ink" href="#/digital/${enc(g.slug)}">${tr('x.caselle.prova_proto')}</a><a class="btn small" href="#/componenti/template">${tr('x.caselle.vesti_template')}</a><button class="btn small" data-vesti-tema>${dati.vestito.tema ? tr('x.caselle.cambia_tema') : tr('x.caselle.vesti_tema')}</button><button class="btn small" data-salva-lib>${tr('x.caselle.salva_lib')}</button>`;
   };
   const aggiorna = () => disegna();
 
   // ---------- pannello ----------
-  const opzRisorse = (v) => `${b.risorse.map((r) => `<option${r === v ? ' selected' : ''}>${esc(r)}</option>`).join('')}<option value="__nuova__">Nuova risorsa…</option>`;
+  const opzRisorse = (v) => `${b.risorse.map((r) => `<option${r === v ? ' selected' : ''}>${esc(r)}</option>`).join('')}<option value="__nuova__">${tr('x.caselle.nuova_risorsa_p')}</option>`;
   const campoEffetto = (e, i, inPercorso) => {
-    const q = (k, v) => `<input type="number" class="ec-num mono" data-ef="${i}" data-k="${k}" value="${esc(v ?? '')}" aria-label="Quantità">`;
-    const r = (k, v) => `<select class="ec-sel" data-ef="${i}" data-k="${k}" aria-label="Risorsa"><option value=""${v ? '' : ' selected'}>risorsa…</option>${opzRisorse(v)}</select>`;
+    const q = (k, v) => `<input type="number" class="ec-num mono" data-ef="${i}" data-k="${k}" value="${esc(v ?? '')}" aria-label="${tr('x.caselle.quantita')}">`;
+    const r = (k, v) => `<select class="ec-sel" data-ef="${i}" data-k="${k}" aria-label="${tr('x.caselle.risorsa')}"><option value=""${v ? '' : ' selected'}>${tr('x.caselle.risorsa_p')}</option>${opzRisorse(v)}</select>`;
     const corpo = {
       prendi: `${q('n', e.n)}${r('risorsa', e.risorsa)}`, paga: `${q('n', e.n)}${r('risorsa', e.risorsa)}`,
-      scambia: `<span class="hint">paga</span>${q('n', e.n)}${r('risorsa', e.risorsa)}<span class="hint">→ prendi</span>${q('n2', e.n2)}${r('risorsa2', e.risorsa2)}`,
-      muovi: `<select class="ec-sel" data-ef="${i}" data-k="indietro" aria-label="Verso"><option value=""${e.indietro ? '' : ' selected'}>avanti</option><option value="1"${e.indietro ? ' selected' : ''}>indietro</option></select>${q('n', e.n)}<span class="hint">caselle</span>`,
-      pesca: `${q('n', e.n)}<input class="ec-sel" data-ef="${i}" data-k="mazzo" value="${esc(e.mazzo || '')}" placeholder="mazzo" aria-label="Mazzo"><span class="hint">(si gioca quando il gioco ha un mazzo)</span>`,
-      punti: `${q('n', e.n)}<span class="hint">punti (anche negativi)</span>`,
+      scambia: `<span class="hint">${tr('x.caselle.paga')}</span>${q('n', e.n)}${r('risorsa', e.risorsa)}<span class="hint">${tr('x.caselle.prendi')}</span>${q('n2', e.n2)}${r('risorsa2', e.risorsa2)}`,
+      muovi: `<select class="ec-sel" data-ef="${i}" data-k="indietro" aria-label="${tr('x.caselle.verso')}"><option value=""${e.indietro ? '' : ' selected'}>${tr('x.caselle.avanti')}</option><option value="1"${e.indietro ? ' selected' : ''}>${tr('x.caselle.indietro')}</option></select>${q('n', e.n)}<span class="hint">${tr('x.caselle.caselle_min')}</span>`,
+      fermo: `<span class="hint">${tr('x.caselle.salta')}</span>${q('n', e.n)}<span class="hint">${tr('x.caselle.turni')}</span>`, ancora: `<span class="hint">${tr('x.caselle.ritira')}</span>`,
+      pesca: `${q('n', e.n)}<input class="ec-sel" data-ef="${i}" data-k="mazzo" value="${esc(e.mazzo || '')}" placeholder="${tr('x.caselle.mazzo_ph')}" aria-label="${tr('x.caselle.mazzo')}"><span class="hint">${tr('x.caselle.quando_mazzo')}</span>`,
+      punti: `${q('n', e.n)}<span class="hint">${tr('x.caselle.punti_neg')}</span>`,
     }[e.tipo];
-    return `<div class="ec-effetto"><div class="ec-chips" role="radiogroup" aria-label="Tipo di effetto">${TIPI_EFFETTO.map((t) => `<button type="button" class="ec-chip${e.tipo === t ? ' su' : ''}" data-ef-tipo="${i}" data-v="${t}"${t === 'muovi' && !inPercorso ? ' disabled title="Metti la casella in un percorso"' : ''} aria-pressed="${e.tipo === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
-      <div class="ec-campi">${corpo}<button type="button" class="btn ghost small icon" data-ef-via="${i}" aria-label="Togli questo effetto">×</button></div></div>`;
+    return `<div class="ec-effetto"><div class="ec-chips" role="radiogroup" aria-label="${tr('x.caselle.tipo_effetto')}">${TIPI_EFFETTO.map((t) => `<button type="button" class="ec-chip${e.tipo === t ? ' su' : ''}" data-ef-tipo="${i}" data-v="${t}"${SOLO_PERCORSO.includes(t) && !inPercorso ? ` disabled title="${tr('x.caselle.metti_percorso')}"` : ''} aria-pressed="${e.tipo === t}">${nomeEffetto(t)}</button>`).join('')}</div>
+      <div class="ec-campi">${corpo}<button type="button" class="btn ghost small icon" data-ef-via="${i}" aria-label="${tr('x.caselle.togli_effetto')}">×</button></div></div>`;
   };
   const pannelloCasella = (c) => {
     const p = percorsoDi(b, c.id);
     const n = Number(c.posti ?? 1);
-    return `<p class="nav-label">Casella</p>
-      <label class="ec-lab">Nome<input data-campo="nome" value="${esc(c.nome || '')}" placeholder="senza nome la tela mostra l'azione"></label>
-      <div class="ec-riga"><label class="ec-lab">Colore<input type="color" data-campo="colore" value="${esc(/^#[0-9a-f]{6}$/i.test(c.colore || '') ? c.colore : '#f3e7cb')}"></label>
-        <label class="ec-lab" style="flex:1">Significato<input data-campo="significato" value="${esc(c.significato || '')}" placeholder="es. rosso = attacco"></label></div>
-      ${c.colore ? '<button type="button" class="btn ghost small" data-togli-colore>Togli il colore</button>' : ''}
-      <p class="nav-label">Azione</p>
-      ${(c.effetti || []).map((e, i) => campoEffetto(e, i, Boolean(p))).join('') || '<p class="hint">Nessuna azione: una casella di passaggio.</p>'}
-      ${(c.effetti || []).length < 3 ? '<button type="button" class="btn small" data-ef-nuovo>+ Effetto</button>' : ''}
-      <p class="nav-label">Posti</p>
-      <div class="ec-riga"><button class="btn ghost small" data-posti="-1" aria-label="Un posto in meno">−</button><span class="mono">${n}</span><button class="btn ghost small" data-posti="1" aria-label="Un posto in più">+</button>
-        <span class="ec-cerchi">${Array.from({ length: Math.min(n, 6) }, () => '<i></i>').join('')}</span>${n === 0 ? '<span class="hint">ci si passa sopra</span>' : ''}</div>
-      <p class="nav-label">Chi la può usare</p>
-      <select class="ec-sel" data-campo="chi"><option value="tutti">Tutti</option>${cont === 'plancia' ? '<option value="proprietario">Solo il proprietario</option>' : ''}<option value="primo">Il primo che arriva</option></select>
-      <label class="ec-spunta"><input type="checkbox" data-campo="una_volta"${c.una_volta ? ' checked' : ''}>Una volta per round</label>
-      <p class="nav-label">Posizione e misura</p>
-      <div class="ec-xy">${['x', 'y', 'w', 'h'].map((k) => `<label><span>${{ x: 'X', y: 'Y', w: 'L', h: 'A' }[k]}</span><input type="number" class="mono" data-campo="${k}" value="${Math.round(c[k])}"></label>`).join('')}</div>
-      <label class="ec-lab">Sta nel<select class="ec-sel" data-campo="contenitore">${b.contenitori.map((k) => `<option value="${k.id}"${(c.contenitore || 'tabellone') === k.id ? ' selected' : ''}>${esc(k.nome)}</option>`).join('')}</select></label>
+    return `<p class="nav-label">${tr('x.caselle.casella_t')}</p>
+      <label class="ec-lab">${tr('d.nome')}<input data-campo="nome" value="${esc(c.nome || '')}" placeholder="${tr('x.caselle.nome_ph')}"></label>
+      <div class="ec-riga"><label class="ec-lab">${tr('d.colore')}<input type="color" data-campo="colore" value="${esc(/^#[0-9a-f]{6}$/i.test(c.colore || '') ? c.colore : '#f3e7cb')}"></label>
+        <label class="ec-lab" style="flex:1">${tr('x.caselle.significato')}<input data-campo="significato" value="${esc(c.significato || '')}" placeholder="${tr('x.caselle.significato_ph')}"></label></div>
+      ${c.colore ? `<button type="button" class="btn ghost small" data-togli-colore>${tr('x.caselle.togli_colore')}</button>` : ''}
+      <p class="nav-label">${tr('x.caselle.azione')}</p>
+      ${(c.effetti || []).map((e, i) => campoEffetto(e, i, Boolean(p))).join('') || `<p class="hint">${tr('x.caselle.nessuna_azione')}</p>`}
+      ${(c.effetti || []).length < 3 ? `<button type="button" class="btn small" data-ef-nuovo>${tr('x.caselle.piu_effetto')}</button>` : ''}
+      <p class="nav-label">${tr('x.caselle.posti')}</p>
+      <div class="ec-riga"><button class="btn ghost small" data-posti="-1" aria-label="${tr('x.caselle.posto_meno')}">−</button><span class="mono">${c.illimitato ? '∞' : n}</span><button class="btn ghost small" data-posti="1" aria-label="${tr('x.caselle.posto_piu')}">+</button>
+        <span class="ec-cerchi">${Array.from({ length: Math.min(n, 6) }, () => '<i></i>').join('')}</span>${n === 0 ? `<span class="hint">${tr('x.caselle.passa_sopra')}</span>` : ''}</div>
+      <p class="nav-label">${tr('x.caselle.chi_usa')}</p>
+      <select class="ec-sel" data-campo="chi"><option value="tutti">${tr('x.caselle.tutti')}</option>${cont === 'plancia' ? `<option value="proprietario">${tr('x.caselle.solo_prop')}</option>` : ''}<option value="primo">${tr('x.caselle.primo_arriva')}</option></select>
+      <label class="ec-spunta"><input type="checkbox" data-campo="una_volta"${c.una_volta ? ' checked' : ''}>${tr('x.caselle.una_volta')}</label>
+      <p class="nav-label">${tr('x.caselle.posizione')}</p>
+      <div class="ec-xy">${['x', 'y', 'w', 'h'].map((k) => `<label><span>${{ x: 'X', y: 'Y', w: tr('x.caselle.l'), h: tr('x.caselle.a') }[k]}</span><input type="number" class="mono" data-campo="${k}" value="${Math.round(c[k])}"></label>`).join('')}</div>
+      <label class="ec-lab">${tr('x.caselle.sta_nel')}<select class="ec-sel" data-campo="contenitore">${b.contenitori.map((k) => `<option value="${esc(k.id)}"${(c.contenitore || 'tabellone') === k.id ? ' selected' : ''}>${esc(k.nome)}</option>`).join('')}</select></label>
       ${p ? pannelloPercorso(p) : ''}
-      <div class="ec-riga ec-piede"><button class="btn" data-duplica>Duplica</button><button class="btn ghost" data-elimina>Elimina</button></div>`;
+      <div class="ec-riga ec-piede"><button class="btn" data-duplica>${tr('d.duplica')}</button><button class="btn ghost" data-elimina>${tr('d.elimina')}</button></div>`;
   };
-  const pannelloPercorso = (p) => `<div class="ec-percorso"><p class="nav-label">Percorso</p>
-    <label class="ec-lab">Nome<input data-perc="nome" value="${esc(p.nome || '')}"></label>
-    <ol class="ec-ordine-lista">${p.caselle.map((id, i) => `<li><span>${esc(casella(id)?.nome || id)}</span>${i === 0 ? '<b class="ec-tag">Partenza</b>' : i === p.caselle.length - 1 ? '<b class="ec-tag">Arrivo</b>' : ''}<button class="btn ghost small icon" data-su="${i}" aria-label="Più su"${i ? '' : ' disabled'}>↑</button><button class="btn ghost small icon" data-giu="${i}" aria-label="Più giù"${i < p.caselle.length - 1 ? '' : ' disabled'}>↓</button></li>`).join('')}</ol>
-    <label class="ec-spunta"><input type="checkbox" data-perc="vince"${p.vince !== false ? ' checked' : ''}>Chi arriva per primo vince</label>
-    <label class="ec-spunta"><input type="checkbox" data-perc="anello"${p.anello ? ' checked' : ''}>Anello (dall'ultima si torna alla prima)</label>
-    <button class="btn ghost small" data-perc-via>Togli il percorso</button></div>`;
-  const pannelloMulti = () => `<p class="nav-label">${sel.size} caselle</p>
+  const pannelloPercorso = (p) => `<div class="ec-percorso"><p class="nav-label">${tr('x.caselle.percorso')}</p>
+    <label class="ec-lab">${tr('d.nome')}<input data-perc="nome" value="${esc(p.nome || '')}"></label>
+    <ol class="ec-ordine-lista">${p.caselle.map((id, i) => `<li><span>${esc(casella(id)?.nome || id)}</span>${i === 0 ? `<b class="ec-tag">${tr('x.caselle.partenza')}</b>` : i === p.caselle.length - 1 ? `<b class="ec-tag">${tr('x.caselle.arrivo')}</b>` : ''}<button class="btn ghost small icon" data-su="${i}" aria-label="${tr('x.caselle.piu_su')}"${i ? '' : ' disabled'}>↑</button><button class="btn ghost small icon" data-giu="${i}" aria-label="${tr('x.caselle.piu_giu')}"${i < p.caselle.length - 1 ? '' : ' disabled'}>↓</button></li>`).join('')}</ol>
+    <label class="ec-spunta"><input type="checkbox" data-perc="vince"${p.vince !== false ? ' checked' : ''}>${tr('x.caselle.vince')}</label>
+    <label class="ec-spunta"><input type="checkbox" data-perc="anello"${p.anello ? ' checked' : ''}>${tr('x.caselle.anello_nota')}</label>
+    <button class="btn ghost small" data-perc-via>${tr('x.caselle.togli_percorso')}</button></div>`;
+  const pannelloMulti = () => `<p class="nav-label">${tr('x.caselle.n_caselle', { n: sel.size })}</p>
     ${barraAllinea()}
-    <p class="nav-label">Metti in fila</p>
-    <div class="ec-riga">${[['linea', 'Linea'], ['serpentina', 'Serpentina'], ['anello', 'Anello']].map(([k, t]) => `<button class="btn small" data-fila="${k}">${t}</button>`).join('')}</div>
-    <p class="hint">Mettere in fila crea un percorso nell'ordine della selezione; poi le caselle si spostano a mano e l'ordine resta.</p>
-    <div class="ec-riga ec-piede"><button class="btn" data-duplica>Duplica</button><button class="btn ghost" data-elimina>Elimina</button></div>`;
-  const pannelloTratta = (t) => `<p class="nav-label">Tratta</p><p class="hint">${esc(casella(t.da)?.nome || t.da)} — ${esc(casella(t.a)?.nome || t.a)}</p>
-    <p class="nav-label">Posti</p><div class="ec-riga"><button class="btn ghost small" data-tposti="-1" aria-label="Un posto in meno">−</button><span class="mono">${t.posti || 0}</span><button class="btn ghost small" data-tposti="1" aria-label="Un posto in più">+</button></div>
-    <label class="ec-lab">Colore richiesto<input data-tcampo="colore" value="${esc(t.colore || '')}" placeholder="qualsiasi"></label>
-    <p class="nav-label">Costo</p><div class="ec-campi"><span class="hint">paga</span><input type="number" class="ec-num mono" data-tcosto="n" value="${esc(t.costo?.n ?? '')}" aria-label="Quantità"><select class="ec-sel" data-tcosto="risorsa"><option value="">—</option>${opzRisorse(t.costo?.risorsa)}</select></div>
-    <p class="nav-label">Senso</p><div class="ec-chips"><button class="ec-chip${t.senso !== 'una' ? ' su' : ''}" data-senso="doppio">⇄ doppio</button><button class="ec-chip${t.senso === 'una' ? ' su' : ''}" data-senso="una">→ una via</button></div>
-    <div class="ec-riga ec-piede"><button class="btn ghost" data-tvia>Elimina la tratta</button></div>`;
+    <p class="nav-label">${tr('x.caselle.metti_fila')}</p>
+    <div class="ec-riga">${[['linea', tr('x.caselle.linea')], ['serpentina', tr('x.caselle.serpentina')], ['anello', tr('x.caselle.anello')]].map(([k, t]) => `<button class="btn small" data-fila="${k}">${t}</button>`).join('')}</div>
+    <p class="hint">${tr('x.caselle.fila_nota')}</p>
+    <div class="ec-riga ec-piede"><button class="btn" data-duplica>${tr('d.duplica')}</button><button class="btn ghost" data-elimina>${tr('d.elimina')}</button></div>`;
+  const pannelloTratta = (t) => `<p class="nav-label">${tr('x.caselle.tratta_t')}</p><p class="hint">${esc(casella(t.da)?.nome || t.da)} — ${esc(casella(t.a)?.nome || t.a)}</p>
+    <p class="nav-label">${tr('x.caselle.posti')}</p><div class="ec-riga"><button class="btn ghost small" data-tposti="-1" aria-label="${tr('x.caselle.posto_meno')}">−</button><span class="mono">${t.posti || 0}</span><button class="btn ghost small" data-tposti="1" aria-label="${tr('x.caselle.posto_piu')}">+</button></div>
+    <label class="ec-lab">${tr('x.caselle.colore_rich')}<input data-tcampo="colore" value="${esc(t.colore || '')}" placeholder="${tr('x.caselle.qualsiasi')}"></label>
+    <p class="nav-label">${tr('x.caselle.costo')}</p><div class="ec-campi"><span class="hint">${tr('x.caselle.paga')}</span><input type="number" class="ec-num mono" data-tcosto="n" value="${esc(t.costo?.n ?? '')}" aria-label="${tr('x.caselle.quantita')}"><select class="ec-sel" data-tcosto="risorsa"><option value="">—</option>${opzRisorse(t.costo?.risorsa)}</select></div>
+    <p class="nav-label">${tr('x.caselle.senso')}</p><div class="ec-chips"><button class="ec-chip${t.senso !== 'una' ? ' su' : ''}" data-senso="doppio">${tr('x.caselle.doppio')}</button><button class="ec-chip${t.senso === 'una' ? ' su' : ''}" data-senso="una">${tr('x.caselle.una_via')}</button></div>
+    <div class="ec-riga ec-piede"><button class="btn ghost" data-tvia>${tr('x.caselle.elimina_tratta')}</button></div>`;
   const conta = (n, uno, tanti) => `<span class="mono">${n}</span> ${n === 1 ? uno : tanti}`;
   const pannelloContenitore = () => {
     const k = contAtt();
     const n = qui().length;
-    return `<p class="nav-label">${esc(k.nome)}</p>${cont === 'plancia' ? '<p class="hint">Una copia per ogni giocatore.</p>' : ''}
-      <label class="ec-lab">Nome<input data-kcampo="nome" value="${esc(k.nome)}"></label>
-      <div class="ec-xy"><label><span>L</span><input type="number" class="mono" data-kcampo="w" value="${k.w}"></label><label><span>A</span><input type="number" class="mono" data-kcampo="h" value="${k.h}"></label></div>
-      <p class="hint">${conta(n, 'casella', 'caselle')} qui · ${conta(b.caselle.length, 'casella', 'caselle')} in tutto · ${conta(b.tratte.length, 'tratta', 'tratte')} · ${conta(b.percorsi.length, 'percorso', 'percorsi')}</p>
-      <p class="nav-label">Risorse del gioco</p>
-      <div class="ec-risorse">${b.risorse.map((r) => `<span class="tag">${esc(r)}</span>`).join('') || '<span class="hint">ancora nessuna</span>'}</div>
-      <div class="ec-riga"><input data-nuova-ris placeholder="nuova risorsa" aria-label="Nuova risorsa"><button class="btn small" data-agg-ris>Aggiungi</button></div>
-      <p class="nav-label">Partita</p>
-      <div class="ec-xy"><label class="ec-lab">Meeple a testa<input type="number" class="mono" data-pcampo="lavoratori" value="${b.partita?.lavoratori ?? 2}"></label><label class="ec-lab">Round<input type="number" class="mono" data-pcampo="round" value="${b.partita?.round ?? 4}"></label></div>`;
+    return `<p class="nav-label">${esc(k.nome)}</p>${cont === 'plancia' ? `<p class="hint">${tr('x.caselle.copia_giocatore')}</p>` : ''}
+      <label class="ec-lab">${tr('d.nome')}<input data-kcampo="nome" value="${esc(k.nome)}"></label>
+      <div class="ec-xy"><label><span>${tr('x.caselle.l')}</span><input type="number" class="mono" data-kcampo="w" value="${k.w}"></label><label><span>${tr('x.caselle.a')}</span><input type="number" class="mono" data-kcampo="h" value="${k.h}"></label></div>
+      <p class="hint">${conta(n, tr('x.caselle.casella'), tr('x.caselle.caselle_min'))}${tr('x.caselle.qui')}${conta(b.caselle.length, tr('x.caselle.casella'), tr('x.caselle.caselle_min'))}${tr('x.caselle.in_tutto')}${conta(b.tratte.length, tr('x.caselle.tratta'), tr('x.caselle.tratte'))} · ${conta(b.percorsi.length, tr('x.caselle.percorso_min'), tr('x.caselle.percorsi_min'))}</p>
+      <p class="nav-label">${tr('x.caselle.risorse_gioco')}</p>
+      <div class="ec-risorse">${b.risorse.map((r) => `<span class="tag">${esc(r)}</span>`).join('') || `<span class="hint">${tr('x.caselle.ancora_nessuna')}</span>`}</div>
+      <div class="ec-riga"><input data-nuova-ris placeholder="${tr('x.caselle.nuova_risorsa_ph')}" aria-label="${tr('x.caselle.nuova_risorsa')}"><button class="btn small" data-agg-ris>${tr('x.caselle.aggiungi')}</button></div>
+      <p class="nav-label">${tr('x.caselle.partita')}</p>
+      <div class="ec-xy"><label class="ec-lab">${tr('x.caselle.meeple')}<input type="number" class="mono" data-pcampo="lavoratori" value="${b.partita?.lavoratori ?? 2}"></label><label class="ec-lab">${tr('x.caselle.round')}<input type="number" class="mono" data-pcampo="round" value="${b.partita?.round ?? 4}"></label></div>`;
   };
   const disegnaPannello = () => {
     if (coloriAperto) { pan.innerHTML = pannelloColoriMappa(); return; }   // M71: il Controllo colori al posto di Proprietà
@@ -440,12 +441,12 @@ export async function viewCaselle(page, g, D) {
     b.percorsi = b.percorsi.filter((p) => p.caselle.length);
     sel.clear();
     cambiato(); disegnaPannello();
-    avvisoAnnulla(`${via.size === 1 ? 'Casella eliminata' : `${via.size} caselle eliminate`}`);
+    avvisoAnnulla(`${via.size === 1 ? tr('x.caselle.eliminata1') : `${tr('x.caselle.eliminate', { n: via.size })}`}`);
   };
   const avvisoAnnulla = (testo) => {
     let t = $('.ec-toast', page);
     if (!t) { t = Object.assign(document.createElement('div'), { className: 'ec-toast', role: 'status' }); page.append(t); }
-    t.innerHTML = `${esc(testo)} <button class="btn small">Annulla</button>`;
+    t.innerHTML = `${esc(testo)} <button class="btn small">${tr('d.annulla')}</button>`;
     t.hidden = false;
     $('button', t).onclick = () => { annulla(); t.hidden = true; };
     clearTimeout(t._timer); t._timer = setTimeout(() => { t.hidden = true; }, 6000);
@@ -495,7 +496,7 @@ export async function viewCaselle(page, g, D) {
     sel = new Set([fila[0]]);
     fila = null;
     cambiato(); disegnaPannello();
-    toast('Percorso creato');
+    toast(tr('x.caselle.percorso_creato'));
   };
   const partenza = (tipo) => {
     prima();
@@ -558,7 +559,7 @@ export async function viewCaselle(page, g, D) {
   const tonoDi = (k, t) => { const i = (k.terreni || []).findIndex((x) => x.nome === t); return i; };
   const dipingi = (ch) => {
     const k = contAtt();
-    if (tool === 'pennello') { if (!pennello) { toast('Scegli prima un terreno nel pannello', true); return; } k.celle[ch] = { ...(k.celle[ch] || {}), terreno: pennello }; delete k.celle[ch].spenta; }
+    if (tool === 'pennello') { if (!pennello) { toast(tr('x.caselle.prima_terreno'), true); return; } k.celle[ch] = { ...(k.celle[ch] || {}), terreno: pennello }; delete k.celle[ch].spenta; }
     disegna();
   };
   const svgGriglia = (k) => {
@@ -575,7 +576,7 @@ export async function viewCaselle(page, g, D) {
       const s = gc.s;
       const [cx, cy] = gc.c;
       const motivo = tono >= 6 ? ` fill="url(#ec-motivo-${tono % 3})"` : '';
-      return `<g class="ec-cella-g${selC.has(ch) ? ' scelta' : ''}" data-cella="${ch}" tabindex="0" role="button" aria-label="Cella ${ch}${x.terreno ? `, ${x.terreno}` : ''}${n ? `, numero ${n}` : ''}">
+      return `<g class="ec-cella-g${selC.has(ch) ? ' scelta' : ''}" data-cella="${ch}" tabindex="0" role="button" aria-label="${tr('x.caselle.cella_n', { n: ch })}${x.terreno ? `, ${x.terreno}` : ''}${n ? `${tr('x.caselle.numero_n', { n })}` : ''}">
         <path d="${d}" class="ec-cella tono-${tono >= 0 ? tono % 6 : 'nessuno'}"/>${motivo ? `<path d="${d}" class="ec-cella-motivo"${motivo}/>` : ''}
         ${x.terreno ? `<text x="${cx}" y="${cy + s * (n !== undefined && n !== '' ? 0.62 : 0.15)}" text-anchor="middle" class="ec-terreno${tono % 6 >= 4 ? ' su-scuro' : ''}">${esc(x.terreno)}</text>` : ''}
         ${n !== undefined && n !== '' ? `<circle cx="${cx}" cy="${cy}" r="${s * 0.3}" class="ec-numero"/><text x="${cx}" y="${cy + s * 0.1}" text-anchor="middle" class="ec-mono ec-numero-t${caldo ? ' caldo' : ''}" style="font-size:${Math.max(10, s * 0.3)}px">${n}</text>${Number(n) >= 2 && Number(n) <= 12 ? `<text x="${cx}" y="${cy + s * 0.25}" text-anchor="middle" class="ec-punti${caldo ? ' caldo' : ''}">${'·'.repeat(6 - Math.abs(7 - Number(n)))}</text>` : ''}` : ''}
@@ -616,24 +617,24 @@ export async function viewCaselle(page, g, D) {
     const accese = celleAccese(k);
     const quanti = (t) => accese.filter((c) => k.celle?.[c]?.terreno === t).length;
     const forma = (f, t) => `<button type="button" class="ec-chip${gr.forma === f ? ' su' : ''}" data-gforma="${f}" aria-pressed="${gr.forma === f}">${t}</button>`;
-    const step = (campo, v, min, max, t) => `<label class="ec-lab">${t}<span class="ec-riga"><button class="btn ghost small" data-gpasso="${campo}" data-d="-1" aria-label="Meno">−</button><span class="mono">${v}</span><button class="btn ghost small" data-gpasso="${campo}" data-d="1" aria-label="Più">+</button></span></label>`;
-    return `<p class="nav-label">Griglia · ${esc(k.nome)}</p>
-      <div class="ec-chips">${forma('esagoni', '⬡ Esagoni')}${forma('quadrati', '▦ Quadrati')}${forma('settori', '◔ Settori')}</div>
-      ${gr.forma === 'esagoni' ? `<div class="ec-chips">${['esagono', 'rettangolo', 'libero'].map((t) => `<button type="button" class="ec-chip${gr.taglio === t ? ' su' : ''}" data-gtaglio="${t}">${{ esagono: 'Esagono', rettangolo: 'Rombo / rettangolo', libero: 'Libero' }[t]}</button>`).join('')}</div>
-        <label class="ec-spunta"><input type="checkbox" data-gspunta="punta"${gr.punta ? ' checked' : ''}>Punta in su (altrimenti il lato)</label>
-        ${gr.taglio === 'esagono' ? step('lato', gr.lato, 1, 6, 'Raggio') : `<div class="ec-xy">${step('colonne', gr.colonne, 2, 20, 'Colonne')}${step('righe', gr.righe, 2, 16, 'Righe')}</div>`}` : ''}
-      ${gr.forma === 'quadrati' ? `<div class="ec-xy">${step('colonne', gr.colonne, 2, 20, 'Colonne')}${step('righe', gr.righe, 2, 20, 'Righe')}</div><label class="ec-spunta"><input type="checkbox" data-gspunta="vicini8"${gr.vicini8 ? ' checked' : ''}>Vicini anche in diagonale (8)</label>` : ''}
-      ${gr.forma === 'settori' ? `<div class="ec-xy">${step('anelli', gr.anelli, 1, 6, 'Anelli')}${step('spicchi', gr.spicchi, 3, 12, 'Spicchi')}</div><label class="ec-spunta"><input type="checkbox" data-gspunta="centro"${gr.centro ? ' checked' : ''}>Il centro è una cella sola</label>` : ''}
-      <p class="hint"><span class="mono">${accese.length}</span> celle accese</p>
-      <p class="nav-label">Terreni</p>
-      <p class="ec-terreni-testa">da distribuire</p>
-      <ul class="ec-terreni">${(k.terreni || []).map((t, i) => `<li class="${pennello === t.nome ? 'su' : ''}"><button type="button" class="ec-tono tono-${i % 6}" data-pennello="${esc(t.nome)}" title="Pennello: ${esc(t.nome)}" aria-label="Dipingi ${esc(t.nome)}"></button><span>${esc(t.nome)}</span><span class="ec-dipinte">${quanti(t.nome)} dipinte</span>
-        <button class="btn ghost small icon" data-tq="${i}" data-d="-1" aria-label="Uno in meno da distribuire">−</button><span class="mono">${t.quanti || 0}</span><button class="btn ghost small icon" data-tq="${i}" data-d="1" aria-label="Uno in più da distribuire">+</button></li>`).join('')}</ul>
-      <div class="ec-riga"><input data-nuovo-terreno placeholder="nuovo terreno" aria-label="Nuovo terreno"><button class="btn small" data-agg-terreno>+ Terreno</button></div>
-      <div class="ec-riga ec-piede"><button class="btn ink" data-distribuisci>Distribuisci…</button></div>
-      <p class="nav-label">Partenza</p>
-      <div class="ec-chips">${[['isola', 'Isola di raggio 2'], ['campo', 'Campo 13×9'], ['quadrati', 'Scacchiera 8×8'], ['arcs', 'Anello 3×6']].map(([id, t]) => `<button type="button" class="ec-chip" data-gpartenza="${id}">${t}</button>`).join('')}</div>
-      <p class="nav-label">Modo</p><button class="btn ghost small" data-cambia-modo>Passa a caselle libere</button>`;
+    const step = (campo, v, min, max, t) => `<label class="ec-lab">${t}<span class="ec-riga"><button class="btn ghost small" data-gpasso="${campo}" data-d="-1" aria-label="${tr('x.caselle.meno')}">−</button><span class="mono">${v}</span><button class="btn ghost small" data-gpasso="${campo}" data-d="1" aria-label="${tr('x.caselle.piu')}">+</button></span></label>`;
+    return `<p class="nav-label">${tr('x.caselle.griglia_di', { x: esc(k.nome) })}</p>
+      <div class="ec-chips">${forma('esagoni', `${tr('x.caselle.esagoni')}`)}${forma('quadrati', `${tr('x.caselle.quadrati')}`)}${forma('settori', `${tr('x.caselle.settori')}`)}</div>
+      ${gr.forma === 'esagoni' ? `<div class="ec-chips">${['esagono', 'rettangolo', 'libero'].map((t) => `<button type="button" class="ec-chip${gr.taglio === t ? ' su' : ''}" data-gtaglio="${t}">${{ esagono: tr('x.caselle.esagono'), rettangolo: tr('x.caselle.rombo'), libero: tr('d.libero') }[t]}</button>`).join('')}</div>
+        <label class="ec-spunta"><input type="checkbox" data-gspunta="punta"${gr.punta ? ' checked' : ''}>${tr('x.caselle.punta')}</label>
+        ${gr.taglio === 'esagono' ? step('lato', gr.lato, 1, 6, tr('x.caselle.raggio')) : `<div class="ec-xy">${step('colonne', gr.colonne, 2, 20, tr('x.caselle.colonne'))}${step('righe', gr.righe, 2, 16, tr('x.caselle.righe'))}</div>`}` : ''}
+      ${gr.forma === 'quadrati' ? `<div class="ec-xy">${step('colonne', gr.colonne, 2, 20, tr('x.caselle.colonne'))}${step('righe', gr.righe, 2, 20, tr('x.caselle.righe'))}</div><label class="ec-spunta"><input type="checkbox" data-gspunta="vicini8"${gr.vicini8 ? ' checked' : ''}>${tr('x.caselle.diagonale')}</label>` : ''}
+      ${gr.forma === 'settori' ? `<div class="ec-xy">${step('anelli', gr.anelli, 1, 6, tr('x.caselle.anelli'))}${step('spicchi', gr.spicchi, 3, 12, tr('x.caselle.spicchi'))}</div><label class="ec-spunta"><input type="checkbox" data-gspunta="centro"${gr.centro ? ' checked' : ''}>${tr('x.caselle.centro')}</label>` : ''}
+      <p class="hint"><span class="mono">${accese.length}</span> ${tr('x.caselle.celle_accese')}</p>
+      <p class="nav-label">${tr('x.caselle.terreni')}</p>
+      <p class="ec-terreni-testa">${tr('x.caselle.da_distribuire')}</p>
+      <ul class="ec-terreni">${(k.terreni || []).map((t, i) => `<li class="${pennello === t.nome ? 'su' : ''}"><button type="button" class="ec-tono tono-${i % 6}" data-pennello="${esc(t.nome)}" title="${tr('x.caselle.pennello_di', { x: esc(t.nome) })}" aria-label="${tr('x.caselle.dipingi_t', { x: esc(t.nome) })}"></button><span>${esc(t.nome)}</span><span class="ec-dipinte">${tr('x.caselle.dipinte', { n: quanti(t.nome) })}</span>
+        <button class="btn ghost small icon" data-tq="${i}" data-d="-1" aria-label="${tr('x.caselle.uno_meno_d')}">−</button><span class="mono">${t.quanti || 0}</span><button class="btn ghost small icon" data-tq="${i}" data-d="1" aria-label="${tr('x.caselle.uno_piu_d')}">+</button></li>`).join('')}</ul>
+      <div class="ec-riga"><input data-nuovo-terreno placeholder="${tr('x.caselle.nuovo_terreno_ph')}" aria-label="${tr('x.caselle.nuovo_terreno')}"><button class="btn small" data-agg-terreno>${tr('x.caselle.piu_terreno')}</button></div>
+      <div class="ec-riga ec-piede"><button class="btn ink" data-distribuisci>${tr('x.caselle.distribuisci_p')}</button></div>
+      <p class="nav-label">${tr('x.caselle.punto_partenza')}</p>
+      <div class="ec-chips">${[['isola', tr('x.caselle.isola2')], ['campo', tr('x.caselle.campo')], ['quadrati', tr('x.caselle.scacchiera')], ['arcs', tr('x.caselle.anello36')]].map(([id, t]) => `<button type="button" class="ec-chip" data-gpartenza="${id}">${t}</button>`).join('')}</div>
+      <p class="nav-label">${tr('x.caselle.modo')}</p><button class="btn ghost small" data-cambia-modo>${tr('x.caselle.passa_libere')}</button>`;
   };
   const pannelloCella = () => {
     const k = contAtt();
@@ -641,16 +642,16 @@ export async function viewCaselle(page, g, D) {
     const x = k.celle?.[chiavi[0]] || {};
     const vicini = viciniGriglia(k.griglia, chiavi[0], new Set(celleAccese(k)), k.lati_chiusi).length;
     const [a, z] = chiavi[0].split(',');
-    const coord = k.griglia.forma === 'esagoni' ? `q ${a} · r ${z}` : k.griglia.forma === 'quadrati' ? `x ${a} · y ${z}` : `anello ${a} · spicchio ${z}`;
-    return `<p class="nav-label">${chiavi.length > 1 ? `${chiavi.length} celle` : 'Cella'}</p>${chiavi.length === 1 ? `<p class="hint mono">${coord} · ${vicini} vicini</p>` : ''}
-      <label class="ec-lab">Terreno<select class="ec-sel" data-gcampo="terreno"><option value="">—</option>${(k.terreni || []).map((t) => `<option${t.nome === x.terreno ? ' selected' : ''}>${esc(t.nome)}</option>`).join('')}</select></label>
-      <label class="ec-lab">Numero<input type="number" class="ec-num mono" data-gcampo="numero" value="${x.numero ?? ''}" placeholder="vuoto"></label>
-      <p class="nav-label">Bonus o azione</p>
-      ${(x.effetti || []).map((ef, i) => campoEffetto(ef, i, false)).join('') || '<p class="hint">Nessuno.</p>'}
-      ${(x.effetti || []).length < 3 ? '<button type="button" class="btn small" data-gef-nuovo>+ Effetto</button>' : ''}
-      <label class="ec-lab">Posti per i pezzi<input type="number" class="ec-num mono" data-gcampo="posti" value="${x.posti ?? 0}" min="0" max="6"></label>
-      <label class="ec-lab">Partenza di<select class="ec-sel" data-gcampo="partenza"><option value="">nessuno</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${Number(x.partenza) === n ? ' selected' : ''}>giocatore ${n}</option>`).join('')}</select></label>
-      <label class="ec-spunta"><input type="checkbox" data-gcampo="bloccata"${x.bloccata ? ' checked' : ''}>Blocca (Distribuisci non la cambia)</label>`;
+    const coord = k.griglia.forma === 'esagoni' ? `q ${a} · r ${z}` : k.griglia.forma === 'quadrati' ? `x ${a} · y ${z}` : `${tr('x.caselle.coord_settori', { a, z })}`;
+    return `<p class="nav-label">${chiavi.length > 1 ? tr('x.caselle.n_celle', { n: chiavi.length }) : tr('x.caselle.cella_t')}</p>${chiavi.length === 1 ? `<p class="hint mono">${coord} · ${tr('x.caselle.n_vicini', { n: vicini })}</p>` : ''}
+      <label class="ec-lab">${tr('x.caselle.terreno')}<select class="ec-sel" data-gcampo="terreno"><option value="">—</option>${(k.terreni || []).map((t) => `<option${t.nome === x.terreno ? ' selected' : ''}>${esc(t.nome)}</option>`).join('')}</select></label>
+      <label class="ec-lab">${tr('d.numero')}<input type="number" class="ec-num mono" data-gcampo="numero" value="${x.numero ?? ''}" placeholder="${tr('x.caselle.vuoto')}"></label>
+      <p class="nav-label">${tr('x.caselle.bonus_azione')}</p>
+      ${(x.effetti || []).map((ef, i) => campoEffetto(ef, i, false)).join('') || `<p class="hint">${tr('x.caselle.nessuno_p')}</p>`}
+      ${(x.effetti || []).length < 3 ? `<button type="button" class="btn small" data-gef-nuovo>${tr('x.caselle.piu_effetto')}</button>` : ''}
+      <label class="ec-lab">${tr('x.caselle.posti_pezzi')}<input type="number" class="ec-num mono" data-gcampo="posti" value="${x.posti ?? 0}" min="0" max="6"></label>
+      <label class="ec-lab">${tr('x.caselle.partenza_di')}<select class="ec-sel" data-gcampo="partenza"><option value="">${tr('x.caselle.nessuno')}</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${Number(x.partenza) === n ? ' selected' : ''}>${tr('x.caselle.giocatore_n', { n })}</option>`).join('')}</select></label>
+      <label class="ec-spunta"><input type="checkbox" data-gcampo="bloccata"${x.bloccata ? ' checked' : ''}>${tr('x.caselle.blocca_dist')}</label>`;
   };
   // le modifiche dal pannello della griglia e della cella
   pan.addEventListener('click', (e) => {
@@ -698,13 +699,13 @@ export async function viewCaselle(page, g, D) {
     if (el.hasAttribute('data-agg-terreno')) { const v = $('[data-nuovo-terreno]', pan).value.trim().toLowerCase(); if (v && !k.terreni.some((t) => t.nome === v)) { prima(); k.terreni.push({ nome: v, quanti: 1 }); cambiato(); disegnaPannello(); } return; }
     if (el.hasAttribute('data-distribuisci')) { finestraDistribuisci(); return; }
     if (d.gpartenza) { prima(); preparaGriglia(k, d.gpartenza); k.celle = {}; cambiato(); disegnaPannello(); adatta(); return; }
-    if (el.hasAttribute('data-cambia-modo')) { if (celleAccese(k).some((c) => k.celle?.[c]?.terreno) && !confirm('Le celle della griglia diventano caselle libere (posizione e azione restano). Continuare?')) return; prima(); grigliaInLibere(k); cambiato(); disegnaPannello(); adatta(); return; }
+    if (el.hasAttribute('data-cambia-modo')) { if (celleAccese(k).some((c) => k.celle?.[c]?.terreno) && !confirm(tr('x.caselle.conferma_libere'))) return; prima(); grigliaInLibere(k); cambiato(); disegnaPannello(); adatta(); return; }
     if (el.hasAttribute('data-gef-nuovo') && selC.size) { prima(); for (const ch of selC) { const x = k.celle[ch] = { ...(k.celle[ch] || {}) }; x.effetti = [...(x.effetti || []), { tipo: 'prendi', n: 1, risorsa: b.risorse[0] || '' }]; } cambiato(); disegnaPannello(); return; }
     if (d.efTipo !== undefined && selC.size) { prima(); const x = k.celle[[...selC][0]]; x.effetti[Number(d.efTipo)] = { tipo: d.v, n: 1 }; cambiato(); disegnaPannello(); return; }
     if (d.efVia !== undefined && selC.size) { prima(); const x = k.celle[[...selC][0]]; x.effetti.splice(Number(d.efVia), 1); cambiato(); disegnaPannello(); }
   }, true);
   // le celle tagliate da un cambio di misura restano nei dati (coordinate stabili): tornano se la griglia si riallarga
-  const fuoriGriglia = (k) => { const n = Object.keys(k.celle || {}).filter((ch) => !chiaviGriglia(k.griglia).includes(ch) && k.celle[ch]?.terreno).length; if (n) toast(`${n} ${n === 1 ? 'cella resta' : 'celle restano'} fuori dalla griglia: tornano se la riallarghi`); };
+  const fuoriGriglia = (k) => { const n = Object.keys(k.celle || {}).filter((ch) => !chiaviGriglia(k.griglia).includes(ch) && k.celle[ch]?.terreno).length; if (n) toast(tr(n === 1 ? 'x.caselle.fuori1' : 'x.caselle.fuori', { n })); };
   const grigliaInLibere = (k) => {
     const g = geo(k);
     for (const ch of celleAccese(k)) {
@@ -720,14 +721,14 @@ export async function viewCaselle(page, g, D) {
     const nAccese = celleAccese(k).length;
     const disegnaF = (avviso = '') => {
       const tot = (k.terreni || []).reduce((t, x) => t + (x.quanti || 0), 0);
-      d.innerHTML = `<h2>Distribuisci</h2><p class="hint">Mescola terreni e numeri sulle <span class="mono">${nAccese}</span> celle accese. Le celle bloccate restano come sono.</p>
-        <ul class="ec-terreni">${(k.terreni || []).map((t, i) => `<li><i class="ec-tono tono-${i % 6}"></i><span>${esc(t.nome)}</span><button class="btn ghost small icon" data-dq="${i}" data-d="-1" aria-label="Meno">−</button><span class="mono">${t.quanti || 0}</span><button class="btn ghost small icon" data-dq="${i}" data-d="1" aria-label="Più">+</button></li>`).join('')}</ul>
-        <p class="hint">Terreni: <span class="mono">${tot}</span> per <span class="mono">${nAccese}</span> celle</p>
-        <label class="ec-spunta"><input type="checkbox" data-dnumeri${k.distribuzione?.numeri !== false ? ' checked' : ''}>Numeri come Catan (2-12, senza il 7)</label>
-        <label class="ec-spunta"><input type="checkbox" data-dseiotto${k.distribuzione?.seiOtto !== false ? ' checked' : ''}>6 e 8 mai vicini</label>
-        <label class="ec-lab">Terreno senza numero (il deserto)<select class="ec-sel" data-ddeserto><option value="">nessuno</option>${(k.terreni || []).map((t) => `<option${(k.distribuzione?.deserto ?? 'deserto') === t.nome ? ' selected' : ''}>${esc(t.nome)}</option>`).join('')}</select></label>
+      d.innerHTML = `<h2>${tr('x.caselle.distribuisci')}</h2><p class="hint">${tr('x.caselle.mescola_su')} <span class="mono">${nAccese}</span>${tr('x.caselle.mescola_dopo')}</p>
+        <ul class="ec-terreni">${(k.terreni || []).map((t, i) => `<li><i class="ec-tono tono-${i % 6}"></i><span>${esc(t.nome)}</span><button class="btn ghost small icon" data-dq="${i}" data-d="-1" aria-label="${tr('x.caselle.meno')}">−</button><span class="mono">${t.quanti || 0}</span><button class="btn ghost small icon" data-dq="${i}" data-d="1" aria-label="${tr('x.caselle.piu')}">+</button></li>`).join('')}</ul>
+        <p class="hint">${tr('x.caselle.terreni')}: <span class="mono">${tot}</span>${tr('x.caselle.per')} <span class="mono">${nAccese}</span>${tr('x.caselle.celle_fine')}</p>
+        <label class="ec-spunta"><input type="checkbox" data-dnumeri${k.distribuzione?.numeri !== false ? ' checked' : ''}>${tr('x.caselle.catan')}</label>
+        <label class="ec-spunta"><input type="checkbox" data-dseiotto${k.distribuzione?.seiOtto !== false ? ' checked' : ''}>${tr('x.caselle.sei_otto')}</label>
+        <label class="ec-lab">${tr('x.caselle.senza_numero')}<select class="ec-sel" data-ddeserto><option value="">${tr('x.caselle.nessuno')}</option>${(k.terreni || []).map((t) => `<option${(k.distribuzione?.deserto ?? 'deserto') === t.nome ? ' selected' : ''}>${esc(t.nome)}</option>`).join('')}</select></label>
         ${avviso ? `<p class="ec-avviso">⚠ ${esc(avviso)}</p>` : ''}
-        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>Chiudi</button><button class="btn ink" data-mescola>${k.distribuzione?.fatta ? 'Rimescola' : 'Distribuisci'}</button></footer>`;
+        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>${tr('d.chiudi')}</button><button class="btn ink" data-mescola>${k.distribuzione?.fatta ? tr('x.caselle.rimescola') : tr('x.caselle.distribuisci')}</button></footer>`;
     };
     disegnaF();
     page.append(d);
@@ -824,7 +825,7 @@ export async function viewCaselle(page, g, D) {
     }
     if (tool === 'unisci' && r) {
       if (!mareDa) { mareDa = r.id; disegna(); return; }
-      if (mareDa !== r.id) { if (!viciniTerritori(tt)[mareDa].has(r.id)) { toast('Si uniscono solo due regioni vicine', true); mareDa = null; disegna(); return; } prima(); unisciRegioni(tt, mareDa, r.id); selR = mareDa; mareDa = null; cambiato(); disegnaPannello(); }
+      if (mareDa !== r.id) { if (!viciniTerritori(tt)[mareDa].has(r.id)) { toast(tr('x.caselle.solo_vicine'), true); mareDa = null; disegna(); return; } prima(); unisciRegioni(tt, mareDa, r.id); selR = mareDa; mareDa = null; cambiato(); disegnaPannello(); }
       return;
     }
     if (tool === 'mare' && r) {
@@ -832,7 +833,7 @@ export async function viewCaselle(page, g, D) {
       if (mareDa !== r.id) { prima(); tt.mare.push([mareDa, r.id]); mareDa = null; cambiato(); }
       return;
     }
-    if (tool === 'gruppo') { if (!gruppoAtt) { toast('Scegli prima un gruppo nel pannello', true); return; } prima(); azione = { tipo: 'gruppo-t', fatte: new Set() }; if (r) { r.gruppo = gruppoAtt; azione.fatte.add(r.id); disegna(); } return; }
+    if (tool === 'gruppo') { if (!gruppoAtt) { toast(tr('x.caselle.prima_gruppo'), true); return; } prima(); azione = { tipo: 'gruppo-t', fatte: new Set() }; if (r) { r.gruppo = gruppoAtt; azione.fatte.add(r.id); disegna(); } return; }
     if (tool === 'partenza' && r) { prima(); if (e.altKey) delete r.partenza; else r.partenza = Math.max(0, ...tt.regioni.map((q) => q.partenza || 0)) + 1; cambiato(); disegnaPannello(); return; }
     if (gV && selR) { prima(); azione = { tipo: 'vertice', id: gV.dataset.vertice }; return; }
     if (gM) { mareSel = gM.dataset.mare; selR = null; disegna(); return; }
@@ -855,7 +856,7 @@ export async function viewCaselle(page, g, D) {
   const dividi = (p, q) => {
     const tt = TT();
     const r = tt.regioni.find((x) => x.anelli.length === 1 && dentro([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], puntiR(tt, x.anelli[0])));
-    if (!r) { toast('Traccia la linea attraverso una regione (da un bordo all\'altro)', true); return; }
+    if (!r) { toast(tr('x.caselle.traccia'), true); return; }
     const an = r.anelli[0];
     const tagli = [];
     const dx = q[0] - p[0], dy = q[1] - p[1];
@@ -866,7 +867,7 @@ export async function viewCaselle(page, g, D) {
       const tl = ((A[0] - p[0]) * ey - (A[1] - p[1]) * ex) / den, te = ((A[0] - p[0]) * dy - (A[1] - p[1]) * dx) / den;
       if (te > 0.001 && te < 0.999) tagli.push({ i, punto: [A[0] + ex * te, A[1] + ey * te], tl });
     }
-    if (tagli.length !== 2) { toast('La linea deve attraversare la regione da un bordo all\'altro, una volta sola', true); return; }
+    if (tagli.length !== 2) { toast(tr('x.caselle.una_volta_sola'), true); return; }
     prima();
     const nuovi = tagli.map((tg) => {
       const a = an[tg.i], z = an[(tg.i + 1) % an.length], id = nuovoVertice(tt, ...tg.punto);
@@ -885,31 +886,31 @@ export async function viewCaselle(page, g, D) {
   };
   const pannelloTerritori = () => {
     const tt = TT() || territoriVuoti();
-    const schede = `<div class="ec-chips ec-schede-p" role="tablist"><button role="tab" class="ec-chip${schedaT === 'regione' ? ' su' : ''}" data-schedat="regione" aria-selected="${schedaT === 'regione'}">${selR ? 'Regione' : 'Mappa'}</button><button role="tab" class="ec-chip${schedaT === 'equilibrio' ? ' su' : ''}" data-schedat="equilibrio" aria-selected="${schedaT === 'equilibrio'}">Equilibrio</button></div>`;
+    const schede = `<div class="ec-chips ec-schede-p" role="tablist"><button role="tab" class="ec-chip${schedaT === 'regione' ? ' su' : ''}" data-schedat="regione" aria-selected="${schedaT === 'regione'}">${selR ? tr('x.caselle.regione') : tr('x.caselle.mappa')}</button><button role="tab" class="ec-chip${schedaT === 'equilibrio' ? ' su' : ''}" data-schedat="equilibrio" aria-selected="${schedaT === 'equilibrio'}">${tr('x.caselle.equilibrio')}</button></div>`;
     if (schedaT === 'equilibrio') return schede + pannelloEquilibrio(tt);
     const r = tt.regioni.find((x) => x.id === selR);
-    const gruppiHTML = `<p class="nav-label">Gruppi</p><ul class="ec-terreni">${(tt.gruppi || []).map((g, i) => { const ig = infoGruppo(tt, g.id); return `<li class="${gruppoAtt === g.id ? 'su' : ''}"><button type="button" class="ec-tono tono-${(i % 5) + 1}" data-gruppo-p="${g.id}" aria-label="Dipingi il gruppo ${esc(g.nome)}"></button><input class="ec-in-linea" data-gnome="${g.id}" value="${esc(g.nome)}" aria-label="Nome del gruppo"><span class="ec-dipinte">${ig.regioni} reg · ${ig.ingressi} ingr.</span>
-      <button class="btn ghost small icon" data-gbonus="${g.id}" data-d="-1" aria-label="Bonus meno">−</button><span class="mono">+${g.bonus || 0}</span><button class="btn ghost small icon" data-gbonus="${g.id}" data-d="1" aria-label="Bonus più">+</button>${ig.consigliato !== Number(g.bonus) ? `<button class="btn small" data-gusa="${g.id}" title="La formula dice +${ig.consigliato}">Usa +${ig.consigliato}</button>` : ''}</li>`; }).join('')}</ul>
-      <div class="ec-riga"><button class="btn small" data-gnuovo>+ Gruppo</button></div>`;
-    if (!r) return schede + `<p class="hint"><span class="mono">${tt.regioni.length}</span> regioni · <span class="mono">${(tt.mare || []).length}</span> vie di mare</p>${gruppiHTML}<div class="ec-riga ec-piede"><button class="btn" data-elenco>${elencoT ? 'Torna alla tela' : 'Elenco'}</button><button class="btn ghost small" data-ricomincia-t>Ricomincia la mappa</button></div>`;
+    const gruppiHTML = `<p class="nav-label">${tr('x.caselle.gruppi')}</p><ul class="ec-terreni">${(tt.gruppi || []).map((g, i) => { const ig = infoGruppo(tt, g.id); return `<li class="${gruppoAtt === g.id ? 'su' : ''}"><button type="button" class="ec-tono tono-${(i % 5) + 1}" data-gruppo-p="${esc(g.id)}" aria-label="${tr('x.caselle.dipingi_gruppo', { x: esc(g.nome) })}"></button><input class="ec-in-linea" data-gnome="${esc(g.id)}" value="${esc(g.nome)}" aria-label="${tr('x.caselle.nome_gruppo')}"><span class="ec-dipinte">${tr('x.caselle.reg_ingr', { r: ig.regioni, i: ig.ingressi })}</span>
+      <button class="btn ghost small icon" data-gbonus="${esc(g.id)}" data-d="-1" aria-label="${tr('x.caselle.bonus_meno')}">−</button><span class="mono">+${Number(g.bonus) || 0}</span><button class="btn ghost small icon" data-gbonus="${esc(g.id)}" data-d="1" aria-label="${tr('x.caselle.bonus_piu')}">+</button>${ig.consigliato !== Number(g.bonus) ? `<button class="btn small" data-gusa="${esc(g.id)}" title="${tr('x.caselle.formula', { n: ig.consigliato })}">${tr('x.caselle.usa', { n: ig.consigliato })}</button>` : ''}</li>`; }).join('')}</ul>
+      <div class="ec-riga"><button class="btn small" data-gnuovo>${tr('x.caselle.piu_gruppo')}</button></div>`;
+    if (!r) return schede + `<p class="hint"><span class="mono">${tt.regioni.length}</span>${tr('x.caselle.regioni_punto')} <span class="mono">${(tt.mare || []).length}</span>${tr('x.caselle.vie_mare')}</p>${gruppiHTML}<div class="ec-riga ec-piede"><button class="btn" data-elenco>${elencoT ? tr('x.caselle.torna_tela') : tr('x.caselle.elenco')}</button><button class="btn ghost small" data-ricomincia-t>${tr('x.caselle.ricomincia')}</button></div>`;
     const v = viciniTerritori(tt);
     const nomeDi = (id) => tt.regioni.find((x) => x.id === id)?.nome || id;
-    return schede + `<p class="nav-label">Regione</p>
-      <label class="ec-lab">Nome<input data-rcampo="nome" value="${esc(r.nome || '')}"></label>
-      <label class="ec-lab">Gruppo<select class="ec-sel" data-rcampo="gruppo"><option value="">nessuno</option>${(tt.gruppi || []).map((g) => `<option value="${g.id}"${r.gruppo === g.id ? ' selected' : ''}>${esc(g.nome)}</option>`).join('')}</select></label>
-      <label class="ec-lab">Partenza di<select class="ec-sel" data-rcampo="partenza"><option value="">nessuno</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${Number(r.partenza) === n ? ' selected' : ''}>giocatore ${n}</option>`).join('')}</select></label>
-      <p class="nav-label">Produce (facoltativo)</p><div class="ec-campi"><input type="number" class="ec-num mono" data-rprod="n" value="${r.produce?.n ?? ''}" placeholder="—"><select class="ec-sel" data-rprod="risorsa"><option value="">risorsa…</option>${b.risorse.map((x) => `<option${x === r.produce?.risorsa ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-      <p class="nav-label">Vicini · <span class="mono">${v[r.id].size}</span></p><p class="hint">${[...v[r.id]].map((id) => esc(nomeDi(id)) + ((tt.mare || []).some(([a, z]) => (a === r.id && z === id) || (z === r.id && a === id)) ? ' (via mare)' : '')).join(', ') || 'nessuno'}</p>
-      <button class="btn small" data-tool-mare>+ via mare</button>
-      <div class="ec-riga ec-piede"><button class="btn ghost" data-relimina>Elimina la regione</button></div>`;
+    return schede + `<p class="nav-label">${tr('x.caselle.regione')}</p>
+      <label class="ec-lab">${tr('d.nome')}<input data-rcampo="nome" value="${esc(r.nome || '')}"></label>
+      <label class="ec-lab">${tr('d.gruppo')}<select class="ec-sel" data-rcampo="gruppo"><option value="">${tr('x.caselle.nessuno')}</option>${(tt.gruppi || []).map((g) => `<option value="${esc(g.id)}"${r.gruppo === g.id ? ' selected' : ''}>${esc(g.nome)}</option>`).join('')}</select></label>
+      <label class="ec-lab">${tr('x.caselle.partenza_di')}<select class="ec-sel" data-rcampo="partenza"><option value="">${tr('x.caselle.nessuno')}</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${Number(r.partenza) === n ? ' selected' : ''}>${tr('x.caselle.giocatore_n', { n })}</option>`).join('')}</select></label>
+      <p class="nav-label">${tr('x.caselle.produce_fac')}</p><div class="ec-campi"><input type="number" class="ec-num mono" data-rprod="n" value="${r.produce?.n ?? ''}" placeholder="—"><select class="ec-sel" data-rprod="risorsa"><option value="">${tr('x.caselle.risorsa_p')}</option>${b.risorse.map((x) => `<option${x === r.produce?.risorsa ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+      <p class="nav-label">${tr('x.caselle.vicini_punto')} <span class="mono">${v[r.id].size}</span></p><p class="hint">${[...v[r.id]].map((id) => esc(nomeDi(id)) + ((tt.mare || []).some(([a, z]) => (a === r.id && z === id) || (z === r.id && a === id)) ? tr('x.caselle.via_mare_p') : '')).join(', ') || tr('x.caselle.nessuno')}</p>
+      <button class="btn small" data-tool-mare>${tr('x.caselle.piu_mare')}</button>
+      <div class="ec-riga ec-piede"><button class="btn ghost" data-relimina>${tr('x.caselle.elimina_regione')}</button></div>`;
   };
   const pannelloEquilibrio = (tt) => {
     const rap = rapportoEquilibrio(tt, giocatoriEq);
-    const icona = { ok: '✓ a posto', guarda: '● da guardare', sistema: '✕ da sistemare' };
-    return `<p class="nav-label">Equilibrio</p>
-      <div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${giocatoriEq === n ? ' su' : ''}" data-geq="${n}">${n}</button>`).join('')}<span class="hint">giocatori</span></div>
-      <p class="ec-riassunto"><span class="ok">✓ ${rap.riassunto.ok} a posto</span><span class="warn">● ${rap.riassunto.guarda} da guardare</span><span class="err">✕ ${rap.riassunto.sistema} da sistemare</span></p>
-      <ul class="ec-righe-eq">${rap.righe.map((x) => `<li class="${x.stato}"><button type="button" class="ec-riga-eq" data-riga-eq="${esc(x.id)}" aria-expanded="${evidenzia && evidenzia.join() === x.regioni.join() ? 'true' : 'false'}"><b>${esc(x.titolo)}</b><span class="ec-stato-eq">${icona[x.stato]}</span><span class="mono">${esc(x.valore)}</span><span class="ec-frase">${esc(x.frase)}</span></button>${x.correzione?.tipo === 'bonus' ? `<button class="btn small" data-corr-bonus="${x.correzione.gruppo}" data-v="${x.correzione.valore}">${esc(x.correzione.testo)}</button>` : x.correzione ? `<button class="btn small" data-riga-eq="${esc(x.id)}">Mostra</button>` : ''}</li>`).join('')}</ul>`;
+    const icona = { ok: tr('x.caselle.eq_ok'), guarda: tr('x.caselle.eq_guarda'), sistema: tr('x.caselle.eq_sistema') };
+    return `<p class="nav-label">${tr('x.caselle.equilibrio')}</p>
+      <div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${giocatoriEq === n ? ' su' : ''}" data-geq="${n}">${n}</button>`).join('')}<span class="hint">${tr('x.caselle.giocatori_min')}</span></div>
+      <p class="ec-riassunto"><span class="ok">✓ ${tr('x.caselle.n_ok', { n: rap.riassunto.ok })}</span><span class="warn">● ${tr('x.caselle.n_guarda', { n: rap.riassunto.guarda })}</span><span class="err">✕ ${tr('x.caselle.n_sistema', { n: rap.riassunto.sistema })}</span></p>
+      <ul class="ec-righe-eq">${rap.righe.map((x) => `<li class="${x.stato}"><button type="button" class="ec-riga-eq" data-riga-eq="${esc(x.id)}" aria-expanded="${evidenzia && evidenzia.join() === x.regioni.join() ? 'true' : 'false'}"><b>${esc(x.titolo)}</b><span class="ec-stato-eq">${icona[x.stato]}</span><span class="mono">${esc(x.valore)}</span><span class="ec-frase">${esc(x.frase)}</span></button>${x.correzione?.tipo === 'bonus' ? `<button class="btn small" data-corr-bonus="${x.correzione.gruppo}" data-v="${x.correzione.valore}">${esc(x.correzione.testo)}</button>` : x.correzione ? `<button class="btn small" data-riga-eq="${esc(x.id)}">${tr('d.mostra')}</button>` : ''}</li>`).join('')}</ul>`;
   };
   const partenzaTerritori = (quale) => {
     const k = contAtt();
@@ -926,15 +927,15 @@ export async function viewCaselle(page, g, D) {
     const anteprima = (tt) => { const toni = Object.fromEntries(tt.gruppi.map((g, i) => [g.id, i])); return `<svg viewBox="0 0 ${k.w} ${k.h}" class="ec-anteprima">${tt.regioni.map((r) => `<path d="${r.anelli.map((an) => `M${puntiR(tt, an).map((p) => p.join(' ')).join('L')}Z`).join('')}" class="ec-reg tono-${((toni[r.gruppo] ?? 0) % 5) + 1}"/>`).join('')}</svg>`; };
     const disegnaF = () => {
       const rap = mappa ? rapportoEquilibrio(mappa, o.giocatori) : null;
-      d.innerHTML = `<h2>Una mappa inventata</h2>
+      d.innerHTML = `<h2>${tr('x.caselle.mappa_inv')}</h2>
         <div class="ec-due"><div>
-          <p class="nav-label">Giocatori</p><div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${o.giocatori === n ? ' su' : ''}" data-o="giocatori" data-v="${n}">${n}</button>`).join('')}</div>
-          <label class="ec-lab">Regioni per giocatore · <span class="mono">${o.perGiocatore}</span><input type="range" min="6" max="10" value="${o.perGiocatore}" data-o-range="perGiocatore"></label>
-          <p class="nav-label">Forma</p><div class="ec-chips">${['isola', 'continente', 'arcipelago', 'anello'].map((f) => `<button class="ec-chip${o.forma === f ? ' su' : ''}" data-o="forma" data-v="${f}">${f}</button>`).join('')}</div>
-          <p class="nav-label">Gruppi</p><div class="ec-chips">${[4, 5, 6, 7].map((n) => `<button class="ec-chip${o.gruppi === n ? ' su' : ''}" data-o="gruppi" data-v="${n}">${n}</button>`).join('')}</div>
-        </div><div>${mappa ? anteprima(mappa) : '<div class="ec-anteprima vuota">Premi Genera</div>'}
-          ${rap ? `<p class="ec-riassunto"><span class="ok">✓ ${rap.riassunto.ok} a posto</span><span class="warn">● ${rap.riassunto.guarda} da guardare</span><span class="err">✕ ${rap.riassunto.sistema} da sistemare</span></p><p class="hint"><span class="mono">${mappa.regioni.length}</span> regioni</p>` : ''}</div></div>
-        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>Annulla</button><button class="btn" data-genera>${mappa ? 'Rigenera' : 'Genera'}</button><button class="btn ink" data-usa-mappa${mappa ? '' : ' disabled'}>Usa</button></footer>`;
+          <p class="nav-label">${tr('x.caselle.giocatori')}</p><div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${o.giocatori === n ? ' su' : ''}" data-o="giocatori" data-v="${n}">${n}</button>`).join('')}</div>
+          <label class="ec-lab">${tr('x.caselle.reg_per')} · <span class="mono">${o.perGiocatore}</span><input type="range" min="6" max="10" value="${o.perGiocatore}" data-o-range="perGiocatore"></label>
+          <p class="nav-label">${tr('x.caselle.forma')}</p><div class="ec-chips">${['isola', 'continente', 'arcipelago', 'anello'].map((f) => `<button class="ec-chip${o.forma === f ? ' su' : ''}" data-o="forma" data-v="${f}">${{ isola: tr('x.caselle.f_isola'), continente: tr('x.caselle.f_continente'), arcipelago: tr('x.caselle.f_arcipelago'), anello: tr('x.caselle.f_anello') }[f]}</button>`).join('')}</div>
+          <p class="nav-label">${tr('x.caselle.gruppi')}</p><div class="ec-chips">${[4, 5, 6, 7].map((n) => `<button class="ec-chip${o.gruppi === n ? ' su' : ''}" data-o="gruppi" data-v="${n}">${n}</button>`).join('')}</div>
+        </div><div>${mappa ? anteprima(mappa) : `<div class="ec-anteprima vuota">${tr('x.caselle.premi_genera')}</div>`}
+          ${rap ? `<p class="ec-riassunto"><span class="ok">✓ ${tr('x.caselle.n_ok', { n: rap.riassunto.ok })}</span><span class="warn">● ${tr('x.caselle.n_guarda', { n: rap.riassunto.guarda })}</span><span class="err">✕ ${tr('x.caselle.n_sistema', { n: rap.riassunto.sistema })}</span></p><p class="hint"><span class="mono">${mappa.regioni.length}</span>${tr('x.caselle.regioni_fine')}</p>` : ''}</div></div>
+        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>${tr('lk.annulla')}</button><button class="btn" data-genera>${mappa ? tr('x.caselle.rigenera') : tr('lk.genera')}</button><button class="btn ink" data-usa-mappa${mappa ? '' : ' disabled'}>${tr('x.caselle.usa_b')}</button></footer>`;
     };
     disegnaF();
     page.append(d);
@@ -973,22 +974,22 @@ export async function viewCaselle(page, g, D) {
       const tt = risultato?.territori;
       const rap = tt ? rapportoEquilibrio(tt, o.giocatori) : null;
       const accorpate = risultato?.accorpate || [];
-      d.innerHTML = `<h2>Una mappa vera</h2>
+      d.innerHTML = `<h2>${tr('x.caselle.mappa_vera')}</h2>
         <div class="ec-due"><div>
-          <label class="ec-lab">Cerca<input data-v-cerca value="${esc(o.cerca)}" placeholder="Italia, Scozia e Irlanda, Europa, Mondo"></label>
-          <p class="hint ec-fonte">Confini di Natural Earth (pubblico dominio)</p>
-          ${lista.length ? `<div class="ec-chips">${lista.map((m) => `<button class="ec-chip${o.scelta?.id === m.id ? ' su' : ''}" data-v-mappa="${m.id}">${esc(m.nome)}</button>`).join('')}</div>` : '<p class="ec-avviso">Nessuna mappa con questo nome: prova una nazione o "Mondo".</p>'}
-          ${o.scelta ? `<p class="nav-label">Livello</p><div class="ec-chips">${(o.scelta.livelli || [o.scelta.livello]).map((l) => `<button class="ec-chip${o.livello === l ? ' su' : ''}" data-v-livello="${l}">${l === 'Nazioni' ? 'Nazioni' : l}</button>`).join('')}</div>
-          <p class="nav-label">Dettaglio dei contorni</p><div class="ec-chips">${['poco', 'medio', 'molto'].map((t2, i) => `<button class="ec-chip${o.dettaglio === i ? ' su' : ''}" data-v-dett="${i}">${t2}</button>`).join('')}</div>
-          <p class="nav-label">Giocatori</p><div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${o.giocatori === n ? ' su' : ''}" data-v-gioc="${n}">${n}</button>`).join('')}</div>` : ''}
-          ${tt ? `<p class="hint"><span class="mono">${tt.regioni.length}</span> regioni · <span class="mono">${(tt.regioni.length / o.giocatori).toFixed(1).replace('.0', '')}</span> per giocatore</p>` : ''}
-          ${accorpate.length && risultato.prima > tt.regioni.length ? `<p class="ec-avviso">Ho accorpato ${risultato.prima} ${o.livello === 'Regioni' && o.scelta.livelli ? 'province' : 'zone'} in ${tt.regioni.length} regioni: puoi cambiarle dopo con Dividi e Unisci.</p>
-            <button class="btn ghost small" data-v-lista>${aperta ? 'Chiudi' : 'Apri'} gli accorpamenti</button>${aperta ? `<ul class="ec-accorpate">${accorpate.map((a2) => `<li><b>${esc(a2.nome)}</b> <span class="hint">${esc(Object.entries(a2.parti.reduce((m, x) => ({ ...m, [x]: (m[x] || 0) + 1 }), {})).map(([x, n]) => (n > 1 ? `${x} ×${n}` : x)).join(', '))}</span></li>`).join('')}</ul>` : ''}` : ''}
-          ${risultato?.pocheRegioni ? '<p class="ec-avviso">Poche regioni per questi giocatori: dividine qualcuna dopo, o scegli il livello più fine.</p>' : ''}
-          <p class="hint">I confini sono quelli di fatto di Natural Earth; rinomina o accorpa come serve al gioco. Niente bandiere né stemmi.</p>
-        </div><div>${caricando ? '<div class="ec-anteprima vuota">Semplifico i confini…</div>' : tt ? anteprima(tt) : '<div class="ec-anteprima vuota">Scegli una mappa</div>'}
-          ${rap ? `<p class="ec-riassunto"><span class="ok">✓ ${rap.riassunto.ok} a posto</span><span class="warn">● ${rap.riassunto.guarda} da guardare</span><span class="err">✕ ${rap.riassunto.sistema} da sistemare</span></p>` : ''}</div></div>
-        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>Annulla</button><button class="btn ink" data-v-usa${tt ? '' : ' disabled'}>Usa questa mappa</button></footer>`;
+          <label class="ec-lab">${tr('d.cerca')}<input data-v-cerca value="${esc(o.cerca)}" placeholder="${tr('x.caselle.cerca_ph')}"></label>
+          <p class="hint ec-fonte">${tr('x.caselle.confini')}</p>
+          ${lista.length ? `<div class="ec-chips">${lista.map((m) => `<button class="ec-chip${o.scelta?.id === m.id ? ' su' : ''}" data-v-mappa="${esc(m.id)}">${esc(m.nome)}</button>`).join('')}</div>` : `<p class="ec-avviso">${tr('x.caselle.nessuna_mappa')}</p>`}
+          ${o.scelta ? `<p class="nav-label">${tr('x.caselle.livello')}</p><div class="ec-chips">${(o.scelta.livelli || [o.scelta.livello]).map((l) => `<button class="ec-chip${o.livello === l ? ' su' : ''}" data-v-livello="${l}">${{ Nazioni: tr('x.caselle.nazioni'), Regioni: tr('x.caselle.regioni_t'), Province: tr('x.caselle.province_t') }[l] || l}</button>`).join('')}</div>
+          <p class="nav-label">${tr('x.caselle.dettaglio')}</p><div class="ec-chips">${[tr('x.caselle.poco'), tr('x.caselle.medio'), tr('x.caselle.molto')].map((t2, i) => `<button class="ec-chip${o.dettaglio === i ? ' su' : ''}" data-v-dett="${i}">${t2}</button>`).join('')}</div>
+          <p class="nav-label">${tr('x.caselle.giocatori')}</p><div class="ec-chips">${[2, 3, 4, 5, 6].map((n) => `<button class="ec-chip${o.giocatori === n ? ' su' : ''}" data-v-gioc="${n}">${n}</button>`).join('')}</div>` : ''}
+          ${tt ? `<p class="hint"><span class="mono">${tt.regioni.length}</span>${tr('x.caselle.regioni_punto')} <span class="mono">${(tt.regioni.length / o.giocatori).toFixed(1).replace('.0', '')}</span>${tr('x.caselle.per_giocatore')}</p>` : ''}
+          ${accorpate.length && risultato.prima > tt.regioni.length ? `<p class="ec-avviso">${tr('x.caselle.accorpato', { n: risultato.prima, w: o.livello === 'Regioni' && o.scelta.livelli ? tr('x.caselle.province_min') : tr('x.caselle.zone_min'), m: tt.regioni.length })}</p>
+            <button class="btn ghost small" data-v-lista>${aperta ? tr('d.chiudi') : tr('x.caselle.apri')} ${tr('x.caselle.accorpamenti')}</button>${aperta ? `<ul class="ec-accorpate">${accorpate.map((a2) => `<li><b>${esc(a2.nome)}</b> <span class="hint">${esc(Object.entries(a2.parti.reduce((m, x) => ({ ...m, [x]: (m[x] || 0) + 1 }), {})).map(([x, n]) => (n > 1 ? `${x} ×${n}` : x)).join(', '))}</span></li>`).join('')}</ul>` : ''}` : ''}
+          ${risultato?.pocheRegioni ? `<p class="ec-avviso">${tr('x.caselle.poche')}</p>` : ''}
+          <p class="hint">${tr('x.caselle.di_fatto')}</p>
+        </div><div>${caricando ? `<div class="ec-anteprima vuota">${tr('x.caselle.semplifico')}</div>` : tt ? anteprima(tt) : `<div class="ec-anteprima vuota">${tr('x.caselle.scegli_mappa')}</div>`}
+          ${rap ? `<p class="ec-riassunto"><span class="ok">✓ ${tr('x.caselle.n_ok', { n: rap.riassunto.ok })}</span><span class="warn">● ${tr('x.caselle.n_guarda', { n: rap.riassunto.guarda })}</span><span class="err">✕ ${tr('x.caselle.n_sistema', { n: rap.riassunto.sistema })}</span></p>` : ''}</div></div>
+        <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>${tr('lk.annulla')}</button><button class="btn ink" data-v-usa${tt ? '' : ' disabled'}>${tr('x.caselle.usa_mappa')}</button></footer>`;
     };
     const scegli = async (id) => {
       o.scelta = indice.mappe.find((m) => m.id === id);
@@ -1015,7 +1016,7 @@ export async function viewCaselle(page, g, D) {
         k.territori = risultato.territori; k.w = mappa.w; k.h = mappa.h;
         giocatoriEq = o.giocatori; b.partita = { ...(b.partita || {}), giocatori: o.giocatori };
         selR = null; d.close(); cambiato(); disegnaPannello(); adatta();
-        toast(`${k.territori.regioni.length} regioni da ${o.scelta.nome}: ora metti le partenze (F) e controlla l'Equilibrio`);
+        toast(tr('x.caselle.da_mappa', { n: k.territori.regioni.length, x: o.scelta.nome }));
       }
     });
     d.tabIndex = -1; d.showModal(); d.focus();
@@ -1041,10 +1042,10 @@ export async function viewCaselle(page, g, D) {
     if (d.gbonus) { prima(); const g = tt.gruppi.find((x) => x.id === d.gbonus); g.bonus = Math.max(0, Number(g.bonus || 0) + Number(d.d)); cambiato(); disegnaPannello(); return; }
     if (d.gusa) { prima(); tt.gruppi.find((x) => x.id === d.gusa).bonus = infoGruppo(tt, d.gusa).consigliato; cambiato(); disegnaPannello(); return; }
     if (el.hasAttribute('data-gnuovo')) { prima(); tt.gruppi.push({ id: `g${Date.now() % 100000}`, nome: `Gruppo ${tt.gruppi.length + 1}`, bonus: 2 }); cambiato(); disegnaPannello(); return; }
-    if (el.hasAttribute('data-tool-mare')) { tool = 'mare'; mareDa = selR; disegna(); toast('Clicca la regione da collegare via mare'); return; }
+    if (el.hasAttribute('data-tool-mare')) { tool = 'mare'; mareDa = selR; disegna(); toast(tr('x.caselle.clicca_mare')); return; }
     if (el.hasAttribute('data-relimina') && selR) { prima(); tt.regioni = tt.regioni.filter((x) => x.id !== selR); tt.mare = tt.mare.filter(([a, z]) => a !== selR && z !== selR); selR = null; cambiato(); disegnaPannello(); return; }
     if (el.hasAttribute('data-elenco')) { elencoT = !elencoT; disegnaElenco(); disegnaPannello(); disegna(); return; }
-    if (el.hasAttribute('data-ricomincia-t') && confirm('Ricominciare la mappa da capo?')) { prima(); contAtt().territori = territoriVuoti(); selR = null; cambiato(); disegnaPannello(); }
+    if (el.hasAttribute('data-ricomincia-t') && confirm(tr('x.caselle.ricominciare'))) { prima(); contAtt().territori = territoriVuoti(); selR = null; cambiato(); disegnaPannello(); }
   }, true);
   const centraSu = (ids) => { if (!ids?.length) return; const tt = TT(); const cc = ids.map((id) => tt.regioni.find((r) => r.id === id)).filter(Boolean).map((r) => centroRegione(tt, r)); if (!cc.length) return; const r = svg.getBoundingClientRect(); const mx = cc.reduce((s, p) => s + p[0], 0) / cc.length, my = cc.reduce((s, p) => s + p[1], 0) / cc.length; view.tx = r.width / 2 - mx * view.z; view.ty = r.height / 2 - my * view.z; };
   // l'Elenco: una tabella al posto della tela (ordinabile, modificabile in linea)
@@ -1057,11 +1058,11 @@ export async function viewCaselle(page, g, D) {
     const nomeDi = (id) => tt.regioni.find((x) => x.id === id)?.nome || id;
     const righe = [...tt.regioni].sort((a, z) => ordineEl === 'vicini' ? v[z.id].size - v[a.id].size : ordineEl === 'gruppo' ? String(a.gruppo).localeCompare(String(z.gruppo)) : ordineEl === 'partenza' ? (z.partenza || 0) - (a.partenza || 0) : String(a.nome).localeCompare(String(z.nome)));
     const th = (k2, t2) => `<th><button type="button" data-ordina="${k2}" aria-sort="${ordineEl === k2 ? 'ascending' : 'none'}">${t2}</button></th>`;
-    box.innerHTML = `<div class="table-wrap"><table><thead><tr>${th('nome', 'Regione')}${th('gruppo', 'Gruppo')}${th('vicini', 'Vicini')}${th('partenza', 'Partenza')}<th>Produce</th></tr></thead><tbody>${righe.map((r) => `<tr>
-      <td><textarea class="ec-in-linea ec-a-capo" rows="1" data-el="${r.id}" data-k="nome" aria-label="Nome">${esc(r.nome)}</textarea></td>
-      <td><select class="ec-sel" data-el="${r.id}" data-k="gruppo" aria-label="Gruppo"><option value="">—</option>${tt.gruppi.map((g) => `<option value="${g.id}"${r.gruppo === g.id ? ' selected' : ''}>${esc(g.nome)}</option>`).join('')}</select></td>
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr>${th('nome', tr('x.caselle.regione'))}${th('gruppo', tr('d.gruppo'))}${th('vicini', tr('x.caselle.vicini'))}${th('partenza', tr('x.caselle.partenza'))}<th>${tr('x.caselle.produce')}</th></tr></thead><tbody>${righe.map((r) => `<tr>
+      <td><textarea class="ec-in-linea ec-a-capo" rows="1" data-el="${esc(r.id)}" data-k="nome" aria-label="${tr('d.nome')}">${esc(r.nome)}</textarea></td>
+      <td><select class="ec-sel" data-el="${esc(r.id)}" data-k="gruppo" aria-label="${tr('d.gruppo')}"><option value="">—</option>${tt.gruppi.map((g) => `<option value="${esc(g.id)}"${r.gruppo === g.id ? ' selected' : ''}>${esc(g.nome)}</option>`).join('')}</select></td>
       <td><span class="mono">${v[r.id].size}</span> <span class="hint">${[...v[r.id]].map(nomeDi).map(esc).join(', ')}</span></td>
-      <td><select class="ec-sel" data-el="${r.id}" data-k="partenza" aria-label="Partenza"><option value="">—</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option${Number(r.partenza) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></td>
+      <td><select class="ec-sel" data-el="${esc(r.id)}" data-k="partenza" aria-label="${tr('x.caselle.partenza')}"><option value="">—</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option${Number(r.partenza) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></td>
       <td class="mono">${r.produce?.risorsa ? `+${r.produce.n || 1} ${esc(r.produce.risorsa)}` : '—'}</td></tr>`).join('')}</tbody></table></div>`;
     box.onclick = (e) => { const o2 = e.target.closest('[data-ordina]'); if (o2) { ordineEl = o2.dataset.ordina; disegnaElenco(); } };
     box.onchange = (e) => { const el = e.target; if (!el.dataset.el) return; prima(); const r = tt.regioni.find((x) => x.id === el.dataset.el); if (el.dataset.k === 'partenza') { if (el.value) r.partenza = Number(el.value); else delete r.partenza; } else r[el.dataset.k] = el.value; cambiato(); disegnaElenco(); };
@@ -1238,7 +1239,7 @@ export async function viewCaselle(page, g, D) {
     }
     if (el.dataset.ef !== undefined && c) {
       const ef = c.effetti[Number(el.dataset.ef)];
-      if (el.value === '__nuova__') { const r = prompt('Nome della nuova risorsa'); if (r) { if (!b.risorse.includes(r)) b.risorse.push(r); ef[el.dataset.k] = r; } disegnaPannello(); cambiato(); return; }
+      if (el.value === '__nuova__') { const r = prompt(tr('x.caselle.nome_risorsa')); if (r) { if (!b.risorse.includes(r)) b.risorse.push(r); ef[el.dataset.k] = r; } disegnaPannello(); cambiato(); return; }
       ef[el.dataset.k] = el.dataset.k === 'indietro' ? Boolean(el.value) : el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value;
       cambiato(); return;
     }
@@ -1246,7 +1247,7 @@ export async function viewCaselle(page, g, D) {
     const t = b.tratte.find((x) => x.id === selT);
     if (el.dataset.tcampo && t) { t[el.dataset.tcampo] = el.value; cambiato(); return; }
     if (el.dataset.tcosto && t) { t.costo = { tipo: 'paga', ...(t.costo || {}), [el.dataset.tcosto]: el.dataset.tcosto === 'n' ? Number(el.value) : el.value }; cambiato(); return; }
-    if (el.dataset.kcampo) { const k = contAtt(); k[el.dataset.kcampo] = el.dataset.kcampo === 'nome' ? el.value : Math.max(200, Number(el.value) || 0); if (el.dataset.kcampo === 'nome') $(`[data-cont="${k.id}"]`, page).textContent = el.value; cambiato(); return; }
+    if (el.dataset.kcampo) { const k = contAtt(); k[el.dataset.kcampo] = el.dataset.kcampo === 'nome' ? el.value : Math.max(200, Number(el.value) || 0); if (el.dataset.kcampo === 'nome') $(`[data-cont="${esc(k.id)}"]`, page).textContent = el.value; cambiato(); return; }
     if (el.dataset.pcampo) { b.partita = { ...(b.partita || {}), [el.dataset.pcampo]: Math.max(1, Number(el.value) || 1) }; cambiato(); }
   });
   pan.addEventListener('change', (e) => {
@@ -1263,14 +1264,14 @@ export async function viewCaselle(page, g, D) {
     if (d.efTipo !== undefined && c) { prima(); c.effetti[Number(d.efTipo)] = { tipo: d.v, n: d.v === 'punti' ? 1 : 1 }; cambiato(); disegnaPannello(); return; }
     if (d.efVia !== undefined && c) { prima(); c.effetti.splice(Number(d.efVia), 1); cambiato(); disegnaPannello(); return; }
     if (el.hasAttribute('data-ef-nuovo') && c) { prima(); c.effetti = [...(c.effetti || []), { tipo: 'prendi', n: 1, risorsa: b.risorse[0] || '' }]; cambiato(); disegnaPannello(); return; }
-    if (d.posti && c) { prima(); c.posti = Math.min(6, Math.max(0, Number(c.posti ?? 1) + Number(d.posti))); cambiato(); disegnaPannello(); return; }
+    if (d.posti && c) { prima(); delete c.illimitato; c.posti = Math.min(6, Math.max(0, Number(c.posti ?? 1) + Number(d.posti))); cambiato(); disegnaPannello(); return; }
     if (el.hasAttribute('data-duplica')) { duplica(); return; }
     if (el.hasAttribute('data-elimina')) { elimina(); return; }
     if (d.allinea) { allinea(d.allinea); return; }
     if (d.fila) { mettiInFila(d.fila); return; }
     const p = c && percorsoDi(b, c.id);
     if ((d.su || d.giu) && p) { prima(); const i = Number(d.su ?? d.giu), j = d.su !== undefined ? i - 1 : i + 1; [p.caselle[i], p.caselle[j]] = [p.caselle[j], p.caselle[i]]; cambiato(); disegnaPannello(); return; }
-    if (el.hasAttribute('data-perc-via') && p) { prima(); b.percorsi = b.percorsi.filter((x) => x !== p); for (const q of b.caselle) if (p.caselle.includes(q.id)) q.effetti = (q.effetti || []).filter((ef) => ef.tipo !== 'muovi'); cambiato(); disegnaPannello(); return; }
+    if (el.hasAttribute('data-perc-via') && p) { prima(); b.percorsi = b.percorsi.filter((x) => x !== p); for (const q of b.caselle) if (p.caselle.includes(q.id)) q.effetti = (q.effetti || []).filter((ef) => !SOLO_PERCORSO.includes(ef.tipo)); cambiato(); disegnaPannello(); return; }
     const t = b.tratte.find((x) => x.id === selT);
     if (d.tposti && t) { prima(); t.posti = Math.min(8, Math.max(0, Number(t.posti || 0) + Number(d.tposti))); cambiato(); disegnaPannello(); return; }
     if (d.senso && t) { prima(); t.senso = d.senso; cambiato(); disegnaPannello(); return; }
@@ -1299,14 +1300,14 @@ export async function viewCaselle(page, g, D) {
     const d = document.createElement('dialog');
     d.className = 'ec-applica';
     const plur = (n, s, p) => `<span class="mono">${n}</span> ${n === 1 ? s : p}`;
-    d.innerHTML = `<h2>Applica le caselle</h2>
-      <p>${[k.conti.caselle && plur(k.conti.caselle, 'casella', 'caselle'), k.conti.celle && plur(k.conti.celle, 'cella', 'celle'), k.conti.regioni && plur(k.conti.regioni, 'regione', 'regioni'), k.conti.terreni && plur(k.conti.terreni, 'terreno', 'terreni'), k.conti.numeri && plur(k.conti.numeri, 'numero', 'numeri'), plur(k.conti.tratte, 'tratta', 'tratte'), plur(k.conti.percorsi, 'percorso', 'percorsi'), plur(k.conti.contenitori, 'contenitore', 'contenitori')].filter(Boolean).join(' · ')}</p>
+    d.innerHTML = `<h2>${tr('x.caselle.applica_caselle')}</h2>
+      <p>${[k.conti.caselle && plur(k.conti.caselle, tr('x.caselle.casella'), tr('x.caselle.caselle_min')), k.conti.celle && plur(k.conti.celle, tr('x.caselle.cella'), tr('x.caselle.celle')), k.conti.regioni && plur(k.conti.regioni, tr('x.caselle.regione_min'), tr('x.caselle.regioni_min')), k.conti.terreni && plur(k.conti.terreni, tr('x.caselle.terreno_min'), tr('x.caselle.terreni_min')), k.conti.numeri && plur(k.conti.numeri, tr('x.caselle.numero_min'), tr('x.caselle.numeri_min')), plur(k.conti.tratte, tr('x.caselle.tratta'), tr('x.caselle.tratte')), plur(k.conti.percorsi, tr('x.caselle.percorso_min'), tr('x.caselle.percorsi_min')), plur(k.conti.contenitori, tr('x.caselle.contenitore'), tr('x.caselle.contenitori'))].filter(Boolean).join(' · ')}</p>
       <ul class="ec-esiti">${k.errori.map((x) => `<li class="err"><button type="button" data-vai="${esc(x.id || '')}">✕ ${esc(x.testo)}</button></li>`).join('')}
         ${k.avvisi.map((x) => `<li class="warn"><button type="button" data-vai="${esc(x.id || '')}"${x.cella ? ` data-vai-cella="${esc(x.cella.join('|'))}"` : ''}>⚠ ${esc(x.testo)}</button></li>`).join('')}
         ${(k.equilibrio || []).map((x) => `<li class="err"><button type="button" data-vai="">✕ ${esc(x.testo)}</button></li>`).join('')}
-        ${k.risorse.length ? `<li class="ok">✓ Risorse: ${esc(k.risorse.join(', '))}</li>` : ''}</ul>
-      <p class="hint">Scrive aspetto.json → caselle. Il prototipo le usa subito.</p>
-      <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>Annulla</button><button class="btn ink" data-si${k.errori.length || !(k.conti.caselle || k.conti.celle || k.conti.regioni) ? ' disabled' : ''}>${(k.equilibrio || []).length ? 'Applica lo stesso' : 'Applica'}</button></footer>`;
+        ${k.risorse.length ? `<li class="ok">✓ ${tr('x.caselle.risorse_l', { x: esc(k.risorse.join(', ')) })}</li>` : ''}</ul>
+      <p class="hint">${tr('x.caselle.scrive')}</p>
+      <footer class="row"><span class="spacer"></span><button class="btn ghost" data-no>${tr('lk.annulla')}</button><button class="btn ink" data-si${k.errori.length || !(k.conti.caselle || k.conti.celle || k.conti.regioni) ? ' disabled' : ''}>${(k.equilibrio || []).length ? tr('x.caselle.applica_stesso') : tr('d.applica')}</button></footer>`;
     page.append(d);
     d.addEventListener('close', () => d.remove());
     d.addEventListener('click', async (e) => {
@@ -1321,8 +1322,8 @@ export async function viewCaselle(page, g, D) {
           const r = await api(`/api/caselle/applica?g=${enc(g.slug)}`, { method: 'POST' });
           b.applicata = r.applicata; b.modificata = r.applicata;
           banner = true; d.close(); disegna();
-          if (r.regole_proprie) toast('Le caselle sono in aspetto.json, ma questo gioco ha regole scritte a mano: per giocarle chiedi al co-designer di partire da nucleo/caselle.gd', true);
-          else toast('Caselle applicate: il prototipo le usa subito');
+          if (r.regole_proprie) toast(tr('x.caselle.regole_proprie'), true);
+          else toast(tr('x.caselle.applicate'));
         } catch (err) { toast(err.message, true); }
       }
     });

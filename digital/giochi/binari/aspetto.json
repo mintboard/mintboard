@@ -1,0 +1,91 @@
+{
+  "versione": 1,
+  "tema": "rivoluzione-industriale",
+  "tavolo": {
+    "colore": "#5A4632"
+  },
+  "nascosto": false,
+  "mostra_punti": true,
+  "carte": {
+    "stile": "minimale"
+  },
+  "risorse": {
+    "vagoni": {
+      "colore": "#8A8A85",
+      "forma": "treno",
+      "etichetta": "Vagoni"
+    },
+    "mano": {
+      "colore": "#EFE4C8",
+      "forma": "disco",
+      "etichetta": "Carte in mano"
+    }
+  },
+  "zone": [
+    {
+      "id": "mappa",
+      "tipo": "mappa",
+      "dati": "rete",
+      "colore": "#EFE4C8",
+      "x": 0.4,
+      "y": 0.4,
+      "larghezza": 0.74,
+      "altezza": 0.62,
+      "etichetta": "La mappa"
+    },
+    {
+      "id": "mazzo",
+      "tipo": "mazzo",
+      "dati": "mazzo",
+      "x": 0.83,
+      "y": 0.4,
+      "etichetta": "Mazzo"
+    },
+    {
+      "id": "scoperte",
+      "tipo": "fila",
+      "dati": "scoperte",
+      "scala": 0.48,
+      "x": 0.89,
+      "y": 0.62,
+      "etichetta": "Scoperte"
+    },
+    {
+      "id": "biglietti",
+      "tipo": "fila",
+      "dati": "miei_biglietti",
+      "scala": 0.7,
+      "x": 0.89,
+      "y": 0.86,
+      "etichetta": "I tuoi biglietti"
+    },
+    {
+      "id": "altri",
+      "tipo": "plancia",
+      "dati": "plance",
+      "di": "altri",
+      "x": 0.88,
+      "y": 0.04,
+      "larghezza": 0.22,
+      "altezza": 0.1
+    },
+    {
+      "id": "mano",
+      "tipo": "mano",
+      "dati": "mani",
+      "di": "io",
+      "x": 0.3,
+      "y": 0.84
+    },
+    {
+      "id": "plancia",
+      "tipo": "plancia",
+      "dati": "plance",
+      "di": "io",
+      "x": 0.62,
+      "y": 0.84,
+      "larghezza": 0.16,
+      "altezza": 0.12
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "versione": 1,
+  "partita": {
+    "tipo": "carte", "nome": "Erbario", "giocatori": [2, 5], "descrizione": "Prova di tutte le voci che «maree» non usa.",
+    "mazzo": { "semi": { "foglia": "#5E8C4A", "fiore": "#C76B98", "radice": "#8A6240" }, "valori": [1, 2, 3, 4, 5], "copie": 2,
+      "carte": [{ "nome": "Ape", "seme": "fiore", "valore": 0, "copie": 4, "testo": "Giochi ancora" }, { "nome": "Gelo", "copie": 3 }, { "nome": "Vento", "copie": 3 }] },
+    "mano": 3, "fila": 4,
+    "turno": [{ "scegli": ["pesca_fila", "pesca_mazzo"], "volte": 2 }, { "scegli": ["gioca", "scarta", "passa"], "volte": 2 }],
+    "poteri": { "Ape": [{ "ancora": true }], "Gelo": [{ "scartano": 1 }, { "punti": 2 }], "Vento": [{ "ruba": 1, "da": "tutti" }], "5": [{ "ruba": 1, "da": "prossimo" }] },
+    "fine": [{ "round": 6 }, { "punti": 45 }, { "mazzo_vuoto": true }],
+    "punti": [{ "scala": 3, "punti": 6 }, { "gruppo": "stesso_valore", "quanti": 3, "punti": 4 }, { "gruppo": "stesso_seme", "quanti": 4, "punti": 3 }, { "seme": "radice", "punti": 1 }, { "maggioranza": "fiore", "punti": 5 }, { "gruppo": "semi_diversi", "quanti": 3, "punti": 2 }],
+    "pareggio": ["piu_davanti", "meno_mano"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "versione": 1,
+  "tema": "fattoria",
+  "tavolo": { "colore": "#2F6E9A" },
+  "nascosto": false,
+  "mostra_punti": true,
+  "risorse": {
+    "legna": { "colore": "#3F7A2A", "forma": "tronco", "etichetta": "Legna" },
+    "mattoni": { "colore": "#B5651D", "forma": "cubo", "etichetta": "Mattoni" },
+    "grano": { "colore": "#E2C46A", "forma": "goccia", "etichetta": "Grano" },
+    "lana": { "colore": "#F2EFE6", "forma": "disco", "etichetta": "Lana" },
+    "pietra": { "colore": "#8E979C", "forma": "gemma", "etichetta": "Pietra" }
+  },
+  "zone": [
+    { "id": "isola", "tipo": "esagoni", "dati": "vuoto", "colori": "terreni", "valori": "numeri", "raggio": 2, "incroci": "case", "lati": "strade", "x": 0.36, "y": 0.42, "larghezza": 0.6, "altezza": 0.78, "etichetta": "L'isola" },
+    { "id": "dadi", "tipo": "dadi", "dati": "dadi", "x": 0.75, "y": 0.42, "etichetta": "Dadi" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.88, "y": 0.04, "larghezza": 0.22, "altezza": 0.12 },
+    { "id": "plancia", "tipo": "plancia", "dati": "plance", "di": "io", "x": 0.82, "y": 0.8, "larghezza": 0.32, "altezza": 0.2 }
+  ]
+}

@@ -3,7 +3,9 @@
 // La cartella è la verità: ogni route legge o scrive file in giochi/ e persone/.
 import http from 'node:http';
 import fs from 'node:fs/promises';
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync } from 'node:fs';
+import { pipeline } from 'node:stream';
+import { pipeline as travasa } from 'node:stream/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { execFile, spawn } from 'node:child_process';
@@ -13,6 +15,9 @@ import { estraiTesto, pulisci, leggiZip, htmlDocx } from './estrai.mjs';
 import { rotteStanze } from './stanze.mjs';
 import * as S3D from './stampa3d.mjs';
 import { lanciaOnline, immagineOnline } from './ai-online.mjs';
+import { TABELLONE, descriviCarte, durataDa, esempioPer, fileDaCarte, guideDi, riassuntoCarte, simulaCarte, testoEsempio } from './carte-dati.mjs';
+import { controllaCarte, controllaCaselle, scegliMotore } from '../motore-web/motore.mjs';
+import { conInglese, daTradurre, segnaposto, siTraduce, vociInglese } from './testi-regole.mjs';
 import { TIPI as TIPI_TEMA, FORMATI as FORMATI_TEMA, promptTema, controllaVoce } from '../digital/temi/prompt.mjs';
 import { findTable, frontmatter, slugify, oggi, bozzaVuota, controllaBozza, bozzaInAspetto, aspettoInBozza, consiglioModo, controllaBreve, statoBreve, CAMPI_BREVE } from './public/lib.js';
 
@@ -41,7 +46,7 @@ const IMG = /\.(png|jpe?g|webp|gif|svg)$/i;
 /** Le cartelle e i file nascosti di un gioco (.claude, .git…) non si scrivono dalla dashboard. */
 // Niente «:» (C:.claude vale .claude, file::$DATA vale file) né nomi corti di Windows (CLAUDE~1): così i pezzi scritti sono quelli del percorso risolto
 export const senzaNascosti = (p) => { if (/:|~\d/.test(p || '') || String(p || '').split(/[\\/]/).some((s) => s.startsWith('.') && s !== '.' && s !== '..')) throw fail(403, 'Cartella non permessa'); return p; };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.doc': 'application/msword', '.odt': 'application/vnd.oasis.opendocument.text', '.wasm': 'application/wasm', '.pck': 'application/octet-stream', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.doc': 'application/msword', '.odt': 'application/vnd.oasis.opendocument.text', '.wasm': 'application/wasm', '.pck': 'application/octet-stream', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2', '.ogg': 'audio/ogg' };
 
 const fail = (code, msg) => Object.assign(new Error(msg), { status: code });
 
@@ -62,6 +67,25 @@ function baseOf(g) {
 
 const readText = (p) => fs.readFile(p, 'utf8').catch(() => '');
 const readJSON = async (p, fallback) => { try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return fallback; } };
+/** Scrive su un file accanto e poi lo rinomina: chi legge intanto trova quello di prima o quello nuovo, mai mezzo file
+ *  (readJSON darebbe il valore di riserva e il salvataggio dopo perderebbe i dati). */
+export async function scrivi(p, testo) {
+  // online impostazioni.json e team.json sono collegamenti verso /utente: si scrive là, se no la rinomina sostituisce il collegamento (readlink: la destinazione può non esistere ancora)
+  p = await fs.readlink(p).then((l) => path.resolve(path.dirname(p), l), () => p);
+  const tmp = `${p}.${Math.random().toString(36).slice(2, 10)}.tmp`;
+  try {
+    await fs.writeFile(tmp, testo);
+    await rinomina(tmp, p);
+  } catch (e) { await fs.rm(tmp, { force: true }).catch(() => {}); throw e; }
+}
+async function rinomina(da, a) {
+  for (let i = 0; ; i++) {
+    try { await fs.rename(da, a); return; } catch (e) {   // Windows: il file è aperto da chi lo legge, si riprova
+      if (i >= 80 || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  }
+}
 const listDir = async (p) => (await fs.readdir(p, { withFileTypes: true }).catch(() => [])).filter((e) => !e.name.startsWith('.'));
 
 async function firstImage(dir, ...subs) {
@@ -86,7 +110,7 @@ async function gameSummary(slug) {
   };
 }
 
-const pdfComando = (args) => new Promise((ok, ko) => execFile('uv', ['run', '-q', '--with', 'pymupdf', '--with', 'numpy', 'python', '-I', path.join(ROOT, 'dashboard', 'pdf.py'), ...args],
+const pdfComando = (args) => new Promise((ok, ko) => execFile('uv', ['run', '-q', '--with', 'pymupdf==1.28.2', '--with', 'numpy==2.5.5', 'python', '-I', path.join(ROOT, 'dashboard', 'pdf.py'), ...args],
   { timeout: 120000, windowsHide: true }, (err, out, errout) => (err ? ko(fail(500, String(errout || err.message).slice(-300))) : ok(out))));
 
 /** M26: ogni PDF delle fonti si legge sul server prima del turno: il co-designer riceve solo testo e immagini.
@@ -96,7 +120,7 @@ async function testoPdfAllegato(g, pdf) {
   const base = path.basename(pdf);
   let d;
   try {
-    d = JSON.parse(await new Promise((resolve, reject) => execFile('uv', ['run', '-q', '--with', 'pymupdf', '--with', 'numpy', 'python', '-I', path.join(ROOT, 'dashboard', 'pdf.py'),
+    d = JSON.parse(await new Promise((resolve, reject) => execFile('uv', ['run', '-q', '--with', 'pymupdf==1.28.2', '--with', 'numpy==2.5.5', 'python', '-I', path.join(ROOT, 'dashboard', 'pdf.py'),
       pdf, path.join(baseOf(g), 'digital', 'immagini', 'carte'), 'immagini/carte', pdf + '-pagine'],
       { timeout: 10 * 60 * 1000, windowsHide: true, maxBuffer: 64 << 20 }, (err, stdout, stderr) => (err ? reject(new Error(String(stderr || err.message).slice(-500))) : resolve(stdout)))));
   } catch (e) {
@@ -119,7 +143,7 @@ async function testoPdfAllegato(g, pdf) {
       ...d.immagini.map((f) => `- ${dir}/${f}`), ''].join('\n'));
     return { testo: base + '.pagine.md', nota: `${P(d.pagine)} senza testo, lette come immagini` };
   }
-  await fs.writeFile(path.join(baseOf(g), 'digital', 'immagini', 'carte', 'ritagli.json'), JSON.stringify({
+  await scrivi(path.join(baseOf(g), 'digital', 'immagini', 'carte', 'ritagli.json'), JSON.stringify({
     pdf: path.relative(baseOf(g), pdf).split(path.sep).join('/'), misure: d.misure,
     carte: d.carte.map((c) => ({ file: c.immagine.replace(/^immagini\/carte\//, ''), pagina: c.pagina, rect: c.rect, titolo: c.titolo })),
   }, null, 2) + '\n');
@@ -150,6 +174,17 @@ function body(req, limit = 60 * 1024 * 1024) {
   });
 }
 
+/** Un file grande va dritto sul disco, senza passare tutto dalla memoria. Torna il file provvisorio in dir, da rinominare. */
+async function corpoSuDisco(req, dir, limit) {
+  const tmp = path.join(dir, `.carico-${randomBytes(6).toString('hex')}`); let size = 0;
+  try {
+    // oltre il limite si legge comunque fino in fondo, come in body()
+    await travasa(req, async function* (pezzi) { for await (const c of pezzi) { size += c.length; if (size <= limit) yield c; } }, createWriteStream(tmp));
+    if (size > limit) throw fail(413, `File troppo grande (max ${Math.round(limit / 1048576)} MB)`);
+    return tmp;
+  } catch (e) { await fs.rm(tmp, { force: true }).catch(() => {}); throw e; }
+}
+
 async function envKeys() {
   const text = await readText(path.join(ROOT, '.env'));
   const has = (k) => Boolean(process.env[k]) || new RegExp(`^${k}=\\S+`, 'm').test(text);
@@ -168,7 +203,7 @@ async function freeName(dir, name) {
 let geminiOccupato = false;   // il bridge Gemini lavora su una immagine alla volta (M10)
 
 // Le chiavi di aspetto.json che sono scelte del designer (componenti), non regole del modello: si fondono e vincono.
-const SCELTE = ['tema', 'carte', 'plance', 'tabellone', 'tavolo'];
+const SCELTE = ['tema', 'carte', 'plance', 'tabellone', 'tavolo', 'audio', 'interfaccia', 'materiale'];
 const fondiScelte = (aspetto, scelte) => {
   const out = { ...aspetto };
   for (const k of SCELTE) {
@@ -180,12 +215,35 @@ const fondiScelte = (aspetto, scelte) => {
 
 // Le scelte fatte con i picker della pagina (percorsi in aspetto.json, in digital/scelte-designer.json): dopo ogni turno
 // della chat quelle che la riscrittura di aspetto.json ha perso tornano com'erano; quelle cambiate di proposito restano.
+// M77: senza il catalogo (repo pubblico) i suoni non si propongono
+const CON_SUONI = existsSync(path.join(DIGITAL, 'componenti', 'suoni', 'suoni.json'));
+/** M76.4: i cataloghi delle vesti e dei materiali; vuoti nel repo pubblico. Le voci in "bozza" (non ancora approvate) non si propongono. */
+async function catalogoVesti() {
+  const dir = path.join(DIGITAL, 'componenti', 'interfacce');
+  const [v, m] = await Promise.all([readJSON(path.join(dir, 'interfacce.json'), {}), readJSON(path.join(dir, 'materiali.json'), {})]);
+  return { interfaccia: (v.vesti || []).filter((x) => !x.bozza), materiale: (m.materiali || []).filter((x) => !x.bozza) };
+}
+/** Veste e materiale secondo il tema. */
+export async function vestePerTema(tema) {
+  const c = await catalogoVesti();
+  return Object.fromEntries(Object.entries(c).map(([k, voci]) => [k, voci.find((x) => (x.temi || []).includes(tema))?.id]).filter(([, id]) => id));
+}
+/** Un gioco nuovo (segnato alla creazione) prende veste e materiale una volta sola, quando ha regole e tema. Quello che c'è già, anche "", resta. */
+async function vestiNuovo(g) {
+  const fs_ = path.join(baseOf(g), 'gioco.json'), fa = path.join(baseOf(g), 'digital', 'aspetto.json');
+  const scheda = await readJSON(fs_, {}), a = await readJSON(fa, null);
+  if (!scheda.veste_da_tema || !a?.tema) return;
+  const tema = a.tema === 'su-misura' ? (await readJSON(path.join(baseOf(g), 'digital', 'tema', 'tema.json'), {})).riserva : a.tema;
+  await scrivi(fa, JSON.stringify({ ...a, ...Object.fromEntries(Object.entries(await vestePerTema(tema)).filter(([k]) => a[k] === undefined)) }, null, 2) + '\n');
+  delete scheda.veste_da_tema;
+  await scrivi(fs_, JSON.stringify(scheda, null, 2) + '\n');
+}
 const FILE_SCELTE = 'scelte-designer.json';
 async function ricordaScelte(g, percorsi) {
   const f = path.join(baseOf(g), 'digital', FILE_SCELTE);
   const d = await readJSON(f, { percorsi: [] });
   const tutti = new Map([...(d.percorsi || []), ...percorsi].filter((p) => p.length).map((p) => [p.join('\u0000'), p]));
-  await fs.writeFile(f, JSON.stringify({ percorsi: [...tutti.values()] }, null, 1) + '\n');
+  await scrivi(f, JSON.stringify({ percorsi: [...tutti.values()] }, null, 1) + '\n');
 }
 const foglie = (o, pre = []) => (o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).length ? Object.entries(o).flatMap(([k, v]) => foglie(v, [...pre, k])) : [pre]);
 const leggiIn = (o, p) => p.reduce((x, k) => (x && typeof x === 'object' ? x[k] : undefined), o);
@@ -214,7 +272,7 @@ async function ripristinaScelte(g, prima) {
       if (campi.length) tornate.push(`zone.${z0.id}`);
     }
   }
-  if (tornate.length) await fs.writeFile(file, JSON.stringify(a, null, 2) + '\n');
+  if (tornate.length) await scrivi(file, JSON.stringify(a, null, 2) + '\n');
   return tornate;
 }
 
@@ -240,7 +298,14 @@ const routes = {
     const scheda = await readJSON(path.join(dir, 'gioco.json'), {});
     Object.assign(scheda, { nome: nome.trim(), slug, creato: oggi(), aggiornato: oggi() });
     if (template) await applicaTemplate(dir, scheda, template);
-    await fs.writeFile(path.join(dir, 'gioco.json'), JSON.stringify(scheda, null, 2) + '\n');
+    if ((await catalogoVesti()).interfaccia.length) scheda.veste_da_tema = true;   // M76.4: vestiNuovo la toglie
+    await scrivi(path.join(dir, 'gioco.json'), JSON.stringify(scheda, null, 2) + '\n');
+    if ((await impostazioni()).suoni) {   // M77.3: la scelta delle Impostazioni, come se il designer l'avesse fatta qui
+      const asp = path.join(dir, 'digital', 'aspetto.json');
+      await fs.mkdir(path.dirname(asp), { recursive: true });
+      await scrivi(asp, JSON.stringify({ ...(await readJSON(asp, {})), audio: true }, null, 2) + '\n');
+      await ricordaScelte(slug, [['audio']]);
+    }
     return { slug };
   },
 
@@ -275,7 +340,7 @@ const routes = {
     const nome = String(JSON.parse((await body(req)).toString() || '{}').nome || '').trim().slice(0, 80);
     if (!nome) throw fail(400, 'Scrivi un nome');
     const gj = await readJSON(p, {});
-    await fs.writeFile(p, JSON.stringify({ ...gj, nome, aggiornato: oggi() }, null, 2) + '\n');
+    await scrivi(p, JSON.stringify({ ...gj, nome, aggiornato: oggi() }, null, 2) + '\n');
     return { nome };
   },
   'POST /api/giochi/duplica': async (req, q) => {
@@ -285,9 +350,11 @@ const routes = {
     let slug = `${g}-copia`, n = 2;
     while (existsSync(path.join(GIOCHI, slug))) slug = `${g}-copia-${n++}`;
     const dir = path.join(GIOCHI, slug);
-    await fs.cp(da, dir, { recursive: true });
+    // la copia ha la sua sessione AI e i suoi link: quelli dell'originale restano suoi
+    const suoi = /^(chat[^/]*\/sessione\.txt|digital\/(link\.json|tracciamento\.json|build\/link))$/;
+    await fs.cp(da, dir, { recursive: true, filter: (p) => !suoi.test(path.relative(da, p).replaceAll('\\', '/')) });
     const nome = `${gj.nome || g} (copia)`;
-    await fs.writeFile(path.join(dir, 'gioco.json'), JSON.stringify({ ...gj, nome, slug, creato: oggi(), aggiornato: oggi() }, null, 2) + '\n');
+    await scrivi(path.join(dir, 'gioco.json'), JSON.stringify({ ...gj, nome, slug, creato: oggi(), aggiornato: oggi() }, null, 2) + '\n');
     return { slug, nome };
   },
 
@@ -341,7 +408,7 @@ const routes = {
   'PUT /api/team': async (req) => {
     const d = JSON.parse((await body(req, 256 * 1024)).toString() || '{}');
     if (!Array.isArray(d.membri)) throw fail(400, 'Elenco dei membri mancante');
-    await fs.writeFile(TEAM, JSON.stringify({ membri: d.membri }, null, 2) + '\n');
+    await scrivi(TEAM, JSON.stringify({ membri: d.membri }, null, 2) + '\n');
     return { ok: true };
   },
 
@@ -391,7 +458,7 @@ const routes = {
     const dir = path.join(inside(baseOf(g), 'strategia'), 'originali');
     await fs.mkdir(dir, { recursive: true });
     const file = path.join(dir, await freeName(dir, nome));
-    await fs.writeFile(file, await body(req, 60 * 1024 * 1024));
+    await rinomina(await corpoSuDisco(req, path.dirname(file), 60 * 1024 * 1024), file);
     const testo = ['.md', '.txt'].includes(est) ? await fs.readFile(file, 'utf8') : (await estraiTesto(file)).testo;
     if (!testo.trim()) { await fs.rm(file, { force: true }); throw fail(422, 'Non trovo testo nel file (è una scansione?)'); }
     // il titolo: il primo titolo # del testo, se c'è, sennò il nome del file leggibile
@@ -412,7 +479,7 @@ const routes = {
       const r = await chiediHaiku(`Un designer di giochi da tavolo insegna alle AI del suo gioco «${gj.nome || g}» questa strategia:
 "${testo}"
 ${storia.length ? `Domande già fatte:\n${storia.map((x) => `- ${x.domanda} → ${x.risposta || '(saltata)'}`).join('\n')}\n` : ''}
-Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, cosa evitare. Se manca un dettaglio essenziale, scrivi UNA sola domanda breve in italiano (una frase, massimo 20 parole), solo la domanda. Se è già chiara, scrivi solo FATTO.`, baseOf(g), 60000);
+Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, cosa evitare. Se manca un dettaglio essenziale, scrivi UNA sola domanda breve in italiano (una frase, massimo 20 parole), solo la domanda. Se è già chiara, scrivi solo FATTO.`, baseOf(g), 'insegna', 60000, (u) => usoSospeso(path.join(baseOf(g), 'chat-digital'), 'insegna', u));
       let domanda = r.replace(/^["«]|["»]$/g, '').trim();
       domanda = (domanda.match(/[^.?!:]*\?/)?.[0].trim() || domanda).replace(/^./, (c) => c.toUpperCase());   // una domanda sola, anche se Haiku ne scrive due
       if (domanda && !/^FATTO\b/i.test(domanda) && domanda.length < 240) return { domanda };
@@ -429,9 +496,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const f = meta.fonti.find((x) => x.id === q.get('id'));
     if (!f) throw fail(404, 'Fonte non trovata');
     meta.fonti = meta.fonti.filter((x) => x !== f);
-    await fs.rm(path.join(dir, `${f.id}.md`), { force: true });
+    if (SLUG.test(f.id)) await fs.rm(path.join(dir, `${f.id}.md`), { force: true });   // fonti.json può arrivare da un gioco ricevuto
     if (f.file) await fs.rm(inside(baseOf(g), f.file), { force: true });
-    await fs.writeFile(path.join(dir, 'fonti.json'), JSON.stringify(meta, null, 2) + '\n');
+    await scrivi(path.join(dir, 'fonti.json'), JSON.stringify(meta, null, 2) + '\n');
     await segnaDaApplicare(g, [`strategia/${f.id}.md`]);
     return { ok: true };
   },
@@ -441,8 +508,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const clean = path.basename(q.get('name') || '').replace(/[^\w.\- ]+/g, '_').trim();
     if (!clean || clean.startsWith('.')) throw fail(400, 'Nome del file non valido');
     await fs.mkdir(dir, { recursive: true });
+    const tmp = await corpoSuDisco(req, dir, 400 * 1024 * 1024);   // M26: i mockup di carte in PDF superano i 100 MB
     const name = await freeName(dir, clean);
-    await fs.writeFile(path.join(dir, name), await body(req, 400 * 1024 * 1024)); // M26: i mockup di carte in PDF superano i 100 MB
+    await rinomina(tmp, path.join(dir, name));
     // M23: Word, Excel, PowerPoint e ODT sono zip che il co-designer non legge: accanto si scrive il loro testo
     if (/\.(docx|xlsx|pptx|odt)$/i.test(name)) {
       const { testo } = await estraiTesto(path.join(dir, name)).catch(() => ({ testo: '' }));
@@ -479,14 +547,8 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!c || !Array.isArray(rect) || rect.length !== 4 || rect.some((v) => !Number.isFinite(v))) throw fail(400, 'Ritaglio non valido');
     await pdfComando(['--ritaglia', inside(baseOf(g), r.pdf), String(c.pagina), ...rect.map(String), inside(path.join(baseOf(g), 'digital', 'immagini', 'carte'), file)]);
     c.rect = rect.map((v) => Math.round(v * 10) / 10);
-    await fs.writeFile(p, JSON.stringify(r, null, 2) + '\n');
+    await scrivi(p, JSON.stringify(r, null, 2) + '\n');
     return { ok: true };
-  },
-  // M26: rielabora un PDF già caricato nelle fonti (senza ricaricarlo)
-  'POST /api/allegato/pdf': async (req, q) => {
-    const file = inside(baseOf(q.get('g')), q.get('file'));
-    if (!/\.pdf$/i.test(file) || path.basename(path.dirname(file)) !== 'fonti' || !existsSync(file)) throw fail(400, 'Serve un PDF in fonti/');
-    return testoPdfAllegato(q.get('g'), file);
   },
   // M58.5: AI editor. Un turno: richiesta + contesto minimo → {messaggio, operazioni, uso}; niente file toccati qui
   'POST /api/ai-editor': async (req, q) => {
@@ -498,7 +560,13 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const anatomia = /^[a-z-]{2,30}$/.test(genere || '') ? await fs.readFile(path.join(DIGITAL, 'generi', 'carte', `${genere}.md`), 'utf8').catch(() => '') : '';
     if (aiEditorInCorso.has(g)) throw fail(409, 'L\'AI editor sta già lavorando su questo gioco');
     const m = ['haiku', 'sonnet'].includes(modello) ? modello : 'haiku';
-    const prompt = `${ISTRUZIONI_AI_EDITOR}\n\nContesto (JSON):\n${JSON.stringify(contesto).slice(0, 400000)}`
+    // M78.4 (E14): istruzioni e catalogo (quasi tutta la richiesta) sono uguali a ogni turno: stanno nel prompt di sistema, che si rilegge dalla cache.
+    // In un file: superano il limite di Windows per la riga di comando
+    const { catalogo, ...resto } = contesto || {};
+    const fisse = path.join(chatDir(g, 'digital'), 'istruzioni-editor.md');
+    await fs.mkdir(path.dirname(fisse), { recursive: true });
+    await scrivi(fisse, `${ISTRUZIONI_AI_EDITOR}\n\nCatalogo della libreria ("catalogo" del contesto, JSON):\n${JSON.stringify(catalogo ?? {}).slice(0, 400000)}`);
+    const prompt = `Contesto (JSON):\n${JSON.stringify(resto).slice(0, 400000)}`
       + (Array.isArray(storia) && storia.length ? `\n\nUltimi scambi con il designer:\n${storia.slice(-6).map((x) => `${x.ruolo}: ${String(x.testo).slice(0, 500)}`).join('\n')}` : '')
       + (Array.isArray(errori) && errori.length ? `\n\nLa tua risposta precedente non andava, correggi questi errori:\n- ${errori.slice(0, 20).join('\n- ')}` : '')
       + (anatomia ? `\n\nAnatomia delle carte di questo tipo di mazzo: segui le «Domande, in ordine» una per volta, con le proposte come opzioni; non fare mai quelle in «Da non chiedere».\n${anatomia.slice(0, 6000)}` : '')
@@ -506,8 +574,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       + notaLingua(req, richiesta);   // in fondo: con istruzioni tutte in italiano, a metà prompt Haiku la ignorava
     aiEditorInCorso.set(g, true);
     try {
-      let r = await chiediOperazioni(prompt, m, dir, req.socket);
-      if (r.illeggibile) r = await chiediOperazioni(`${prompt}\n\nATTENZIONE: la tua risposta precedente non era un JSON valido. Rispondi SOLO con l'oggetto JSON, più corto (al massimo 3 opzioni, niente operazioni ripetute).`, 'sonnet', dir, req.socket);
+      let r = await chiediOperazioni(prompt, m, dir, req.socket, fisse);
+      const corregge = Array.isArray(errori) && errori.length;   // è già il secondo tentativo chiesto dalla pagina: non se ne aggiunge un altro
+      if (r.illeggibile && !corregge) r = await chiediOperazioni(`${prompt}\n\nATTENZIONE: la tua risposta precedente non era un JSON valido. Rispondi SOLO con l'oggetto JSON, più corto (al massimo 3 opzioni, niente operazioni ripetute).`, 'sonnet', dir, req.socket, fisse);
       if (r.illeggibile) { console.warn('AI editor: risposta illeggibile due volte', r.dettaglio || ''); return { messaggio: 'Non sono riuscito a mettere insieme una risposta chiara. Puoi riformularla, o dividerla in richieste più piccole?', operazioni: [], scelte: [], domanda: null, immagine: null, uso: r.uso || null }; }
       return r;
     } finally { aiEditorInCorso.delete(g); }
@@ -576,8 +645,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       stili: Object.fromEntries(Object.keys(STILI).map((k) => [k, Boolean(d.stili?.[k])])),
       modello: MODELLI.includes(d.modello) ? d.modello : '',
       effort: EFFORT.includes(d.effort) ? d.effort : '',
+      ...(CON_SUONI ? { suoni: d.suoni === true } : {}),
     };
-    await fs.writeFile(IMPOSTAZIONI, JSON.stringify(next, null, 2) + '\n');
+    await scrivi(IMPOSTAZIONI, JSON.stringify(next, null, 2) + '\n');
     return { ...next, ...(ONLINE ? { online: true } : {}) };
   },
 
@@ -613,6 +683,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   'DELETE /api/chat': async (req, q) => {
     const cdir = chatDir(q.get('g'), q.get('modo') || '');
     if (occupati.has(chiaveChat(q.get('g'), q.get('modo') || ''))) throw fail(409, 'Aspetta che il co-designer finisca');
+    await buttaSessione((await readText(path.join(cdir, 'sessione.txt'))).trim());
     if (q.get('elimina') === '1') {
       await fs.rm(cdir, { recursive: true, force: true });
       return { ok: true };
@@ -632,7 +703,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   'GET /api/digital': async (req, q) => {
     const dir = path.join(baseOf(q.get('g')), 'digital');
     const file = (await listDir(dir)).filter((e) => e.isFile()).map((e) => e.name);
-    return { ...(await statoDigital(q.get('g'))), file, da_applicare: (await readJSON(path.join(dir, 'da-applicare.json'), [])).length, modelli_web: await modelliWeb(), godot: Boolean(await godotBin()), ritagli: existsSync(path.join(dir, 'immagini', 'carte', 'ritagli.json')), ...(await collezioniMazzo(q.get('g'))) };
+    return { ...(await statoDigital(q.get('g'))), ...(CON_SUONI ? { suoni: (await readJSON(path.join(dir, 'aspetto.json'), {})).audio === true } : {}), file, da_applicare: new Set([...(await readJSON(path.join(dir, 'da-applicare.json'), [])), ...(await readJSON(path.join(dir, 'da-applicare-in-corso.json'), []))]).size, modelli_web: await modelliWeb(), godot: Boolean(await godotBin()), ritagli: existsSync(path.join(dir, 'immagini', 'carte', 'ritagli.json')), ...(await collezioniMazzo(q.get('g'))) };
   },
   // Tutti i progetti con lo stato della loro versione digitale (pagina Digital version).
   'GET /api/digital/tutti': async () => {
@@ -653,7 +724,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.mkdir(dir, { recursive: true });
     for (const f of ['regole.gd', 'aspetto.json']) await fs.copyFile(path.join(DIGITAL, 'giochi', m.id, f), path.join(dir, f));
     const scelte = Object.fromEntries(SCELTE.filter((k) => prima[k] !== undefined).map((k) => [k, prima[k]]));
-    if (Object.keys(scelte).length) await fs.writeFile(path.join(dir, 'aspetto.json'), JSON.stringify(fondiScelte(await readJSON(path.join(dir, 'aspetto.json'), {}), scelte), null, 2) + '\n');
+    if (Object.keys(scelte).length) await scrivi(path.join(dir, 'aspetto.json'), JSON.stringify(fondiScelte(await readJSON(path.join(dir, 'aspetto.json'), {}), scelte), null, 2) + '\n');
     await fs.appendFile(path.join(baseOf(g), 'memoria.md'), `\n- ${oggi()} · Digital version: partita dal modello «${m.nome}» (${m.genere}). Guida del genere: digital/${m.guida}.\n`).catch(() => null);
     return verificaDigital(g);
   },
@@ -676,12 +747,12 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (d.correzione && r.chat) args.push('--chat', r.chat);   // modifica: si corregge nella stessa chat, non si rigenera
     for (const p of d.ref || []) args.push('--ref', inside(dir, p));
     try {
-      const out = await chiamaGemini(args);
+      const out = await chiamaGemini(args, 'immagine');
       const img = (out.files || []).find((f) => /\.(png|jpe?g|webp)$/i.test(f)) || (out.files || [])[0];
       if (!img) throw fail(502, 'Gemini non ha restituito un\'immagine');
       Object.assign(r, { stato: 'da approvare', file: path.relative(dir, img).replaceAll('\\', '/'), chat: out.chat, versioni: (r.versioni || 0) + 1, prompt_ultimo: d.prompt || r.prompt });
       await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, JSON.stringify(lista, null, 2) + '\n');
+      await scrivi(file, JSON.stringify(lista, null, 2) + '\n');
       return out.crediti != null ? { ...r, uso: { crediti: out.crediti, saldo: out.saldo } } : r;
     } finally { geminiOccupato = false; }
   },
@@ -698,7 +769,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       r.finale = `asset/finali/${path.basename(r.file)}`;
       await fs.copyFile(inside(dir, r.file), inside(dir, r.finale));
     }
-    await fs.writeFile(file, JSON.stringify(lista, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(lista, null, 2) + '\n');
     return r;
   },
   // Le scelte dei componenti (M1, memoria condivisa): {tema, carte: {stile, mazzo…}, plance: {stile}} fuse in
@@ -713,7 +784,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const g = q.get('g');
     const voce = JSON.parse((await body(req)).toString() || '{}');
     await fs.mkdir(temaDir(g), { recursive: true });
-    await fs.writeFile(path.join(temaDir(g), 'tema.json'), JSON.stringify(voce, null, 1) + '\n');
+    await scrivi(path.join(temaDir(g), 'tema.json'), JSON.stringify(voce, null, 1) + '\n');
     return statoTema(g);
   },
   // Carica: l'immagine del designer per un tipo (PNG o JPG; il formato lo controlla la pagina). Vale come approvata.
@@ -746,9 +817,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (modifica && stati[tipo]?.chat) args.push('--chat', stati[tipo].chat);
     else if (tipo !== 'ambiente' && amb) args.push('--ref', amb);
     stati[tipo] = { ...(stati[tipo] || {}), stato: 'in generazione', errore: '' };
-    await fs.writeFile(statoFile, JSON.stringify(stati, null, 1) + '\n');
+    await scrivi(statoFile, JSON.stringify(stati, null, 1) + '\n');
     try {
-      const out = await chiamaGemini(args);
+      const out = await chiamaGemini(args, 'immagine-tema');
       const img = (out.files || []).find((f) => /\.(png|jpe?g)$/i.test(f));
       if (!img) throw fail(502, 'Gemini non ha restituito un\'immagine');
       await togliFileTema(g, tipo);
@@ -756,11 +827,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       stati[tipo] = { stato: 'da approvare', chat: out.chat || stati[tipo]?.chat, versioni: (stati[tipo]?.versioni || 0) + 1, errore: '' };
     } catch (e) {
       stati[tipo] = { ...(stati[tipo] || {}), stato: 'da fare', errore: '' };   // la riga torna "da fare"; il messaggio va nel toast
-      await fs.writeFile(statoFile, JSON.stringify(stati, null, 1) + '\n');
+      await scrivi(statoFile, JSON.stringify(stati, null, 1) + '\n');
       if (e.porta) throw e;
       throw fail(e.status === 502 ? 503 : e.status || 503, 'Gemini non è disponibile ora (limite del giorno o finestra in uso): puoi caricare le immagini o riprovare più tardi');
     }
-    await fs.writeFile(statoFile, JSON.stringify(stati, null, 1) + '\n');
+    await scrivi(statoFile, JSON.stringify(stati, null, 1) + '\n');
     return statoTema(g);
   },
   // Va bene: approvata (terreni e segnalini si ritagliano subito)
@@ -769,7 +840,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   'POST /api/tema/usa': async (req, q) => {
     const g = q.get('g');
     const ap = path.join(baseOf(g), 'digital', 'aspetto.json');
-    await fs.writeFile(ap, JSON.stringify({ ...(await readJSON(ap, { versione: 1 })), tema: 'su-misura' }, null, 2) + '\n');
+    await scrivi(ap, JSON.stringify({ ...(await readJSON(ap, { versione: 1 })), tema: 'su-misura' }, null, 2) + '\n');
     await copiaDigital(g);
     return statoTema(g);
   },
@@ -802,7 +873,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (Array.isArray(d.tag)) v.tag = d.tag.map((t) => String(t).trim()).filter(Boolean);
     if (v.riassunto === undefined) v.riassunto = '';   // voci di M16: la vecchia descrizione era il riassunto
     const piena = await readJSON(path.join(LIBRERIA, v.file), {});
-    await fs.writeFile(path.join(LIBRERIA, v.file), JSON.stringify({ ...piena, ...v, contenuto: piena.contenuto }, null, 1) + '\n');
+    await scrivi(path.join(LIBRERIA, v.file), JSON.stringify({ ...piena, ...v, contenuto: piena.contenuto }, null, 1) + '\n');
     await scriviIndice(lib);
     return v;
   },
@@ -814,7 +885,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     for (let n = 2; lib.voci.some((x) => x.id === id && x.tipo === v.tipo); n++) id = `${v.id}-copia-${n}`;
     const nuova = { ...v, id, nome: `${v.nome} · copia`, modificato: new Date().toISOString(), file: `${TIPI_LIBRERIA[v.tipo]}/${id}/voce.json`, creato: new Date().toISOString() };
     await fs.mkdir(path.join(LIBRERIA, TIPI_LIBRERIA[v.tipo], id), { recursive: true });
-    await fs.writeFile(path.join(LIBRERIA, nuova.file), JSON.stringify({ ...nuova, contenuto: (await readJSON(path.join(LIBRERIA, v.file), {})).contenuto }, null, 1) + '\n');
+    await scrivi(path.join(LIBRERIA, nuova.file), JSON.stringify({ ...nuova, contenuto: (await readJSON(path.join(LIBRERIA, v.file), {})).contenuto }, null, 1) + '\n');
     lib.voci.push(nuova);
     await scriviIndice(lib);
     return nuova;
@@ -869,6 +940,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const mod = path.join(DIGITAL, 'componenti', 'modelli'), simboli = [];
     for (const m of await listDir(mod)) if (m.isDirectory()) for (const e of await listDir(path.join(mod, m.name, 'simboli'))) if (e.isFile() && e.name.endsWith('.svg')) simboli.push(`${m.name}/simboli/${e.name.slice(0, -4)}`);
     return { pacchetti: out.sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it')), simboli };
+  },
+  // tutti i file di testo dei modelli di carta in una risposta sola: uno per uno erano più di 900 richieste per aprire l'editor
+  'GET /api/pacchetti/file': async () => {
+    const mod = path.join(DIGITAL, 'componenti', 'modelli'), voci = (await fs.readdir(mod, { recursive: true })).filter((n) => /\.(svg|json)$/.test(n));
+    return Object.fromEntries(await Promise.all(voci.map(async (n) => [n.replaceAll('\\', '/'), await readText(path.join(mod, n))])));
   },
   // M45: l'editor di carte. Progetti in asset/carte/<id>.json, mazzo (ordine, gruppi, palette per template) in asset/carte/_mazzo.json
   'GET /api/carte-editor': async (req, q) => {
@@ -945,7 +1021,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     } else if (retro === null) delete voce.retro;   // M57.3: senza «retro» nella richiesta il retro resta
     const campiMazzo = (await readJSON(path.join(base, 'asset', 'carte', '_mazzo.json'), {})).campi;
     scelteInCarta(voce, dati, campiMazzo); opzioniInCarte(d, campiMazzo);
-    await fs.writeFile(file, JSON.stringify(d ?? { carte: lista }, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(d ?? { carte: lista }, null, 2) + '\n');
     const dir = path.join(base, 'asset', 'carte');
     await fs.mkdir(dir, { recursive: true });
     // M54.7: il dorso coi campi della carta (Ripasso, Mimo) è suo: digital/immagini/dorsi/carta-<id>.jpg, valido finché il design del dorso è quello
@@ -958,7 +1034,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     }
     // M58.16: dati salvati senza l'immagine (l'editor la rifà dopo, in quiete): la carta resta «immagine da rifare» finché non arriva
     const { immagineDaRifare: _vecchio, ...prog } = progetto;
-    await fs.writeFile(path.join(dir, `${id}.json`), JSON.stringify({ ...prog, id, dati: { ...dati, nome }, ...(dorsoCarta ? { dorsoCarta } : {}), ...(immagine === undefined ? { immagineDaRifare: true } : {}), modificato: new Date().toISOString() }, null, 2) + '\n');
+    await scrivi(path.join(dir, `${id}.json`), JSON.stringify({ ...prog, id, dati: { ...dati, nome }, ...(dorsoCarta ? { dorsoCarta } : {}), ...(immagine === undefined ? { immagineDaRifare: true } : {}), modificato: new Date().toISOString() }, null, 2) + '\n');
     await dorsiInCarte(g);   // M53.8: i dati cambiati possono cambiare il dorso della carta
     return { ok: true, id, immagine: `digital/${rel}`, retro: relRetro ? `digital/${relRetro}` : '' };
   },
@@ -975,7 +1051,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const dir = path.join(base, 'asset', 'carte'), fj = path.join(dir, `${id}.json`), cj = (await readJSON(fj, null)) || { id };
     cj.dorsoCarta = { id: String(dorso?.id || '').slice(0, 40), firma: String(dorso?.firma || '').slice(0, 16), immagine: relDc };
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(fj, JSON.stringify(cj, null, 2) + '\n');
+    await scrivi(fj, JSON.stringify(cj, null, 2) + '\n');
     await dorsiInCarte(g);
     return { ok: true };
   },
@@ -1020,10 +1096,10 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.mkdir(path.join(dir, 'immagini', 'plance'), { recursive: true });
     const sfondo = `immagini/plance/${id}.png`;
     await fs.writeFile(path.join(dir, sfondo), Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'));
-    await fs.writeFile(path.join(dir, 'plance', `${id}.json`), JSON.stringify({ ...plancia, id, nome, l, h, modificata: new Date().toISOString() }, null, 2) + '\n');
+    await scrivi(path.join(dir, 'plance', `${id}.json`), JSON.stringify({ ...plancia, id, nome, l, h, modificata: new Date().toISOString() }, null, 2) + '\n');
     // nel gioco: solo se il gioco digitale c'è già (aspetto.json); senza, la scelta dell'aspetto resta alla chat
     const fa = path.join(dir, 'aspetto.json'), asp = await readJSON(fa, null);
-    if (asp) { asp.plance = { ...(asp.plance || {}), sfondo }; await fs.writeFile(fa, JSON.stringify(asp, null, 2) + '\n'); }
+    if (asp) { asp.plance = { ...(asp.plance || {}), sfondo }; await scrivi(fa, JSON.stringify(asp, null, 2) + '\n'); }
     return { ok: true, id, sfondo, nel_gioco: Boolean(asp) };
   },
   // M57.3: elimina carte dal foglio: via da carte.json e dall'ordine; il progetto va in asset/carte/_eliminate (si recupera a mano)
@@ -1033,11 +1109,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!ids.length) throw fail(400, 'Nessuna carta da eliminare');
     const { file, d, lista } = await carteDelGioco(g);
     const via = new Set(ids), resto = lista.filter((x) => !via.has(String(x.id)));
-    if (d) { lista.splice(0, lista.length, ...resto); await fs.writeFile(file, JSON.stringify(d, null, 2) + '\n'); }
+    if (d) { lista.splice(0, lista.length, ...resto); await scrivi(file, JSON.stringify(d, null, 2) + '\n'); }
     const dir = path.join(base, 'asset', 'carte'), cest = path.join(dir, '_eliminate');
     for (const id of ids) if (existsSync(path.join(dir, `${id}.json`))) { await fs.mkdir(cest, { recursive: true }); await fs.rename(path.join(dir, `${id}.json`), path.join(cest, `${id}-${Date.now()}.json`)); }
     const fm = path.join(dir, '_mazzo.json'), m = await readJSON(fm, null);
-    if (m) { m.ordine = (m.ordine || []).filter((x) => !via.has(x)); m.gruppi = (m.gruppi || []).map((x) => ({ ...x, ids: (x.ids || []).filter((y) => !via.has(y)) })); await fs.writeFile(fm, JSON.stringify(m, null, 2) + '\n'); }
+    if (m) { m.ordine = (m.ordine || []).filter((x) => !via.has(x)); m.gruppi = (m.gruppi || []).map((x) => ({ ...x, ids: (x.ids || []).filter((y) => !via.has(y)) })); await scrivi(fm, JSON.stringify(m, null, 2) + '\n'); }
     return { ok: true, eliminate: ids.length };
   },
   'POST /api/carte-editor/mazzo': async (req, q) => {
@@ -1071,7 +1147,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       ...(Array.isArray(m.collezioni) && m.collezioni.length ? { collezioni: m.collezioni.filter((c) => SLUG_COLL.test(String(c?.id || ''))).slice(0, 30).map((c) => ({ id: c.id, nome: String(c.nome || 'Collezione').slice(0, 60), componente: ['carte', ...COMP_OGGETTO].includes(c.componente) ? c.componente : 'carte', formato: FORMATO_OK(c.formato) ? c.formato : 'poker' })) } : {}),
       ...(fronti.length ? { design: { fronti, dorsi: (Array.isArray(m.design.dorsi) ? m.design.dorsi : []).slice(0, 40).map((x) => dz(x, true)) } } : {}) };
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, '_mazzo.json'), JSON.stringify(mazzo, null, 2) + '\n');
+    await scrivi(path.join(dir, '_mazzo.json'), JSON.stringify(mazzo, null, 2) + '\n');
     const { file, d, lista } = await carteDelGioco(g);
     if (d && mazzo.ordine.length) {   // l'ordine del mazzo diventa l'ordine in carte.json; le carte non elencate restano in fondo
       const pos = new Map(mazzo.ordine.map((id, i) => [id, i]));
@@ -1079,7 +1155,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       lista.splice(0, lista.length, ...ord);
     }
     // M58.2: le opzioni (nomi, colori) seguono subito la colonna, anche senza salvare una carta
-    if (d && (opzioniInCarte(d, mazzo.campi) || mazzo.ordine.length)) await fs.writeFile(file, JSON.stringify(d, null, 2) + '\n');
+    if (d && (opzioniInCarte(d, mazzo.campi) || mazzo.ordine.length)) await scrivi(file, JSON.stringify(d, null, 2) + '\n');
     await dorsiInCarte(g);
     return { ok: true };
   },
@@ -1099,7 +1175,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       ind.voci.unshift(v);   // le più recenti in alto
     } else if (!q.get('dorso') || v.dorso) return v;
     if (q.get('dorso')) v.dorso = true;   // M55.5: segnata come dorso, la Libreria la mostra fra i Dorsi
-    await fs.writeFile(path.join(dir, 'caricati.json'), JSON.stringify(ind, null, 1) + '\n');
+    await scrivi(path.join(dir, 'caricati.json'), JSON.stringify(ind, null, 1) + '\n');
     return v;
   },
   'POST /api/caricati/rinomina': async (req, q) => {
@@ -1107,7 +1183,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const v = ind.voci.find((x) => x.id === q.get('id')), nome = String(q.get('nome') || '').trim().slice(0, 60);
     if (!v || !nome) throw fail(400, 'Immagine o nome mancante');
     v.nome = nome;
-    await fs.writeFile(f, JSON.stringify(ind, null, 1) + '\n');
+    await scrivi(f, JSON.stringify(ind, null, 1) + '\n');
     return v;
   },
   'POST /api/caricati/elimina': async (req, q) => {
@@ -1115,7 +1191,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const v = ind.voci.find((x) => x.id === q.get('id'));
     if (!v) throw fail(404, 'Immagine non trovata');
     ind.voci = ind.voci.filter((x) => x !== v);
-    await fs.writeFile(f, JSON.stringify(ind, null, 1) + '\n');
+    await scrivi(f, JSON.stringify(ind, null, 1) + '\n');
     await fs.rm(path.join(LIBRERIA, 'caricati', v.file), { force: true });   // le carte che la usano ne hanno una copia nel gioco
     return { ok: true };
   },
@@ -1144,7 +1220,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.mkdir(dir, { recursive: true });
     const id = await freeName(dir, `${slugify(nome) || 'template'}.json`).catch(() => `${slugify(nome) || 'template'}-${Date.now()}.json`);
     const v = { id: path.basename(id, '.json'), nome, elementi: t.elementi, palette: t.palette || {}, creato: new Date().toISOString() };
-    await fs.writeFile(path.join(dir, `${v.id}.json`), JSON.stringify(v, null, 2) + '\n');
+    await scrivi(path.join(dir, `${v.id}.json`), JSON.stringify(v, null, 2) + '\n');
     return v;
   },
   'POST /api/mappe/progetto': async (req, q) => {
@@ -1174,7 +1250,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const { modificata, applicata, ...contenuto } = b;
     const voce = { id, nome, tipo: 'mappa', file: `mappa/${id}/voce.json`, descrizione: '', tag: [], riassunto: riassuntoMappa(contenuto), anteprima: da ? b.contenitori[0].fondo : '', progetto: true, creato: ora, modificato: ora };
     await fs.mkdir(path.join(LIBRERIA, 'mappa', id), { recursive: true });
-    await fs.writeFile(path.join(LIBRERIA, voce.file), JSON.stringify({ ...voce, contenuto }, null, 1) + '\n');
+    await scrivi(path.join(LIBRERIA, voce.file), JSON.stringify({ ...voce, contenuto }, null, 1) + '\n');
     lib.voci.push(voce);
     await scriviIndice(lib);
     return voce;
@@ -1209,11 +1285,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       const { modificata, applicata, da_libreria, ...contenuto } = b;
       v.modificato = new Date().toISOString();
       v.riassunto = riassuntoMappa(contenuto);
-      await fs.writeFile(path.join(LIBRERIA, v.file), JSON.stringify({ ...v, contenuto }, null, 1) + '\n');
+      await scrivi(path.join(LIBRERIA, v.file), JSON.stringify({ ...v, contenuto }, null, 1) + '\n');
       await scriviIndice(lib);
       return { ok: true, modificato: v.modificato };
     }
-    await fs.writeFile(path.join(baseOf(g), 'caselle-bozza.json'), JSON.stringify(b, null, 1) + '\n');
+    await scrivi(path.join(baseOf(g), 'caselle-bozza.json'), JSON.stringify(b, null, 1) + '\n');
     return { ok: true };
   },
   'POST /api/caselle/applica': async (req, q) => {
@@ -1227,11 +1303,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.mkdir(dir, { recursive: true });
     const ap = path.join(dir, 'aspetto.json');
     const aspetto = bozzaInAspetto(b, await readJSON(ap, { versione: 1 }));
-    await fs.writeFile(ap, JSON.stringify(aspetto, null, 2) + '\n');
+    await scrivi(ap, JSON.stringify(aspetto, null, 2) + '\n');
     await regoleCaselle(dir);
     b.applicata = new Date().toISOString();
     b.modificata = b.applicata;
-    await fs.writeFile(file, JSON.stringify(b, null, 1) + '\n');
+    await scrivi(file, JSON.stringify(b, null, 1) + '\n');
     verificaDigital(g).catch(() => null);   // la verifica (e l'anteprima) girano dietro: il prototipo è già pronto
     // regole scritte a mano che non partono dalle caselle: le caselle si vedono ma non si giocano da sole
     const proprie = !(await fs.readFile(path.join(dir, 'regole.gd'), 'utf8').catch(() => '')).includes('nucleo/caselle.gd');
@@ -1251,7 +1327,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const file = path.join(baseOf(g), 'digital', 'aspetto.json');
     const a = await readJSON(file, {});
     const scelta = uso === 'tavolo' ? { tavolo: { immagine: `immagini/${nome}` } } : { carte: { dorso: { ...(typeof a.carte?.dorso === 'object' ? a.carte.dorso : {}), immagine: `immagini/${nome}` } } };
-    await fs.writeFile(file, JSON.stringify(fondiScelte(a, scelta), null, 2) + '\n');
+    await scrivi(file, JSON.stringify(fondiScelte(a, scelta), null, 2) + '\n');
     await ricordaScelte(g, [uso === 'tavolo' ? ['tavolo', 'immagine'] : ['carte', 'dorso', 'immagine']]);
     return { ok: true, file: `immagini/${nome}` };
   },
@@ -1284,7 +1360,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
         z[k] = Math.min(LIMITI[k][1], Math.max(LIMITI[k][0], n[k]));
       }
     }
-    await fs.writeFile(file, JSON.stringify(a, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(a, null, 2) + '\n');
     return { ok: true };
   },
   // M38: i dati di una carta modificati dal gioco (dettaglio della carta, designer): nome, testo, numeri, costi.
@@ -1313,7 +1389,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     giro(d);
     if (!trovate) throw fail(404, 'Questa carta non è in carte.json');
     const testo = JSON.stringify(d, null, 2) + '\n';
-    await fs.writeFile(file, testo);
+    await scrivi(file, testo);
     const copia = path.join(DIGITAL, 'giochi', g);
     if (existsSync(copia)) await fs.writeFile(path.join(copia, 'carte.json'), testo);   // la prossima partita la usa già
     return { ok: true, trovate };
@@ -1328,7 +1404,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       if (z.auto) { for (const [k, v] of Object.entries(z.auto)) { if (v === null) delete z[k]; else z[k] = v; } delete z.auto; }
       delete z.gruppo_vista; delete z.bloccata; delete z.rotazione;   // M37
     }
-    await fs.writeFile(file, JSON.stringify(a, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(a, null, 2) + '\n');
     return { ok: true };
   },
   'GET /api/digital/risorse-libreria': async (req, q) => ({ risorse: await proposteRisorse(q.get('g')) }),
@@ -1345,18 +1421,21 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.mkdir(path.join(baseOf(g), 'digital', 'immagini', 'risorse'), { recursive: true });
     await fs.copyFile(path.join(DIGITAL, 'componenti', lib, path.basename(v.file)), path.join(baseOf(g), 'digital', rel));
     a.risorse[k] = { ...a.risorse[k], immagine: rel };
-    await fs.writeFile(file, JSON.stringify(a, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(a, null, 2) + '\n');
     await ricordaScelte(g, [['risorse', k, 'immagine']]);
     return { ok: true, immagine: rel };
   },
   'POST /api/digital/scelte': async (req, q) => {
     const g = q.get('g');
     const scelte = JSON.parse((await body(req)).toString() || '{}');
+    if (scelte.audio !== undefined && typeof scelte.audio !== 'boolean') throw fail(400, 'I suoni si accendono o si spengono');
+    const vesti = await catalogoVesti();   // M76.4: "" = nessuna, e resta una scelta del designer
+    for (const k of ['interfaccia', 'materiale']) if (scelte[k] !== undefined && scelte[k] !== '' && !vesti[k].some((x) => x.id === scelte[k])) throw fail(400, 'Non è nel catalogo');
     const dir = path.join(baseOf(g), 'digital');
     await fs.mkdir(dir, { recursive: true });
     const file = path.join(dir, 'aspetto.json');
     const aspetto = fondiScelte(await readJSON(file, {}), scelte);
-    await fs.writeFile(file, JSON.stringify(aspetto, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(aspetto, null, 2) + '\n');
     await ricordaScelte(g, Object.entries(scelte).filter(([k]) => SCELTE.includes(k)).flatMap(([k, v]) => foglie(v, [k])));
     return { ok: true, aspetto };
   },
@@ -1373,7 +1452,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const file = path.join(dir, 'aspetto.json');
     const aspetto = await readJSON(file, {});
     aspetto.carte = { ...(aspetto.carte || {}), mazzo: id };
-    await fs.writeFile(file, JSON.stringify(aspetto, null, 2) + '\n');
+    await scrivi(file, JSON.stringify(aspetto, null, 2) + '\n');
     await ricordaScelte(g, [['carte', 'mazzo']]);
     await fs.appendFile(path.join(baseOf(g), 'memoria.md'), `\n- ${oggi()} · Digital version: mazzo «${m.nome}» dal catalogo (carte.mazzo = ${id}).\n`).catch(() => null);
     return { ok: true, mazzo: id };
@@ -1393,10 +1472,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const { g, impronta } = await esaminaCodice(q.get('g'));
     if (vista !== impronta) throw fail(409, 'Il codice è cambiato: riprova');
     await fs.mkdir(path.dirname(CONSENSI), { recursive: true });
-    await fs.writeFile(CONSENSI, JSON.stringify({ ...(await readJSON(CONSENSI, {})), [g]: impronta }, null, 2) + '\n');
+    await scrivi(CONSENSI, JSON.stringify({ ...(await readJSON(CONSENSI, {})), [g]: impronta }, null, 2) + '\n');
     return { ok: true };
   },
-  'POST /api/digital/anteprima': async (req, q) => anteprimaDigital(q.get('g')),
   'POST /api/digital/verifica': async (req, q) => verificaDigital(q.get('g')),
   'POST /api/digital/apri': async (req, q) => {
     const g = q.get('g');
@@ -1436,7 +1514,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     await fs.writeFile(path.join(S3D.MODELLI, nome), dati);
     // CC BY chiede di citare autore e fonte: l'attribuzione resta accanto al modello e torna con l'export
     const attribuzione = { autore: String(q.get('autore') || '').slice(0, 120), fonte: String(q.get('fonte') || '').slice(0, 300), licenza: String(q.get('licenza') || '').slice(0, 60) };
-    await fs.writeFile(path.join(S3D.MODELLI, `${nome}.json`), JSON.stringify(attribuzione));
+    await scrivi(path.join(S3D.MODELLI, `${nome}.json`), JSON.stringify(attribuzione));
     return { nome, attribuzione };
   },
   'GET /api/tavolo-vero': async (req, q) => tavoloVero(q.get('g')),
@@ -1446,7 +1524,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!cfg.misure?.[chiave] || !Number.isFinite(valore)) throw fail(400, 'Misura non valida');
     const c = await readJSON(fileChiusi(g), {});
     c[chiave] = valore;
-    await fs.writeFile(fileChiusi(g), JSON.stringify(c, null, 2) + '\n');
+    await scrivi(fileChiusi(g), JSON.stringify(c, null, 2) + '\n');
     return { chiusi: c };
   },
   'GET /api/partite/cronaca': async (req, q) => cronacaPartita(q.get('g'), q.get('f')),
@@ -1481,6 +1559,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       return { slug: g, nome: (await readJSON(path.join(GIOCHI, g, 'gioco.json'), {})).nome || g, pronto: dig.pronto, anteprima: dig.anteprima, anteprima_v: dig.anteprima_v, ...conta };
     }));
   },
+  // Online: la porta riavvia lo studio con la versione nuova solo se nessuno di questi lavori è a metà
+  'GET /api/lavori': async () => ({ occupato: [...allenamenti.values()].some((a) => a.figlio) || [occupati, inPreparazione, controlloInCorso, _esportazioni, correzioniTema, completeInCorso, importInCorso,
+    regolamentiInCorso, rotazioni, processi, aiEditorInCorso, risposteInCorso, digitaliInCorso, regoleInCorso].some((x) => x.size > 0) }),
   'GET /api/ia/attivi': async () => [...allenamenti].filter(([, a]) => a.figlio).map(([g]) => g),
   'POST /api/ia/allena': async (req, q) => avviaAllena(q.get('g')),
   'POST /api/ia/allena/ferma': async (req, q) => { const a = allenamenti.get(q.get('g')); if (a?.figlio) { a.fermato = true; a.figlio.kill(); } return statoIA(q.get('g')); },
@@ -1493,7 +1574,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!existsSync(path.join(dir, 'import', 'testo.txt'))) throw fail(409, 'Nessun regolamento importato da cui partire');
     if (regolamentiInCorso.has(g)) return { in_corso: true };
     regolamentiInCorso.add(g);
-    chatInterna(g, `Scrivi regolamento.md, la Versione di Mintboard del regolamento, in italiano, per un giocatore: parti da import/testo.txt e import/estrazione.json (segui ../../conoscenza/leggere-un-regolamento.md, la parte sulla Versione di Mintboard). Scrivi solo quel file. In chat una riga.`, 'digital', () => {})
+    chatInterna(g, `Scrivi regolamento.md, la Versione di Mintboard del regolamento, in italiano, per un giocatore: parti da import/testo.txt e import/estrazione.json (segui ../../conoscenza/leggere-un-regolamento.md, la parte sulla Versione di Mintboard). Scrivi solo quel file. In chat una riga.`, 'digital', () => {}, 'regolamento')
       .catch((e) => console.error('regolamento', e)).finally(() => regolamentiInCorso.delete(g));
     return { in_corso: true };
   },
@@ -1503,14 +1584,13 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   // "Prova il gioco" senza Digital version: si costruisce dai file del gioco (regolamento, carte, immagini), con i passi dell'import
   // il gioco digitale si aggiorna in background (alle modifiche e a digital/richiesta.md, se c'è)
   'POST /api/digital/applica': async (req, q) => applicaDigitale(q.get('g'), q.get('web') !== '0'),   // M59.9: web=0, Apri sul web usa il pacchetto
-  'POST /api/digital/aggiorna': async (req, q) => { digitaleInBackground(q.get('g'), ['digital/richiesta.md']).catch((e) => console.error('digitale in background', e)); return { ok: true }; },
   'POST /api/digital/costruisci': async (req, q) => {
     const g = q.get('g');
     if ((await readText(path.join(baseOf(g), 'regolamento.md'))).trim().length < 300) throw fail(400, 'Il gioco non ha ancora un regolamento: scrivetelo prima in chat con il co-designer');
     if (!(await aspettoConfermato(g))) throw fail(409, 'aspetto da scegliere');
     return avviaImport(g, 'regolamento.md', true);
   },
-  'GET /api/importa': async (req, q) => ({ stato: await statoImport(q.get('g')), in_corso: importInCorso.has(q.get('g')) }),
+  'GET /api/importa': async (req, q) => ({ stato: await statoImport(q.get('g')), in_corso: importInCorso.has(q.get('g')), completa_in_corso: completeInCorso.has(q.get('g')) }),
   // un Google Doc pubblico: si esporta in PDF dentro fonti/ (poi è un PDF come gli altri)
   'POST /api/importa/gdoc': async (req, q) => {
     const g = q.get('g'), url = String(q.get('url') || '');
@@ -1525,11 +1605,11 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const name = await freeName(dir, path.basename(titolo).replace(/[^\w.\- ]+/g, '_').replace(/(\.pdf)?$/i, '.pdf'));
     await fs.writeFile(path.join(dir, name), Buffer.from(await r.arrayBuffer()));
     const gj = await readJSON(path.join(baseOf(g), 'gioco.json'), {});
-    await fs.writeFile(path.join(baseOf(g), 'gioco.json'), JSON.stringify({ ...gj, regolamento_originale: { ...(gj.regolamento_originale || {}), url } }, null, 2) + '\n');
+    await scrivi(path.join(baseOf(g), 'gioco.json'), JSON.stringify({ ...gj, regolamento_originale: { ...(gj.regolamento_originale || {}), url } }, null, 2) + '\n');
     return { file: `fonti/${name}` };
   },
   // una risposta a una domanda dell'import: "Decidi tu" tiene la predefinita (già usata), le altre vanno alla chat Digital
-  'POST /api/importa/risposta': async (req, q) => {
+  'POST /api/importa/risposta': (req, q) => inFilaRisposte(async () => {
     const g = q.get('g'), id = q.get('id'), decidi = q.get('decidi') === '1';
     const p = path.join(baseOf(g), 'import', 'estrazione.json');
     const ex = await readJSON(p, null);
@@ -1539,9 +1619,9 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       const testo = decidi ? '' : String(q.get('risposta') || '').trim();
       if (!decidi && !testo) throw fail(400, 'Scrivi una risposta');
       Object.assign(d, { risposta: testo || '(saltata)', decisa_da: 'designer' });
-      await fs.writeFile(p, JSON.stringify(ex, null, 2) + '\n');
+      await scrivi(p, JSON.stringify(ex, null, 2) + '\n');
       const st = await statoImport(g);
-      if (st) { st.estrazione = ex; await fs.writeFile(path.join(baseOf(g), 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n'); }
+      if (st) { st.estrazione = ex; await scrivi(path.join(baseOf(g), 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n'); }
       if (!testo) return { ok: true, aggiorno: false };
       await aggiungiFonte(g, 'Strategie per vincere', 'testo', testo);
       applicaDigitale(g).catch((e) => console.error('strategia import', e));
@@ -1550,17 +1630,18 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const risposta = decidi ? (d.opzioni || [])[d.predefinita ?? 0] : String(q.get('risposta') || '').trim();
     if (!risposta) throw fail(400, 'Scrivi una risposta');
     Object.assign(d, { risposta, decisa_da: decidi ? 'co-designer' : 'designer' });
-    await fs.writeFile(p, JSON.stringify(ex, null, 2) + '\n');
+    await scrivi(p, JSON.stringify(ex, null, 2) + '\n');
     const st = await statoImport(g);
-    if (st) { st.estrazione = ex; await fs.writeFile(path.join(baseOf(g), 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n'); }
+    if (st) { st.estrazione = ex; await scrivi(path.join(baseOf(g), 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n'); }
     const predefinita = (d.opzioni || [])[d.predefinita ?? 0];
     if (!decidi && risposta !== predefinita) {
-      chatInterna(g, `Risposta alla domanda ${d.id} dell'import («${d.domanda}»): ${risposta}. Aggiorna le regole (regolamento.md, regole-brevi.json, digital/regole.gd) e import/estrazione.json. Niente domande.`, 'digital', () => {})
-        .then(() => verificaDigital(g)).catch((e) => console.error('risposta import', e));
+      const f = fileRisposte(g);
+      await scrivi(f, JSON.stringify([...(await readJSON(f, [])).filter((x) => x.id !== id), { id, domanda: d.domanda, risposta }], null, 2) + '\n');
+      applicaRisposte(g).catch((e) => console.error('risposta import', e));
       return { ok: true, aggiorno: true };
     }
     return { ok: true, aggiorno: false };
-  },
+  }),
   'DELETE /api/importa': async (req, q) => {
     const ctl = importInCorso.get(q.get('g'));
     if (!ctl) return { ok: true };
@@ -1595,7 +1676,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const p = path.join(baseOf(g), 'gioco.json');
     const gj = await readJSON(p, {});
     gj.regolamento_originale = { file, tipo: path.extname(file).slice(1).toLowerCase(), pagine: pagine || null, caricato: new Date().toISOString() };
-    await fs.writeFile(p, JSON.stringify(gj, null, 2) + '\n');
+    await scrivi(p, JSON.stringify(gj, null, 2) + '\n');
     return { originale: gj.regolamento_originale };
   },
   // "Apri il link" e l'anteprima nella scheda: prima si controlla che la build web non sia più vecchia del gioco o del motore
@@ -1633,7 +1714,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
       if (!['proto', 'cerca'].includes(d.stato)) throw fail(400, 'Stato non valido');
       v.stato = d.stato;
     }
-    await fs.writeFile(file, JSON.stringify({ ...scheda, vetrina: v }, null, 2) + '\n');
+    await scrivi(file, JSON.stringify({ ...scheda, vetrina: v }, null, 2) + '\n');
     return vetrina(g);
   },
   // M60.6: il controllo prima del catalogo; l'AI gioca fino alla fine (~1-3 minuti)
@@ -1667,8 +1748,27 @@ async function applicaTemplate(dir, scheda, id) {
 
 /* ---------- chat: Claude Code non interattivo nella cartella del gioco ---------- */
 // Online la CLI è sostituita da un processo finto con lo stesso output, che chiama la porta (sessioni in dashboard/personale)
+// opz.funzione (M78.1): da quale funzione parte la chiamata; va alla porta in x-mintboard-funzione, sul PC resta in uso.jsonl
 // sul PC: mai hook dai file .claude di un gioco (un gioco importato o scritto da un altro non deve far girare comandi)
-const lanciaClaude = (args, opz) => (ONLINE ? lanciaOnline(args, { ...opz, sessioni: path.join(ROOT, 'dashboard', 'personale', 'sessioni-ai') }) : spawn(trovaClaude(), [...args, '--settings', '{"disableAllHooks":true}'], opz));
+const SESSIONI_AI = path.join(ROOT, 'dashboard', 'personale', 'sessioni-ai');
+/** Online le sessioni AI sono file nostri: si buttano quando nessuno le riprenderà più (sul PC le tiene Claude Code). */
+const buttaSessione = async (id) => { if (ONLINE && UUID.test(id || '')) await fs.rm(path.join(SESSIONI_AI, `${id}.json`), { force: true }).catch(() => {}); };
+/** All'avvio: i resti dei lavori interrotti, solo se più vecchi di 7 giorni e non citati in nessuna sessione.txt:
+ *  dei giochi, delle persone (ROOT/persone) e dei giochi nel cestino, che si possono ripristinare. */
+export async function pulisciSessioni(dir, root, ora = Date.now()) {
+  const vive = new Set(), basi = [path.join(root, 'persone')];
+  for (const r of ['giochi', '.cestino']) for (const g of await fs.readdir(path.join(root, r), { withFileTypes: true }).catch(() => [])) if (g.isDirectory()) basi.push(path.join(root, r, g.name));
+  for (const b of basi) for (const c of Object.values(MODI_CHAT)) vive.add((await readText(path.join(b, c, 'sessione.txt'))).trim());
+  for (const e of await listDir(dir)) {
+    const id = e.name.replace(/\.json$/, ''), p = path.join(dir, e.name);
+    if (!e.isFile() || !e.name.endsWith('.json') || !UUID.test(id) || vive.has(id)) continue;
+    if (ora - (await fs.stat(p)).mtimeMs > 7 * 86400e3) await fs.rm(p, { force: true });
+  }
+}
+// usaEGetta: una domanda sola (riassunti, AI editor), nessuna sessione da salvare
+const lanciaClaude = (args, { usaEGetta, ...opz }) => (ONLINE ? lanciaOnline(args, { ...opz, sessioni: usaEGetta ? undefined : SESSIONI_AI }) : spawn(trovaClaude(), [...args, '--settings', JSON.stringify({ disableAllHooks: true, permissions: { deny: soloLettura(args, opz.cwd) } })], opz));
+/** Le cartelle di --add-dir si leggono e basta: con acceptEdits Claude Code ci scriverebbe senza chiedere, anche nel codice del motore. Edit vale anche per Write. */
+export const soloLettura = (args, cwd) => args.flatMap((a, i) => (args[i - 1] === '--add-dir' && path.relative(a, cwd || ROOT).startsWith('..') ? [`Edit(/${path.resolve(a).replace(/^([A-Za-z]):/, (_, d) => `/${d.toLowerCase()}`).replaceAll('\\', '/').replace(/^(?!\/)/, '/')}/**)`] : []));
 /** Il percorso assoluto di Claude Code, mai dentro giochi/: per nome Windows cercherebbe prima nella cartella del gioco. */
 export function trovaClaude(env = process.env) {
   const nome = process.platform === 'win32' ? 'claude.exe' : 'claude';
@@ -1679,20 +1779,72 @@ export function trovaClaude(env = process.env) {
 }
 /** E3: le guide come un brain. Sempre: nucleo.md + index.md (circa 1,2k token); poi la guida del modo e le sezioni della fase; il resto il co-designer lo apre con Read. */
 const GUIDE = path.join(ROOT, 'dashboard', 'guide');
-async function guidaTurno({ modo, modalita, importa, aspetto, breve }) {
+async function guidaTurno({ modo, modalita, importa }) {
   const sezioni = importa ? ['regole-brevi', 'cosa-vede', 'regolamento-e-prototipo']
     : modo === 'digital' ? ['digital-percorso']
-      : ['file-del-gioco', ...(aspetto ? ['aspetto'] : []), ...(breve ? ['regole-brevi'] : [])];
+      : ['file-del-gioco', 'aspetto', 'regole-brevi'];   // sempre tutte: il prompt di sistema non deve cambiare da un turno all'altro (M78.2)
   const modoFile = modo === 'digital' ? null : modalita === 'rapida' ? RAPIDA_FILE : modalita === 'chat' ? CHAT_FILE : INTERVISTA_FILE;
   const parti = [await readText(path.join(GUIDE, 'nucleo.md')), await readText(path.join(GUIDE, 'index.md')), ...(modoFile ? [await readText(modoFile)] : []),
     ...(await Promise.all(sezioni.map((s) => readText(path.join(GUIDE, s + '.md')))))];
-  if (modo === 'digital') parti.push(`# Glossario inglese (M61.7: i testi inglesi di regole.gd usano questi termini)\n\n${await readText(path.join(ROOT, 'contesto', 'glossario-en.md'))}`);
   return parti.map((p) => p.trim()).filter(Boolean).join('\n\n---\n\n');
 }
 /** M72.3: le due funzioni che rendono misurabili conteggio finale e manutenzione (rapporto di AI Playtest); i giochi del proprietario solo con l'ok del proprietario. */
 const notaTavolo = (g) => (g === 'nuovo-gioco-2' ? '' : ' In regole.gd scrivi anche func voci_punteggio() -> Array (le voci del conteggio finale) e func effetti_a_memoria(stato, g) -> int (gli effetti in corso che g deve ricordare): servono alle misure del tavolo vero.');
 /** M61.7: in regole.gd l'inglese accanto all'italiano; la Digital lo mostra se il giocatore ha scelto l'inglese, se no resta l'italiano. */
-export const NOTA_INGLESE = " In regole.gd scrivi sempre anche l'inglese: in info() i campi nome_en, descrizione_en e regole_brevi_en; in fondo al file func inglese() -> Dictionary con ogni testo che il giocatore vede (testo delle mosse, scrivi, riepilogo, effetti, tutorial, nomi di zone e carte) → la sua traduzione. Chiave = il testo italiano esatto, oppure il suo modello con %s e %d nello stesso ordine (\"Vai a %s\": \"Go to %s\"); i termini dal glossario inglese nelle istruzioni. Quando cambi o aggiungi un testo, aggiorna anche la sua riga in inglese().";
+export const NOTA_INGLESE = " In regole.gd scrivi solo l'italiano: l'inglese (i campi _en di info() e func inglese()) lo aggiunge il server dopo il turno, tu non scriverlo e non toccarlo. Per questo ogni testo che il giocatore vede è una stringa intera, con %s e %d per le parti che cambiano (\"Vai a %s\" % nome), mai pezzi uniti con +.";
+/** M78.4 (E15): i testi nuovi di regole.gd li traduce Haiku, una volta per frase: quelli già tradotti, qui o nel file di prima del turno, si tengono.
+ *  Se Haiku non risponde restano in italiano e si riprova al turno dopo. Torna quanto è costato, o null se non ha chiamato Haiku.
+ *  Un gioco alla volta: due turni vicini non pagano due volte lo stesso testo. */
+const traduciRegole = (g, prima = '') => inCoda(`inglese:${g}`, () => traduciRegoleOra(g, prima));
+/** Inglese rimasto da fare: si segna in gioco.json, se no un gioco nuovo senza inglese() sembrerebbe uno vecchio solo in italiano e non si riproverebbe più. */
+async function segnaInglese(g, daFare) {
+  const p = path.join(baseOf(g), 'gioco.json'), gj = await readJSON(p, null);
+  if (gj && Boolean(gj.inglese_da_fare) !== daFare) await scrivi(p, JSON.stringify({ ...gj, inglese_da_fare: daFare || undefined }, null, 2) + '\n');
+}
+const tradotte = new Map();   // g → testi già tradotti da quando il server è acceso: un turno partito prima può riscrivere il file senza
+async function traduciRegoleOra(g, prima) {
+  const p = path.join(baseOf(g), 'digital', 'regole.gd'), src = await readText(p);
+  if (!src || !siTraduce(src)) return null;
+  if (prima && !vociInglese(prima).size && !importInCorso.has(g) && !(await readJSON(path.join(baseOf(g), 'gioco.json'), {})).inglese_da_fare) return null;   // un gioco già fatto solo in italiano si traduce con l'ok del proprietario
+  const zone = (await readJSON(path.join(baseOf(g), 'digital', 'aspetto.json'), {}))?.zone;
+  const nomiZone = (Array.isArray(zone) ? zone : []).flatMap((z) => [z?.etichetta, z?.titolo]);
+  const manca = daTradurre(src, prima, nomiZone);
+  const fatte = new Map([...(tradotte.get(g) || []), ...vociInglese(prima)]), nuovi = [...new Set([...Object.values(manca.campi), ...manca.testi])].filter((t) => !fatte.has(t));
+  tradotte.set(g, fatte);
+  let uso = null;
+  if (nuovi.length) {
+    const glossario = await readText(path.join(ROOT, 'contesto', 'glossario-en.md'));
+    for (let i = 0; i < nuovi.length; i += 80) {
+      const parte = nuovi.slice(i, i + 80);
+      const r = await chiediHaiku(`Traduci in inglese i testi di un gioco da tavolo, come li scriverebbe un editore inglese: brevi, naturali, con i termini del glossario. %s e %d restano, gli stessi e nello stesso ordine; gli a capo restano; i nomi propri di persone non si traducono.\n\n${glossario}\n\nTesti (JSON):\n${JSON.stringify(parte)}\n\nRispondi solo con un array JSON di ${parte.length} stringhe, nello stesso ordine.`, baseOf(g), 'inglese', 120000, (u) => { uso = sommaUso(uso, u); });
+      if (!r) break;   // crediti finiti o AI che non risponde: gli altri testi non si chiedono nemmeno
+      let en; try { en = JSON.parse(r.slice(r.indexOf('['), r.lastIndexOf(']') + 1)); } catch { continue; }
+      // una traduzione che non si può usare resta in italiano, scritta così: se no si richiederebbe, e si pagherebbe, a ogni turno
+      if (Array.isArray(en) && en.length === parte.length) parte.forEach((t, j) => fatte.set(t, typeof en[j] === 'string' && en[j].trim() && segnaposto(en[j]) === segnaposto(t) ? en[j] : t));
+    }
+  }
+  const ora = nuovi.length ? await readText(p) : src;   // mentre Haiku lavorava il file può essere cambiato: si aggiunge a quello di adesso
+  const dopo = conInglese(ora, daTradurre(ora, prima, nomiZone), fatte);
+  if (dopo !== ora) await scrivi(p, dopo);
+  await segnaInglese(g, nuovi.some((t) => !fatte.has(t)));
+  return uso;
+}
+/** Due usi sommati (token, costo, crediti); il saldo è l'ultimo. */
+const sommaUso = (a, b) => (!a || !b ? a || b : { ...a, ...Object.fromEntries(['input', 'output', 'cache_lettura', 'cache_scrittura', 'costo_usd', 'costo_turno_usd', 'crediti'].filter((k) => k in a || k in b).map((k) => [k, (a[k] || 0) + (b[k] || 0)])), ...(b.saldo != null ? { saldo: b.saldo } : {}) });
+/** M81.3: una chiamata AI fatta dal server fuori da un turno (riassunto, modello di partenza, domande sulle strategie) entra nel totale
+ *  del turno dopo della stessa chat, con il suo nome. Su file: online il server si spegne tra un turno e l'altro. */
+const fileSospeso = (cdir) => path.join(cdir, 'uso-sospeso.json');
+export const usoSospeso = (cdir, nome, u) => inCoda(`uso:${cdir}`, async () => {
+  await fs.mkdir(cdir, { recursive: true });
+  await scrivi(fileSospeso(cdir), JSON.stringify([...(await readJSON(fileSospeso(cdir), [])), { nome, ...u }]) + '\n');
+}).catch((e) => console.error('uso', nome, e));
+export const conSospesi = (cdir, uso) => inCoda(`uso:${cdir}`, async () => {
+  const l = await readJSON(fileSospeso(cdir), []);
+  if (!l.length) return uso;
+  await fs.rm(fileSospeso(cdir), { force: true });
+  const saldo = uso.saldo;   // quello del turno è il più recente
+  return { ...l.reduce((a, { nome, ...u }) => sommaUso(a, u), uso), ...(saldo != null ? { saldo } : {}), altri: l.map((x) => ({ nome: x.nome, costo_usd: x.costo_usd, ...(x.crediti != null ? { crediti: x.crediti } : {}) })) };
+});
 const INTERVISTA_FILE = path.join(ROOT, 'dashboard', 'intervista.md');
 const RAPIDA_FILE = path.join(ROOT, 'dashboard', 'rapida.md');
 const CHAT_FILE = path.join(ROOT, 'dashboard', 'chat.md');   // M25: la chat normale, senza intervista
@@ -1709,7 +1861,8 @@ async function modelliWeb() {
   return false;
 }
 
-const modelli = async () => readJSON(path.join(DIGITAL, 'modelli.json'), []);
+// solo i modelli che si possono davvero copiare: uno senza file fermerebbe l'import
+const modelli = async () => (await readJSON(path.join(DIGITAL, 'modelli.json'), [])).filter((m) => ['regole.gd', 'aspetto.json'].every((f) => existsSync(path.join(DIGITAL, 'giochi', m.id, f))));
 
 /** Sposta giochi/<g>/digital/ nel cestino e toglie la copia dal progetto Godot. */
 async function cestinaDigital(g) {
@@ -1738,16 +1891,27 @@ async function personasPer(g) {
 async function regoleCaselle(dir) {
   if (existsSync(path.join(dir, 'regole.gd'))) return;
   const a = await readJSON(path.join(dir, 'aspetto.json'), null);
-  if (Array.isArray(a?.caselle)) await fs.writeFile(path.join(dir, 'regole.gd'), 'extends "res://nucleo/caselle.gd"\n');
+  if (Array.isArray(a?.caselle)) await fs.writeFile(path.join(dir, 'regole.gd'), CASELLE_DATI);
+  else if (a?.partita?.tipo === 'carte') await fs.writeFile(path.join(dir, 'regole.gd'), CARTE_DATI);   // M81.4
 }
+const CARTE_DATI = 'extends "res://nucleo/carte_dati.gd"\n', CASELLE_DATI = 'extends "res://nucleo/caselle.gd"\n';
+/** M81.4, M81.7: l'aspetto di un gioco fatto di soli dati (regole.gd di una riga), o null. Un tabellone dell'editor con voci che solo Godot
+ *  conosce (griglie, territori, significato) torna null: lo prova Godot, come prima. */
+async function partitaDati(g) {
+  const dir = path.join(baseOf(g), 'digital'), a = await readJSON(path.join(dir, 'aspetto.json'), {}), tipo = a?.partita?.tipo, riga = (await readText(path.join(dir, 'regole.gd'))).trim();
+  if (tipo === 'carte') return riga === CARTE_DATI.trim() ? a : null;
+  return TABELLONE.includes(tipo) && riga === CASELLE_DATI.trim() && !controllaCaselle(a).length ? a : null;
+}
+const leggiGuide = async (guide) => (await Promise.all(guide.map((f) => readText(path.join(ROOT, 'motore-web', f))))).join('\n\n');
 
+const inPreparazione = new Set();   // giochi a dati appena provati: anteprima e versione web si stanno facendo
 async function statoDigital(g) {
   const dir = path.join(baseOf(g), 'digital');
   await regoleCaselle(dir);
   const verifica = await readJSON(path.join(dir, 'verifica.json'), null);
   const ant = await fs.stat(path.join(dir, 'anteprima.png')).catch(() => null);
   return { pronto: existsSync(path.join(dir, 'regole.gd')) && existsSync(path.join(dir, 'aspetto.json')), ok: Boolean(verifica?.ok), verifica,
-    web: existsSync(path.join(dir, 'build', 'web', 'index.html')), ...(await statoWeb(g)), anteprima: ant ? 'digital/anteprima.png' : null, anteprima_v: ant ? Math.round(ant.mtimeMs) : 0 };
+    web: existsSync(path.join(dir, 'build', 'web', 'index.html')), web_qui: await fattaQui(g, 'web'), in_preparazione: inPreparazione.has(g) || _esportazioni.has(g), ...(await statoWeb(g)), anteprima: ant ? 'digital/anteprima.png' : null, anteprima_v: ant ? Math.round(ant.mtimeMs) : 0 };
 }
 
 /** Uno scatto del gioco digitale mentre due AI giocano: l'anteprima della vista stile Lovable (finché non presente la versione web). */
@@ -1797,16 +1961,21 @@ async function proposteRisorse(g) {
 // che escono dal gioco: se ce ne sono, serve l'ok del designer, una volta per gioco e per versione dei file.
 // shortcut: è un avviso, non una sandbox: chi vuole nascondere una chiamata ci riesce; per codice ostile serve un processo isolato.
 const CONSENSI = path.join(ROOT, 'dashboard', 'personale', 'codice-consentito.json');
-const DAL_GIOCO = String.raw`\(*\s*get_script\(\)[^,\n]*resource_path`;   // i file accanto a regole.gd
+const LETTERALE = String.raw`"(?:res|user)://[^"\n]*"\s*[,)]`;   // un indirizzo intero: niente .replace() o altro attaccato dopo
+// i file accanto a regole.gd: la cartella del gioco più un nome scritto per intero
+const DAL_GIOCO = String.raw`\(*\s*get_script\(\)(?:\s+as\s+(?:Script|GDScript)\s*\))?\s*\.\s*resource_path\s*\.\s*get_base_dir\(\)\s*(?:\+\s*"/[\w./ -]*"|\.\s*path_join\("[\w./ -]*"\))\s*[,)]`;
 const CHIAMATE_PERICOLOSE = [
   /\bOS\b(?!\s*\.\s*(?:has_feature|get_name|get_locale\w*|is_debug_build|delay_msec)\b)/g,
   /\b(?:JavaScriptBridge|JavaScriptObject|ClassDB|Expression|GDScript|GDExtension\w*|ProjectSettings|ResourceSaver|ConfigFile|ZIPReader|ZIPPacker|PCKPacker|Editor[A-Z]\w*)\b/g,
   /\b(?:HTTPRequest|HTTPClient|TCPServer|UDPServer|IP|StreamPeer\w*|PacketPeer\w*|WebSocket\w*|WebRTC\w*|ENet\w*)\b/g,
   /\bget_singleton\b|\bsource_code\b|\bbytes_to_var_with_objects\b|\bload_from_file\b|\bsave_(?:png|jpg|webp|exr)\w*|@tool\b/g,
-  /=\s*(?:FileAccess|DirAccess|ResourceLoader)\b(?!\s*\.)/g,
-  new RegExp(String.raw`\b(?:FileAccess|DirAccess)\s*\.\s*(?!file_exists\b|get_open_error\b|[A-Z_]+\b)\w+(?!\w)(?!\s*\(\s*(?:"(?:res|user)://|${DAL_GIOCO}))`, 'g'),
-  /\bFileAccess\s*\.\s*open\s*\(\s*"res:[^\n]*(?:WRITE|,\s*\d)/g,
-  new RegExp(String.raw`\b(?:pre)?load(?:_threaded_request)?\s*\((?!\s*(?:"res://|${DAL_GIOCO}))`, 'g'),
+  /[=(,[]\s*(?:FileAccess|DirAccess|ResourceLoader)\b(?!\s*\.)/g,
+  /[=(,[]\s*(?:pre)?load\b(?!\s*\()/g,
+  /\bResourceLoader\s*\.\s*(?!exists\b)\w+/g,
+  new RegExp(String.raw`\b(?:FileAccess|DirAccess)\s*\.\s*(?!file_exists\b|get_open_error\b|[A-Z_]+\b)\w+(?!\w)(?!\s*\(\s*(?:${LETTERALE}|${DAL_GIOCO}))`, 'g'),
+  /\bFileAccess\s*\.\s*open\w*\s*\((?![^\n]*,\s*FileAccess\s*\.\s*READ\s*[,)])/g,   // aprire un file se non è di sola lettura, anche in user://
+  /\bstore_\w+\s*\(/g,
+  new RegExp(String.raw`\b(?:pre)?load(?:_threaded_request)?\s*\((?!\s*(?:"res://[^"\n]*"\s*[,)]|${DAL_GIOCO}))`, 'g'),
   /["'](?:[A-Za-z]:[\\/]|file:|\\\\|~\/|\/(?:home|etc|Users|tmp|var|usr|root)\/)|(?:res|user):\/\/[^"'\n]*\.\./g,
 ];
 /** Le chiamate da confermare in un file .gd: ["riga 12: OS.execute(…"]. */
@@ -1831,35 +2000,43 @@ async function controllaCodice(g) {
   throw Object.assign(fail(428, `Il codice di «${g}» usa chiamate che possono toccare il PC o la rete (${codice.trovate.slice(0, 3).join('; ')}). Se ti fidi, apri il gioco dalla dashboard di Mintboard e conferma lì.`), { codice });
 }
 
-async function copiaDigital(g) {
+// Una alla volta per gioco, e mai una cartella vuota o a metà: una verifica o un pacchetto in corso la stanno leggendo. Si scrivono solo i file
+// cambiati, ognuno in un colpo, e si tolgono quelli che non servono più. Non serve fermare tutto per i minuti di una verifica.
+// Quello che la dashboard tiene accanto al gioco e che il gioco non legge: mai nella copia, nei pacchetti e nei link (dentro c'è chi li ha ricevuti)
+export const PRIVATI_DIGITAL = /^(?:(?:link|tracciamento|controllo|allenamenti|verifica|domande|tavolo-vero|tavolo-chiusi|da-applicare.*)\.json|anteprima\.png)$/i;
+const copiaDigital = (g) => inCoda(`copia:${g}`, () => copiaDigitalOra(g));
+async function copiaDigitalOra(g) {
   const da = path.join(baseOf(g), 'digital');
   await regoleCaselle(da);
   await controllaCodice(g);
   if (!existsSync(path.join(da, 'regole.gd'))) throw fail(404, 'Questo gioco non ha ancora regole digitali (digital/regole.gd): chiedile al co-designer nella scheda Digital');
   const a = path.join(DIGITAL, 'giochi', g);
-  await fs.rm(a, { recursive: true, force: true });
   await fs.mkdir(a, { recursive: true });
   const IMG = /\.(png|jpe?g|webp|svg)$/i;
+  const tenuti = new Set();
+  const metti = async (rel, dati) => {
+    const dest = path.join(a, rel), buf = Buffer.from(dati);
+    tenuti.add(path.normalize(rel));
+    if ((await fs.readFile(dest).catch(() => null))?.equals(buf)) return;
+    await fs.mkdir(path.dirname(dest), { recursive: true });
+    await scrivi(dest, buf);
+  };
   // le immagini restano file grezzi (importer "keep"): stile.gd le legge byte per byte, anche nell'export web
   const copia = async (src, rel) => {
-    const dest = path.join(a, rel);
-    await fs.mkdir(path.dirname(dest), { recursive: true });
-    await fs.copyFile(src, dest);
-    if (IMG.test(rel)) await fs.writeFile(dest + '.import', '[remap]\n\nimporter="keep"\n');
+    await metti(rel, await fs.readFile(src));
+    if (IMG.test(rel)) await metti(rel + '.import', '[remap]\n\nimporter="keep"\n');
   };
-  for (const e of await listDir(da)) if (e.isFile() && /\.(gd|json|png|jpe?g|webp|svg)$/i.test(e.name) && !['verifica.json', 'anteprima.png', 'da-applicare.json'].includes(e.name)) await copia(path.join(da, e.name), e.name);
-  await fs.writeFile(path.join(a, 'personas.json'), JSON.stringify(await personasPer(g)));
+  for (const e of await listDir(da)) if (e.isFile() && /\.(gd|json|png|jpe?g|webp|svg)$/i.test(e.name) && !PRIVATI_DIGITAL.test(e.name)) await copia(path.join(da, e.name), e.name);
+  await metti('personas.json', JSON.stringify(await personasPer(g)));
   // richiesta 24: il dialogo Regole della partita si apre sul breve; lo stato dice se il prototipo gioca regole di prima
   const { breve, stato } = await breveConStato(g);
-  if (breve) await fs.writeFile(path.join(a, 'regole-brevi.json'), JSON.stringify({ ...breve, stato, dal: breve.aggiornato || '' }));
-  if (existsSync(path.join(baseOf(g), 'regolamento.md'))) await fs.copyFile(path.join(baseOf(g), 'regolamento.md'), path.join(a, 'regolamento.md'));
+  if (breve) await metti('regole-brevi.json', JSON.stringify({ ...breve, stato, dal: breve.aggiornato || '' }));
+  if (existsSync(path.join(baseOf(g), 'regolamento.md'))) await copia(path.join(baseOf(g), 'regolamento.md'), 'regolamento.md');
   const orig = (await readJSON(path.join(baseOf(g), 'gioco.json'), {})).regolamento_originale;
-  if (orig?.file) await fs.writeFile(path.join(a, 'originale.json'), JSON.stringify({ ...orig, link: `/raw?g=${encodeURIComponent(g)}&p=${encodeURIComponent(orig.file)}` }));
-  else await fs.rm(path.join(a, 'originale.json'), { force: true });
+  if (orig?.file) await metti('originale.json', JSON.stringify({ ...orig, link: `/raw?g=${encodeURIComponent(g)}&p=${encodeURIComponent(orig.file)}` }));
   // immagini caricate in chat (digital/immagini/) e asset del gioco citati da regole.gd o aspetto.json ("asset/finali/drago.png")
   const giu = async (dir, rel) => { for (const e of await listDir(dir)) { const r = path.join(rel, e.name); if (e.isDirectory()) await giu(path.join(dir, e.name), r); else if (IMG.test(e.name)) await copia(path.join(dir, e.name), r); } };
   await giu(path.join(da, 'immagini'), 'immagini');
-  await fs.rm(path.join(a, 'tema'), { recursive: true, force: true });
   // solo le immagini approvate (o caricate): una da approvare o un foglio in errore resta fuori, e vale la riserva
   const statiTema = await readJSON(path.join(da, 'tema', 'stato.json'), {});
   const approvata = (nome) => !/\.(png|jpe?g)$/i.test(nome) || (statiTema[nome.replace(/\.[^.]+$/, '')]?.stato || 'approvato') === 'approvato';
@@ -1871,15 +2048,36 @@ async function copiaDigital(g) {
     if (!path.resolve(src).startsWith(path.resolve(baseOf(g), 'asset'))) continue;   // niente "../" fuori dal progetto
     if (existsSync(src)) await copia(src, rel);
   }
+  for (const e of await fs.readdir(a, { recursive: true, withFileTypes: true })) {
+    const p = path.join(e.parentPath, e.name), rel = path.relative(a, p);
+    if (!e.isDirectory() && !tenuti.has(rel) && !tenuti.has(rel.replace(/\.uid$/, ''))) await fs.rm(p, { force: true });   // i .uid li scrive Godot
+  }
 }
 
 const esegui = (exe, args, ms) => new Promise((resolve) => {
-  execFile(exe, args, { cwd: ROOT, timeout: ms, windowsHide: true, maxBuffer: 8 * 1024 * 1024 }, (err, out, errout) => resolve({ codice: err ? (err.code ?? 1) : 0, testo: `${out}\n${errout}` }));
+  execFile(exe, args, { cwd: ROOT, timeout: ms, windowsHide: true, maxBuffer: 8 * 1024 * 1024 }, (err, out, errout) => resolve({ codice: err ? (err.code ?? 1) : 0, ucciso: Boolean(err && (err.killed || err.signal)), testo: `${out}\n${errout}` }));
 });
 
 /** Verifica delle regole: il simulatore di Godot gioca molte partite e controlla che il gioco parta, abbia mosse e finisca. */
 async function verificaDigital(g, rapida = false) {
+  const dati = await partitaDati(g), sbagli = dati?.partita.tipo === 'carte' ? controllaCarte(dati.partita, true) : [];
+  if (sbagli.length) {   // un gioco a dati con una voce sbagliata: lo dice il controllo, senza far partire Godot
+    const esito = { data: new Date().toISOString(), ok: false, risultato: null, errori_script: sbagli.slice(0, 20).map((e) => `aspetto.json, ${e}`), ...(rapida ? { rapida: true } : {}) };
+    await scrivi(path.join(baseOf(g), 'digital', 'verifica.json'), JSON.stringify(esito, null, 2) + '\n');
+    return esito;
+  }
+  await vestiNuovo(g).catch((e) => console.error('veste', e));
   await copiaDigital(g);
+  if (dati) {   // M81.4: le stesse partite, giocate dal nucleo JavaScript; anteprima e versione web arrivano dopo, il designer intanto gioca
+    const risultato = await simulaCarte(dati, rapida ? { partite: 10, ai: 0 } : {});
+    const esito = { data: new Date().toISOString(), ok: !risultato.errori.length, risultato, errori_script: [], ...(rapida ? { rapida: true } : {}) };
+    await scrivi(path.join(baseOf(g), 'digital', 'verifica.json'), JSON.stringify(esito, null, 2) + '\n');
+    if (esito.ok && !rapida && !inPreparazione.has(g)) {
+      inPreparazione.add(g);
+      (async () => { if (!(await godotBin())) return; await anteprimaDigital(g); if (await modelliWeb()) await webPronta(g); })().catch((e) => console.error('anteprima', g, e.message)).finally(() => inPreparazione.delete(g));
+    }
+    return esito;
+  }
   const exe = await godotBin();
   if (!exe) throw fail(404, 'Godot non trovato');
   const consolle = exe.replace(/\.exe$/i, '_console.exe');
@@ -1892,11 +2090,12 @@ async function verificaDigital(g, rapida = false) {
   const errori_script = r.testo.split('\n').filter((l) => /SCRIPT ERROR|Parse Error|Compile Error|at: .*res:\/\/giochi/.test(l)).map((l) => l.trim()).slice(0, 20);
   // senza RISULTATO il simulatore non ha finito (tempo): non è un errore delle regole, la chat non lo riceve da correggere
   const esito = { data: new Date().toISOString(), ok: Boolean(risultato) && risultato.errori.length === 0 && errori_script.length === 0, risultato, errori_script, ...(rapida ? { rapida: true } : {}), ...(riga ? {} : { interrotta: true }) };
-  await fs.writeFile(path.join(baseOf(g), 'digital', 'verifica.json'), JSON.stringify(esito, null, 2) + '\n');
+  await scrivi(path.join(baseOf(g), 'digital', 'verifica.json'), JSON.stringify(esito, null, 2) + '\n');
   if (esito.ok) {
-    if (!rapida) await anteprimaDigital(g).catch(() => null);   // E7: con la prova rapida l'anteprima la rifà la verifica completa, dopo
+    if (rapida) return esito;   // E7: anteprima e versione web le rifà la verifica completa, dopo; la web, se serve subito, applicaDigitale
+    await anteprimaDigital(g).catch(() => null);
     // con i modelli web installati, il gioco nella vista Digital si aggiorna da solo: si riesporta dopo ogni verifica riuscita
-    if (await modelliWeb()) await esportaDigital(g).catch(() => null);
+    if (await modelliWeb()) await webPronta(g).catch(() => null);
   }
   return esito;
 }
@@ -1963,10 +2162,14 @@ async function prossimaAnalisi() {
     esito = riga ? JSON.parse(riga.slice(pref.length)) : { errore: 'analisi interrotta' };
     if (esito.ok === false) esito = { errore: esito.errore || 'le regole sono cambiate: la partita non si rigioca più' };
   } catch (e) { esito = { errore: e.message }; }
-  if (x.f === TAVOLO) esito.regole = await firmaRegole(x.g);
-  const dove = x.f === TAVOLO ? fileTavolo(x.g) : fileRapporto(x.g, x.f);
-  await fs.mkdir(path.dirname(dove), { recursive: true });
-  await fs.writeFile(dove, JSON.stringify(esito));
+  try {
+    if (existsSync(baseOf(x.g))) {   // eliminato mentre si analizzava: non si ricrea la sua cartella
+      if (x.f === TAVOLO) esito.regole = await firmaRegole(x.g);
+      const dove = x.f === TAVOLO ? fileTavolo(x.g) : fileRapporto(x.g, x.f);
+      await fs.mkdir(path.dirname(dove), { recursive: true });
+      await scrivi(dove, JSON.stringify(esito));
+    }
+  } catch (e) { console.error('analisi', x.g, x.f, e); }   // qui non c'è chi raccoglie l'errore: spegnerebbe il server
   prossimaAnalisi();
 }
 /** M72.2: le misure «al tavolo vero» (strumenti/tavolo_vero.gd) girano nella stessa coda, una per gioco; si rifanno quando regole.gd cambia. */
@@ -2022,7 +2225,7 @@ async function avviaAllena(g) {
     const r = a.risultato, file = path.join(dir, 'allenamenti.json');
     const storia = await readJSON(file, []);
     storia.unshift({ data: new Date().toISOString(), versione: r.versione ?? 1, p: r.p ?? null, normale10: r.normale10 ?? null, passati: r.passati_n ?? 0, salvato: Boolean(r.tenuti) });
-    await fs.writeFile(file, JSON.stringify(storia.slice(0, 5)) + '\n').catch(() => {});
+    await scrivi(file, JSON.stringify(storia.slice(0, 5)) + '\n').catch(() => {});
   });
   return statoIA(g);
 }
@@ -2089,27 +2292,46 @@ export async function fattaQui(g, cosa) { return (await readJSON(WEB_MIE, {}))[`
 async function segnaFattaQui(g, cosa) {
   const impronta = await improntaWeb(g, cosa);
   await fs.mkdir(path.dirname(WEB_MIE), { recursive: true });
-  await fs.writeFile(WEB_MIE, JSON.stringify({ ...(await readJSON(WEB_MIE, {})), [`${g}/${cosa}`]: impronta }, null, 2) + '\n');
+  await scrivi(WEB_MIE, JSON.stringify({ ...(await readJSON(WEB_MIE, {})), [`${g}/${cosa}`]: impronta }, null, 2) + '\n');
+}
+
+/** Un'esportazione web si fa in <dir>.nuovo e passa in <dir> solo se è intera: una fermata a metà lasciava index.pck senza
+ *  index.wasm, e il motore risultava aggiornato. index.pck è il segno: si toglie per primo e si rimette per ultimo.
+ *  esporta(indice) lancia Godot e torna l'esito di esegui. */
+export async function esportaIntera(dir, esporta) {
+  const nuovo = `${dir}.nuovo`;
+  await fs.rm(nuovo, { recursive: true, force: true });
+  await fs.mkdir(nuovo, { recursive: true });
+  try {
+    const r = await esporta(path.join(nuovo, 'index.html'));
+    const manca = ['index.html', 'index.js', 'index.wasm', 'index.pck'].filter((f) => !existsSync(path.join(nuovo, f)));
+    if (r.ucciso || manca.length) throw fail(500, 'Esportazione non riuscita: ' + (r.testo.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 3).join(' · ') || (r.ucciso ? 'interrotta' : `manca ${manca.join(', ')}`)));
+    await fs.mkdir(dir, { recursive: true });
+    await fs.rm(path.join(dir, 'index.pck'), { force: true });
+    const file = await fs.readdir(nuovo);
+    for (const f of [...file.filter((n) => n !== 'index.pck'), 'index.pck']) await rinomina(path.join(nuovo, f), path.join(dir, f));
+  } finally { await fs.rm(nuovo, { recursive: true, force: true }); }
 }
 
 /** Esporta la versione digitale per il browser in giochi/<g>/digital/build/web/ (servita su /gioca/<g>/). Servono i modelli di esportazione Web di Godot. */
-async function esportaDigital(g) {
+// Una alla volta, anche tra giochi diversi e con il motore: scrivono export_presets.cfg e gioco_predefinito.txt, che sono di tutti.
+const esportaDigital = (g) => inCoda('esportazione', () => esportaDigitalOra(g));
+async function esportaDigitalOra(g) {
   if (!(await modelliWeb())) throw fail(409, 'Mancano i modelli di esportazione Web di Godot: in Godot, Editor → Gestisci modelli di esportazione → Scarica e installa');
   if (g !== 'briscola') await copiaDigital(g);
   const exe = await godotBin();
   const consolle = exe.replace(/\.exe$/i, '_console.exe');
   const out = path.join(baseOf(g), 'digital', 'build', 'web');
   if (!(await fattaQui(g, 'web'))) await fs.rm(out, { recursive: true, force: true });   // niente file arrivati da fuori accanto a quelli esportati
-  await fs.mkdir(out, { recursive: true });
   await fs.writeFile(path.join(DIGITAL, 'gioco_predefinito.txt'), g);
   // E7: nel pacchetto web solo il tema, il mazzo e il tabellone del gioco (con tutto il catalogo era 700 MB, ~22 s di esportazione)
   const presets = path.join(DIGITAL, 'export_presets.cfg');
-  const presetsPrima = await fs.readFile(presets, 'utf8');
+  // la prima riga è quella del preset "Web"; se un'esportazione si era fermata a metà ha ancora le esclusioni dell'altro gioco: si ripulisce
+  const presetsPrima = (await fs.readFile(presets, 'utf8')).replace(/^(exclude_filter="test\/\*,strumenti\/\*)[^"]*"/m, '$1"');
   const presetsData = (await fs.stat(presets)).mtime;   // rimesso uguale, se no la versione web risulterebbe subito vecchia
   await fs.writeFile(presets, presetsPrima.replace(/^exclude_filter="test\/\*,strumenti\/\*"$/m, `exclude_filter="${await escluseWeb(g)}"`));
-  const r = await esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '--export-release', 'Web', path.join(out, 'index.html')], 600000)
+  await esportaIntera(out, (indice) => esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '--export-release', 'Web', indice], 600000))
     .finally(async () => { await fs.writeFile(presets, presetsPrima); await fs.utimes(presets, presetsData, presetsData); });
-  if (!existsSync(path.join(out, 'index.html'))) throw fail(500, 'Esportazione non riuscita: ' + r.testo.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 3).join(' · '));
   await segnaFattaQui(g, 'web');
   return { ok: true, link: `/gioca/${g}/` };
 }
@@ -2120,7 +2342,7 @@ async function domandaStrategia(g) {
   const ex = await readJSON(p, null);
   if (!ex || (ex.domande || []).some((d) => d.id === 'strategia') || (await fontiStrategia(g)).fonti.length) return;
   ex.domande = [...(ex.domande || []), { id: 'strategia', strategia: true, domanda: 'Quali sono le strategie migliori per vincere?', opzioni: [] }];
-  await fs.writeFile(p, JSON.stringify(ex, null, 2) + '\n');
+  await scrivi(p, JSON.stringify(ex, null, 2) + '\n');
 }
 
 /** M44.1: le fonti di strategia (strategia/fonti.json + un .md di testo per fonte); insegnate = quando le AI le hanno lette (M44.2). */
@@ -2142,16 +2364,26 @@ async function aggiungiFonte(g, titolo, tipo, testo, file) {
   const f = { id, titolo: titolo.trim() || 'Senza titolo', tipo, aggiunta: new Date().toISOString(), ...(file ? { file } : {}) };
   await fs.writeFile(path.join(dir, `${id}.md`), testo + '\n');
   meta.fonti.unshift(f);
-  await fs.writeFile(path.join(dir, 'fonti.json'), JSON.stringify(meta, null, 2) + '\n');
+  await scrivi(path.join(dir, 'fonti.json'), JSON.stringify(meta, null, 2) + '\n');
   await segnaDaApplicare(g, [`strategia/${id}.md`]);   // M44.2: le AI la imparano al prossimo Prova il gioco
   return f;
 }
 
 /** E7: cosa lasciare fuori dal pacchetto web di un gioco: gli altri temi e le immagini dei mazzi e dei tabelloni del catalogo che non usa. */
+/** M76: le immagini della veste e del materiale scelti in aspetto.json, come percorsi relativi a digital/. Scelta sconosciuta: niente. */
+export async function pezziVeste(asp) {
+  const dir = path.join(DIGITAL, 'componenti', 'interfacce');
+  const veste = ((await readJSON(path.join(dir, 'interfacce.json'), {})).vesti || []).find((v) => v.id === asp.interfaccia);
+  const mat = ((await readJSON(path.join(dir, 'materiali.json'), {})).materiali || []).find((m) => m.id === asp.materiale);
+  const file = Object.values(veste?.pezzi || {}).flatMap((p) => [p.file, p.file_scuro]).filter(Boolean).map((n) => `${veste.id}/${n}`);
+  if (mat) file.push(`materiali/${mat.file}`);
+  return [...new Set(file)].filter((n) => existsSync(path.join(dir, n))).map((n) => `componenti/interfacce/${n}`);
+}
+
 async function escluseWeb(g) {
   const asp = await readJSON(path.join(baseOf(g), 'digital', 'aspetto.json'), {});
   const temi = new Set([asp.tema, (await readJSON(path.join(baseOf(g), 'digital', 'tema', 'tema.json'), {})).riserva].filter((t) => typeof t === 'string' && t));
-  const out = ['test/*', 'strumenti/*'];
+  const out = ['test/*', 'strumenti/*', 'componenti/fogli/*'];   // fogli: i disegni interi da cui si ritagliano i pezzi, il gioco non li apre
   for (const e of await listDir(path.join(DIGITAL, 'temi'))) if (e.isDirectory() && !temi.has(e.name)) out.push(`temi/${e.name}/*`);
   const stringhe = (v) => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(stringhe) : [];
   for (const [cart, id] of [['mazzi', asp.carte?.mazzo], ['tabelloni', asp.tabellone?.modello]]) {
@@ -2160,6 +2392,14 @@ async function escluseWeb(g) {
     for (const e of await listDir(path.join(DIGITAL, 'componenti', cart))) if (e.isFile() && IMG.test(e.name) && !tenere.has(e.name)) out.push(`componenti/${cart}/${e.name}`);
     out.push(`componenti/${cart}/anteprime/*`);   // le anteprime servono solo alla dashboard
   }
+  // M76: solo la veste e il materiale scelti
+  const vesti = new Set(await pezziVeste(asp));
+  out.push('componenti/interfacce/strumenti/*', 'componenti/interfacce/prova.html');
+  for (const d of await listDir(path.join(DIGITAL, 'componenti', 'interfacce'))) if (d.isDirectory() && d.name !== 'strumenti') {
+    const file = (await listDir(path.join(DIGITAL, 'componenti', 'interfacce', d.name))).filter((e) => IMG.test(e.name)).map((e) => `componenti/interfacce/${d.name}/${e.name}`);
+    out.push(...(file.some((f) => vesti.has(f)) ? file.filter((f) => !vesti.has(f)) : [`componenti/interfacce/${d.name}/*`]));
+  }
+  if (asp.audio !== true) out.push('componenti/suoni/*');   // M77: spenti, non pesano
   return out.join(',');
 }
 
@@ -2185,18 +2425,18 @@ let _motoreWeb = null;   // un'esportazione del motore alla volta
 
 /** Il motore web senza giochi né catalogo (preset "Web motore"), rifatto solo se il codice del motore è cambiato. */
 async function motoreWeb() {
-  const pck = await fs.stat(path.join(MOTORE_WEB, 'index.pck')).catch(() => null);
-  const fonti = ['nucleo', 'interfaccia', 'fonts', 'export_presets.cfg', 'project.godot'].map((x) => path.join(DIGITAL, x));
-  if (pck && (await ultimaModifica(fonti)) <= pck.mtimeMs + 1000) return;
+  const fonti = ['nucleo', 'interfaccia', 'fonts', 'export_presets.cfg', 'project.godot', 'componenti/suoni/suoni.json', 'componenti/interfacce/interfacce.json', 'componenti/interfacce/materiali.json'].map((x) => path.join(DIGITAL, x));
+  const fresco = async () => { const pck = await fs.stat(path.join(MOTORE_WEB, 'index.pck')).catch(() => null); return Boolean(pck) && ['index.html', 'index.js', 'index.wasm'].every((f) => existsSync(path.join(MOTORE_WEB, f))) && (await ultimaModifica(fonti)) <= pck.mtimeMs + 1000; };
+  if (!_motoreWeb && await fresco()) return;   // mentre si esporta il file c'è già ma è a metà: si aspetta
   if (!(await modelliWeb())) throw fail(409, 'Mancano i modelli di esportazione Web di Godot: in Godot, Editor → Gestisci modelli di esportazione → Scarica e installa');
-  _motoreWeb ??= (async () => {
+  _motoreWeb ??= inCoda('esportazione', async () => {
+    if (await fresco()) return;   // l'esportazione di un gioco cambia per un attimo export_presets.cfg: fuori dalla coda sembrava vecchio
     const exe = await godotBin();
     const consolle = exe.replace(/\.exe$/i, '_console.exe');
     await fs.mkdir(MOTORE_WEB, { recursive: true });
     await fs.writeFile(path.join(DIGITAL, 'build', '.gdignore'), '');
-    const r = await esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '--export-release', 'Web motore', path.join(MOTORE_WEB, 'index.html')], 600000);
-    if (!existsSync(path.join(MOTORE_WEB, 'index.pck'))) throw fail(500, 'Esportazione del motore non riuscita: ' + r.testo.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 3).join(' · '));
-  })().finally(() => { _motoreWeb = null; });
+    await esportaIntera(MOTORE_WEB, (indice) => esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '--export-release', 'Web motore', indice], 600000));
+  }).finally(() => { _motoreWeb = null; });
   await _motoreWeb;
 }
 
@@ -2216,6 +2456,9 @@ async function catalogoUsato(g) {
     const cat = await readJSON(path.join(DIGITAL, 'componenti', cart, `${cart}.json`), {});
     for (const n of stringhe((cat[cart] || []).find((m) => m.id === id) || {})) if (IMG.test(n) && existsSync(path.join(DIGITAL, 'componenti', cart, n))) out.add(`componenti/${cart}/${n}`);
   }
+  for (const f of await pezziVeste(asp)) out.add(f);
+  // M77: i suoni, solo se il designer li ha accesi
+  if (asp.audio === true) for (const n of stringhe((await readJSON(path.join(DIGITAL, 'componenti', 'suoni', 'suoni.json'), {})).suoni || {})) if (/^[\w-]+\.ogg$/i.test(n) && existsSync(path.join(DIGITAL, 'componenti', 'suoni', n))) out.add(`componenti/suoni/${n}`);
   // ogni altro "res://componenti/…" o "res://temi/…" scritto a mano nelle regole o nell'aspetto
   const testo = (await Promise.all(['regole.gd', 'aspetto.json'].map((x) => fs.readFile(path.join(baseOf(g), 'digital', x), 'utf8').catch(() => '')))).join('\n');
   // M59.1b: pezzi (miniature 2D) e modelli 3D per nome: ogni parola tra virgolette nelle regole e nell'aspetto (e nel
@@ -2229,37 +2472,48 @@ async function catalogoUsato(g) {
   return [...out];
 }
 
+/** Quanto larga serve un'immagine nel pacchetto: carte e pezzi si vedono al più a tutto schermo su un telefono. Mappe, tabelloni e il resto
+ *  restano fino a 2048. Le vesti non si restringono: i margini delle nove parti sono in pixel (2048 = solo quelle enormi, come prima). */
+export const misuraWeb = (rel) => (/^res\/componenti\/interfacce\//.test(rel) ? { oltre: 200 * 1024, larga: 2048 }
+  : { oltre: 40 * 1024, larga: /(^immagini\/carte|\/mazzi|\/ritagli|\/pezzi)\/(?!pagine\/)/.test(rel) ? 1024 : 2048 });
+
 /** Il pacchetto del gioco per il motore web: {gioco, file: {percorso: base64}}, con i file di digital/giochi/<g>/ e le
- *  immagini del catalogo in res/<percorso>. Le immagini sopra 200 KB diventano webp larghe al più 2048 px (stesso nome:
+ *  immagini del catalogo in res/<percorso>. Le immagini diventano webp a misura di schermo (misuraWeb), se pesano meno (stesso nome:
  *  Stile.texture riconosce il formato dai byte). */
-async function pacchettoDigital(g) {
-  if (g !== 'briscola') await copiaDigital(g);
+const pacchettoDigital = (g) => inCoda(`copia:${g}`, () => pacchettoDigitalOra(g));   // nella coda della copia: la legge mentre nessuno la cambia
+async function pacchettoDigitalOra(g) {
+  if (g !== 'briscola') await copiaDigitalOra(g);
   const voci = [];   // [percorso nel pacchetto, file sul disco]
   const giu = async (dir, rel) => { for (const e of await listDir(dir)) { const r = rel ? `${rel}/${e.name}` : e.name; if (e.isDirectory()) await giu(path.join(dir, e.name), r); else if (!/\.(import|uid)$/i.test(e.name)) voci.push([r, path.join(dir, e.name)]); } };
   await giu(path.join(DIGITAL, 'giochi', g), '');
   for (const rel of await catalogoUsato(g)) voci.push([`res/${rel}`, path.join(DIGITAL, rel)]);
-  const tmp = path.join(baseOf(g), 'digital', 'build', 'pacchetto-tmp');
-  await fs.rm(tmp, { recursive: true, force: true });
-  await fs.mkdir(tmp, { recursive: true });
-  const grandi = [];
-  for (const [i, v] of voci.entries()) if (/\.(png|jpe?g)$/i.test(v[0]) && (await fs.stat(v[1])).size > 200 * 1024) grandi.push([v[1], path.join(tmp, `${i}.webp`), 2048]);
-  if (grandi.length) {
-    const lista = path.join(tmp, 'lista.json');
-    await fs.writeFile(lista, JSON.stringify(grandi));
+  // le webp restano tra le miniature: al pacchetto dopo si rifanno solo quelle delle immagini cambiate
+  const ridotte = new Map(), daFare = [];
+  await fs.mkdir(MINIATURE, { recursive: true });
+  for (const [rel, src] of voci) if (/\.(png|jpe?g)$/i.test(rel)) {
+    const { oltre, larga } = misuraWeb(rel), st = await fs.stat(src);
+    if (st.size <= oltre) continue;
+    const dst = fileMiniatura(src, larga);
+    ridotte.set(rel, dst);
+    if (((await fs.stat(dst).catch(() => null))?.mtimeMs || 0) < st.mtimeMs) daFare.push([src, dst, larga]);
+  }
+  if (daFare.length) {
+    const lista = path.join(MINIATURE, `pacchetto-${g}.json`);
+    await scrivi(lista, JSON.stringify(daFare));
     const exe = await godotBin();
     const consolle = exe.replace(/\.exe$/i, '_console.exe');
     await esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '-s', path.join(ROOT, 'dashboard', 'strumenti', 'miniature.gd'), '--', lista], 300000);
+    await fs.rm(lista, { force: true });
   }
   const file = {};
-  for (const [i, [rel, src]] of voci.entries()) {
-    const w = path.join(tmp, `${i}.webp`);
-    const usa = existsSync(w) && (await fs.stat(w)).size < (await fs.stat(src)).size ? w : src;
-    file[rel] = (await fs.readFile(usa)).toString('base64');
+  for (const [rel, src] of voci) {
+    const st = await fs.stat(src), w = ridotte.get(rel), sw = w ? await fs.stat(w).catch(() => null) : null;
+    file[rel] = (await fs.readFile(sw && sw.mtimeMs >= st.mtimeMs && sw.size < st.size ? w : src)).toString('base64');
   }
-  await fs.rm(tmp, { recursive: true, force: true });
   const out = path.join(baseOf(g), 'digital', 'build', 'pacchetto.json');
   const testo = JSON.stringify({ gioco: g, file });
-  await fs.writeFile(out, testo);
+  await fs.mkdir(path.dirname(out), { recursive: true });   // il primo link di un gioco mai aperto sul web
+  await scrivi(out, testo);
   await segnaFattaQui(g, 'pacchetto.json');
   return { byte: Buffer.byteLength(testo), file: voci.length };
 }
@@ -2342,7 +2596,7 @@ async function faiControllo(g) {
   voci.push(partita);
   const esito = { data: new Date().toISOString(), ok: voci.every((x) => x.ok), voci };
   await fs.mkdir(path.join(baseOf(g), 'digital'), { recursive: true });
-  await fs.writeFile(path.join(baseOf(g), 'digital', 'controllo.json'), JSON.stringify(esito, null, 2) + '\n');
+  await scrivi(path.join(baseOf(g), 'digital', 'controllo.json'), JSON.stringify(esito, null, 2) + '\n');
   return esito;
 }
 
@@ -2373,6 +2627,9 @@ const _esportazioni = new Map();   // un'esportazione per gioco alla volta: chi 
 /** La versione web aggiornata: se manca o è più vecchia delle modifiche, si riesporta da sola. */
 async function webAggiornata(g) {
   await breveVisto(g).catch(() => {});
+  return webPronta(g);
+}
+async function webPronta(g) {
   const prima = await statoWeb(g);
   const presente = existsSync(path.join(baseOf(g), 'digital', 'build', 'web', 'index.html'));
   if (presente && !prima.web_vecchia && await fattaQui(g, 'web')) return { link: `/gioca/${g}/`, ...prima, rifatta: false };
@@ -2389,7 +2646,7 @@ async function godotBin() {
 }
 
 /* ---------- risparmio token e stili di risposta ---------- */
-// Livelli ispirati alla skill caveman (lite / full / ultra); stili ispirati a i-have-adhd e ponytail.
+// Livelli di risparmio e stili delle risposte.
 const RISPARMIO = {
   off: '',
   poco: 'Risparmio token, livello poco. In chat niente riempitivi, cortesie, preamboli o esitazioni. Frasi complete ma strette. Non ripetere cose già dette.',
@@ -2404,7 +2661,7 @@ const CONFINE = 'La compressione e gli stili valgono solo per i messaggi in chat
 const MODELLI = ['', 'fable', 'opus', 'sonnet', 'haiku']; // alias di Claude Code: puntano sempre all'ultima versione
 const EFFORT = ['', 'low', 'medium', 'high', 'xhigh', 'max'];
 const IMPOSTAZIONI = path.join(ROOT, 'dashboard', 'impostazioni.json');
-const DEFAULT = { risparmio: 'off', stili: { passi: false, minimo: false }, modello: '', effort: '' };
+const DEFAULT = { risparmio: 'off', stili: { passi: false, minimo: false }, modello: '', effort: '', ...(CON_SUONI ? { suoni: false } : {}) };
 async function impostazioni() { return { ...DEFAULT, ...(await readJSON(IMPOSTAZIONI, {})) }; }
 
 /* ---------- Richiesta 21: il tema su misura (giochi/<g>/digital/tema/) ---------- */
@@ -2455,7 +2712,7 @@ async function approvaTema(g, tipo) {
     const errore = await ritagliaTema(g, tipo);
     if (errore) stati[tipo] = { ...stati[tipo], stato: 'errore', errore };
   }
-  await fs.writeFile(statoFile, JSON.stringify(stati, null, 1) + '\n');
+  await scrivi(statoFile, JSON.stringify(stati, null, 1) + '\n');
   return statoTema(g);
 }
 
@@ -2481,14 +2738,14 @@ async function correggiTema(g) {
   if (!errori.length) return;
   correzioniTema.add(g);
   try {
-    await chatInterna(g, `Il controllo di digital/tema/tema.json ha trovato questi errori: ${errori.join('; ')}. Correggi tema.json (campi e formato in conoscenza/tema-su-misura.md), senza domande.`, '', () => {});
+    await chatInterna(g, `Il controllo di digital/tema/tema.json ha trovato questi errori: ${errori.join('; ')}. Correggi tema.json (campi e formato in conoscenza/tema-su-misura.md), senza domande.`, '', () => {}, 'tema');
   } finally { correzioniTema.delete(g); }
 }
 
 /** Il bridge Gemini (strumenti/gemini/gemini.mjs): una chiamata, l'ultima riga JSON di stdout ({files, chat}). */
-function chiamaGemini(args) {
+function chiamaGemini(args, funzione) {
   geminiOccupato = true;
-  if (ONLINE) return immagineOnline(args).finally(() => { geminiOccupato = false; });
+  if (ONLINE) return immagineOnline(args, funzione).finally(() => { geminiOccupato = false; });
   return new Promise((resolve, reject) => {
     execFile(process.execPath, args, { cwd: path.join(ROOT, 'strumenti', 'gemini'), timeout: 6 * 60 * 1000, windowsHide: true, maxBuffer: 4 << 20 }, (err, stdout, stderr) => {
       const riga = String(stdout).trim().split('\n').reverse().find((l) => l.startsWith('{'));
@@ -2500,7 +2757,7 @@ function chiamaGemini(args) {
 }
 
 async function leggiLibreria() { return readJSON(path.join(LIBRERIA, 'indice.json'), { voci: [] }); }
-const scriviIndice = (lib) => fs.writeFile(path.join(LIBRERIA, 'indice.json'), JSON.stringify(lib, null, 1) + '\n');
+const scriviIndice = (lib) => scrivi(path.join(LIBRERIA, 'indice.json'), JSON.stringify(lib, null, 1) + '\n');
 
 /** Le voci con "usato_in" ricavato dai giochi (da_libreria in aspetto.json e nella bozza dell'editor, anche dentro i
  *  contenitori aggiunti): così conta anche quello che scrive la chat. "mancante" se voce.json non c'è più. */
@@ -2624,7 +2881,7 @@ async function dorsiInCarte(g) {
       voce.dorso = rel;
     } else if (String(voce.dorso || '').startsWith('immagini/dorsi/')) delete voce.dorso;
   }
-  if (JSON.stringify(d) !== prima) await fs.writeFile(file, JSON.stringify(d, null, 2) + '\n');
+  if (JSON.stringify(d) !== prima) await scrivi(file, JSON.stringify(d, null, 2) + '\n');
 }
 function schemaCarte(lista) {
   const out = new Map();
@@ -2711,7 +2968,7 @@ async function salvaAsset(g, tipo, nome, { descrizione = '', tag = '', contenito
   const ora = new Date().toISOString();
   const voce = { id, nome, tipo, file, descrizione: String(descrizione || '').trim(), tag: (Array.isArray(tag) ? tag : String(tag || '').split(',')).map((t) => String(t).trim()).filter(Boolean), riassunto, anteprima, origine: { gioco: g, data: ora }, da_gioco: g, creato: ora };
   await fs.mkdir(path.join(LIBRERIA, TIPI_LIBRERIA[tipo], id), { recursive: true });
-  await fs.writeFile(path.join(LIBRERIA, file), JSON.stringify({ ...voce, contenuto }, null, 1) + '\n');
+  await scrivi(path.join(LIBRERIA, file), JSON.stringify({ ...voce, contenuto }, null, 1) + '\n');
   lib.voci = [...lib.voci.filter((v) => !(v.id === id && v.tipo === tipo)), voce];
   await scriviIndice(lib);
   return voce;
@@ -2742,7 +2999,7 @@ export async function usaAsset(g, voce, contenuto, { modo = 'sostituisci', dove 
   const copia = async (vecchio) => {
     if (!vecchio) return;
     await fs.mkdir(path.join(base, 'cronologia'), { recursive: true });
-    await fs.writeFile(path.join(base, 'cronologia', `${new Date().toISOString().replace(/[:.]/g, '-')}-${voce.tipo}.json`), JSON.stringify(vecchio, null, 1) + '\n');
+    await scrivi(path.join(base, 'cronologia', `${new Date().toISOString().replace(/[:.]/g, '-')}-${voce.tipo}.json`), JSON.stringify(vecchio, null, 1) + '\n');
   };
   if (voce.tipo === 'mappa') {
     const fb = path.join(base, 'caselle-bozza.json');
@@ -2774,12 +3031,12 @@ export async function usaAsset(g, voce, contenuto, { modo = 'sostituisci', dove 
     // si applica subito, come Applica nell'editor; con errori la bozza resta da sistemare nell'editor
     const esito = controllaBozza(nuova);
     if (!esito.errori.length) {
-      await fs.writeFile(ap, JSON.stringify(bozzaInAspetto(nuova, aspetto), null, 2) + '\n');
+      await scrivi(ap, JSON.stringify(bozzaInAspetto(nuova, aspetto), null, 2) + '\n');
       await regoleCaselle(dir);
       nuova.applicata = nuova.modificata;
       verificaDigital(g).catch(() => null);
     }
-    await fs.writeFile(fb, JSON.stringify(nuova, null, 1) + '\n');
+    await scrivi(fb, JSON.stringify(nuova, null, 1) + '\n');
     return { ok: true, voce, applicata: !esito.errori.length, errori: esito.errori.map((e) => e.testo) };
   }
   if (voce.tipo === 'mazzo') { await copia(aspetto.carte); aspetto.carte = contenuto; }
@@ -2791,7 +3048,7 @@ export async function usaAsset(g, voce, contenuto, { modo = 'sostituisci', dove 
   }
   if (voce.tipo === 'tema') { await copia(aspetto.tema ? { tema: aspetto.tema } : null); aspetto.tema = contenuto.tema; }
   aspetto.da_libreria = { ...(aspetto.da_libreria || {}), [voce.tipo]: da_libreria };
-  await fs.writeFile(ap, JSON.stringify(aspetto, null, 2) + '\n');
+  await scrivi(ap, JSON.stringify(aspetto, null, 2) + '\n');
   return { ok: true, voce, applicata: true };
 }
 
@@ -2806,17 +3063,22 @@ async function promptLibreria() {
 // M61.2: l'AI risponde nella lingua del messaggio; se non è chiara, in quella dell'interfaccia (header dal client, public/lingua.js)
 // Una condizione («rispondi nella lingua del messaggio») Haiku la ignora sotto istruzioni in italiano: il server decide e lo dice chiaro.
 const PAROLE_EN = new Set('the and to of is are with for this that these card cards please add make change what where how do does not yet some my your can you it be from'.split(' '));
+const PAROLE_DE = new Set('der das und ist ich nicht mit ein eine einen einer für auf zu dem karte karten bitte wie mach mache ändere füge hinzu wo noch auch du mein meine meinen dein soll kannst größer kleiner spiel spieler zug regel regeln'.split(' '));
 const PAROLE_IT = new Set('il lo la le gli di che per una un con non carta carte del della dei delle aggiungi fai cambia dove come questo questa sono mi ti puoi vorrei anche al alla'.split(' '));
 export function linguaTesto(testo) {
-  const p = String(testo || '').toLowerCase().match(/[a-zà-ù']+/g) || [];
-  const en = p.filter((x) => PAROLE_EN.has(x)).length, it = p.filter((x) => PAROLE_IT.has(x)).length;
-  return en > it ? 'en' : it > en ? 'it' : null;
+  const p = String(testo || '').toLowerCase().match(/[a-zà-ÿ']+/g) || [];
+  const conta = (set) => p.filter((x) => set.has(x)).length;
+  const punti = [['en', conta(PAROLE_EN)], ['it', conta(PAROLE_IT)], ['de', conta(PAROLE_DE)]].sort((a, b) => b[1] - a[1]);
+  return punti[0][1] > punti[1][1] ? punti[0][0] : null;
 }
+const NOTE_LINGUA = {
+  en: '\n\nLANGUAGE: the designer writes in English. Write everything the designer reads in English: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names and column keys stay unchanged.',
+  de: '\n\nLANGUAGE: the designer writes in German. Write everything the designer reads in German, addressing them as „du“: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names, column keys, block names, JSON keys and the keywords the instructions ask you to write stay unchanged. Antworte auf Deutsch.',
+  it: '\n\nLingua: il designer scrive in italiano; tutto quello che legge (messaggi, domande, opzioni, proposte) è in italiano.',
+};
 export const notaLingua = (req, testo) => {
-  const l = linguaTesto(testo) || (req?.headers?.['x-reiner-lingua'] === 'en' ? 'en' : 'it');
-  return l === 'en'
-    ? '\n\nLANGUAGE: the designer writes in English. Write everything the designer reads in English: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names and column keys stay unchanged.'
-    : '\n\nLingua: il designer scrive in italiano; tutto quello che legge (messaggi, domande, opzioni, proposte) è in italiano.';
+  const h = req?.headers?.['x-reiner-lingua'];
+  return NOTE_LINGUA[linguaTesto(testo) || (h === 'en' || h === 'de' ? h : 'it')];
 };
 
 export function promptAggiuntivo(imp) {
@@ -2839,6 +3101,7 @@ async function storico(g, modo = '') {
 // capisco, scelgo, scrivo (un turno della chat Digital guidato da conoscenza/leggere-un-regolamento.md), provo (simula.gd
 // e fino a 2 giri di correzione automatica). Token e tempo veri in import/uso.jsonl.
 const PASSI_IMPORT = ['leggo', 'capisco', 'scelgo', 'scrivo', 'provo'];
+const completeInCorso = new Set();   // giochi appena importati con la verifica completa ancora in corso: intanto si gioca
 const importInCorso = new Map();   // gioco → {fermato}
 const regolamentiInCorso = new Set();   // M24: giochi di cui si sta scrivendo la Versione di Mintboard
 
@@ -2879,6 +3142,33 @@ export async function carteDaDistribuzione(dir) {
 
 async function statoImport(g) { return readJSON(path.join(baseOf(g), 'import', 'stato.json'), null); }
 
+/** M81.4: prova a descrivere il gioco con i soli dati e, se il controllo li accetta, scrive i file dell'import. null se non si prova:
+ *  il gioco ha già le sue regole, o un tavolo suo. Se torna senza "partita", si fa come prima con regole.gd. */
+async function importaCarteDati(g, testo, fermo, uso) {
+  const dir = baseOf(g), ap = path.join(dir, 'digital', 'aspetto.json'), aspetto = await readJSON(ap, { versione: 1 });
+  if (existsSync(path.join(dir, 'digital', 'regole.gd')) || aspetto.caselle || aspetto.zone || aspetto.partita) return null;
+  const materiale = async (guide) => ({ guida: await leggiGuide(guide), esempio: testoEsempio(await readJSON(path.join(ROOT, 'motore-web', 'prove', 'giochi', esempioPer(guide, testo), 'aspetto.json'), {})) });
+  const temi = aspetto.tema ? [] : ((await readJSON(path.join(DIGITAL, 'temi', 'temi.json'), {})).temi || []).map(({ id, nome }) => ({ id, nome }));
+  const r = await descriviCarte({ materiale, testo, temi, carte: (await readText(path.join(dir, 'materiali', 'carte.csv'))).trim(), fermo,
+    chiedi: async (modello, prompt) => { let u = null; const t = await chiediHaiku(prompt, dir, 'import-dati', 180000, (x) => { u = { ...x, modello }; }, modello, ['--effort', 'low']); if (u) await uso(u); return t; } });
+  if (!r.partita || fermo()) return r;
+  const p = r.partita, f = fileDaCarte(p, testo, r.caselle), seManca = async (rel, dati) => { const p = path.join(dir, rel); if (existsSync(p)) return false; await fs.mkdir(path.dirname(p), { recursive: true }); await scrivi(p, JSON.stringify(dati, null, 2) + '\n'); return true; };
+  await scrivi(path.join(dir, 'import', 'estrazione.json'), JSON.stringify(f.estrazione, null, 2) + '\n');
+  await seManca('regole-brevi.json', f.breve);
+  const scritte = (await readText(path.join(dir, 'materiali', 'carte.csv'))).trim().split('\n').length > 1;   // il modello di gioco vuoto ha solo la riga dei titoli
+  if (!scritte && (f.distribuzione.gruppi.length || f.distribuzione.carte.length) && await seManca('materiali/distribuzione.json', f.distribuzione)) await carteDaDistribuzione(dir);
+  await fs.mkdir(path.dirname(ap), { recursive: true });
+  await scrivi(ap, JSON.stringify({ nascosto: Boolean(p.mano || p.prese || p.draft), mostra_punti: true, ...(r.tema ? { tema: r.tema } : {}), ...aspetto, partita: p, ...(r.caselle ? { caselle: r.caselle } : {}) }, null, 2) + '\n');
+  await regoleCaselle(path.dirname(ap));
+  // la scheda: solo le voci ancora come nel modello di gioco vuoto, mai quelle scritte dal designer
+  const fs_ = path.join(dir, 'gioco.json'), scheda = await readJSON(fs_, {}), vuota = await readJSON(path.join(TEMPLATE, 'gioco.json'), {}), [min, max] = r.partita.giocatori || [2, 4], minuti = Number(durataDa(testo).match(/\d+(?= min)/)?.[0]) || 0;
+  if (JSON.stringify(scheda.giocatori) === JSON.stringify(vuota.giocatori)) scheda.giocatori = { min, max, ideale: min };
+  if (!scheda.durata_minuti && minuti) scheda.durata_minuti = minuti;
+  if (!scheda.pitch && r.partita.descrizione) scheda.pitch = r.partita.descrizione;
+  await scrivi(fs_, JSON.stringify(scheda, null, 2) + '\n');
+  return { ...r, riassunto: { it: riassuntoCarte(p, 'it', r.caselle), en: riassuntoCarte(p, 'en', r.caselle), de: riassuntoCarte(p, 'de', r.caselle) } };
+}
+
 /** daGioco: la Digital version di un gioco nato in chat, dai suoi file (regolamento.md, carte, immagini): il flusso è quello
  *  dell'import, ma regolamento, materiali e meccaniche del designer non si toccano. */
 async function avviaImport(g, file, daGioco = false) {
@@ -2890,8 +3180,10 @@ async function avviaImport(g, file, daGioco = false) {
   const st = { file, iniziato: new Date().toISOString(), passi: Object.fromEntries(PASSI_IMPORT.map((p) => [p, { stato: 'dafare', dettaglio: '', secondi: 0, righe: [] }])),
     token: { letti: 0, scritti: 0, usd: 0 }, secondi: 0, fine: null, errore: null, da_gioco: daGioco };
   const ctl = { fermato: false };
+  const lavoro = {};   // import e correzioni: la stessa sessione
+  let poi = false;   // la verifica completa gira dopo e chiude lei la sessione
   importInCorso.set(g, ctl);
-  const salva = () => fs.writeFile(path.join(dir, 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n');
+  const salva = () => scrivi(path.join(dir, 'import', 'stato.json'), JSON.stringify(st, null, 2) + '\n');
   await salva();
   const t0 = Date.now();
   const passo = async (id, campi) => { Object.assign(st.passi[id], campi); st.secondi = Math.round((Date.now() - t0) / 1000); await salva(); };
@@ -2912,13 +3204,18 @@ async function avviaImport(g, file, daGioco = false) {
     // il regolamento originale del gioco (ritocco della 24): il file resta in fonti/, mai modificato
     const gj = await readJSON(path.join(dir, 'gioco.json'), {});
     if (!daGioco) gj.regolamento_originale = { file, tipo: ex.formato, pagine: ex.pagine, caricato: new Date().toISOString() };
-    await fs.writeFile(path.join(dir, 'gioco.json'), JSON.stringify(gj, null, 2) + '\n');
+    await scrivi(path.join(dir, 'gioco.json'), JSON.stringify(gj, null, 2) + '\n');
     await passo('leggo', { stato: 'fatto', dettaglio: `${ex.pagine} ${ex.pagine === 1 ? 'pagina' : 'pagine'} · ${pu.token.pulito} token di testo pulito · letto senza AI`, secondi: Math.round((Date.now() - ti) / 1000) });
     const nonRegolamento = !pu.chip.includes('preparazione') && !pu.chip.includes('turno');
     if (ctl.fermato) return;
     // 2-4. Capisco, scelgo, scrivo: un turno della chat Digital; i file scritti dicono a che passo è
     ti = Date.now();
     await passo('capisco', { stato: 'corso', dettaglio: nonRegolamento ? 'non trovo preparazione né turno: leggo lo stesso' : `sezioni trovate: ${pu.chip.join(', ')}` });
+    // M81.4: un gioco di carte nuovo prima si prova con i soli dati, senza codice scritto dall'AI
+    const usaUso = (u) => { if (!u) return; st.token.letti += u.input + u.cache_lettura + u.cache_scrittura; st.token.scritti += u.output; st.token.usd += u.costo_usd || 0; if (u.crediti != null) st.token.crediti = (st.token.crediti || 0) + u.crediti; };
+    const perDati = await importaCarteDati(g, testo, () => ctl.fermato, async (u) => { usaUso(u); await fs.appendFile(path.join(dir, 'import', 'uso.jsonl'), JSON.stringify({ ora: new Date().toISOString(), ...u }) + '\n'); });
+    if (perDati) { st.dati = { tentativi: perDati.tentativi, ...(perDati.motivo ? { motivo: perDati.motivo } : {}) }; await salva(); }
+    if (ctl.fermato) return;
     // M24 (proposta 1): regole.gd e aspetto.json del modello più vicino li copia il server; il modello cambia solo il necessario
     let partenza = null;
     if (!existsSync(path.join(dir, 'digital', 'regole.gd'))) {
@@ -2963,19 +3260,21 @@ Segui ../../conoscenza/leggere-un-regolamento.md e scrivi, in quest'ordine:
 3. regole-brevi.json (guida regole-brevi.md, già nel prompt) e digital/regole.gd.${notaTavolo(g)} NON scrivere ora regolamento.md (la Versione di Mintboard completa): la scrive il server quando il designer la apre.${NOTA_INGLESE}${partenza ? `
 digital/regole.gd e digital/aspetto.json sono già la copia del modello «${partenza.nome}» (${partenza.genere}): cambiali con Edit, solo le parti che servono a questo gioco. Non riscriverli interi con Write.` : ' Parti dal modello del genere più vicino (digital/modelli.json).'}
 Alla fine, in chat, tre righe: quante regole hai capito su quante, cosa hai approssimato, cosa manca.`;
-    const usaUso = (u) => { if (!u) return; st.token.letti += u.input + u.cache_lettura + u.cache_scrittura; st.token.scritti += u.output; st.token.usd += u.costo_usd || 0; };
-    const turno = async (msg) => {
+    const turno = async (msg, funzione) => {
       let u = null;
       await chatInterna(g, msg, 'digital', (o) => {
         if (o.t === 'strumento' && ['Write', 'Edit'].includes(o.nome) && o.file) avanza(o.file).catch(() => {});
         if (o.t === 'fine') u = o.uso || null;
-      });
+      }, funzione, lavoro);
       // costo_usd è già quello del turno (M24: la chat toglie il totale della sessione)
       usaUso(u);
       await fs.appendFile(path.join(dir, 'import', 'uso.jsonl'), JSON.stringify({ ora: new Date().toISOString(), ...(u || {}) }) + '\n');
       return u;
     };
-    await turno(istruzioni);
+    if (perDati?.partita) {
+      st.riassunto = perDati.riassunto;
+      st.passi.capisco.righe = ['import/estrazione.json']; st.passi.scelgo.righe = ['digital/aspetto.json']; st.passi.scrivo.righe = ['digital/aspetto.json, «partita»: regole descritte con i dati, senza codice'];
+    } else await turno(istruzioni + (perDati?.motivo ? `\n\nPrima si è provato a descrivere il gioco con i soli dati (guide di motore-web/), e non bastano: ${perDati.motivo}. Quindi servono le regole in digital/regole.gd.` : ''), 'import');
     // M24 (proposta 2): le carte le genera il server dalla distribuzione scritta dal modello
     const nCarte = daGioco ? 0 : await carteDaDistribuzione(dir).catch((e) => { console.error('distribuzione', e); return 0; });
     if (nCarte) st.passi.scelgo.righe = [...new Set([...st.passi.scelgo.righe, `materiali/carte.csv (${nCarte} carte generate)`])];
@@ -2984,13 +3283,14 @@ Alla fine, in chat, tre righe: quante regole hai capito su quante, cosa hai appr
     // 5. Provo: simula.gd, e fino a 2 giri di correzione
     ti = Date.now();
     let esito = null;
+    const dati = await partitaDati(g);   // i giochi a dati fanno subito la verifica completa; gli altri la rapida, e la completa dopo, mentre il designer gioca
     for (let giro = 0; giro < 3 && !ctl.fermato; giro++) {
       await passo('provo', { stato: 'corso', dettaglio: giro ? `correzione ${giro}: riprovo` : 'partite simulate in corso' });
-      esito = await verificaDigital(g).catch((e) => ({ ok: false, errori_script: [e.message], risultato: null }));
+      esito = await verificaDigital(g, !dati).catch((e) => ({ ok: false, errori_script: [e.message], risultato: null }));
       if (esito.ok || giro === 2) break;
       const err = [...(esito.risultato?.errori || []), ...(esito.errori_script || [])].slice(0, 8);
       st.passi.provo.righe.push(`giro ${giro + 1}: ${err.length} errori`);
-      await turno(`La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`);
+      await turno(`La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`, 'correzione');
     }
     const r = esito?.risultato;
     await passo('provo', { stato: esito?.ok ? 'fatto' : 'avviso', secondi: Math.round((Date.now() - ti) / 1000),
@@ -2998,8 +3298,23 @@ Alla fine, in chat, tre righe: quante regole hai capito su quante, cosa hai appr
     await domandaStrategia(g);
     st.estrazione = await readJSON(path.join(dir, 'import', 'estrazione.json'), null);
     st.fine = esito?.ok ? 'pronto' : 'errori';
+    if (esito?.ok && !dati && !ctl.fermato) {
+      poi = true;
+      completeInCorso.add(g);
+      let corretti = 0;
+      verificaCompletaPoi(g, (err) => (corretti = err.length, turnoRiuscito(g, `La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`, 'digital', 'correzione', lavoro)).then(() => verificaDigital(g)), async (ultimo) => {
+        completeInCorso.delete(g);
+        await buttaSessione(lavoro.sessione);
+        const s2 = await statoImport(g), n = ultimo?.risultato;
+        if (!s2 || s2.iniziato !== st.iniziato) return;   // intanto è partito un altro import
+        s2.completa = ultimo?.ok ? (corretti ? 'corretta' : 'bene') : 'errori';
+        s2.fine = ultimo?.ok ? 'pronto' : 'errori';
+        Object.assign(s2.passi.provo, { stato: ultimo?.ok ? 'fatto' : 'avviso', ...(n ? { dettaglio: `${n.partite} partite · ${n.errori.length} errori` } : {}) });
+        await scrivi(path.join(dir, 'import', 'stato.json'), JSON.stringify(s2, null, 2) + '\n');
+      });
+    }
   })().catch((e) => { st.errore = e.message; st.fine = 'errore'; console.error('import', e); })
-    .finally(async () => { st.secondi = Math.round((Date.now() - t0) / 1000); if (ctl.fermato && !st.fine) st.fine = 'annullato'; importInCorso.delete(g); await salva(); });
+    .finally(async () => { st.secondi = Math.round((Date.now() - t0) / 1000); if (ctl.fermato && !st.fine) st.fine = 'annullato'; importInCorso.delete(g); await salva(); if (!poi) await buttaSessione(lavoro.sessione); });
   return st;
 }
 
@@ -3043,7 +3358,7 @@ export async function timbraBreve(g, modo, file, prima) {
     b.regolamento_da_aggiornare = false;
     b.prototipo = hProto;
   } else return;
-  await fs.writeFile(p, JSON.stringify(b, null, 2) + '\n');
+  await scrivi(p, JSON.stringify(b, null, 2) + '\n');
 }
 
 /** Il designer apre il prototipo: "cambiato" e le voci toccate si svuotano. */
@@ -3053,7 +3368,7 @@ async function breveVisto(g) {
   if (!b || (!(b.cambiato || []).length && !(b.toccate || []).length)) return;
   b.cambiato = [];
   b.toccate = [];
-  await fs.writeFile(p, JSON.stringify(b, null, 2) + '\n');
+  await scrivi(p, JSON.stringify(b, null, 2) + '\n');
 }
 
 /** Per il prompt del turno dopo: i limiti sforati o un regolamento cambiato senza breve. */
@@ -3080,14 +3395,23 @@ async function leggiUso(cdir) {
 }
 
 /** Una domanda breve a Haiku, senza strumenti: il testo della risposta ('' se non riesce). */
-function chiediHaiku(prompt, cwd, ms = 120000) {
+/** conUso(u): riceve quanto è costata la chiamata; con lui un errore dell'AI dà '' come nessuna risposta. */
+function chiediHaiku(prompt, cwd, funzione, ms = 120000, conUso = null, modello = 'haiku', altri = []) {
   return new Promise((ok) => {
-    const p = lanciaClaude(['-p', '--model', 'haiku', '--output-format', 'text', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands'], { cwd, windowsHide: true });
+    const p = lanciaClaude(['-p', '--model', modello, '--output-format', conUso ? 'json' : 'text', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', ...altri], { cwd, windowsHide: true, funzione, usaEGetta: true });
     let o = '';
     const t = setTimeout(() => p.kill(), ms);
     p.stdout.on('data', (d) => { o += d; });
     p.on('error', () => ok(''));
-    p.on('close', () => { clearTimeout(t); ok(o.trim()); });
+    p.on('close', () => {
+      clearTimeout(t);
+      if (!conUso) return ok(o.trim());
+      let r; try { r = JSON.parse(o); } catch { return ok(''); }
+      const u = r.usage || {};
+      conUso({ input: u.input_tokens || 0, output: u.output_tokens || 0, cache_lettura: u.cache_read_input_tokens || 0, cache_scrittura: u.cache_creation_input_tokens || 0,
+        costo_usd: r.total_cost_usd || 0, costo_turno_usd: r.total_cost_usd || 0, ...(r.mintboard ? { crediti: r.mintboard.crediti, saldo: r.mintboard.saldo } : {}) });
+      ok(r.is_error ? '' : String(r.result || '').trim());
+    });
     p.stdin.end(prompt);
   });
 }
@@ -3127,9 +3451,9 @@ Immagine chiesta per nome («metti l'immagine tempio», anche scritto male): NON
 Regole: cambia solo quello che il designer chiede; non inventare carte o colonne che non servono; per testi lunghi preferisci modoTesto "adatta"; se la richiesta è ambigua o impossibile, "operazioni": [] e nel messaggio una domanda breve, con al massimo 3 risposte pronte in "scelte": ["Solo il fronte", "Fronte e dorso"]. Se il contesto ha "ambito", rispettalo. Le carte non mostrate nel contesto (altreCarte) esistono: "tutte" le comprende.`;
 const aiEditorInCorso = new Map();   // gioco → processo, per Stop
 /** Un turno dell'AI editor: il JSON del modello e l'uso (token, costo, secondi). Il processo muore se il browser chiude la richiesta (Stop). */
-function chiediOperazioni(prompt, modello, cwd, socket) {
+function chiediOperazioni(prompt, modello, cwd, socket, fisse) {
   return new Promise((ok, no) => {
-    const p = lanciaClaude(['-p', '--model', modello, '--output-format', 'json', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', '--effort', 'low'], { cwd, windowsHide: true });
+    const p = lanciaClaude(['-p', '--model', modello, '--output-format', 'json', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', '--effort', 'low', '--append-system-prompt-file', fisse], { cwd, windowsHide: true, funzione: 'editor-ai', usaEGetta: true });
     // M62.26: la CLI a volte resta appesa. A 60 s (o allo Stop) si uccide l'albero dei processi e la promessa si chiude comunque: il lock del gioco non resta mai preso
     let o = '', err = '', fermato = '', finito = false;
     const uccidi = () => { try { if (process.platform === 'win32') spawn('taskkill', ['/PID', String(p.pid), '/T', '/F'], { windowsHide: true }).on('error', () => {}); else p.kill('SIGKILL'); } catch { /* già chiuso */ } };
@@ -3167,7 +3491,7 @@ function chiediOperazioni(prompt, modello, cwd, socket) {
 /** M24 (proposta 1): il modello di partenza più vicino al regolamento, scelto da Haiku sull'inizio del testo. */
 async function modelloVicino(testo, cwd) {
   const ms = await modelli();
-  const r = await chiediHaiku(`Quale di questi modelli di gioco digitale è il più vicino al gioco descritto dal regolamento qui sotto (stesso genere e stessa struttura del turno)? Rispondi solo con l'id, niente altro.\n\n${ms.map((m) => `${m.id}: ${m.genere}${m.descrizione ? ` — ${m.descrizione}` : ''}`).join('\n')}\n\nRegolamento (inizio):\n${testo.slice(0, 6000)}`, cwd, 60000);
+  const r = await chiediHaiku(`Quale di questi modelli di gioco digitale è il più vicino al gioco descritto dal regolamento qui sotto (stesso genere e stessa struttura del turno)? Rispondi solo con l'id, niente altro.\n\n${ms.map((m) => `${m.id}: ${m.genere}${m.descrizione ? ` — ${m.descrizione}` : ''}`).join('\n')}\n\nRegolamento (inizio):\n${testo.slice(0, 6000)}`, cwd, 'modello', 60000, (u) => usoSospeso(path.join(cwd, 'chat-digital'), 'modello', u));
   // l'id più lungo contenuto nella risposta ("corsa-esagoni" vince su "corsa")
   return ms.filter((m) => r.includes(m.id)).sort((a, b) => b.id.length - a.id.length)[0] || null;
 }
@@ -3187,7 +3511,7 @@ async function ritagliDaChat(g) {
       const da = inside(dir, String(r.da || '')), a = inside(dir, String(r.a || ''));
       if (!/\.(png|jpe?g|webp)$/i.test(a) || !existsSync(da)) throw new Error('file non valido');
       await fs.mkdir(path.dirname(a), { recursive: true });
-      await new Promise((ok, ko) => execFile('uv', ['run', '-q', '--with', 'pillow', 'python', '-I', path.join(ROOT, 'dashboard', 'ritaglia.py'), da, a, ...['x', 'y', 'larghezza', 'altezza'].map((k) => String(Number(r[k])))],
+      await new Promise((ok, ko) => execFile('uv', ['run', '-q', '--with', 'pillow==13.0.0', 'python', '-I', path.join(ROOT, 'dashboard', 'ritaglia.py'), da, a, ...['x', 'y', 'larghezza', 'altezza'].map((k) => String(Number(r[k])))],
         { timeout: 120000, windowsHide: true }, (err, out, errout) => (err ? ko(new Error(String(errout || err.message).slice(-300))) : ok(out))));
       fatti.push(r.a);
     } catch (e) { console.error('ritaglio', r?.a, e.message); }
@@ -3206,7 +3530,7 @@ export async function aggiornaDomande(cdir, daDesigner, daCodesigner) {
   if (/consigli|^\s*s[iì]\b/i.test(scritto)) for (const k of ultime) d[k].aperta = false;
   else if (ultime.length === 1 && !/\bD\d+\s*:/.test(scritto)) d[ultime[0]].aperta = false;
   d._ultime = [...String(daCodesigner || '').matchAll(/❓\s*\**\s*(D\d+)\s*[·:-]/g)].map((m) => m[1]);
-  await fs.writeFile(p, JSON.stringify(d, null, 2) + '\n');
+  await scrivi(p, JSON.stringify(d, null, 2) + '\n');
   const aperte = Object.entries(d).filter(([k, v]) => k !== '_ultime' && v.aperta);
   await fs.writeFile(path.join(cdir, 'domande-aperte.md'), aperte.length ? `# Domande aperte\n\n${aperte.map(([k, v]) => `- ${k} · ${v.testo}`).join('\n')}\n` : '');
   return aperte;
@@ -3218,20 +3542,44 @@ function ruotaSessione(chiave, cdir, sessione, perche) {
     const prima = (await readText(path.join(cdir, 'riassunto.md'))).trim();
     const testo = righe.slice(-40).map((r) => `${r.ruolo === 'designer' ? 'DESIGNER' : 'CO-DESIGNER'}: ${String(r.testo || '').slice(0, 1500)}`).join('\n\n');
     const prompt = `Riassumi questa conversazione tra un game designer e il suo co-designer, in italiano, al massimo 25 righe a punti: le decisioni prese sul gioco, le domande ancora aperte, cosa stava facendo il co-designer e cosa ha chiesto per ultimo il designer. Niente premesse.${prima ? `\n\nRiassunto precedente (tienine conto):\n${prima}` : ''}\n\nConversazione:\n${testo}`;
-    const out = await chiediHaiku(prompt, cdir);
+    const out = await chiediHaiku(prompt, cdir, 'riassunto', 120000, (u) => usoSospeso(cdir, 'riassunto', u));
     if (!out) return;   // senza riassunto si resta nella sessione lunga: meglio lenti che smemorati
     await fs.writeFile(path.join(cdir, 'riassunto.md'), out + '\n');
-    if ((await readText(path.join(cdir, 'sessione.txt'))).trim() === sessione) await fs.rm(path.join(cdir, 'sessione.txt'), { force: true });
+    if ((await readText(path.join(cdir, 'sessione.txt'))).trim() === sessione) { await fs.rm(path.join(cdir, 'sessione.txt'), { force: true }); await buttaSessione(sessione); }
     await fs.appendFile(path.join(cdir, 'uso.jsonl'), JSON.stringify({ ora: new Date().toISOString(), evento: 'rotazione', sessione, ...perche }) + '\n');
   })().catch((e) => console.error('rotazione della chat', e)).finally(() => rotazioni.delete(chiave));
   rotazioni.set(chiave, lavoro);
 }
 
-/** Un turno di chat fatto dal server (l'import): gli eventi arrivano a onEvento, la promessa si chiude a fine turno. */
-function chatInterna(g, testo, modo, onEvento) {
+/** Lo storico in poche righe: gli ultimi scambi con il designer (interni = false) o i lavori del server dopo l'ultimo suo turno (true). */
+export function filoBreve(storico, interni) {
+  const turni = [];
+  for (const m of storico) { if (m.ruolo === 'designer') turni.push({ interna: !!m.interna, testo: m.testo, file: [], risposta: '' }); else if (m.ruolo === 'co-designer' && turni.length) Object.assign(turni.at(-1), { risposta: m.testo || '', file: m.file || [] }); }
+  const corto = (t, n) => String(t).replace(/\s+/g, ' ').trim().slice(0, n);
+  if (interni) return turni.slice(turni.findLastIndex((t) => !t.interna) + 1).slice(-6).map((t) => `- ${corto(t.testo, 200)}${t.file.length ? ` → file: ${t.file.join(', ')}` : ''}`).join('\n');
+  return turni.filter((t) => !t.interna).slice(-3).map((t) => `- designer: ${corto(t.testo, 500)}\n  co-designer: ${corto(t.risposta, 500)}`).join('\n');
+}
+/** Un turno di chat fatto dal server (l'import): gli eventi arrivano a onEvento, la promessa si chiude a fine turno.
+ *  M78.2 (E10): ogni lavoro ha la sua sessione, non riprende la chat del designer. I turni dello stesso lavoro (le correzioni)
+ *  passano lo stesso oggetto `lavoro` e la riusano; chi lo crea la butta alla fine (buttaSessione). */
+/** Come chatInterna, ma un turno finito male (crediti, errore, annullato) è un errore: chi chiama non butta le richieste del designer. */
+async function turnoRiuscito(g, testo, modo, funzione, lavoro = null) {
+  let fine = null;
+  await chatInterna(g, testo, modo, (e) => { if (e.t === 'fine') fine = e; }, funzione, lavoro);
+  if (!fine || fine.errore) throw fail(502, `Il co-designer non ha finito: ${fine?.errore || 'nessuna risposta'}. Le tue modifiche restano in attesa: riprova.`);
+}
+/** Toglie da un file la richiesta già eseguita; quello che è arrivato nel frattempo resta. */
+async function consumata(p, testo) {
+  const ora = (await readText(p)).trim();
+  if (ora === testo) await fs.rm(p, { force: true });
+  else if (ora.startsWith(testo)) await scrivi(p, ora.slice(testo.length).trim() + '\n');
+}
+function chatInterna(g, testo, modo, onEvento, funzione, lavoro = null) {
+  if (!lavoro) { lavoro = {}; return chatInterna(g, testo, modo, onEvento, funzione, lavoro).finally(() => buttaSessione(lavoro.sessione)); }   // un turno solo
   return new Promise((ok, ko) => {
     let buf = '';
     const res = {
+      funzione, lavoro,
       interna: true,   // un turno del server (import): niente rotazione a metà lavoro
       writableEnded: false,
       writeHead() { return this; },
@@ -3240,6 +3588,39 @@ function chatInterna(g, testo, modo, onEvento) {
     };
     try { chat(null, res, g, testo, modo); } catch (e) { ko(e); }
   });
+}
+
+/** M78.5: le risposte alle domande dell'import aspettano in import/risposte.json che la chat Digital, l'import e gli aggiornamenti
+ *  siano fermi, poi vanno in un turno solo. Se il turno non riesce restano nel file: ripartono con la prossima risposta o al riavvio. */
+const fileRisposte = (g) => path.join(baseOf(g), 'import', 'risposte.json');
+let _codaRisposte = Promise.resolve();   // letture e scritture una alla volta: due risposte veloci non si sovrascrivono
+function inFilaRisposte(fn) {
+  const r = _codaRisposte.then(fn);
+  _codaRisposte = r.catch(() => {});
+  return r;
+}
+const risposteInCorso = new Set();
+async function applicaRisposte(g) {
+  if (risposteInCorso.has(g)) return;
+  risposteInCorso.add(g);
+  const ferma = () => !occupati.has(chiaveChat(g, 'digital')) && !importInCorso.has(g) && !digitaliInCorso.has(g);
+  try {
+    for (;;) {
+      while (!ferma()) await new Promise((r) => setTimeout(r, 1000));
+      const voci = await inFilaRisposte(() => readJSON(fileRisposte(g), []));
+      if (!voci.length) return;
+      if (!ferma()) continue;
+      let fine = null;
+      await chatInterna(g, `Risposte del designer alle domande dell'import:\n${voci.map((v) => `- ${v.id} («${v.domanda}»): ${v.risposta}`).join('\n')}\nAggiorna le regole (regolamento.md, regole-brevi.json, digital/regole.gd) e import/estrazione.json. Niente domande.`, 'digital', (o) => { if (o.t === 'fine') fine = o; }, 'risposte-import');
+      if (!fine || fine.errore) return;
+      await inFilaRisposte(async () => {
+        const resto = (await readJSON(fileRisposte(g), [])).filter((x) => !voci.some((v) => v.id === x.id && v.risposta === x.risposta));
+        if (resto.length) await scrivi(fileRisposte(g), JSON.stringify(resto, null, 2) + '\n');
+        else await fs.rm(fileRisposte(g), { force: true });
+      });
+      if (ferma()) await verificaDigital(g).catch((e) => console.error('verifica dopo le risposte', e));
+    }
+  } finally { risposteInCorso.delete(g); }
 }
 
 /** Il costo di un turno dai token, ai prezzi di listino per milione (input, output, lettura e scrittura della cache a 5 minuti). */
@@ -3257,6 +3638,9 @@ async function digitaleInBackground(g, cambiati, rapida = false) {
   if (digitaliInCorso.has(g) || importInCorso.has(g)) { digitaliInCorso.set(g, [...new Set([...(digitaliInCorso.get(g) || []), ...cambiati])]); return; }
   if ((await readText(path.join(baseOf(g), 'regolamento.md'))).trim().length < 300) return;
   digitaliInCorso.set(g, []);
+  const lavoro = {}, lavoroStrategie = {};
+  let fatto = false;   // le modifiche ai file sono passate: se poi si ferma sulle strategie, in attesa tornano solo quelle
+  let poi = false;   // la verifica completa in sottofondo riprende ancora la sessione del lavoro
   const fileRichiesta = path.join(baseOf(g), 'digital', 'richiesta.md');
   try {
     const nuova = !existsSync(path.join(baseOf(g), 'digital', 'regole.gd'));
@@ -3267,22 +3651,28 @@ async function digitaleInBackground(g, cambiati, rapida = false) {
     }
     // digital/richiesta.md: quello che il designer ha chiesto in chat per il gioco digitale (layout, componenti, nomi, immagini)
     const richiesta = (await readText(fileRichiesta)).trim();
-    await fs.rm(fileRichiesta, { force: true });
     if (!nuova || richiesta) {
-      const giro = (msg) => chatInterna(g, msg, 'digital', () => {});
+      const giro = (msg, funzione = 'aggiorna', l = lavoro) => turnoRiuscito(g, msg, 'digital', funzione, l);
       const altri = cambiati.filter((f) => f !== 'digital/richiesta.md' && !f.startsWith('strategia/'));
       const strategia = cambiati.some((f) => f.startsWith('strategia/'));
       if (altri.length || richiesta || !strategia) {
       await giro(`${altri.length ? `Il designer ha cambiato in chat: ${altri.join(', ')}. ` : ''}${richiesta ? `Il designer chiede per il gioco digitale:\n${richiesta}\n\n` : ''}Aggiorna la versione digitale (digital/regole.gd, digital/aspetto.json, digital/tema/) perché segua il regolamento, le carte, le immagini attuali${richiesta ? ' e questa richiesta' : ''}: cambia con Edit solo le parti toccate. Non modificare regolamento.md, materiali/, meccaniche.md, memoria.md. Il regolamento del designer è la verità: regole.gd lo segue, mai il contrario. Togli da regole.gd le regole del modello di partenza che il regolamento non ha; non aggiungerne di tue. Quello che serve solo al motore (un tetto di round per le simulazioni, come l'AI sceglie, l'ordine in cui si risolvono le cose) resta nel codice e non va nelle domande né nelle approssimazioni da chiedere al designer. Senza domande; in chat una riga.`);
+      if (richiesta) await consumata(fileRichiesta, richiesta);   // solo dopo un turno riuscito
+      fatto = true;
       const esito = await verificaDigital(g, rapida).catch((e) => { if (e.codice) throw e; return { ok: false, errori_script: [e.message] }; });
       const err = [...(esito.risultato?.errori || []), ...(esito.errori_script || [])].slice(0, 8);
-      const correggi = (err) => giro(`La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`);
-      if (!esito.ok && err.length) await correggi(err);
-      else if (rapida) verificaCompletaPoi(g, correggi);
+      const correggi = (err) => giro(`La verifica della versione digitale ha trovato questi errori. Correggili in digital/regole.gd (o aspetto.json), senza domande:\n${err.map((e) => `- ${e}`).join('\n')}`, 'correzione');
+      if (!esito.ok && err.length) await correggi(err).catch((e) => console.error('correzione', e));   // le modifiche ci sono già: gli errori restano nella verifica
+      else if (rapida) { poi = true; verificaCompletaPoi(g, correggi, () => buttaSessione(lavoro.sessione)); }
       }
-      if (strategia) await insegnaStrategie(g, giro);
+      if (strategia) await insegnaStrategie(g, (msg) => giro(msg, 'strategie', lavoroStrategie));
     }
+  } catch (e) {
+    await segnaDaApplicare(g, fatto ? cambiati.filter((f) => f.startsWith('strategia/')) : cambiati);   // tornano in attesa, anche quelle arrivate dalla coda
+    throw e;
   } finally {
+    if (!poi) await buttaSessione(lavoro.sessione);
+    await buttaSessione(lavoroStrategie.sessione);
     const altri = digitaliInCorso.get(g) || [];
     digitaliInCorso.delete(g);
     if (altri.length) digitaleInBackground(g, altri).catch((e) => console.error('digitale in background', e));
@@ -3308,7 +3698,7 @@ Se ci sono già, aggiornale (tieni gli id che restano validi). Non cambiare le r
     esito = await provaArchetipi(g, esito.risultato);   // E8: si rigiocano solo gli archetipi bocciati
   }
   if (esito.risultato) for (const a of Object.values(esito.risultato.archetipi || {})) delete a.conta;
-  await fs.writeFile(path.join(inside(baseOf(g), 'strategia'), 'insegnate.json'), JSON.stringify({ data: inizio, ...esito }, null, 2) + '\n');
+  await scrivi(path.join(inside(baseOf(g), 'strategia'), 'insegnate.json'), JSON.stringify({ data: inizio, ...esito }, null, 2) + '\n');
   return esito;
 }
 /** E8: una partita per processo Godot, in parallelo (4 partite per il competitivo, 2 per gli altri: a loro basta giocare
@@ -3361,13 +3751,16 @@ function distanzaMosse(a, b) {
 console.assert(distanzaMosse({ x: 1 }, { y: 1 }) === 1 && distanzaMosse({ x: 2 }, { x: 5 }) === 0, 'distanzaMosse');
 
 /** E7: la verifica completa (con le partite dell'AI) dopo la rapida, in background; se trova errori il co-designer li corregge. */
-function verificaCompletaPoi(g, correggi) {
+/** dopo(esito): riceve l'ultima verifica fatta (dopo la correzione, se correggi ne torna una). */
+function verificaCompletaPoi(g, correggi, dopo) {
+  let ultimo = null;
   (async () => {
     while (digitaliInCorso.has(g) || importInCorso.has(g)) await new Promise((r) => setTimeout(r, 3000));
     const esito = await verificaDigital(g).catch((e) => { if (e.codice) throw e; return { ok: false, errori_script: [e.message] }; });
     const err = [...(esito.risultato?.errori || []), ...(esito.errori_script || [])].slice(0, 8);
-    if (!esito.ok && err.length) await correggi(err);
-  })().catch((e) => console.error('verifica completa', e));
+    ultimo = esito;
+    if (!esito.ok && err.length) ultimo = (await correggi(err)) || esito;
+  })().catch((e) => console.error('verifica completa', e)).then(() => dopo(ultimo)).catch((e) => console.error('verifica completa', e));
 }
 /** E7: cambiati solo dati del gioco digitale (aspetto, carte, immagini, tema): niente giro del co-designer né verifica. */
 const soloDati = (file) => !file.some((f) => f.startsWith('strategia/')) && file.filter((f) => /^(regolamento\.md|materiali\/|meccaniche\.md|digital\/)/.test(f))
@@ -3375,24 +3768,33 @@ const soloDati = (file) => !file.some((f) => f.startsWith('strategia/')) && file
 
 /** M40.1: le modifiche fatte in chat per il gioco digitale aspettano Prova il gioco / Gioca (digital/da-applicare.json). */
 const daApplicare = (g) => path.join(baseOf(g), 'digital', 'da-applicare.json');
+// quelle che un turno sta applicando adesso: se il server si ferma a metà, la volta dopo si riprendono
+const inApplicazione = (g) => path.join(baseOf(g), 'digital', 'da-applicare-in-corso.json');
 async function segnaDaApplicare(g, file) {
+  if (!file.length) return;
   await fs.mkdir(path.dirname(daApplicare(g)), { recursive: true });
   const prima = await readJSON(daApplicare(g), []);
-  await fs.writeFile(daApplicare(g), JSON.stringify([...new Set([...prima, ...file])]) + '\n');
+  await scrivi(daApplicare(g), JSON.stringify([...new Set([...prima, ...file])]) + '\n');
 }
 /** Applica in una volta le modifiche segnate (il co-designer aggiorna regole.gd e aspetto.json, poi la verifica) e rifà la versione web se serve. */
-async function applicaDigitale(g, conWeb = true) {
-  const file = await readJSON(daApplicare(g), []);
+const applicaDigitale = (g, conWeb = true) => inCoda(`applica:${g}`, () => applicaDigitaleOra(g, conWeb));
+async function applicaDigitaleOra(g, conWeb) {
+  while (digitaliInCorso.has(g) || importInCorso.has(g)) await new Promise((r) => setTimeout(r, 3000));
+  const file = [...new Set([...(await readJSON(inApplicazione(g), [])), ...(await readJSON(daApplicare(g), []))])];
   if (file.length && existsSync(path.join(baseOf(g), 'digital', 'regole.gd'))) {
     await controllaCodice(g);   // prima di togliere le modifiche dalla lista: dopo la conferma si riprova
+    await scrivi(inApplicazione(g), JSON.stringify(file) + '\n');
     await fs.rm(daApplicare(g), { force: true });
-    if (!soloDati(file)) await digitaleInBackground(g, file, true);   // E7: solo dati → si riesporta e basta
+    try { if (!soloDati(file)) await digitaleInBackground(g, file, true); }   // E7: solo dati → si riesporta e basta
+    finally { await fs.rm(inApplicazione(g), { force: true }); }   // se il turno fallisce, digitaleInBackground le ha rimesse in attesa
   }
   while (digitaliInCorso.has(g) || importInCorso.has(g)) await new Promise((r) => setTimeout(r, 3000));
   const web = conWeb && existsSync(path.join(baseOf(g), 'digital', 'build', 'web', 'index.html')) ? await webAggiornata(g) : null;
   return { ok: true, applicate: file.length, ...(web || {}) };
 }
 
+const regoleInCorso = new Set();
+const DURATA_TURNO = Number(process.env.MINTBOARD_DURATA_TURNO) || 15 * 60 * 1000;   // la variabile serve ai test
 function chat(req, res, g, testo, modo = '') {
   const dir = baseOf(g);
   const cdir = chatDir(g, modo);
@@ -3405,18 +3807,26 @@ function chat(req, res, g, testo, modo = '') {
   (async () => {
     await fs.mkdir(cdir, { recursive: true });
     if (rotazioni.has(chiave)) await rotazioni.get(chiave);   // M17: il riassunto della sessione precedente prima di ripartire
-    const sess = (await readText(path.join(cdir, 'sessione.txt'))).trim();
+    const citata = res.interna ? (res.lavoro.sessione || '') : (await readText(path.join(cdir, 'sessione.txt'))).trim();
+    const persa = ONLINE && UUID.test(citata) && !existsSync(path.join(SESSIONI_AI, `${citata}.json`));   // il file non c'è più: sessione nuova con gli ultimi scambi, non una storia vuota
+    const sess = persa ? '' : citata;
     const riassunto = UUID.test(sess) ? '' : (await readText(path.join(cdir, 'riassunto.md'))).trim();
-    const memoriaGioco = riassunto && g !== '@persone' ? (await readText(path.join(dir, 'memoria.md'))).trim().slice(0, 12000) : '';
+    // quello che questa sessione non può sapere, in testa al messaggio: per un lavoro nuovo le ultime cose dette, per la chat i lavori fatti intanto
+    const filo = res.interna && UUID.test(sess) ? '' : filoBreve(await storico(g, modo), !res.interna);
+    const scambi = (persa || (!UUID.test(sess) && !riassunto)) && !res.interna ? filoBreve(await storico(g, modo), false) : '';
+    const premessa = (scambi ? `\n\nUltimi scambi della chat con il designer, solo per contesto:\n${scambi}` : '') + (!filo ? '' : res.interna ? `\n\nUltimi scambi della chat con il designer, solo per contesto:\n${filo}`
+      : `\n\nDopo l'ultimo messaggio il server ha fatto questi lavori sui file del gioco (rileggi quei file prima di modificarli):\n${filo}`);
+    const memoriaGioco = (riassunto || (res.interna && !UUID.test(sess))) && g !== '@persone' ? (await readText(path.join(dir, 'memoria.md'))).trim().slice(0, 12000) : '';
     const domandeAperte = riassunto ? (await readText(path.join(cdir, 'domande-aperte.md'))).replace(/^# .*\n+/, '').trim() : '';
     // M25: la risposta alla domanda DM cambia modalità (brainstorming / chat normale)
     const dm = g !== '@persone' && modo !== 'digital' ? /\bDM\s*:\s*([^\n]*)/i.exec(testo) : null;
     if (dm) {
       const gj = await readJSON(path.join(dir, 'gioco.json'), {});
       gj.modalita = /chat normale/i.test(dm[1]) ? 'chat' : /brainstorming/i.test(dm[1]) ? 'brainstorming' : gj.modalita;
-      await fs.writeFile(path.join(dir, 'gioco.json'), JSON.stringify(gj, null, 2) + '\n');
+      await scrivi(path.join(dir, 'gioco.json'), JSON.stringify(gj, null, 2) + '\n');
     }
     const brevePrima = g === '@persone' ? null : await readJSON(path.join(dir, 'regole-brevi.json'), null);
+    const regolePrima = g === '@persone' ? '' : await readText(path.join(baseOf(g), 'digital', 'regole.gd'));
     const aspettoPrima = g === '@persone' ? null : await readJSON(path.join(baseOf(g), 'digital', 'aspetto.json'), null);
     const notaBreve = g === '@persone' ? '' : await promptBreve(g).catch(() => '');
     // la fase dei componenti: con un regolamento vero e l'aspetto non ancora scelto, il co-designer la propone (non nella chat Digital)
@@ -3426,7 +3836,7 @@ function chat(req, res, g, testo, modo = '') {
     // brainstorming (intervista, consigliata) o rapida (come Lovable): la sceglie il designer all'inizio, sta in gioco.json
     const scelta = (await readJSON(path.join(dir, 'gioco.json'), {})).modalita;
     const modalita = ['rapida', 'chat'].includes(scelta) ? scelta : 'brainstorming';
-    const importa = !!res.interna && /^(Importa il regolamento|Costruisci la versione digitale)/.test(testo);
+    const importa = !!res.interna && (res.lavoro.importa ||= /^(Importa il regolamento|Costruisci la versione digitale)/.test(testo));   // anche nelle correzioni dello stesso import
     // M25: nel brainstorming le domande saltate tornano, e ogni tanto si chiede se continuare
     let notaBrainstorm = '';
     if (g !== '@persone' && modo !== 'digital' && modalita === 'brainstorming' && !res.interna) {
@@ -3441,11 +3851,15 @@ function chat(req, res, g, testo, modo = '') {
     const args = ['-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
       '--permission-mode', 'acceptEdits', '--tools', 'Read,Write,Edit,Glob,Grep',
       '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', // niente impostazioni (nemmeno quelle .claude del gioco: possono avviare comandi), hook, plugin e MCP personali
-      '--add-dir', PERSONE, '--add-dir', CONOSCENZA, '--add-dir', TEMPLATE_DIR, '--add-dir', TEMPLATE_GIOCHI, '--add-dir', DIGITAL, '--add-dir', GUIDE, ...(existsSync(LIBRERIA) ? ['--add-dir', LIBRERIA] : []), '--append-system-prompt', (await guidaTurno({ modo, modalita, importa, aspetto: !!notaAspetto, breve: !!notaBreve })) + promptAggiuntivo(imp) + notaLingua(req, testo) + (await promptLibreria())
-      + notaBreve + notaAspetto + notaBrainstorm
+      '--add-dir', PERSONE, '--add-dir', CONOSCENZA, '--add-dir', TEMPLATE_DIR, '--add-dir', TEMPLATE_GIOCHI, '--add-dir', DIGITAL, '--add-dir', GUIDE, ...(existsSync(LIBRERIA) ? ['--add-dir', LIBRERIA] : []), '--append-system-prompt', (await guidaTurno({ modo, modalita, importa })) + promptAggiuntivo(imp) + (await promptLibreria())];
+    // M78.2 (E11): quello che cambia a ogni turno va in testa al messaggio, non nel prompt di sistema: una nota diversa lì fa riscrivere in cache tutta la storia
+    const aDati = g !== '@persone' && modo === 'digital' ? await partitaDati(g) : null, tabellone = Boolean(aDati?.caselle), voci = tabellone ? '"partita" e "caselle"' : '"partita"';
+    const notaDati = aDati ? `\n\nQuesto gioco è fatto di soli dati: le regole stanno in digital/aspetto.json, in ${voci}, e digital/regole.gd ha una riga sola. Per cambiare una regola cambia solo ${voci}, con le voci qui sotto. Solo se una regola non ci sta («NON BASTA») scrivi digital/regole.gd per intero, con tutte le regole di ${voci}${tabellone ? '' : ', e togli "partita" da aspetto.json'}.\n\n${await leggiGuide(guideDi(aDati.partita))}` : '';
+    const note = (notaLingua(req, testo) + notaBreve + notaAspetto + notaBrainstorm + notaDati
       + (riassunto ? `\n\nRiassunto della conversazione fin qui (la chat riparte ogni tanto da una sessione nuova per restare veloce; il designer vede ancora tutti i messaggi; la verità sta nei file del gioco, rileggili se serve):\n${riassunto}` : '')
       // dopo la rotazione: la memoria del gioco e le domande ancora senza risposta, perché la sessione nuova non le perda
-      + (riassunto && g !== '@persone' ? `${memoriaGioco ? `\n\nmemoria.md del gioco:\n${memoriaGioco}` : ''}${domandeAperte ? `\n\nDomande che hai fatto e che il designer non ha ancora risposto (non rifarle uguali, riprendile quando serve):\n${domandeAperte}` : ''}` : '')];
+      + (g !== '@persone' ? `${memoriaGioco ? `\n\nmemoria.md del gioco:\n${memoriaGioco}` : ''}${domandeAperte ? `\n\nDomande che hai fatto e che il designer non ha ancora risposto (non rifarle uguali, riprendile quando serve):\n${domandeAperte}` : ''}` : '')
+      + premessa).trim();
     // le istruzioni (guide e note) superano il limite di Windows per la riga di comando (32.767 caratteri): vanno in un file
     const iSp = args.indexOf('--append-system-prompt');
     if (iSp >= 0) {
@@ -3459,14 +3873,16 @@ function chat(req, res, g, testo, modo = '') {
     if (!imp.effort) args.push('--effort', res.interna ? 'low' : 'medium');
     if (imp.effort) args.push('--effort', imp.effort);
     if (UUID.test(sess)) args.push('--resume', sess);
-    const proc = lanciaClaude(args, { cwd: dir, windowsHide: true });
+    const funzione = res.funzione || (g === '@persone' ? 'persone' : modo || 'chat');
+    const proc = lanciaClaude(args, { cwd: dir, windowsHide: true, funzione });
     processi.set(chiave, proc);
     proc.on('close', () => processi.delete(chiave));
-    const timer = setTimeout(() => proc.kill(), 15 * 60 * 1000);
+    let scaduto = false, concluso = false;   // concluso: è arrivato il risultato; senza, la risposta è tagliata a metà
+    const timer = setTimeout(() => { scaduto = true; proc.kill(); }, DURATA_TURNO);
     let buf = '', risposta = '', sessione = sess, errore = '', stderr = '', uso = null, contesto = 0;
     const inizio = new Date().toISOString();
     const file = new Set();
-    proc.stdin.end(testo);
+    proc.stdin.end(`<note-di-mintboard>\nIstruzioni per questo turno, da seguire; non le ha scritte il designer: non citarle.\n\n${note}\n</note-di-mintboard>\n\n${testo}`);
     proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-2000); });
     proc.stdout.on('data', (d) => {
       buf += d;
@@ -3490,6 +3906,7 @@ function chat(req, res, g, testo, modo = '') {
             send({ t: 'strumento', nome: c.name, file: rel });
           }
         } else if (o.type === 'result') {
+          concluso = true;
           if (o.is_error) errore = String(o.result || 'Errore del co-designer');
           const u = o.usage || {};
           uso = { input: u.input_tokens || 0, output: u.output_tokens || 0, cache_lettura: u.cache_read_input_tokens || 0,
@@ -3511,11 +3928,13 @@ function chat(req, res, g, testo, modo = '') {
         uso.costo_turno_usd = prima ? Math.max(0, uso.costo_usd - prima.costo_sessione_usd) : UUID.test(sess) ? stimaCosto(uso) : uso.costo_usd;
         uso.costo_usd = uso.costo_turno_usd;   // nello storico (e nelle somme della pagina) il costo è del turno
       }
+      let guasto = '';
       const annullato = annullati.delete(chiave);
       if (annullato) errore = 'annullato';
-      if (code && !errore && !risposta) errore = stderr.trim().split('\n').pop() || `Claude Code è uscito con codice ${code}`;
+      if (!errore && (code || !concluso)) errore = scaduto ? 'Il turno è durato troppo e si è fermato a metà: riprova con una richiesta più piccola.' : stderr.trim().split('\n').pop() || (code ? `Claude Code è uscito con codice ${code}` : 'La risposta si è interrotta a metà: riprova.');
       try {
-        if (UUID.test(sessione)) await fs.writeFile(path.join(cdir, 'sessione.txt'), sessione);
+        if (res.interna) res.lavoro.sessione = sessione;
+        else if (UUID.test(sessione)) await fs.writeFile(path.join(cdir, 'sessione.txt'), sessione);
         const ora = new Date().toISOString();
         let anteprima;
         if (g !== '@persone') { const t = await ripristinaScelte(g, aspettoPrima).catch((e) => (console.error('scelte', e), [])); if (t.length) console.log(`scelte del designer ripristinate in ${g}: ${t.join(', ')}`); }
@@ -3523,6 +3942,14 @@ function chat(req, res, g, testo, modo = '') {
           send({ t: 'strumento', nome: 'Il motore ridisegna i componenti', file: '' });
           anteprima = await anteprimaComponenti(g).catch(() => undefined);
         }
+        if (g !== '@persone' && !errore && file.has('digital/regole.gd')) {
+          send({ t: 'strumento', nome: 'Traduco i testi nuovi in inglese', file: '' });
+          const t = await traduciRegole(g, regolePrima).catch((e) => (console.error('inglese', g, e), null));
+          // il totale del turno comprende la traduzione, che si vede anche da sola; costo_sessione_usd no: è della sessione di Sonnet
+          if (t) uso = { ...sommaUso(uso, t), inglese: { costo_usd: t.costo_usd, ...(t.crediti != null ? { crediti: t.crediti } : {}) } };
+        }
+        if (uso && !annullato) uso = await conSospesi(cdir, uso).catch((e) => (console.error('uso', e), uso));
+        if (g !== '@persone' && errore && !regolePrima && file.has('digital/regole.gd')) await segnaInglese(g, true).catch(() => {});   // regole nate in un turno finito male
         // "usa la mappa Valle del fiume" in chat: il co-designer scrive libreria-usa.json, il server fa lo stesso Usa della pagina
         if (g !== '@persone') await richiesteLibreriaDaChat(g, file).catch((e) => console.error('libreria', e));
         righe = [{ ruolo: 'designer', testo, ora: inizio, ...(res.interna ? { interna: true } : {}) }];   // interna: un turno del motore, non scritto dal designer
@@ -3537,34 +3964,48 @@ function chat(req, res, g, testo, modo = '') {
         if (uso && UUID.test(sessione)) {
           const usi = (await leggiUso(cdir)).filter((u) => u.sessione === sessione && !u.evento);
           const turno = usi.length + 1;
-          await fs.appendFile(path.join(cdir, 'uso.jsonl'), JSON.stringify({ ora, sessione, turno, secondi: uso.secondi, contesto, letti: uso.input + uso.cache_lettura + uso.cache_scrittura, scritti: uso.output, costo_turno_usd: uso.costo_turno_usd, costo_sessione_usd: uso.costo_sessione_usd, modello: uso.modello }) + '\n');
+          await fs.appendFile(path.join(cdir, 'uso.jsonl'), JSON.stringify({ ora, sessione, turno, funzione, secondi: uso.secondi, contesto, letti: uso.input + uso.cache_lettura + uso.cache_scrittura, scritti: uso.output, costo_turno_usd: uso.costo_turno_usd, costo_sessione_usd: uso.costo_sessione_usd, modello: uso.modello }) + '\n');
           if (!res.interna && (turno >= ROTAZIONE.turni || contesto > ROTAZIONE.contesto)) ruotaSessione(chiave, cdir, sessione, { turno, contesto });
         }
+      } catch (e) {   // per esempio disco pieno: il turno si chiude con un errore, il server resta in piedi
+        console.error('chiusura del turno', g, modo, e);
+        guasto = `Il turno è finito ma non sono riuscito a salvarlo tutto: ${e.message}`;
       } finally {
         occupati.delete(chiave);
         // il gioco digitale segue il gioco: regolamento, carte o meccaniche cambiati in chat → si costruisce o si aggiorna in background
-        const perDigital = g !== '@persone' && !errore && !res.interna && modo !== 'digital' && [...file].some((f) => /^(regolamento\.md|materiali\/carte\.csv|meccaniche\.md|digital\/richiesta\.md|digital\/aspetto\.json)$/.test(f));
+        const perDigital = g !== '@persone' && !res.interna   /* anche dopo un errore: i file cambiati restano cambiati */ && modo !== 'digital' && [...file].some((f) => /^(regolamento\.md|materiali\/carte\.csv|meccaniche\.md|digital\/richiesta\.md|digital\/aspetto\.json)$/.test(f));
         if (perDigital) send({ t: 'strumento', nome: 'Modifiche segnate per il gioco digitale: si applicano quando premi Prova il gioco', file: '' });
-        send({ t: 'fine', annullato: annullato || undefined, file: [...file], errore: errore || undefined, uso: uso || undefined, anteprima: righe?.at(-1)?.anteprima });
+        send({ t: 'fine', annullato: annullato || undefined, file: [...file], errore: errore || guasto || undefined, uso: uso || undefined, anteprima: righe?.at(-1)?.anteprima });
         res.end();
         // richiesta 21: tema.json scritto in chat si controlla subito; con errori il co-designer lo corregge (un giro solo)
         if (g !== '@persone' && !errore && file.has('digital/tema/tema.json') && !correzioniTema.has(g)) correggiTema(g).catch((e) => console.error('tema', e));
         if (perDigital) segnaDaApplicare(g, [...file]).catch((e) => console.error('da applicare', e));   // M40.1: si applicano su Prova il gioco / Gioca
         // una regola nuova chiesta nella chat Digital: il co-designer la porta nel regolamento (la verità resta il regolamento)
-        if (g !== '@persone' && !errore && modo === 'digital' && file.has('richiesta-regolamento.md')) (async () => {
+        if (g !== '@persone' && !errore && modo === 'digital' && (!res.interna || file.has('richiesta-regolamento.md')) && !regoleInCorso.has(g) && existsSync(path.join(baseOf(g), 'richiesta-regolamento.md'))) (async () => {
+          regoleInCorso.add(g);   // una rimasta da un turno fallito si riprova al prossimo messaggio
           const p = path.join(baseOf(g), 'richiesta-regolamento.md');
           const r = (await readText(p)).trim();
-          await fs.rm(p, { force: true });
-          if (r) await chatInterna(g, `Nella chat Digital il designer ha chiesto questa regola, già messa nel prototipo: ${r}
-Portala in regolamento.md, meccaniche.md e regole-brevi.json (con la differenza in "cambiato"). Senza domande; in chat una riga.`, '', () => {});
-        })().catch((e) => console.error('richiesta regolamento', e));
+          if (r) await turnoRiuscito(g, `Nella chat Digital il designer ha chiesto questa regola, già messa nel prototipo: ${r}
+Portala in regolamento.md, meccaniche.md e regole-brevi.json (con la differenza in "cambiato"). Senza domande; in chat una riga.`, '', 'richiesta-regola');
+          await consumata(p, r);
+        })().catch((e) => console.error('richiesta regolamento', e)).finally(() => regoleInCorso.delete(g));
       }
     });
   })().catch((e) => { console.error('chat', g, modo, e); occupati.delete(chiave); send({ t: 'fine', errore: e.message }); res.end(); });
 }
 
 // M17: le miniature (?w=480 nelle gallerie) stanno in dashboard/cache/miniature/, rifatte se l'originale cambia
-const MINIATURE = path.join(ROOT, 'dashboard', 'cache', 'miniature');
+// online stanno nel volume dell'utente (MINTBOARD_MINIATURE), se no si perdono a ogni spegnimento; quelle dei cataloghi sono già nell'immagine (MINIATURE_PRONTE)
+const MINIATURE_PRONTE = path.join(ROOT, 'dashboard', 'cache', 'miniature'), MINIATURE = process.env.MINTBOARD_MINIATURE || MINIATURE_PRONTE;
+export const fileMiniatura = (p, w, dir = MINIATURE) => path.join(dir, `${createHash('sha1').update(p).digest('hex').slice(0, 20)}-${w}.webp`);
+/** La miniatura già fatta e non più vecchia dell'originale, o null. */
+async function trovaMiniatura(p, w, st) {
+  for (const dir of new Set([MINIATURE, MINIATURE_PRONTE])) {
+    const file = fileMiniatura(p, w, dir), m = await fs.stat(file).catch(() => null);
+    if (m && m.mtimeMs >= st.mtimeMs) return { file, st: m };
+  }
+  return null;
+}
 const IMG_RIDUCIBILE = /\.(png|jpe?g|webp)$/i;
 const _daFare = new Map();   // destinazione → [sorgente, destinazione, larghezza]
 let _lotto = null;
@@ -3580,11 +4021,12 @@ function accodaMiniatura(src, dst, w) {
       if (exe && voci.length) {
         await fs.mkdir(MINIATURE, { recursive: true });
         const lista = path.join(MINIATURE, `lotto-${Date.now()}.json`);
-        await fs.writeFile(lista, JSON.stringify(voci));
+        await scrivi(lista, JSON.stringify(voci));
         const consolle = exe.replace(/\.exe$/i, '_console.exe');
         await esegui(existsSync(consolle) ? consolle : exe, ['--headless', '--path', DIGITAL, '-s', path.join(ROOT, 'dashboard', 'strumenti', 'miniature.gd'), '--', lista], 300000).catch(() => null);
         await fs.rm(lista, { force: true });
       }
+    } catch (e) { console.error('miniature', e);
     } finally {
       _lotto = null;
       if (_daFare.size) accodaMiniatura(..._daFare.values().next().value);   // arrivate mentre lavorava: un altro lotto
@@ -3592,28 +4034,43 @@ function accodaMiniatura(src, dst, w) {
   }, 400);
 }
 
+/** La pagina della dashboard esegue solo gli script di Mintboard: un testo malevolo dentro un gioco ricevuto non può farne partire altri. */
+async function soloScriptNostri() {
+  const html = await fs.readFile(path.join(PUB, 'index.html'), 'utf8');
+  const inLinea = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1].replace(/\r\n/g, '\n')).digest('base64')}'`);
+  return `script-src 'self' ${inLinea.join(' ')}; object-src 'none'; base-uri 'none'`;
+}
+
 /** I file con ETag e Last-Modified (risposta 304 se il browser li ha già); ?w= chiede la miniatura di un'immagine. */
-async function serveFile(req, res, url, p, utente = false) {
+/** br (M79.1): se accanto c'è <file>.br, non più vecchio dell'originale, va quello a chi lo accetta. */
+export async function serveFile(req, res, url, p, utente = false, br = false) {
   try {
     let st = await fs.stat(p);
     if (!st.isFile()) throw 0;
     let file = p, tipo = TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream';
-    const w = Math.min(1200, Math.max(64, parseInt(url?.searchParams.get('w') || '0', 10) || 0));
+    const w = Number(url?.searchParams.get('w')) > 480 ? 1200 : 480;   // due misure sole: ogni misura in più è un file che resta sul disco
     if (url?.searchParams.get('w') && IMG_RIDUCIBILE.test(p) && st.size > 60 * 1024) {
-      const dst = path.join(MINIATURE, `${createHash('sha1').update(p).digest('hex').slice(0, 20)}-${w}.webp`);
-      const mini = await fs.stat(dst).catch(() => null);
-      if (mini && mini.mtimeMs >= st.mtimeMs) { file = dst; st = mini; tipo = 'image/webp'; }
-      else accodaMiniatura(p, dst, w);   // intanto l'originale; dalla prossima visita la miniatura
+      let mini = await trovaMiniatura(p, w, st);
+      if (!mini) {
+        accodaMiniatura(p, fileMiniatura(p, w), w);   // sul PC intanto l'originale; dalla prossima visita la miniatura
+        // online un originale da qualche MB si scarica più piano di quanto ci mette la miniatura: la si aspetta (al massimo 20 s)
+        for (let i = 0; ONLINE && st.size > 300 * 1024 && !mini && i < 100 && !res.destroyed; i++) { await new Promise((ok) => setTimeout(ok, 200)); mini = await trovaMiniatura(p, w, st); }
+      }
+      if (mini) { file = mini.file; st = mini.st; tipo = 'image/webp'; }
     }
-    const etag = `W/"${st.size.toString(16)}-${Math.round(st.mtimeMs).toString(16)}"`;
-    const testa = { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff', ETag: etag,
+    const compresso = br ? await fs.stat(`${p}.br`).catch(() => null) : null;
+    const conBr = Boolean(compresso) && compresso.mtimeMs >= st.mtimeMs;   // più vecchio: il motore è stato riesportato dopo, darebbe un gioco rotto
+    const mandaBr = conBr && String(req?.headers['accept-encoding'] || '').split(',').some((x) => { const [n, q] = x.split(';'); return n.trim() === 'br' && !/q=0(\.0*)?$/.test((q || '').trim()); });
+    if (mandaBr) { file = `${p}.br`; st = compresso; }
+    const etag = `W/"${mandaBr ? 'br-' : ''}${st.size.toString(16)}-${Math.round(st.mtimeMs).toString(16)}"`;
+    const testa = { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff', ETag: etag, ...(conBr ? { Vary: 'Accept-Encoding' } : {}), ...(mandaBr ? { 'Content-Encoding': 'br' } : {}),
       // i file caricati (HTML, SVG, XML) si aprono senza script: non agiscono a nome della dashboard
       ...(utente && /html|svg|xml/.test(tipo) ? { 'Content-Security-Policy': 'sandbox' } : {}), 'Last-Modified': new Date(st.mtimeMs).toUTCString(),
       // le immagini dei cataloghi cambiano di rado: un'ora senza chiedere; il resto si riconvalida (304) a ogni uso
       'Cache-Control': /^image\//.test(tipo) && !p.startsWith(GIOCHI) ? 'public, max-age=3600' : 'no-cache' };
     if (req?.headers['if-none-match'] === etag) { res.writeHead(304, testa).end(); return; }
     res.writeHead(200, { ...testa, 'Content-Length': st.size });
-    createReadStream(file).pipe(res);
+    pipeline(createReadStream(file), res, () => {});   // un file sparito mentre si legge chiude la risposta, non il server
   } catch { if (!res.headersSent) res.writeHead(404).end('Non trovato'); }
 }
 
@@ -3624,7 +4081,7 @@ const inCoda = (k, f) => { const p = (code.get(k) || Promise.resolve()).then(() 
 // dalla rete locale (HOST=0.0.0.0) si gioca e basta. Online decide la porta, davanti.
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const NOME_LOCALE = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
-const PER_LA_RETE = /^\/(gioca|motore|temi|fonts|componenti)\/|^\/api\/stanze(\/|$)/;
+const PER_LA_RETE = /^\/(gioca|motore|motore-web|temi|fonts|componenti)\/|^\/api\/stanze(\/|$)/;
 export function ammessa(req, url) {
   if (ONLINE) return true;
   const host = String(req.headers.host || '').toLowerCase(), origine = req.headers.origin;
@@ -3665,7 +4122,9 @@ const server = http.createServer(async (req, res) => {
       if (url.searchParams.get('schermo') === 'intero' && path.basename(p) === 'index.html') {   // M59.9
         const html = (await readText(p)).replace('</head>', `${SCHERMO_INTERO}</head>`);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).end(html);
-      } else await serveFile(req, res, url, p);
+      } else await serveFile(req, res, url, p, false, true);
+    } else if (req.method === 'GET' && /^\/motore-web\/([\w-]+\.(mjs|html))?$/.test(url.pathname)) {   // M81.5: la pagina leggera dei giochi a dati; non le prove né la guida
+      await serveFile(req, res, url, path.join(ROOT, 'motore-web', url.pathname.slice('/motore-web/'.length) || 'index.html'));
     } else if (req.method === 'GET' && /^\/pacchetto\/[^/]+\.json$/.test(url.pathname)) {   // M59.1: il gioco come dati; M59.4: solo con un link attivo, nella sua versione
       let g = decodeURIComponent(url.pathname.slice('/pacchetto/'.length, -'.json'.length));
       const id = url.searchParams.get('link');
@@ -3683,7 +4142,7 @@ const server = http.createServer(async (req, res) => {
     } else if (req.method === 'GET' && url.pathname === '/api/vetrina/copertina') {   // M60.1: la stessa copertina, per la dashboard
       const p = await copertinaArrivo(url.searchParams.get('g'));
       if (!p) throw fail(404, 'Nessuna copertina');
-      await serveFile(req, res, url, p);
+      await serveFile(req, res, url, p, true);
     } else if (req.method === 'GET' && url.pathname.startsWith('/generi/')) {   // M62.24: l'anatomia delle carte per la guida
       await serveFile(req, res, url, inside(path.join(DIGITAL, 'generi'), decodeURIComponent(url.pathname.slice('/generi/'.length))));
     } else if (req.method === 'GET' && url.pathname.startsWith('/componenti/')) {
@@ -3706,6 +4165,7 @@ const server = http.createServer(async (req, res) => {
     } else if (req.method === 'GET' && url.pathname === '/raw') {
       await serveFile(req, res, url, inside(baseOf(url.searchParams.get('g')), url.searchParams.get('p')), true);
     } else if (req.method === 'GET') {
+      if (url.pathname === '/' || url.pathname === '/index.html') res.setHeader('Content-Security-Policy', [await soloScriptNostri(), res.getHeader('Content-Security-Policy')].filter(Boolean).join('; '));
       await serveFile(req, res, url, inside(PUB, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1))));
     } else res.writeHead(405).end();
   } catch (e) {
@@ -3718,4 +4178,7 @@ const server = http.createServer(async (req, res) => {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   // HOST=0.0.0.0 per giocare online con altri computer della stessa rete
   server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Mintboard Dashboard: http://localhost:${PORT}`));
+  if (ONLINE) pulisciSessioni(SESSIONI_AI, ROOT).catch((e) => console.error('sessioni AI', e));
+  // M78.5: le risposte rimaste in attesa prima di uno spegnimento. Sul PC no: un gioco ricevuto potrebbe far partire da solo un turno a spese di chi lo apre
+  if (ONLINE) for (const e of await listDir(GIOCHI)) if (e.isDirectory() && SLUG.test(e.name) && existsSync(fileRisposte(e.name))) applicaRisposte(e.name).catch((x) => console.error('risposta import', x));
 }

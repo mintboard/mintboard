@@ -1,0 +1,18 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#1F3D3A" },
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Le cisterne",
+    "giocatori": [3, 5],
+    "descrizione": "Una sola offerta a testa per l'acqua del paese.",
+    "regole_brevi": "Si scopre una cisterna. Una sola offerta a testa, ogni volta più alta, oppure si passa.\nMinimo 2. Vince chi arriva a 5 cisterne o il più ricco d'acqua quando finisce il mazzo.",
+    "risorse": { "gettoni": 20 },
+    "rendita": { "gettoni": 1 },
+    "asta": { "tipo": "giro", "moneta": "gettoni", "minimo": 2 },
+    "mazzo": { "semi": { "Acqua": "#3E6FB5" }, "valori": [1, 2, 3, 4, 5, 6], "copie": 4 },
+    "fine": [{ "davanti": 5 }, { "mazzo_vuoto": true }],
+    "punti": [{ "valori": true }]
+  }
+}

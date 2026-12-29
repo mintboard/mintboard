@@ -1,0 +1,69 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#4A2630"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Rose e spine",
+    "giocatori": [
+      3,
+      4
+    ],
+    "descrizione": "Le rose pungono: vince chi raccoglie meno spine.",
+    "regole_brevi": "Si distribuisce tutto il mazzo. Rispondi al seme, se puoi: senza, gioca una briscola se ce l'hai.\nLe briscole sono le edere. Vince la carta più alta e chi vince apre.\nOgni rosa presa toglie 1 punto, la rosa 12 ne toglie altri 5. L'ultima presa ne dà 3, ogni presa 1.\nSi gioca finché qualcuno scende a -20 o per 6 mani.",
+    "mazzo": {
+      "semi": {
+        "rosa": "#C8443A",
+        "edera": "#4C9A5B",
+        "giglio": "#E9E4D8",
+        "viola": "#8257A8"
+      },
+      "valori": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "prese": {
+      "obbligo": "seme_poi_briscola",
+      "briscola": "edera",
+      "distribuisci": "tutte"
+    },
+    "fine": [
+      {
+        "round": 6
+      },
+      {
+        "punti": -20
+      }
+    ],
+    "punti": [
+      {
+        "seme": "rosa",
+        "punti": -1
+      },
+      {
+        "carta": "rosa 12",
+        "punti": -5
+      },
+      {
+        "prese": 1
+      },
+      {
+        "ultima_presa": 3
+      }
+    ]
+  }
+}

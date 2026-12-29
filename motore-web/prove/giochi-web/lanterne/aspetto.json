@@ -1,0 +1,17 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#24324A" },
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Il mercato delle lanterne",
+    "giocatori": [2, 5],
+    "descrizione": "Lanterne al miglior offerente: chi spende troppo resta al buio.",
+    "regole_brevi": "A ogni asta si scopre una lanterna. A turno si rilancia o si passa.\nChi vince paga e la tiene. Dodici aste.\nPunti: il valore delle lanterne, 4 ogni tre colori diversi, 1 ogni 3 monete avanzate.",
+    "risorse": { "monete": 18 },
+    "asta": { "tipo": "rilancio", "moneta": "monete" },
+    "mazzo": { "semi": { "Rossa": "#C8443A", "Blu": "#3E6FB5", "Verde": "#4C9A5B" }, "valori": [1, 2, 3, 4, 5] },
+    "fine": [{ "round": 12 }],
+    "punti": [{ "valori": true }, { "gruppo": "semi_diversi", "quanti": 3, "punti": 4 }, { "risorsa": "monete", "ogni": 3, "punti": 1 }]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#3A2F4A"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Ombre in cantina",
+    "giocatori": [2, 2],
+    "descrizione": "Pochi colpi in mano, un seme più forte e tante carte da portare a casa.",
+    "regole_brevi": "Hai tre carte. La carta scoperta sotto il mazzo decide la briscola.\nGioca la carta che vuoi: vince la briscola più alta, se no la più alta del primo seme.\nChi vince pesca per primo e apre la presa dopo.\nPunti: 1 vale 11, 3 vale 10, 10 vale 4, 9 vale 3, 8 vale 2.",
+    "mazzo": {
+      "semi": {
+        "Gatti": "#8257A8",
+        "Botti": "#8A5F41",
+        "Lumi": "#D9A62E",
+        "Chiavi": "#3AA6A0"
+      },
+      "valori": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "mano": 3,
+    "prese": {
+      "obbligo": "nessuno",
+      "briscola": "scoperta",
+      "forza": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        3,
+        1
+      ],
+      "pesca": true
+    },
+    "fine": [
+      {
+        "round": 1
+      }
+    ],
+    "punti": [
+      {
+        "valore": 1,
+        "punti": 11
+      },
+      {
+        "valore": 3,
+        "punti": 10
+      },
+      {
+        "valore": 10,
+        "punti": 4
+      },
+      {
+        "valore": 9,
+        "punti": 3
+      },
+      {
+        "valore": 8,
+        "punti": 2
+      }
+    ]
+  }
+}

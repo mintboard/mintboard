@@ -135,15 +135,6 @@
   "descrizione": "Niente turni: carte in ordine crescente senza parlarsi, vite, livelli e una stella da usare tutti d'accordo."
  },
  {
-  "id": "scacchiera",
-  "nome": "Scacchiera",
-  "genere": "Astratto con i pezzi degli scacchi",
-  "come": "Scacchi, Shogi, varianti degli scacchi",
-  "giocatori": "2",
-  "guida": "generi/astratti.md",
-  "descrizione": "Scacchiera 8x8 con i pezzi degli scacchi in 3D: ogni pezzo ha il suo movimento, si vince catturando il re. Da cambiare: pezzi, mosse, scacchiera."
- },
- {
   "id": "domino",
   "nome": "Domino",
   "genere": "Tessere del domino",

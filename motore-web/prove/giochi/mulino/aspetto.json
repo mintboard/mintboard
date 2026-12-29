@@ -1,0 +1,16 @@
+{
+  "versione": 1,
+  "tavolo": {"colore":"#5B4630"},
+  "partita": {"tipo":"lavoratori","nome":"Il mulino vecchio","descrizione":"Tre aiutanti a testa per riaprire un mulino: si raccoglie, si macina e si cuoce.","regole_brevi":"Al tuo turno mandi un aiutante su una casella libera: paghi e ricevi quello che c'è scritto.\nAlla fine di ogni round gli aiutanti tornano a casa.\nDopo 5 round vince chi ha più punti: le risorse avanzate non contano.","giocatori":[2,5],"lavoratori":3,"round":5,"avanzo":0,"risorse":{"grano":1,"acqua":0,"farina":0,"monete":1}},
+  "caselle": [
+    {"id":"campo","nome":"Campo","azione":{"prendi":{"grano":3}},"posti":2,"colore":"#EAD9A0","forma":"rettangolo","x":0.167,"y":0.167,"l":0.287,"h":0.267},
+    {"id":"spiga","nome":"Spigolare","azione":{"prendi":{"grano":1}},"illimitato":true,"colore":"#F2E8C8","forma":"rettangolo","x":0.5,"y":0.167,"l":0.287,"h":0.267},
+    {"id":"fiume","nome":"Fiume","azione":{"prendi":{"acqua":2}},"posti":2,"colore":"#BFE0EC","forma":"rettangolo","x":0.833,"y":0.167,"l":0.287,"h":0.267},
+    {"id":"macina","nome":"Macina","azione":{"paga":{"grano":2,"acqua":1},"prendi":{"farina":3}},"posti":2,"colore":"#D9DCDF","forma":"rettangolo","x":0.167,"y":0.5,"l":0.287,"h":0.267},
+    {"id":"mercato","nome":"Mercato","azione":{"paga":{"grano":2},"prendi":{"monete":2}},"posti":1,"colore":"#F2E2B0","forma":"rettangolo","x":0.5,"y":0.5,"l":0.287,"h":0.267},
+    {"id":"forno","nome":"Forno","azione":{"paga":{"farina":2},"punti":5},"posti":2,"colore":"#F0C9B8","forma":"rettangolo","x":0.833,"y":0.5,"l":0.287,"h":0.267},
+    {"id":"festa","nome":"Festa","azione":{"paga":{"farina":1,"monete":2},"punti":7},"chi":"primo","posti":1,"colore":"#E9D8F0","forma":"rettangolo","x":0.167,"y":0.833,"l":0.287,"h":0.267},
+    {"id":"tetto","nome":"Il tetto","azione":{"paga":{"monete":3},"punti":6},"una_volta":true,"posti":3,"colore":"#CFE3B4","forma":"rettangolo","x":0.5,"y":0.833,"l":0.287,"h":0.267},
+    {"id":"bottega","nome":"Bottega","azione":{"prendi":{"monete":1}},"posti":2,"colore":"#F4EFE6","forma":"rettangolo","x":0.833,"y":0.833,"l":0.287,"h":0.267}
+  ]
+}

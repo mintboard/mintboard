@@ -156,7 +156,7 @@ export function foglio(box, X) {
     const cols = visibili().filter((c) => !c.ro && ['testo', 'numero'].includes(c.tipo) && usati.every((u) => u.has(c.k)));
     const val = (c) => { const v = ids.map((id) => testoCella(c, leggi(id, c), lib)); return v.every((x) => x === v[0]) ? v[0] : null; };
     m.hidden = false;
-    m.innerHTML = `<b>${ids.length} carte</b>${cols.length ? cols.map((c) => { const v = val(c); return `<label class="fg-multi-campo"><span>${esc(c.nome)}</span><input data-multi="${esc(c.id)}" value="${esc(v ?? '')}" placeholder="${v === null ? tr('d.valori_diversi') : ''}"${c.tipo === 'numero' ? ' inputmode="numeric"' : ''}></label>`; }).join('') : `<span class="hint">${tr('d.nessun_campo_in_comune')}</span>`}`;
+    m.innerHTML = `<b>${tr('x.foglio.n_carte', { n: ids.length })}</b>${cols.length ? cols.map((c) => { const v = val(c); return `<label class="fg-multi-campo"><span>${esc(c.nome)}</span><input data-multi="${esc(c.id)}" value="${esc(v ?? '')}" placeholder="${v === null ? tr('d.valori_diversi') : ''}"${c.tipo === 'numero' ? ' inputmode="numeric"' : ''}></label>`; }).join('') : `<span class="hint">${tr('d.nessun_campo_in_comune')}</span>`}`;
     m.querySelectorAll('[data-multi]').forEach((i) => i.addEventListener('change', () => { const c = visibili().find((x) => x.id === i.dataset.multi); for (const id of ids) scrivi(id, c, valoreDaTesto(c, i.value, lib)); destra(); }));
   };
   const scrivi = (id, c, v) => {
@@ -209,7 +209,7 @@ export function foglio(box, X) {
     const usati = X.usati();
     let sinistra = 48;
     const fisso = (c) => { if (!V.bloccate.includes(c.id)) return ''; const s = ` style="left:${sinistra}px"`; sinistra += larg(c); return s; };
-    const testa = cols.map((c, i) => `<div class="fg-th${V.bloccate.includes(c.id) ? ' fisso' : ''}${i === att.c && c.fonte !== 'gioco' && sullaCarta(c) ? ' acceso' : ''}" role="columnheader" data-th="${i}"${fisso(c)}><button type="button" class="fg-th-nome" data-th-menu="${i}"${trascinabile(c) ? ' draggable="true"' : ''} title="${esc(c.nome)} · ${TIPI[c.tipo]?.nome || c.tipo}${trascinabile(c) ? ' · trascinala sulla carta' : ''}">${IC(TIPI[c.tipo]?.ic || TIPI.testo.ic, 14)}<span>${esc(c.nome)}</span>${c.k === 'copie' ? `<span class="fg-th-tot mono" title="${tr('d.carte_nel_mazzo_contando_le_copie')}">${X.ids().reduce((n, id) => n + (Number(X.dati(id).copie) || 1), 0)}</span>` : ''}${V.ordina?.id === c.id ? `<span class="fg-ord">${V.ordina.dir === 'desc' ? '↓' : '↑'}</span>` : ''}</button><span class="fg-th-bordo" data-bordo="${i}"></span></div>`).join('');
+    const testa = cols.map((c, i) => `<div class="fg-th${V.bloccate.includes(c.id) ? ' fisso' : ''}${i === att.c && c.fonte !== 'gioco' && sullaCarta(c) ? ' acceso' : ''}" role="columnheader" data-th="${i}"${fisso(c)}><button type="button" class="fg-th-nome" data-th-menu="${i}"${trascinabile(c) ? ' draggable="true"' : ''} title="${esc(c.nome)} · ${TIPI[c.tipo]?.nome || c.tipo}${trascinabile(c) ? tr('x.foglio.trascinala') : ''}">${IC(TIPI[c.tipo]?.ic || TIPI.testo.ic, 14)}<span>${esc(c.nome)}</span>${c.k === 'copie' ? `<span class="fg-th-tot mono" title="${tr('d.carte_nel_mazzo_contando_le_copie')}">${X.ids().reduce((n, id) => n + (Number(X.dati(id).copie) || 1), 0)}</span>` : ''}${V.ordina?.id === c.id ? `<span class="fg-ord">${V.ordina.dir === 'desc' ? '↓' : '↑'}</span>` : ''}</button><span class="fg-th-bordo" data-bordo="${i}"></span></div>`).join('');
     const man = manuale();
     const corpoT = ids.map((id, r) => { sinistra = 48; return `<div class="fg-tr${r === att.r ? ' attiva' : ''}${scelte.has(id) ? ' scelta' : ''}" role="row" data-r="${r}" data-id="${esc(id)}"><div class="fg-num mono" role="rowheader" data-num="${r}"${man ? ` draggable="true" title="${tr('fg.trascina')}"` : ` title="${tr('fg.togli_ordine')}"`}>${r + 1}</div>${cols.map((c, i) => `<div class="fg-td t-${c.tipo}${V.bloccate.includes(c.id) ? ' fisso' : ''}${dentro(r, i) ? ' nel' : ''}${r === att.r && i === att.c ? ' att' : ''}${c.campo?.obbligatoria && vuota(c, leggi(id, c)) ? ' manca' : ''}" role="gridcell" data-c="${i}"${fisso(c)}>${cellaHTML(c, leggi(id, c))}</div>`).join('')}<div class="fg-fine"></div></div>`; }).join('');
     const totali = V.totali ? `<div class="fg-tr fg-tot" role="row"><div class="fg-num mono">Σ</div>${cols.map((c) => `<div class="fg-td mono">${esc(totale(c, ids))}</div>`).join('')}<div class="fg-fine"></div></div>` : '';
@@ -220,7 +220,7 @@ export function foglio(box, X) {
     box.innerHTML = `<div class="fg${dx ? '' : ' senza-dx'}${X.rotaia ? ' con-rotaia' : ''}" ${V.dx ? ` style="--fg-dx:${V.dx}px"` : ""}>${X.rotaia ? '<aside class="ce-sx fg-rotaia" data-sx-box></aside>' : ''}
       <section class="fg-sx">${V.pannello.cerca ? `<div class="fg-cerca"><input type="search" class="pill" placeholder="${tr('d.cerca_nelle_carte')}" aria-label="${tr('d.cerca_nelle_carte')}" data-fg-cerca value="${esc(cerca)}"></div>` : ''}
         ${X.solo?.() ? `<div class="fg-filtro-chip"><span>${esc(X.solo().nome)}</span><button type="button" class="btn ghost small" data-togli-solo>${tr('d.mostra_tutte')}</button></div>` : ''}
-        ${V.filtro?.q ? `<div class="fg-filtro-chip"><span>Filtro: ${esc(colonne().find((c) => c.id === V.filtro.id)?.nome || '')} contiene «${esc(V.filtro.q)}»</span><button type="button" class="btn ghost small" data-togli-filtro>${tr('d.togli')}</button></div>` : ''}
+        ${V.filtro?.q ? `<div class="fg-filtro-chip"><span>${tr('x.foglio.filtro', { c: esc(colonne().find((c) => c.id === V.filtro.id)?.nome || ''), q: esc(V.filtro.q) })}</span><button type="button" class="btn ghost small" data-togli-filtro>${tr('d.togli')}</button></div>` : ''}
         ${V.modo === 'galleria' ? '<div class="fg-multi" data-fg-multi hidden></div><div class="fg-galleria" data-fg-galleria></div>' : `<div class="fg-scorri" data-scorri>${tabella}</div>`}
         <div class="fg-barra-righe" data-barra-righe hidden></div></section>
       ${dx ? `<div class="fg-divisorio" data-divisorio role="separator" aria-orientation="vertical" aria-label="${tr('d.allarga_il_pannello')}" tabindex="0"></div><aside class="fg-dx" data-fg-dx></aside>` : ''}</div>`;
@@ -375,18 +375,18 @@ export function foglio(box, X) {
     const ids = righe().filter((id) => scelte.has(id));
     b.hidden = !ids.length;
     if (!ids.length) return;
-    b.innerHTML = `<b>${ids.length} ${ids.length === 1 ? 'carta' : 'carte'}</b><button type="button" class="btn ghost small" data-duplica>${tr('d.duplica')}</button><button type="button" class="btn ghost small fg-err" data-elimina>${tr('d.elimina')}</button><button type="button" class="btn ghost small icon" data-deseleziona aria-label="${tr('d.deseleziona')}">×</button>`;
+    b.innerHTML = `<b>${tr(ids.length === 1 ? 'x.foglio.n_carta' : 'x.foglio.n_carte', { n: ids.length })}</b><button type="button" class="btn ghost small" data-duplica>${tr('d.duplica')}</button><button type="button" class="btn ghost small fg-err" data-elimina>${tr('d.elimina')}</button><button type="button" class="btn ghost small icon" data-deseleziona aria-label="${tr('d.deseleziona')}">×</button>`;
     b.querySelector('[data-deseleziona]').addEventListener('click', () => { scelte.clear(); paint(); });
-    b.querySelector('[data-duplica]').addEventListener('click', async () => { try { await X.duplica(ids); scelte.clear(); paint(); X.toast(`${ids.length === 1 ? tr('d.carta_duplicata') : `${ids.length} carte duplicate`}`); } catch (e) { X.toast(e.message, true); } });
+    b.querySelector('[data-duplica]').addEventListener('click', async () => { try { await X.duplica(ids); scelte.clear(); paint(); X.toast(`${ids.length === 1 ? tr('d.carta_duplicata') : `${tr('x.foglio.duplicate_n', { n: ids.length })}`}`); } catch (e) { X.toast(e.message, true); } });
     b.querySelector('[data-elimina]').addEventListener('click', () => eliminaRighe(ids));
   };
   const eliminaRighe = async (ids) => {
-    if (!(await conferma(`Eliminare ${ids.length === 1 ? `«${X.dati(ids[0]).nome || 'la carta'}»` : `${ids.length} carte`}?`, tr('d.le_carte_escono_dal_gioco_hai_qualche_se'), tr('d.elimina')))) return;
+    if (!(await conferma(ids.length === 1 ? tr('x.foglio.eliminare1', { x: X.dati(ids[0]).nome || tr('x.foglio.la_carta') }) : tr('x.foglio.eliminare', { n: ids.length }), tr('d.le_carte_escono_dal_gioco_hai_qualche_se'), tr('d.elimina')))) return;
     // M57.3: l'eliminazione vera parte dopo 6 s, così «Annulla» non deve ricostruire niente
     X.nascondi(ids, true); scelte.clear(); paint();
     let annullata = false;
     const t = setTimeout(() => { if (!annullata) X.elimina(ids).catch((e) => { X.nascondi(ids, false); if (box.isConnected) paint(); X.toast(e.message, true); }); }, 6000);
-    avviso(`${ids.length === 1 ? tr('d.carta_eliminata') : `${ids.length} carte eliminate`}`, tr('d.annulla'), () => { annullata = true; clearTimeout(t); X.nascondi(ids, false); if (box.isConnected) paint(); });
+    avviso(`${ids.length === 1 ? tr('d.carta_eliminata') : `${tr('x.foglio.eliminate_n', { n: ids.length })}`}`, tr('d.annulla'), () => { annullata = true; clearTimeout(t); X.nascondi(ids, false); if (box.isConnected) paint(); });
   };
 
   /* --- piccoli dialog --- */
@@ -420,7 +420,7 @@ export function foglio(box, X) {
       <label class="ce-campo"><span>${tr('d.valore_predefinito')}</span><input name="predefinito" value="${esc(testoCella(c || { tipo: 'testo' }, c?.campo?.predefinito, lib))}" autocomplete="off"></label>
       <label class="st-int"><input type="checkbox" role="switch" name="obbligatoria"${c?.campo?.obbligatoria ? ' checked' : ''}><span>${tr('d.obbligatoria')}</span></label>
       ${nuova ? `<label class="st-int"><input type="checkbox" role="switch" name="mostra" checked><span>${tr('d.mostra_sulla_carta')}</span></label>` : ''}
-      ${nuova && X.collezioneQui?.() ? `<label class="st-int"><input type="checkbox" role="switch" name="soloColl" checked${X.collezioneQui().oggetto ? ' disabled' : ''}><span>Solo in «${esc(X.collezioneQui().nome)}»</span></label>` : ''}
+      ${nuova && X.collezioneQui?.() ? `<label class="st-int"><input type="checkbox" role="switch" name="soloColl" checked${X.collezioneQui().oggetto ? ' disabled' : ''}><span>${tr('x.foglio.solo_in', { x: esc(X.collezioneQui().nome) })}</span></label>` : ''}
       ${c && c.fonte !== 'mazzo' ? `<p class="hint">${c.fonte === 'gioco' ? tr('d.campo_letto_dalle_regole_del_gioco_nome_') : tr('d.campo_di_base_delle_carte_nome_e_tipo_re')}</p>` : ''}
       <div class="row"><span class="spacer"></span>${nuova ? '' : `<button type="button" class="btn ghost small" data-annulla>${tr('d.annulla')}</button>`}<button class="btn small ink">${nuova ? tr('d.aggiungi_proprieta') : tr('d.salva')}</button></div></form>`;
   const opzioniHTML = (vals, colori, multipla) => `<div class="ce-campo"><span>${tr('d.opzioni')}</span><ul class="fg-opz">${vals.map((v, i) => `<li><input type="color" value="${esc(colori[v] || '#DCE4F7')}" data-opz-col="${i}" aria-label="${tr('fg.colore_di', { v: esc(v) })}"><input value="${esc(v)}" data-opz="${i}" aria-label="${tr('d.opzione')}"><button type="button" class="btn ghost small icon" data-opz-via="${i}" aria-label="${tr('d.togli')}">×</button></li>`).join('')}</ul><button type="button" class="btn ghost small" data-opz-piu>${tr('d.aggiungi_opzione')}</button></div>
@@ -461,7 +461,7 @@ export function foglio(box, X) {
       if (mostra) X.mostra(k, null, false);
       paint();
       att.c = Math.max(0, visibili().findIndex((c) => c.id === k)); segnaAttiva();
-      X.toast(mostra ? `Proprietà «${def.nome}» aggiunta e mostrata sulla carta` : `Proprietà «${def.nome}» aggiunta`);
+      X.toast(mostra ? tr('x.foglio.prop_mostrata', { x: def.nome }) : tr('x.foglio.prop_aggiunta', { x: def.nome }));
     });
   };
   const modificaColonna = (c) => {
@@ -509,7 +509,7 @@ export function foglio(box, X) {
       else if (k === 'blocca') V.bloccate = bloccata ? V.bloccate.filter((x) => x !== c.id) : [...V.bloccate, c.id];
       else if (k === 'nascondi') V.nascoste = [...V.nascoste, c.id];
       else if (k === 'elimina') {
-        if (!(await conferma(`Eliminare la colonna «${c.nome}»?`, tr('d.i_valori_di_questa_colonna_spariscono_da'), tr('d.elimina_colonna')))) return;
+        if (!(await conferma(tr('x.foglio.elim_colonna', { x: c.nome }), tr('d.i_valori_di_questa_colonna_spariscono_da'), tr('d.elimina_colonna')))) return;
         X.eliminaColonna(c.k);
       }
       salvaVista(); paint();
@@ -574,7 +574,7 @@ export function foglio(box, X) {
     const lista = () => {
       const opz = (c.valori || []).filter((v) => v.toLowerCase().includes(q.toLowerCase())), s = sel();
       p.querySelector('[data-lista]').innerHTML = `${opz.map((v) => `<button type="button" role="option" data-v="${esc(v)}" aria-selected="${s.includes(v)}">${s.includes(v) ? '✓' : '<span class="fg-ic-vuoto"></span>'}${pillola(c, v)}</button>`).join('')}
-        ${q.trim() && !(c.valori || []).some((v) => v.toLowerCase() === q.trim().toLowerCase()) ? `<button type="button" data-crea>+ Crea «${esc(q.trim())}»</button>` : ''}${s.length && !c.multipla ? `<hr><button type="button" data-v="">${tr('d.svuota')}</button>` : ''}${c.fonte === 'mazzo' ? `${s.length && !c.multipla ? '' : '<hr>'}<button type="button" data-modifica-opz>${tr('d.modifica_opzioni')}</button>` : ''}`;
+        ${q.trim() && !(c.valori || []).some((v) => v.toLowerCase() === q.trim().toLowerCase()) ? `<button type="button" data-crea>${tr('x.foglio.crea_opz', { x: esc(q.trim()) })}</button>` : ''}${s.length && !c.multipla ? `<hr><button type="button" data-v="">${tr('d.svuota')}</button>` : ''}${c.fonte === 'mazzo' ? `${s.length && !c.multipla ? '' : '<hr>'}<button type="button" data-modifica-opz>${tr('d.modifica_opzioni')}</button>` : ''}`;
     };
     const metti = (v) => {
       if (c.multipla) { const s = sel(); fatto(s.includes(v) ? s.filter((x) => x !== v) : [...s, v]); lista(); }
@@ -667,16 +667,16 @@ export function foglio(box, X) {
     if (!intest.length || !dati.length) { X.toast(tr('d.il_file_non_ha_righe_da_importare_la_pri'), true); fine(0); return; }
     const cols = colonne().filter((c) => !c.ro), mappa = indovinaMappa(intest, dati, cols, lib);
     const esempio = (i) => dati.map((r) => String(r[i] ?? '').trim()).find(Boolean) || '';
-    const scelte = (m) => `<option value="">${tr('d.non_importare')}</option><optgroup label="Colonne della tavola">${cols.map((c) => `<option value="${esc(c.id)}"${m.col === c.id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</optgroup>
-      <optgroup label="Proprietà nuova">${Object.entries(TIPI).filter(([k]) => k !== 'json').map(([k, t]) => `<option value="+${k}"${m.col === `+${k}` ? ' selected' : ''}>${tr('fg.nuova', { x: t.nome })}</option>`).join('')}</optgroup>`;
+    const scelte = (m) => `<option value="">${tr('d.non_importare')}</option><optgroup label="${tr('x.foglio.colonne_tavola')}">${cols.map((c) => `<option value="${esc(c.id)}"${m.col === c.id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</optgroup>
+      <optgroup label="${tr('x.foglio.prop_nuova')}">${Object.entries(TIPI).filter(([k]) => k !== 'json').map(([k, t]) => `<option value="+${k}"${m.col === `+${k}` ? ' selected' : ''}>${tr('fg.nuova', { x: t.nome })}</option>`).join('')}</optgroup>`;
     const d = document.createElement('dialog');
     d.className = 'fg-dialog fg-dialog-imp';
-    d.innerHTML = `<h2>${tr('d.importa_le_carte')}</h2><p class="hint">${esc(fonte)} · ${dati.length} ${dati.length === 1 ? 'riga' : 'righe'}. Scegli dove va ogni colonna del file.</p>
+    d.innerHTML = `<h2>${tr('d.importa_le_carte')}</h2><p class="hint">${esc(fonte)} · ${tr(dati.length === 1 ? 'x.foglio.scegli_dove1' : 'x.foglio.scegli_dove', { n: dati.length })}</p>
       <div class="fg-imp"><span class="fg-imp-th">${tr('d.colonna_del_file')}</span><span class="fg-imp-th">${tr('d.esempio')}</span><span class="fg-imp-th">${tr('d.va_in')}</span>
-      ${intest.map((h, i) => `<span class="fg-imp-nome">${esc(h)}</span><span class="fg-imp-es hint" title="${esc(esempio(i))}">${esc(esempio(i).slice(0, 60))}</span><select data-imp="${i}" aria-label="Dove va «${esc(h)}»">${scelte(mappa[i])}</select>`).join('')}</div>
+      ${intest.map((h, i) => `<span class="fg-imp-nome">${esc(h)}</span><span class="fg-imp-es hint" title="${esc(esempio(i))}">${esc(esempio(i).slice(0, 60))}</span><select data-imp="${i}" aria-label="${tr('x.foglio.dove_va', { x: esc(h) })}">${scelte(mappa[i])}</select>`).join('')}</div>
       <label class="st-int"><input type="checkbox" role="switch" data-imp-agg checked><span>${tr('d.le_carte_con_lo_stesso_nome_si_aggiornan')}</span></label>
       <p class="hint fg-err" data-imp-err hidden></p>
-      <div class="row"><span class="hint" data-imp-stato role="status"></span><span class="spacer"></span><button type="button" class="btn ghost small" data-no>${tr('d.annulla')}</button><button type="button" class="btn small ink" data-si>Importa ${dati.length} ${dati.length === 1 ? 'carta' : 'carte'}</button></div>`;
+      <div class="row"><span class="hint" data-imp-stato role="status"></span><span class="spacer"></span><button type="button" class="btn ghost small" data-no>${tr('d.annulla')}</button><button type="button" class="btn small ink" data-si>${tr(dati.length === 1 ? 'x.foglio.importa1' : 'x.foglio.importa', { n: dati.length })}</button></div>`;
     document.body.append(d); d.showModal();
     let fatte = 0, lavoro = false;
     d.addEventListener('cancel', (ev) => { if (lavoro) ev.preventDefault(); });
@@ -702,7 +702,7 @@ export function foglio(box, X) {
         for (const r of dati) {
           const nome = String(r[nomeI] ?? '').trim();
           if (!nome) continue;
-          stato.textContent = `Carta ${nuove + aggiornate + 1} di ${dati.length}`;
+          stato.textContent = tr('x.foglio.carta_di', { n: nuove + aggiornate + 1, m: dati.length });
           const metti = (dd) => dest.forEach((c, i) => { if (!c || i >= r.length) return; const v = valoreDaTesto(c, r[i], lib); if (String(r[i]).trim() && vuota(c, v) && c.tipo !== 'sino') persi++; scriviDati(dd, c, v); });
           const id = agg && perNome.get(nome.toLowerCase());
           if (id) { metti(X.modifica(id)); X.cambiata(id); aggiornate++; } else { perNome.set(nome.toLowerCase(), await X.nuova({ prepara: metti })); nuove++; }
@@ -838,7 +838,7 @@ export function foglio(box, X) {
       <span class="fg-menu-tit">${tr('d.mostra_come')}</span>
       ${[['tabella', tr('d.tabella')], ['galleria', tr('d.galleria')]].map(([k, n]) => `<button type="button" role="menuitemradio" aria-checked="${V.modo === k}" data-modo-v="${k}">${V.modo === k ? '✓' : '<span class="fg-ic-vuoto"></span>'}${n}</button>`).join('')}
       <hr><details><summary>${tr('d.ordina')}</summary>${cols.map((c) => `<button type="button" data-ordina="${esc(c.id)}">${V.ordina?.id === c.id ? (V.ordina.dir === 'desc' ? '↓' : '↑') : '<span class="fg-ic-vuoto"></span>'}${esc(c.nome)}</button>`).join('')}${V.ordina ? `<button type="button" data-ordina="">${tr('d.ordine_del_mazzo')}</button>` : ''}</details>
-      <details><summary>${tr('d.filtra')}</summary><div class="fg-filtra"><select data-filtra-col aria-label="${tr('d.colonna')}">${cols.map((c) => `<option value="${esc(c.id)}"${V.filtro?.id === c.id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select><input data-filtra-q placeholder="contiene…" value="${esc(V.filtro?.q || '')}" aria-label="${tr('d.contiene')}"></div></details>
+      <details><summary>${tr('d.filtra')}</summary><div class="fg-filtra"><select data-filtra-col aria-label="${tr('d.colonna')}">${cols.map((c) => `<option value="${esc(c.id)}"${V.filtro?.id === c.id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select><input data-filtra-q placeholder="${tr('x.foglio.contiene_ph')}" value="${esc(V.filtro?.q || '')}" aria-label="${tr('d.contiene')}"></div></details>
       <details><summary>${tr('d.colonne')}</summary>${cols.map((c) => `<label class="fg-spunta"><input type="checkbox" data-col-vis="${esc(c.id)}"${nascosta(c) ? '' : ' checked'}${c.k === 'nome' && c.fonte === 'base' ? ' disabled' : ''}>${esc(c.nome)}</label>`).join('')}</details>
       <hr><label class="fg-spunta"><input type="checkbox" data-totali${V.totali ? ' checked' : ''}>${tr('d.riga_dei_totali')}</label>
       <span class="fg-menu-tit">${tr('d.altezza_righe')}</span><div class="seg fg-altezze">${[['compatta', tr('d.compatta')], ['normale', tr('d.normale')], ['alta', tr('d.alta')]].map(([k, n]) => `<button type="button" data-altezza="${k}" aria-pressed="${V.altezza === k}">${n}</button>`).join('')}</div></div>`, 260);

@@ -27,5 +27,10 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
+  <script type="module">
+    import { t as tr } from './lingua.js';
+    document.querySelector('.skip').textContent = tr('x.index.salta');
+    document.getElementById('side').setAttribute('aria-label', tr('x.index.navigazione'));
+  </script>
 </body>
 </html>

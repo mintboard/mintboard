@@ -14,8 +14,10 @@ const Lingua = preload("res://interfaccia/lingua.gd")
 const Dado3D = preload("res://interfaccia/dado3d.gd")
 const Regole = preload("res://nucleo/regole.gd")
 const Blocco = preload("res://interfaccia/blocco.gd")
+const Suoni = preload("res://interfaccia/suoni.gd")
 
 signal mossa_scelta(mossa: Dictionary)
+signal piu_mosse(mosse: Array)   # M81.4: lo stesso posto ha più mosse (gioca o scarta la carta): si chiede quale
 signal evento_finito
 signal modifica_dado(percorso: String, indice: int, dado: Dictionary)   # tasto destro su un dado
 signal clessidra_finita(zona: String)
@@ -161,6 +163,7 @@ func aggiorna(nuova_vista: Dictionary, nuove_legali: Array, chi_guarda: int, puo
 			var c: Array = v[turno_prima]
 			if c.size() > int(mie_prima[str(z.id)]) and c.back() is Dictionary:
 				giocata = c.back()
+				Suoni.suona("carta-gioca")
 	_t_agg = _t
 	legali = nuove_legali
 	io = chi_guarda
@@ -177,6 +180,7 @@ func aggiorna(nuova_vista: Dictionary, nuove_legali: Array, chi_guarda: int, puo
 				# le carte già in fila all'inizio della partita (o prima che il tavolo abbia la sua misura) non entrano volando dall'angolo
 				if n > int(_conte_fila.get(id, 0)) and n > 0 and _conte_fila.has(id) and v[n - 1] is Dictionary:
 					giocata = v[n - 1]
+					Suoni.suona("carta-gioca")
 				if n > int(_conte_fila.get(id, 0)) and n > 0 and _conte_fila.has(id) and size.x > 0:
 					_ingresso = {"zona": id, "indice": n - 1, "da": Vector2(size.x * 0.5, size.y * (1.1 if ultimo_attore == io else -0.1)), "t0": _t}
 					_p = 0.0
@@ -189,7 +193,11 @@ func aggiorna(nuova_vista: Dictionary, nuove_legali: Array, chi_guarda: int, puo
 						var n: int = (v[g] as Array).size() if v[g] is Array else 0
 						var chiave := "%s:%d" % [id, g]
 						if n > int(_conte_mani.get(chiave, 0)):
+							if _conte_mani.has(chiave):   # la prima distribuzione è già il mazzo mischiato
+								Suoni.suona("carta-pesca")
 							_pescate[chiave] = {"da_n": int(_conte_mani.get(chiave, 0)), "t0": _t}
+						elif n < int(_conte_mani.get(chiave, 0)):   # giocata, scartata o passata
+							Suoni.suona("carta-gioca")
 						_conte_mani[chiave] = n
 			"moneta", "ruota":
 				var firma_m := JSON.stringify(_valore(z))
@@ -210,6 +218,8 @@ func aggiorna(nuova_vista: Dictionary, nuove_legali: Array, chi_guarda: int, puo
 				var firma := JSON.stringify(_valore(z))
 				if _firme_dadi.has(id) and _firme_dadi[id] != firma:
 					_rotola[id] = 0.0
+					var dadi = _valore(z)
+					Suoni.suona("dadi" if dadi is Array and dadi.size() > 1 else "dado")
 					create_tween().tween_method(func(x: float): _rotola[id] = x, 0.0, 1.0, _dur(0.75))
 				_firme_dadi[id] = firma
 			"plancia", "risorse":
@@ -720,7 +730,7 @@ func _ruolo(luogo: Dictionary) -> String:
 				return "meta"
 		return ""
 	for m in legali:
-		if not m.has("da") and _stesso(luogo, m):
+		if not m.has("da") and _qui(luogo, m):
 			return "mossa"
 		if m.has("da") and _stesso(luogo, m.da):
 			return "sorgente"
@@ -731,9 +741,19 @@ func _mossa_per(luogo: Dictionary) -> Dictionary:
 		if not _scelto.is_empty():
 			if m.has("da") and _stesso(_scelto, m.da) and _stesso(luogo, m.get("a", {})):
 				return m
-		elif not m.has("da") and _stesso(luogo, m):
+		elif not m.has("da") and _qui(luogo, m):
 			return m
 	return {}
+
+## Nei giochi di carte a dati "azione" dice che cosa si fa (gioca, scarta), non dove: per trovare il posto non conta.
+func _carte_a_dati() -> bool:
+	return aspetto.get("partita") is Dictionary and str(aspetto.partita.get("tipo", "")) == "carte"
+
+func _qui(luogo: Dictionary, m: Dictionary) -> bool:
+	if m.has("azione") and _carte_a_dati():
+		m = m.duplicate()
+		m.erase("azione")
+	return _stesso(luogo, m)
 
 ## M36.7: il posto vero (zona e indice delle regole) di un posto disegnato in un gruppo.
 func _luogo_vero(luogo: Dictionary) -> Dictionary:
@@ -812,6 +832,7 @@ func _disegna_pezzi() -> void:
 				_anim[k2] = (_rect_prima[sorgente] as Rect2).get_center()
 		if not _anim.is_empty():
 			_pm = 0.0
+			Suoni.suona("pezzo-pesante" if _pezzi_ora.any(func(e): return _anim.has(_chiave(e.id, e.c)) and str(e.p.get("modello", "")) != "" and str(e.p.modello) not in FORMA_3D.values()) else "pedina")
 			create_tween().tween_property(self, "_pm", 1.0, _dur(0.7)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	if _pm >= 1.0:
 		_pos_prima = ora
@@ -1516,10 +1537,78 @@ func _disegna_spazi(f: Font) -> void:
 			draw_string(f, r.position + Vector2(x, 22), tr("Di turno"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Stile.ui.accent)
 		draw_set_transform(Vector2.ZERO)
 
+## Telefono, gioco di caselle (lavoratori o percorso): il tabellone prende tutto il centro invece della proporzione da
+## computer (i testi restano leggibili); le caselle della tua plancia vanno sotto, con la loro etichetta. Nel percorso il
+## dado sta in cima. La zona torna con "telefono": il tipo di gioco, che _caselle_zona usa per disegnare le caselle.
+func _caselle_telefono(z: Dictionary, c: Rect2) -> Dictionary:
+	var partita = aspetto.get("partita")
+	if not _posti_tav.has("tel") or not partita is Dictionary:
+		return z
+	var tipo := str(partita.get("tipo", ""))
+	if not tipo in ["lavoratori", "percorso"]:
+		return z
+	var comuni := (aspetto.get("zone", []) as Array).filter(func(y): return y is Dictionary and _chi_zona(y) == "")
+	var dadi := comuni.filter(func(y): return str(y.get("tipo", "")) == "dadi") if tipo == "percorso" else []
+	comuni = comuni.filter(func(y): return not y in dadi)
+	var mie := comuni.filter(func(y): return str(y.get("contenitore", "")) == "plancia")
+	if comuni.size() - mie.size() != 1 or mie.size() > 1 or dadi.size() > 1 or comuni.any(func(y): return str(y.get("tipo", "")) != "caselle" or y.has("rotazione")):
+		return z
+	var alto_dado := 0.0 if dadi.is_empty() else 104.0
+	var r := Rect2(c.position + Vector2(0, alto_dado), c.size - Vector2(0, alto_dado))
+	if str(z.get("tipo", "")) == "dadi":
+		var zd0 := z.duplicate()
+		zd0.merge({"x": c.get_center().x / size.x, "y": (c.position.y + 32) / size.y}, true)
+		return zd0
+	if not mie.is_empty():
+		var h := (r.size.y - 28) * 0.7
+		if str(z.get("contenitore", "")) == "plancia":
+			r = Rect2(r.position + Vector2(0, h + 4), Vector2(r.size.x, r.size.y - h - 28))
+		else:
+			r = Rect2(r.position, Vector2(r.size.x, h))
+	var zd := z.duplicate()
+	zd.merge({"x": r.get_center().x / size.x, "y": r.get_center().y / size.y, "larghezza": r.size.x / size.x, "altezza": r.size.y / size.y, "telefono": tipo}, true)
+	return zd
+
+## Telefono, percorso: le caselle in ordine a serpentina (da in alto a sinistra), con le colonne che le fanno più grandi.
+## Cambiano solo posto e misura sul disegno: indice, ordine, clic e regole restano quelli. Vuoto se non si può (caselle
+## senza ordine, una mappa a poligoni): allora resta il disegno del designer.
+func _serpentina(caselle: Array, tot: Vector2) -> Array:
+	var n := caselle.size()
+	if n < 2 or caselle.any(func(c): return not c is Dictionary or not c.has("ordine") or c.has("poligono")):
+		return []
+	var cols := 2
+	var lato := 0.0
+	for k in range(2, 8):
+		var l := minf(tot.x / k, tot.y / ceilf(n / float(k)))
+		if l > lato:
+			lato = l
+			cols = k
+	var righe := int(ceilf(n / float(cols)))
+	var largo := tot.x / cols * 0.84
+	var alto := minf(tot.y / righe * 0.8, largo * 1.25)
+	var passo := minf(tot.y / righe, alto * 1.4)
+	var y0 := (tot.y - passo * righe) / 2
+	var ordine := range(n)
+	ordine.sort_custom(func(a, b): return float(caselle[a].ordine) < float(caselle[b].ordine))
+	var out := caselle.duplicate()
+	for pos in n:
+		var riga := pos / cols
+		var col := pos % cols
+		if riga % 2 == 1:
+			col = cols - 1 - col
+		var k: Dictionary = caselle[ordine[pos]].duplicate()
+		k.x = (col + 0.5) / cols
+		k.y = (y0 + (riga + 0.5) * passo) / tot.y
+		k.l = largo / tot.x
+		k.h = alto / tot.y
+		out[ordine[pos]] = k
+	return out
+
 ## Una zona comune disegnata in scala dentro il centro (come _zona_ruotata): clic, pezzi, conte e riquadro tornano in
 ## coordinate del tavolo. Torna il riquadro della zona prima della scala, per misurare il comune al disegno dopo.
 func _zona_in_scala(z: Dictionary, f: Font) -> Rect2:
 	var c: Rect2 = (_posti_tav.centro as Rect2).grow(-14)   # le mappe disegnano un poco fuori dal loro riquadro
+	z = _caselle_telefono(z, c)
 	var b := _comune_dritto
 	var m := Transform2D.IDENTITY
 	if b.size.x > 0 and b.size.y > 0:
@@ -1600,6 +1689,8 @@ func _pos(z: Dictionary) -> Vector2:
 		var sul = componenti.pos_zona(str(z.get("id", "")))
 		if sul != null:
 			return sul
+	if _posti_tav.has("tel") and z.has("y_telefono"):
+		return Vector2(float(z.get("x_telefono", 0.5)) * size.x, float(z.y_telefono) * size.y)
 	return Vector2(float(z.get("x", 0.5)) * size.x, float(z.get("y", 0.5)) * size.y)
 
 ## M57.8c (richiesta 35 §6): una zona che accoglie il pezzo trascinato: bordo accento 2 px e accent-soft al 40%.
@@ -1823,9 +1914,18 @@ func _zona(z: Dictionary, f: Font) -> void:
 					dc = dc * minf(1.0, float(z._alto) / dc.y)
 				var mano: Array = v[io] if v is Array and io < v.size() and v[io] is Array else []
 				var passo := minf(dc.x * 1.08, size.x * 0.7 / maxf(1, mano.size()))
+				var per_riga := mano.size()
+				if z.has("_alto") and mano.size() > 1:   # nel tuo spazio la mano non esce dalla sua fascia (13 carte e più); se si vedrebbe solo un filo di carta, due righe
+					var larga := float(z.larghezza) * size.x - dc.x
+					if larga / (mano.size() - 1) < dc.x * 0.4:
+						per_riga = ceili(mano.size() / 2.0)
+					passo = minf(passo if per_riga == mano.size() else dc.x * 1.08, larga / maxf(1, per_riga - 1))
 				for i in mano.size():
 					var luogo := {"zona": id, "indice": i}
-					var r := Rect2(p + Vector2((i - (mano.size() - 1) / 2.0) * passo - dc.x / 2, -dc.y / 2), dc)
+					var sopra := i < mano.size() - per_riga   # la prima riga, dietro
+					var in_riga := mano.size() - per_riga if sopra else per_riga
+					var j := i if sopra else i - (mano.size() - per_riga)
+					var r := Rect2(p + Vector2((j - (in_riga - 1) / 2.0) * passo - dc.x / 2, -dc.y / 2 - (dc.y * 0.56 if sopra else 0.0)), dc)
 					var ruolo := _ruolo(luogo)
 					if ruolo != "":
 						r.position.y -= dc.y * 0.08
@@ -1841,7 +1941,7 @@ func _zona(z: Dictionary, f: Font) -> void:
 						continue
 					Stile.carta(self, r, mano[i], ruolo != "" or _stesso(luogo, _scelto))
 					_posto(luogo, Rect2(r.position, r.size + Vector2(0, dc.y * 0.3)), mano[i])
-				_rect_zona[id] = Rect2(p - Vector2(passo * mano.size() / 2.0 + dc.x / 2, dc.y / 2), Vector2(passo * mano.size() + dc.x, dc.y))
+				_rect_zona[id] = Rect2(p - Vector2(passo * per_riga / 2.0 + dc.x / 2, dc.y / 2), Vector2(passo * per_riga + dc.x, dc.y))
 			else:
 				var altri := _altri()
 				# con tanti giocatori le mani si stringono e si rimpiccioliscono per stare tutte sul tavolo
@@ -2025,9 +2125,17 @@ func _zona(z: Dictionary, f: Font) -> void:
 				var lw: float = dcf.y if c is Dictionary and bool(c.get("tappata", false)) else dcf.x
 				xs_f.append(tot_f + lw / 2)
 				tot_f += lw + dcf.x * 0.12
+			# telefono in verticale: più di 6 carte in una riga non si leggono, vanno su due righe
+			var due_righe: bool = attuali == 0 and carte.size() > 6 and _posti_tav.has("tel") and not _posti_tav.tel.sinistra and _da_zona(z, "divisore") == null
+			var n_sopra := ceili(carte.size() / 2.0)
 			for i in carte.size():
 				var luogo_f := {"zona": id, "indice": i}
 				var r := Rect2(p + Vector2(float(xs_f[i]) - (tot_f - dcf.x * 0.12) / 2 - dcf.x / 2, -dcf.y / 2), dcf)
+				if due_righe:
+					var giu := i >= n_sopra
+					var n_r := carte.size() - n_sopra if giu else n_sopra
+					var alta := dcf.y + dcf.x * (0.75 if z.has("coppie") else 0.3)
+					r.position = p + Vector2(((i - n_sopra if giu else i) - (n_r - 1) / 2.0) * dcf.x * 1.12 - dcf.x / 2, -dcf.y / 2 + (alta / 2 if giu else -alta / 2))
 				if attuali > 0:
 					var futuro := i >= attuali
 					var n_riga := attuali if not futuro else carte.size() - attuali
@@ -2070,11 +2178,13 @@ func _zona(z: Dictionary, f: Font) -> void:
 				var xd := p.x + (int(divisore) - 0.5 - (carte.size() - 1) / 2.0) * dcf.x * 1.12
 				draw_line(Vector2(xd, p.y - dcf.y * 0.62), Vector2(xd, p.y + dcf.y * 0.62), Stile.PIANO_TESTO, 4.0, true)
 				Stile._tondo(self, Vector2(xd, p.y - dcf.y * 0.62), 8, Stile.PIANO_TESTO, 1.0)
+			var per_f := maxf(1, n_sopra if due_righe else carte.size())
+			var alto_f := dcf.y * 2 + dcf.x * (0.75 if z.has("coppie") else 0.3) if due_righe else dcf.y
 			if carte.is_empty() and et != "":
 				_testo_centrato(f, et, p, 18, Color(1, 1, 1, 0.25))
 			elif et != "":
-				_testo_centrato(f, et, p + Vector2(0, -dcf.y / 2 - 12), 16, Stile.PIANO_TENUE)
-			_rect_zona[id] = Rect2(p - Vector2(dcf.x * 1.12 * maxf(1, carte.size()) / 2, dcf.y / 2), Vector2(dcf.x * 1.12 * maxf(1, carte.size()), dcf.y))
+				_testo_centrato(f, et, p + Vector2(0, -alto_f / 2 - 12), 16, Stile.PIANO_TENUE)
+			_rect_zona[id] = Rect2(p - Vector2(dcf.x * 1.12 * per_f / 2, alto_f / 2), Vector2(dcf.x * 1.12 * per_f, alto_f))
 		"pila":
 			var chi := [io] if str(z.get("di", "io")) == "io" else _altri()
 			for k in chi.size():
@@ -2288,7 +2398,11 @@ func _zona(z: Dictionary, f: Font) -> void:
 			_rect_zona[id] = Rect2(p - Vector2(passo_b * defs.size(), h_b) / 2, Vector2(passo_b * defs.size(), h_b + 30))
 		"contatore":
 			if et.to_lower() not in in_barra:   # richiesta 26: il round (o altro) già in barra non si ripete sul piano
-				_testo_centrato(f, ("%s: %s" % [et, str(v)]) if et != "" else str(v), p, 20, Stile.PIANO_TESTO)
+				var tc: String = ("%s: %s" % [et, str(v)]) if et != "" else str(v)
+				var campo := _zt.affine_inverse() * Rect2(Vector2.ZERO, size).grow(-22)   # il tavolo intero, nelle coordinate della zona
+				var dim_c := Stile._adatta(f, tc, campo.size.x, 20)
+				var mezzo := f.get_string_size(tc, HORIZONTAL_ALIGNMENT_LEFT, -1, dim_c).x / 2
+				_testo_centrato(f, tc, Vector2(clampf(p.x, campo.position.x + mezzo, maxf(campo.position.x + mezzo, campo.end.x - mezzo)), p.y), dim_c, Stile.PIANO_TESTO)
 			_rect_zona[id] = Rect2(p - Vector2(80, 24), Vector2(160, 32))
 		"griglia":
 			_griglia(z, v, p, f)
@@ -3303,7 +3417,7 @@ func _gruppi_griglia(z: Dictionary, v, o: Vector2, lato: float, f: Font, area: R
 const FAMIGLIE_AZIONE := {"prendi": "#3E8E4A", "paga": "#B5654A", "punti": "#D9A93A", "muovi": "#2E6FB8"}
 
 ## Le righe dell'azione: una per effetto ("paga 2 pietra · 1 oro", "+5 punti", "avanti di 3 → 7").
-func _righe_azione(az, i: int, ordine: Array) -> Array:
+func _righe_azione(az, i: int, ordine: Array, caselle: Array) -> Array:
 	var out := []
 	if not az is Dictionary:
 		return out
@@ -3323,9 +3437,28 @@ func _righe_azione(az, i: int, ordine: Array) -> Array:
 		var nb := char(160)   # spazi che non vanno a capo: "di 2 → 7" resta insieme
 		var t := ("avanti di" + nb + "%d" % m) if m >= 0 else ("indietro di" + nb + "%d" % -m)
 		if i in ordine:   # il numero della casella d'arrivo
-			t += nb + "→" + nb + "%d" % clampi(ordine.find(i) + m, 0, ordine.size() - 1)
+			t += nb + "→" + nb + "%d" % int(caselle[ordine[clampi(ordine.find(i) + m, 0, ordine.size() - 1)]].ordine)
 		out.append(t)
+	if int(az.get("fermo", 0)) > 0:
+		out.append("salti un turno" if int(az.fermo) == 1 else "salti %d turni" % int(az.fermo))
+	if az.get("ancora", false):
+		out.append("ritiri il dado")
 	return out
+
+## Le righe spezzate sulle parole per stare in largo.
+func _a_capo(f: Font, testi: Array, largo: float, dim: int) -> Array:
+	var righe := []
+	for riga in testi:
+		var cur := ""
+		for parola in str(riga).split(" "):
+			var prova := parola if cur == "" else cur + " " + parola
+			if cur != "" and f.get_string_size(prova, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x > largo:
+				righe.append(cur)
+				cur = parola
+			else:
+				cur = prova
+		righe.append(cur)
+	return righe
 
 ## Il simbolo della famiglia nel suo tondo: + prendi, − paga, stella punti, freccia curva muovi (avanti o indietro).
 func _icona_famiglia(c: Vector2, r: float, fam: String, avanti := true) -> void:
@@ -3454,6 +3587,13 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		dentro_r *= 0.94
 		o = p - dentro_r / 2
 		tot = dentro_r
+	var tel := str(z.get("telefono", ""))   # "" sul computer: lì non cambia niente
+	if tel == "percorso" and gruppi_k.size() == 1:
+		var serp := _serpentina(caselle, tot)
+		if serp.is_empty():
+			tel = ""
+		else:
+			caselle = serp
 	var fondo_tema := Stile.da_tema("plancia.png")
 	for r_k in (zone_k if not zone_k.is_empty() else [Rect2(0, 0, 1, 1)]):
 		var rz := Rect2(o + r_k.position * tot, r_k.size * tot)
@@ -3473,7 +3613,7 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 	for i in caselle.size():
 		var c: Dictionary = caselle[i]
 		var dim := Vector2(float(c.get("l", 0.16)) * tot.x, float(c.get("h", 0.2)) * tot.y)
-		if str(c.get("forma", "quadrato")) in ["cerchio", "quadrato", "triangolo"]:
+		if tel == "" and str(c.get("forma", "quadrato")) in ["cerchio", "quadrato", "triangolo"]:
 			dim = Vector2.ONE * minf(dim.x, dim.y)
 		var cc := o + Vector2(float(c.get("x", 0.5)), float(c.get("y", 0.5))) * tot
 		centri[str(c.get("id", i))] = cc
@@ -3485,6 +3625,19 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			rett.append(pr)
 			continue
 		rett.append(Rect2(cc - dim / 2, dim))
+	if tel == "lavoratori":
+		# un po' più larghe, finché restano 6 px dalla vicina di fila e dentro il tabellone
+		var prima := rett.duplicate()
+		for i in rett.size():
+			var r0: Rect2 = prima[i]
+			if caselle[i].has("poligono"):
+				continue
+			var piu := minf(14.0, 2 * minf(r0.position.x - o.x, o.x + tot.x - r0.end.x))
+			for j in prima.size():
+				var r1: Rect2 = prima[j]
+				if j != i and r0.position.y < r1.end.y and r1.position.y < r0.end.y:
+					piu = minf(piu, absf(r0.get_center().x - r1.get_center().x) - (r0.size.x + r1.size.x) / 2 - 6)
+			rett[i] = r0.grow_individual(maxf(0, piu) / 2, 0, maxf(0, piu) / 2, 0)
 	var ordine := []
 	for i in caselle.size():
 		if caselle[i].has("ordine"):
@@ -3623,7 +3776,23 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			_luce(r.grow(-r.size.x * 0.12), luogo_c, r.size.x * 0.3)
 			_posto(luogo_c, r.grow(-r.size.x * 0.12))
 			continue
-		match forma:
+		# al telefono cerchio e triangolo restano riconoscibili ma tengono il testo: angoli molto tondi e tetto a punta
+		var piena: bool = tel != "" and forma in ["cerchio", "quadrato", "triangolo"]
+		var disegno := forma
+		if piena:
+			disegno = "casa" if forma == "triangolo" else "piena"
+		var tetto := r.size.y * 0.2 if disegno == "casa" else 0.0
+		var raggio := minf(r.size.x, r.size.y) * 0.32 if piena and forma == "cerchio" else 10.0
+		match disegno:
+			"casa":
+				var pts := PackedVector2Array([Vector2(cen.x, r.position.y), Vector2(r.end.x, r.position.y + tetto), r.end, Vector2(r.position.x, r.end.y), Vector2(r.position.x, r.position.y + tetto)])
+				var pts_o := PackedVector2Array()
+				for q in pts:
+					pts_o.append(q + Vector2(0, 3))
+				draw_colored_polygon(pts_o, ombra)
+				draw_colored_polygon(pts, col)
+				pts.append(pts[0])
+				draw_polyline(pts, bordo, 2.0, true)
 			"cerchio":
 				draw_circle(cen + Vector2(0, 3), r.size.x / 2 + 1, ombra)
 				draw_circle(cen, r.size.x / 2, col)
@@ -3638,13 +3807,16 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 				pts.append(pts[0])
 				draw_polyline(pts, bordo, 2.0, true)
 			_:
-				Stile._rett(self, Rect2(r.position + Vector2(0, 3), r.size), ombra, 10)
-				Stile._rett(self, r, col, 10)
-				Stile._bordo(self, r, bordo, 10, 2)
+				Stile._rett(self, Rect2(r.position + Vector2(0, 3), r.size), ombra, raggio)
+				Stile._rett(self, r, col, raggio)
+				Stile._bordo(self, r, bordo, raggio, 2)
+		if piena:
+			forma = "rettangolo"   # da qui testo e posti come in un rettangolo
 		var ink := Stile.CARTA_SCURA if col.get_luminance() > 0.5 else Stile.PIANO_TESTO
 		# il badge della famiglia sull'angolo in alto a sinistra, per metà fuori dalla forma: non copre il titolo
-		var rb := 9.0
-		var pos_b := r.position + Vector2(2, 2)
+		var rb := 8.0 if piena else 9.0
+		var piccola: bool = tel != "" and i in ordine and r.size.y < 60   # percorso lungo al telefono: solo numero, effetto in un'etichetta e nome
+		var pos_b := r.position + Vector2(2, 2 + tetto)
 		if forma == "cerchio":
 			pos_b = cen + Vector2(-1, -1).normalized() * (r.size.x / 2 - 8 - rb)
 		elif forma == "triangolo":
@@ -3659,17 +3831,26 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 				draw_string(fh, rc.position + Vector2(5, 15), testo_chip, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Stile.PIANO_TESTO)
 			else:
 				_icona_famiglia(pos_b, rb, fam, true)
+		elif piccola and az is Dictionary and (int(az.get("fermo", 0)) > 0 or az.get("ancora", false)):
+			var testo_e := "salta %d" % int(az.fermo) if int(az.get("fermo", 0)) > 0 else "ritira"
+			var re := Rect2(pos_b - Vector2(rb, rb), Vector2(fh.get_string_size(testo_e, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8, 16))
+			Stile._rett(self, re, Color(FAMIGLIE_AZIONE.paga if testo_e != "ritira" else FAMIGLIE_AZIONE.prendi), 6)
+			draw_string(fh, re.position + Vector2(4, 12), testo_e, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Stile.PIANO_TESTO)
 		# il numero d'ordine nel percorso, piccolo in alto a destra
 		if i in ordine:
-			var pos_n := r.position + Vector2(r.size.x - 10, 16)
+			var pos_n := r.position + Vector2(r.size.x - (14 if piena else 10), 16 + tetto)
 			if forma == "cerchio":
 				pos_n = cen + Vector2(0, -r.size.y * 0.32)
 			elif forma == "triangolo":
 				pos_n = Vector2(r.end.x - r.size.x * 0.2, r.end.y - 8)
-			_testo_centrato(fh, str(ordine.find(i)), pos_n, 15, Color(ink, 0.65))
+			if piccola:
+				pos_n = Vector2(r.end.x - 9, r.position.y + 13)
+			_testo_centrato(fh, str(int(c.ordine)), pos_n, 12 if piccola else 15, Color(ink, 0.65))
 		# testo: nome e righe dell'azione, mai sotto 12 px; nel triangolo nel terzo basso, largo al massimo il 70% della base
 		var nome_c := str(c.get("nome", ""))
-		var largo := r.size.x * 0.88
+		if i in ordine and nome_c == str(int(c.ordine)):
+			nome_c = ""   # il numero c'è già nell'angolo
+		var largo := r.size.x * (0.94 if piccola else 0.88)
 		var y0 := cen.y - r.size.y * 0.16
 		if forma == "cerchio":
 			largo = r.size.x * 0.72
@@ -3678,25 +3859,47 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			y0 = r.position.y + r.size.y * 0.5
 		var dim_t := int(clampf(r.size.y * 0.13, 12, 15))
 		var passo := dim_t + 3.0
+		# al telefono il nome va sotto il badge; se è lungo va a capo tra le parole, poi si stringe fino a 9 px
+		var dim_n := dim_t + 2
+		var nomi := [nome_c] if nome_c != "" else []
+		if piena or piccola:
+			y0 = r.position.y + tetto + maxf(r.size.y * 0.3 - tetto, 29.0)
+			while dim_n > (8 if piccola else 9) and Array(nome_c.split(" ")).any(func(w): return fh.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, dim_n).x > largo):
+				dim_n -= 1
+			if nome_c != "":
+				nomi = _a_capo(fh, [nome_c], largo, dim_n)
 		# le righe dell'azione vanno a capo sulle parole; al massimo 3, oltre "…" (il testo intero è nel Foglietto)
-		var righe := []
-		for riga in _righe_azione(az, i, ordine):
-			var cur := ""
-			for parola in str(riga).split(" "):
-				var prova := parola if cur == "" else cur + " " + parola
-				if cur != "" and f.get_string_size(prova, HORIZONTAL_ALIGNMENT_LEFT, -1, dim_t).x > largo:
-					righe.append(cur)
-					cur = parola
-				else:
-					cur = prova
-			righe.append(cur)
-		if righe.size() > 3:
-			righe = righe.slice(0, 3)
-			righe[2] = str(righe[2]) + "…"
-		if nome_c != "":
-			_testo_centrato(fh, nome_c, Vector2(cen.x, y0), dim_t + 2, ink)
+		var testi := _righe_azione(az, i, ordine, caselle)
+		if piccola:
+			testi = []
+		var righe := _a_capo(f, testi, largo, dim_t)
+		var sopra_posti := r.end.y - 2 * clampf(r.size.y * 0.1, 7, 12) - (r.size.y * 0.1 if forma != "triangolo" else 6.0) - 2
+		var riga_nome := nomi.size()
+		if piena:   # posti più vicini al bordo; senza posti (percorso) il testo usa tutta la casella
+			var senza := int(c.get("posti", 1)) <= 0 and (c.get("pezzi", []) as Array).is_empty() and not bool(c.get("illimitato", false))
+			sopra_posti = r.end.y - (3.0 if senza else 2 * clampf(r.size.y * 0.1, 7, 12) + 6.0)
+		if righe.size() > 3 or (not righe.is_empty() and y0 + (righe.size() - 1 + riga_nome) * passo + 3 > sopra_posti):
+			# il testo finirebbe sotto i posti: parte più in alto e si stringe fino a 9 px, finché le righe ci stanno tutte
+			var dim_0 := dim_t
+			for d in range(dim_0, 8, -1):
+				dim_t = d
+				passo = d + (3.0 if d == dim_0 else 1.5)
+				if forma != "triangolo":
+					y0 = r.position.y + (r.size.y * 0.24 if forma == "cerchio" else tetto + d + 5.0)
+				righe = _a_capo(f, testi, largo, d)
+				if y0 + (righe.size() - 1 + riga_nome) * passo + 3 <= sopra_posti:
+					break
+			var max_r := maxi(1, int((sopra_posti - 3 - y0) / passo) + 1 - riga_nome)
+			if righe.size() > max_r:
+				righe = righe.slice(0, max_r)
+				righe[-1] = str(righe[-1]) + "…"
+		if piccola:
+			passo = dim_n
+			y0 = r.end.y - 4 - (nomi.size() - 1) * passo
+		for k in nomi.size():
+			_testo_centrato(fh, str(nomi[k]), Vector2(cen.x, y0 + k * passo), dim_n if piena or piccola else dim_t + 2, ink)
 		for k in righe.size():
-			_testo_centrato(f, str(righe[k]), Vector2(cen.x, y0 + (k + (1 if nome_c != "" else 0)) * passo), dim_t, Color(ink, 0.82))
+			_testo_centrato(f, str(righe[k]), Vector2(cen.x, y0 + (k + riga_nome) * passo), dim_t, Color(ink, 0.82))
 		# muovi: la curva verso l'arrivo solo al passaggio del mouse o subito dopo il salto
 		var luogo := {"zona": id, "indice": i}
 		if az is Dictionary and az.has("muovi") and i in ordine:
@@ -3710,7 +3913,7 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		var posti := pezzi.size() if illim else maxi(int(c.get("posti", 1)), pezzi.size())
 		var rp := clampf(r.size.y * 0.1, 7, 12)
 		var n_vis := posti + (1 if illim else 0)
-		var y_p := r.end.y - rp - (r.size.y * 0.1 if forma != "triangolo" else 6.0)
+		var y_p := r.end.y - rp - (5.0 if piena else (r.size.y * 0.1 if forma != "triangolo" else 6.0))
 		for k in n_vis:
 			var cp := Vector2(cen.x + (k - (n_vis - 1) / 2.0) * rp * 2.4, y_p)
 			if k < pezzi.size() and pezzi[k] is Dictionary:
@@ -3721,7 +3924,7 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 				for q in 10:
 					draw_arc(cp, rp, q * TAU / 10, q * TAU / 10 + TAU / 20, 4, Color(ink, 0.55), 2.0, true)
 				_testo_centrato(f, "∞", cp + Vector2(0, rp * 0.45), int(rp * 1.4), Color(ink, 0.75))
-		_luce(r, luogo, 10)
+		_luce(r, luogo, raggio)
 		_posto(luogo, r)
 	_confini_di_gruppo(caselle, o, tot)
 	var et := str(z.get("etichetta", ""))
@@ -4008,8 +4211,10 @@ func _plance(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		# la pelle di base senza carte né sezioni: alta quanto il contenuto (14 px sotto le risorse), ferma in basso
 		var pel_io := _pelle(dati, str(dati.get("stile", z.get("stile", aspetto.get("plance", {}).get("stile", "")))))
 		if pel_io.has("cornice"):
-			var y_chip := _chip_risorse(Vector2(r.position.x + 20, 0), dati.get("risorse", {}), id, io, true, r.end.x - 12, false)
+			var larga_chip := _chip_risorse(Vector2(r.position.x + 20, 0), dati.get("risorse", {}), id, io, true, r.end.x - 12, false)
 			var alto := 28 + 24 + _ultima_y_chip + 13 + 14
+			if _pezzi_a_capo(r.size.x - 20 - larga_chip, (dati.get("pezzi", []) as Array).size(), clampf(alto * 0.075, 9, 12)):
+				alto += RIGA_PEZZI
 			var solo_chip: bool = not dati.has("carte") and not ["tracciati", "azioni", "griglia", "citta", "habitat", "azul", "cruscotto", "stadi", "poteri", "sezioni"].any(func(k): return dati.has(k))
 			if solo_chip and z.has("_in_posto") and alto > tot.y + 1:   # M63: nel tuo spazio non ci sta: compatta, «apri» la mostra intera
 				_riquadro(r, io, dati, id, f)
@@ -4320,13 +4525,23 @@ func _fondo_di(tex: Texture2D) -> Color:
 		_fondi[tex] = img.get_pixel(mini(4, img.get_width() - 1), img.get_height() / 2) if img else Color("#E9DFC9")
 	return _fondi[tex]
 
+const RIGA_PEZZI := 32.0
+## I pezzi non ci stanno a destra delle risorse: vanno nella riga sotto. resta = lo spazio dopo le risorse.
+func _pezzi_a_capo(resta: float, n: int, rr: float) -> bool:
+	return n > 0 and rr * 3 + (n - 1) * rr * 2.6 > resta - 2
+
 ## Sotto le risorse: pezzi a casa, testo, sezioni e carte giocate (uguale per tutte le pelli).
 func _plancia_resto(r: Rect2, d: Dictionary, id: String, interattiva: bool, f: Font, x0: float, y: float, w: float, rr: float) -> void:
 	# pezzi ancora disponibili (lavoratori), dopo le risorse
 	var pezzi: Array = d.get("pezzi", [])
+	var x_pz := x0 + w + rr * 2
+	var y_testo := y
+	if _pezzi_a_capo(r.end.x - x0 - w, pezzi.size(), rr):
+		x_pz = x0 + rr
+		y += RIGA_PEZZI
 	for k in pezzi.size():
 		if pezzi[k] is Dictionary:
-			var c := Vector2(x0 + w + rr * 2 + k * rr * 2.6, y)
+			var c := Vector2(x_pz + k * rr * 2.6, y)
 			if interattiva:
 				_pz(c, rr * 1.1, pezzi[k], false, {"zona": id, "pezzo": k})
 			else:
@@ -4335,7 +4550,7 @@ func _plancia_resto(r: Rect2, d: Dictionary, id: String, interattiva: bool, f: F
 				Stile.filo_bianco(self, c, rr * 1.1, pezzi[k])
 	if str(d.get("testo", "")) != "" and not _pel.has("cornice"):   # nella cornice il testo è già la Label accanto al nome
 		var tt := str(d.testo)
-		draw_string(f, Vector2(r.end.x - 16 - f.get_string_size(tt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x, y + 5), tt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _pel.tenue)
+		draw_string(f, Vector2(r.end.x - 16 - f.get_string_size(tt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x, y_testo + 5), tt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _pel.tenue)
 	var sotto := Rect2(Vector2(x0, y + rr * 1.8), Vector2(r.end.x - 12 - x0, r.end.y - 10 - (y + rr * 1.8)))
 	sotto = _plancia_sezioni(sotto, d, id, interattiva, f)
 	if not d.has("carte") and ["tracciati", "azioni", "griglia", "citta", "habitat", "azul", "cruscotto", "stadi", "poteri", "sezioni"].any(func(k): return d.has(k)):
@@ -5975,8 +6190,11 @@ func _scegli(l: Dictionary) -> void:
 	match _ruolo(l):
 		"mossa", "meta":
 			var m := _mossa_per(l)
+			var tutte: Array = legali.filter(func(x): return not x.has("da") and _qui(l, x)) if _carte_a_dati() else []
 			_scelto = {}
-			if not m.is_empty():
+			if tutte.size() > 1:
+				piu_mosse.emit(tutte)
+			elif not m.is_empty():
 				mossa_scelta.emit(m)
 		"sorgente":
 			_scelto = l
@@ -6406,9 +6624,10 @@ func _disegna_scelta() -> void:
 		largo = size.x - 48.0
 	var o := Vector2((size.x - largo) / 2.0, (size.y - dim.y) / 2.0 + 20.0)
 	var f := Stile.font_ui(600)
-	var lt := f.get_string_size(str(_scelta.titolo), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	var dt := Stile._adatta(f, str(_scelta.titolo), size.x - 32.0, 24)   # telefono: un titolo lungo si rimpicciolisce invece di uscire
+	var lt := f.get_string_size(str(_scelta.titolo), HORIZONTAL_ALIGNMENT_LEFT, -1, dt).x
 	Stile._rett(self, Rect2(Vector2((size.x - lt) / 2.0 - 20.0, o.y - 64.0), Vector2(lt + 40.0, 44.0)), Color("#0B0B0C"), 22)
-	draw_string(f, Vector2(0, o.y - 34.0), str(_scelta.titolo), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Stile.PIANO_TESTO)
+	draw_string(f, Vector2(0, o.y - 34.0), str(_scelta.titolo), HORIZONTAL_ALIGNMENT_CENTER, size.x, dt, Stile.PIANO_TESTO)
 	var rects := []
 	for i in n:
 		var r := Rect2(o + Vector2(i * (dim.x + 16.0), 0), dim)
@@ -7273,6 +7492,7 @@ func _input_tavolo(e: InputEvent) -> void:
 		if e.pressed:
 			if str(l.get("zona", "")) == "__plancia":
 				_guarda = int(l.indice)
+				Suoni.suona("plancia-apre")
 				queue_redraw()
 				return
 			var pl := _plancia_sotto(e.position)

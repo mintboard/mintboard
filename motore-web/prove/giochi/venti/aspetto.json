@@ -1,0 +1,75 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#22384F"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Venti contrari",
+    "giocatori": [
+      3,
+      5
+    ],
+    "descrizione": "Prometti quante prese farai, poi naviga tra i venti per mantenerlo.",
+    "regole_brevi": "A ogni mano le carte aumentano. La carta scoperta dice il vento più forte.\nPrima di giocare ognuno promette quante prese farà; l'ultimo non può far tornare i conti.\nRispondi al vento della prima carta, se puoi. La Burrasca vince sempre, la Bonaccia perde sempre.\nPromessa giusta: 20 punti più 10 per presa. Sbagliata: 10 in meno per ogni presa di differenza.",
+    "mazzo": {
+      "semi": {
+        "Maestrale": "#3E6FB5",
+        "Scirocco": "#C8443A",
+        "Grecale": "#4C9A5B",
+        "Libeccio": "#D9A62E"
+      },
+      "valori": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "carte": [
+        {
+          "nome": "Burrasca",
+          "copie": 3,
+          "testo": "Vince sempre"
+        },
+        {
+          "nome": "Bonaccia",
+          "copie": 3,
+          "testo": "Perde sempre"
+        }
+      ]
+    },
+    "prese": {
+      "briscola": "scoperta",
+      "vince_sempre": [
+        "Burrasca"
+      ],
+      "perde_sempre": [
+        "Bonaccia"
+      ],
+      "distribuisci": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "promessa": {
+        "giusta": 20,
+        "per_presa": 10,
+        "scarto": -10,
+        "ultimo_vincolato": true
+      }
+    }
+  }
+}

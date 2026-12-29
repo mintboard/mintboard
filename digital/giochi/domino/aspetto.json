@@ -1,0 +1,13 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#1E4A5C", "panno": true },
+  "nascosto": true,
+  "mostra_punti": true,
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.5, "y": 0.13, "etichetta": "" },
+    { "id": "mucchio", "tipo": "mazzo", "dati": "mucchio", "x": 0.12, "y": 0.47, "etichetta": "Mucchio" },
+    { "id": "linea", "tipo": "fila", "dati": "linea", "scala": 0.55, "x": 0.53, "y": 0.45, "etichetta": "" },
+    { "id": "estremi", "tipo": "contatore", "dati": "estremi", "x": 0.53, "y": 0.6 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.5, "y": 0.82, "etichetta": "" }
+  ]
+}

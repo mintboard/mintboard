@@ -1,0 +1,19 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#1B5E3A", "panno": true },
+  "nascosto": true,
+  "mostra_punti": true,
+  "risorse": {
+    "fiche": { "colore": "#C0392B", "forma": "fiche", "etichetta": "Fiches" }
+  },
+  "zone": [
+    { "id": "mano_altri", "tipo": "mano", "dati": "mani", "di": "altri", "x": 0.42, "y": 0.12, "etichetta": "" },
+    { "id": "ruota", "tipo": "ruota", "dati": "ruota", "dimensione": 0.14, "x": 0.13, "y": 0.42, "etichetta": "Ruota della fortuna" },
+    { "id": "piatto", "tipo": "risorse", "dati": "piatto", "x": 0.42, "y": 0.36, "dimensione": 0.03, "etichetta": "Piatto" },
+    { "id": "vincente", "tipo": "fila", "dati": "vincente", "scala": 0.6, "x": 0.42, "y": 0.5, "etichetta": "" },
+    { "id": "esito", "tipo": "contatore", "dati": "esito", "x": 0.42, "y": 0.6 },
+    { "id": "scarti", "tipo": "fila", "dati": "miei_scarti", "scala": 0.5, "x": 0.72, "y": 0.82, "etichetta": "Da cambiare" },
+    { "id": "altri", "tipo": "plancia", "dati": "plance", "di": "altri", "x": 0.86, "y": 0.06, "larghezza": 0.26, "altezza": 0.13 },
+    { "id": "mano", "tipo": "mano", "dati": "mani", "di": "io", "x": 0.42, "y": 0.82, "etichetta": "" }
+  ]
+}

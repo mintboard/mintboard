@@ -1,0 +1,31 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#33304F"
+  },
+  "nascosto": false,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Gatti sui tetti",
+    "giocatori": [
+      2,
+      6
+    ],
+    "descrizione": "Un salto in più o ti fermi qui?",
+    "regole_brevi": "Tira due dadi quante volte vuoi: la somma si accumula.\nSe esce un 1 perdi quello che hai accumulato.\nFermati per segnare i punti. Vince chi arriva a 60.",
+    "dadi": {
+      "quanti": 2,
+      "sorte": {
+        "perde": [
+          1
+        ]
+      }
+    },
+    "fine": [
+      {
+        "punti": 60
+      }
+    ]
+  }
+}

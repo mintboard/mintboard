@@ -1315,6 +1315,10 @@ static func azione_testo(azione) -> String:
 	if azione.has("muovi"):
 		var m := int(azione.muovi)
 		testo += (", " if testo != "" else "") + ("avanti di %d" % m if m >= 0 else "indietro di %d" % -m)
+	if int(azione.get("fermo", 0)) > 0:   # solo nei percorsi (caselle.gd)
+		testo += (", " if testo != "" else "") + ("salti un turno" if int(azione.fermo) == 1 else "salti %d turni" % int(azione.fermo))
+	if azione.get("ancora", false):
+		testo += (", " if testo != "" else "") + "ritiri il dado"
 	return testo
 
 ## Dal testo all'azione: "prendi 3 legna", "paga 2 oro e prendi 1 pietra", "2 punti", "avanti di 3", "torna indietro di 2".

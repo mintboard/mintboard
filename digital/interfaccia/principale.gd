@@ -11,6 +11,7 @@ const Tavolo = preload("res://interfaccia/tavolo.gd")
 const Tavolo3D = preload("res://interfaccia/tavolo3d.gd")
 const Componenti = preload("res://interfaccia/componenti.gd")   # M57.8c
 const Blocco = preload("res://interfaccia/blocco.gd")
+const Suoni = preload("res://interfaccia/suoni.gd")   # M77
 const Partita = preload("res://nucleo/partita.gd")
 const IA = preload("res://nucleo/ia.gd")
 const Rete = preload("res://nucleo/rete.gd")
@@ -126,6 +127,8 @@ func _ready() -> void:
 	_adatta_scala()
 	var args := OS.get_cmdline_user_args()
 	_scegli_interfaccia(args)
+	Suoni.muto = bool(_interfacce_ricordate().get(MUTO, false))
+	add_child(Suoni.new())
 	var schermata := ""
 	var componenti := ""   # M2: --componenti <file.png> salva un foglio con le carte del gioco ridisegnate
 	for i in args.size():
@@ -149,6 +152,8 @@ func _ready() -> void:
 		gioco = tutti[0] if tutti.size() else ""
 	if not _carica_gioco():
 		_errore(tr("Gioco «%s» non trovato o regole con errori.") % gioco)
+		if "--componenti" in args:
+			get_tree().quit(1)   # l'anteprima della dashboard non resta appesa fino al suo tempo massimo
 		return
 	_leggi_scelte(args)
 	rete = Rete.new()
@@ -259,6 +264,15 @@ func _scegli_interfaccia(args: Array) -> void:
 	Stile.imposta_scuro(scelta == "scuro" if scelta in ["chiaro", "scuro"] else DisplayServer.is_dark_mode())
 	theme = Stile.tema()
 
+const MUTO := " muto"   # accanto agli slug dei giochi in interfaccia.json: con lo spazio non è mai uno slug
+
+func _ricorda(chiave: String, valore) -> void:
+	var d := _interfacce_ricordate()
+	d[chiave] = valore
+	var fa := FileAccess.open("user://interfaccia.json", FileAccess.WRITE)
+	if fa:
+		fa.store_string(JSON.stringify(d))
+
 func _interfacce_ricordate() -> Dictionary:
 	var d = JSON.parse_string(FileAccess.get_file_as_string("user://interfaccia.json")) if FileAccess.file_exists("user://interfaccia.json") else {}
 	return d if d is Dictionary else {}
@@ -268,14 +282,11 @@ func _cambia_interfaccia(scuro: bool) -> void:
 	if scuro == Stile.scuro:
 		return
 	Stile.imposta_scuro(scuro)
-	var d := _interfacce_ricordate()
-	d[gioco] = "scuro" if scuro else "chiaro"
-	var fa := FileAccess.open("user://interfaccia.json", FileAccess.WRITE)
-	if fa:
-		fa.store_string(JSON.stringify(d))
+	_ricorda(gioco, "scuro" if scuro else "chiaro")
 	theme = Stile.tema()
 	if _fondo:
 		_fondo.color = Stile.ui.bg
+		_vesti_fondo()
 	if _t3 and is_instance_valid(_t3):
 		_t3.aggiorna_fondo()
 	if _schermata == "menu":
@@ -341,6 +352,10 @@ func _scarica_pacchetto() -> String:
 	var origine := str(JavaScriptBridge.eval("location.origin", true))
 	if not ([origine] + ORIGINI_PACCHETTI).any(func(o): return url.begins_with(str(o) + "/")):
 		push_error("Pacchetto rifiutato: %s non viene da un'origine fidata" % url)
+		return ""
+	# dalla nostra origine solo l'indirizzo dei pacchetti, che il server controlla: /raw darebbe anche i file di un gioco ricevuto
+	if url.begins_with(origine + "/") and RegEx.create_from_string("^(/s/[A-Za-z0-9_-]+)?/pacchetto/[^/]+\\.json$").search(url.substr(origine.length()).split("?")[0].split("#")[0]) == null:
+		push_error("Pacchetto rifiutato: %s non è l'indirizzo di un pacchetto" % url)
 		return ""
 	var http := HTTPRequest.new()
 	# il corpo si legge a un blocco per frame: con i 64 KB predefiniti un pacchetto da 15 MB chiede ~230 frame (minuti su un telefono lento)
@@ -424,7 +439,7 @@ func _carica_gioco() -> bool:
 	info = regole.info()
 	# M61.7: in inglese i testi del gioco da inglese(), e nome, descrizione e regole brevi dai loro campi _en se ci sono
 	Lingua.imposta_gioco(regole.inglese() if regole.has_method("inglese") else {})
-	if Lingua.en():
+	if Lingua.straniera():
 		for k in ["nome", "descrizione", "regole_brevi"]:
 			if str(info.get(k + "_en", "")) != "":
 				info[k] = info[k + "_en"]
@@ -432,19 +447,24 @@ func _carica_gioco() -> bool:
 	aspetto = JSON.parse_string(FileAccess.get_file_as_string(radice + "%s/aspetto.json" % gioco)) if FileAccess.file_exists(radice + "%s/aspetto.json" % gioco) else {}
 	if aspetto == null:
 		aspetto = {}
-	if Lingua.en():   # M61.7: i nomi delle zone dal dizionario inglese del gioco (i gruppi fatti a mano no: Disponi li salva interi)
+	Suoni.acceso = aspetto.get("audio") is bool and aspetto.audio
+	if Lingua.straniera():   # M61.7: i nomi delle zone dal dizionario inglese del gioco (i gruppi fatti a mano no: Disponi li salva interi)
 		for z in aspetto.get("zone", []):
 			if z is Dictionary and not z.has("origine"):
 				for k in ["etichetta", "titolo"]:
 					if z.get(k) is String:
 						z[k] = Lingua.g(z[k])
-	if aspetto.get("caselle") is Array and not aspetto.has("zone"):   # M13: un gioco fatto solo di caselle
+	var a_dati: bool = aspetto.get("caselle") is Array or (aspetto.get("partita") is Dictionary and str(aspetto.partita.get("tipo", "")) == "carte")
+	if a_dati and not aspetto.has("zone") and regole.has_method("zone_caselle"):   # M13, M81.4: un gioco fatto solo di caselle o di carte a dati
 		aspetto["zone"] = regole.zone_caselle(aspetto)
 	Stile.risorse = aspetto.get("risorse", {})
 	# "carte": {"mazzo": "<id>"} prende il mazzo dal catalogo (componenti/mazzi/mazzi.json); i campi scritti a mano vincono
 	var carte_cfg: Dictionary = regole.carte_complete(aspetto.get("carte", {})) if aspetto.get("carte") is Dictionary else {}
 	Stile.stile_carte = str(carte_cfg.get("stile", "classica"))
 	Stile.carte_finite = bool(carte_cfg.get("finite", false))
+	Stile.carte_a_dati = aspetto.get("partita") is Dictionary and str(aspetto.partita.get("tipo", "")) == "carte" and not carte_cfg.has("stile")
+	var semi_g: Array = aspetto.partita.get("mazzo", {}).get("semi", {}).keys() if Stile.carte_a_dati and aspetto.partita.get("mazzo") is Dictionary and aspetto.partita.mazzo.get("semi") is Dictionary else []
+	Stile.semi_tradizionali = semi_g.all(func(s): return Stile.SEMI_NAP.has(s)) or semi_g.all(func(s): return Stile.SEMI_FR.has(s))
 	var dorso_dati = carte_cfg.get("dorso", {})
 	# "dorso": "asset/carte/dorso.png" (mazzi-digitali.md) vale come {"immagine": …}
 	Stile.dorso = {"immagine": dorso_dati} if dorso_dati is String else (dorso_dati if dorso_dati is Dictionary else {})
@@ -453,6 +473,8 @@ func _carica_gioco() -> bool:
 	# il tema visivo veste il tavolo; gli asset del designer (dorso, immagini delle risorse) vincono sempre
 	Stile.tema_visivo = _tema_forzato if _tema_forzato != "" else str(aspetto.get("tema", ""))
 	_carica_voce_tema()
+	Stile.scegli_veste(_testo_di(aspetto.get("interfaccia")), _testo_di(aspetto.get("materiale")))   # M76: prima di qui il gioco non c'è ancora
+	theme = Stile.tema()
 	if Stile.tema_visivo != "":
 		if str(Stile.dorso.get("immagine", "")) == "" and Stile.da_tema("dorso.png"):
 			Stile.dorso = Stile.dorso.duplicate()
@@ -483,15 +505,48 @@ func _min_max() -> Vector2i:
 
 func _pulisci() -> void:
 	for c in get_children():
-		if c != rete:
+		if c != rete and c != Suoni.nodo:
 			remove_child(c)
 			c.queue_free()
+
+## Un campo dell'aspetto che dev'essere un testo: tutto il resto vale come assente.
+static func _testo_di(v) -> String:
+	return v if v is String else ""
 
 func _sfondo() -> void:
 	_fondo = ColorRect.new()
 	_fondo.color = Stile.ui.bg
 	_fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fondo)
+	_vesti_fondo()
+
+## M76: la trama della veste (o il materiale) sopra il colore piatto, ripetuta.
+func _vesti_fondo() -> void:
+	for c in _fondo.get_children():
+		c.queue_free()
+	var tex := Stile.fondo()
+	if tex:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.stretch_mode = TextureRect.STRETCH_TILE
+		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_fondo.add_child(tr)
+
+## Sul fondo con la trama il testo sta sempre su un pannello: lo mette attorno al contenitore dato, o niente se il fondo è piatto.
+func _su_pannello(padre: Container, dentro: Control, margine: int) -> void:
+	if Stile.fondo() == null:
+		padre.add_child(dentro)
+		return
+	var fuori := MarginContainer.new()
+	fuori.size_flags_horizontal = dentro.size_flags_horizontal
+	for lato in ["left", "top", "right", "bottom"]:
+		fuori.add_theme_constant_override("margin_" + lato, margine)
+	var p := PanelContainer.new()
+	p.theme_type_variation = "Sollevato"
+	padre.add_child(fuori)
+	fuori.add_child(p)
+	p.add_child(dentro)
 
 func _errore(t: String) -> void:
 	_pulisci()
@@ -516,7 +571,7 @@ func _centro() -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	v.custom_minimum_size = Vector2(minf(560, get_viewport_rect().size.x - 40), 0)   # richiesta 34 §6: 20 px di margine sul telefono
-	c.add_child(v)
+	_su_pannello(c, v, 12)
 	return v
 
 # ---------- menu ----------
@@ -825,6 +880,8 @@ func _scala_schermata() -> void:
 
 ## "Tocca a Luca", "Tocca ad Anna": ad davanti a vocale.
 static func _tocca(nome: String) -> String:
+	if Lingua.de():
+		return "Du bist am Zug" if nome == "Du" else "%s ist am Zug" % nome
 	if Lingua.en():   # M61.5: «AI 1's turn», «Your turn»
 		return "Your turn" if nome == "You" else "%s's turn" % nome
 	return ("Tocca ad %s" if nome.substr(0, 1).to_lower() in ["a", "e", "i", "o", "u"] else "Tocca a %s") % nome
@@ -866,7 +923,10 @@ func _menu() -> void:
 	col.add_theme_constant_override("margin_right", 64 if ma.visible else 16 if tel else 20)
 	col.add_theme_constant_override("margin_top", 72 if ma.visible else 24)
 	col.add_theme_constant_override("margin_bottom", 32 if ma.visible else 16)
-	h.add_child(col)
+	if Stile.fondo():   # il pannello ha già il suo margine
+		for lato in ["left", "top", "right", "bottom"]:
+			col.add_theme_constant_override("margin_" + lato, 16 if ma.visible else 0)
+	_su_pannello(h, col, 24 if ma.visible else 8)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 22 if ma.visible else 16)
 	if ma.visible:
@@ -967,7 +1027,7 @@ func _menu() -> void:
 		freccia.add_theme_font_size_override("font_size", apri.get_theme_font_size("font_size"))
 		var metti := func():
 			var fs := apri.get_theme_font_size("font_size")
-			var w := apri.get_theme_font("font").get_string_size(apri.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var w := apri.get_theme_font("font").get_string_size(apri.tr(apri.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x   # il testo tradotto, non quello italiano
 			freccia.reset_size()
 			freccia.position = Vector2(apri.get_theme_stylebox("normal").content_margin_left + w + 6, (apri.size.y - freccia.size.y) / 2)
 			freccia.pivot_offset = freccia.size / 2
@@ -1205,7 +1265,10 @@ func _apri_altro() -> void:
 			b.pressed.connect(func(): pp.hide(); vc[1].call())
 			v.add_child(b)
 		v.add_child(HSeparator.new())
-	for voce in [["Veloce", Stile.veloce, func(on): Stile.veloce = on], ["Vista 3D", _t3.attiva, func(on): Stile.vista3d = on; _t3.imposta(on)], ["Timer", _timer_acceso(), func(on): _accendi_timer(on)]]:
+	var voci_int := [["Veloce", Stile.veloce, func(on): Stile.veloce = on], ["Vista 3D", _t3.attiva, func(on): Stile.vista3d = on; _t3.imposta(on)], ["Timer", _timer_acceso(), func(on): _accendi_timer(on)]]
+	if Suoni.acceso:   # M77: il muto di chi gioca, solo se il gioco ha i suoni
+		voci_int.insert(2, ["Suoni", not Suoni.muto, func(on): Suoni.muto = not on; _ricorda(MUTO, not on)])
+	for voce in voci_int:
 		if str(voce[0]) == "Timer":   # M41.1: il Foglietto sta qui, sopra Timer (non più nella barra)
 			var bf := Button.new()
 			bf.text = "Foglietto"
@@ -1905,6 +1968,7 @@ func _schermo_partita() -> void:
 	alto.theme_type_variation = "Barra"
 	alto.custom_minimum_size.y = 56
 	v.add_child(alto)
+	alto.resized.connect(func(): _sistema_barre.call_deferred())   # finestra allargata o telefono girato
 	var ah := HBoxContainer.new()
 	ah.add_theme_constant_override("separation", 6)
 	alto.add_child(ah)
@@ -1957,7 +2021,13 @@ func _schermo_partita() -> void:
 	riepilogo_box = HBoxContainer.new()
 	riepilogo_box.add_theme_constant_override("separation", 5)
 	riepilogo_box.visible = not tel   # al telefono i contatori non ci stanno: li dice il tavolo
-	ah.add_child(riepilogo_box)
+	_riep_scorre = ScrollContainer.new()   # M81.4: contatori lunghi scorrono invece di spingere i bottoni fuori dallo schermo
+	_riep_scorre.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_riep_scorre.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_riep_scorre.visible = not tel
+	riepilogo_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_riep_scorre.add_child(riepilogo_box)
+	ah.add_child(_riep_scorre)
 	var dopo := Control.new()
 	dopo.custom_minimum_size.x = 6
 	ah.add_child(dopo)
@@ -2004,7 +2074,9 @@ func _schermo_partita() -> void:
 		return regole.vista(s, tavolo.io)
 	tavolo.movimento_ridotto = _movimento_ridotto()
 	tavolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tavolo.resized.connect(_nascondi_pillole)   # al primo disegno il tavolo non ha ancora una misura
 	tavolo.mossa_scelta.connect(_mossa_umana)
+	tavolo.piu_mosse.connect(_scegli_tra)
 	tavolo.puo_modificare = _designer   # M38
 	tavolo.modifica_carta.connect(_apri_modifica)
 	tavolo.evento_finito.connect(_aggiorna)
@@ -2097,9 +2169,16 @@ func _schermo_partita() -> void:
 	basso.theme_type_variation = "Barra"
 	basso.custom_minimum_size.y = 52
 	v.add_child(basso)
+	var bv := VBoxContainer.new()   # M81.4: la seconda riga serve solo quando le mosse non ci stanno accanto al testo
+	bv.add_theme_constant_override("separation", 8)
+	bv.alignment = BoxContainer.ALIGNMENT_CENTER
+	var mb := MarginContainer.new()
+	mb.add_child(bv)
+	basso.add_child(mb)
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 10)
-	basso.add_child(bh)
+	bv.add_child(bh)
+	_riga_stato = bh
 	var sx := Control.new()
 	sx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bh.add_child(sx)
@@ -2155,10 +2234,12 @@ func _schermo_partita() -> void:
 	_bip = AudioStreamPlayer.new()
 	_bip.stream = _suono_turno()
 	add_child(_bip)
+	Suoni.suona("carte-mischia" if aspetto.get("zone", []).any(func(z): return z is Dictionary and str(z.get("tipo", "")) in ["mano", "mazzo", "fila"]) else "plancia-apre")
 	if _tut.is_empty():
 		return
 	# il riquadro del tutorial copre la cronaca (a destra), così non nasconde il tavolo
 	_tut_pannello = PanelContainer.new()
+	_tut_pannello.theme_type_variation = "Foglietto"
 	_tut_pannello.custom_minimum_size = Vector2(300, 0)
 	_tut_pannello.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_tut_pannello.position = Vector2(-300, 70)
@@ -2201,6 +2282,7 @@ func _fine_tutorial() -> void:
 func _nuovo_foglietto() -> void:
 	var gialli := ["#FFF3A8", "#FFD6E0", "#D4F5D0", "#D6E8FF"]
 	var p := PanelContainer.new()
+	p.theme_type_variation = "Foglietto"
 	p.size = Vector2(420, 360)
 	p.position = Vector2(80 + (_foglietti % 5) * 36, 90 + (_foglietti % 5) * 30)
 	var v := VBoxContainer.new()
@@ -2275,6 +2357,7 @@ func _aggiorna() -> void:
 	if partita == null or tavolo == null:
 		return
 	_testi_leggibili.call_deferred()
+	_sistema_barre.call_deferred()
 	var turno: int = partita.di_turno()
 	if modo == "locale" and umani[turno] and turno != chi_guarda and not partita.finita():
 		chi_guarda = turno
@@ -2292,7 +2375,7 @@ func _aggiorna() -> void:
 	if not _storia.is_empty():
 		mio = false
 	tavolo.nomi = _nomi()
-	tavolo.punteggi = regole.punteggi(partita.stato)   # M6: la cornice dei punti
+	tavolo.punteggi = _punti_ora()   # M6: la cornice dei punti
 	tavolo.intenzioni = regole.intenzioni(partita.stato, chi_guarda)
 	_aggiorna_riepilogo()
 	tavolo.aggiorna(regole.vista(partita.stato, chi_guarda), partita.mosse(turno) if mio else [], chi_guarda, mio)
@@ -2388,7 +2471,11 @@ func _aggiorna() -> void:
 			elif str(m.testo) == "Fine turno":
 				_bottone_fine(m, fine_serve)
 			else:
-				Stile.bottone(barra_mosse, Lingua.g(str(m.testo)), _mossa_umana.bind(m), true)
+				# aste: tante offerte, un bottone col solo numero (la frase intera sta nel suggerimento), se no coprono il tavolo
+				var numero: bool = str(m.get("azione", "")) == "offri" and m.has("quante") and senza_zona.size() > 4
+				var b := Stile.bottone(barra_mosse, str(int(m.quante)) if numero else Lingua.g(str(m.testo)), _mossa_umana.bind(m), true)
+				if numero:
+					b.tooltip_text = Lingua.g(str(m.testo))
 		if sovr != "":   # M42.6 (Design): la riga in basso dice la stessa scelta della sovrimpressione
 			_annuncio(sovr.left(1).to_lower() + sovr.substr(1))
 		elif fine_serve:
@@ -2401,6 +2488,41 @@ func _aggiorna() -> void:
 		_annuncio("" if _tempo_reale() else _terza_persona(_minuscola(_cosa_fare(turno))))
 		if not umani[turno] and modo != "online" and not _attesa_ai and not _tempo_reale():
 			_turno_ai()
+
+var _riep_scorre: ScrollContainer
+var _riga_stato: HBoxContainer
+
+## M81.4: le due barre stanno sempre nello schermo. I contatori prendono lo spazio che resta; le mosse stanno in fila accanto al testo
+## e, se non ci stanno, vanno a capo in una riga loro (telefono, o tante scelte come «Prometto 0…8»).
+func _sistema_barre() -> void:
+	if not is_instance_valid(barra_mosse) or not is_instance_valid(_riga_stato) or not is_instance_valid(_riep_scorre):
+		return
+	if _riep_scorre.visible:
+		var ah := _riep_scorre.get_parent() as Control
+		var serve := riepilogo_box.get_combined_minimum_size().x
+		var altri := ah.get_combined_minimum_size().x - _riep_scorre.get_combined_minimum_size().x
+		_riep_scorre.custom_minimum_size.x = clampf(size.x - 40.0 - altri, 0.0, serve)
+	var largo := 0.0
+	for c in barra_mosse.get_children():
+		largo += (c as Control).get_combined_minimum_size().x + 8.0
+	annuncio_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	annuncio_label.custom_minimum_size.x = 0.0
+	var testo := 0.0
+	for c in _riga_stato.get_children():
+		if c != barra_mosse and (c as Control).visible:
+			testo += (c as Control).get_combined_minimum_size().x + 10.0
+	var troppo := testo - (size.x - 40.0)
+	if troppo > 0.0 and annuncio_label.visible:   # telefono: la frase va a capo invece di allargare la barra
+		annuncio_label.custom_minimum_size.x = maxf(80.0, annuncio_label.get_combined_minimum_size().x - troppo)
+		annuncio_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var sotto := largo > 0.0 and largo + testo > size.x - 40.0
+	var casa: Node = _riga_stato.get_parent() if sotto else _riga_stato
+	if barra_mosse.get_parent() != casa:
+		barra_mosse.reparent(casa, false)
+	for lato in ["margin_top", "margin_bottom"]:   # con due righe serve aria dal bordo
+		(_riga_stato.get_parent().get_parent() as Control).add_theme_constant_override(lato, 10 if sotto or annuncio_label.autowrap_mode != TextServer.AUTOWRAP_OFF else 0)
+	barra_mosse.alignment = FlowContainer.ALIGNMENT_CENTER if sotto else FlowContainer.ALIGNMENT_END
+	barra_mosse.custom_minimum_size.x = 0.0 if sotto else maxf(0.0, largo - 8.0)
 
 ## M41.7: Fine turno in basso a destra, pillola inchiostro 48 px (Invio lo preme); quando serve diventa menta
 ## con un alone che pulsa tre volte e poi resta un anello fermo (con movimento ridotto solo l'anello).
@@ -2494,13 +2616,21 @@ func _aggiorna_riepilogo() -> void:
 	effetti_box.visible = not eff.is_empty()
 	effetti_testo.text = "\n".join(eff.map(func(e): return "• %s%s%s" % [(str(e.get("chi", "")) + ": ") if str(e.get("chi", "")) != "" else "", Lingua.g(str(e.get("testo", ""))), (" (%s)" % Lingua.g(str(e.durata))) if str(e.get("durata", "")) != "" else ""] if e is Dictionary else "• " + str(e)))
 
-func _aggiorna_punti() -> void:
-	if _tel_partita and tavolo and tavolo.striscia_attiva():   # M63 §4 (Design): i punti li dice la striscia degli avversari
+## M81.4: in partita i giochi di carte a dati non contano ancora la penalità della mano (a inizio partita sembrava un errore).
+func _punti_ora() -> Array:
+	return regole.punti_in_vista(partita.stato) if regole.has_method("punti_in_vista") else regole.punteggi(partita.stato)
+
+## M63 §4 (Design): al telefono i punti li dice la striscia degli avversari, le pillole in alto spariscono.
+func _nascondi_pillole() -> void:
+	if _tel_partita and tavolo and tavolo.striscia_attiva():
 		punti_box.visible = false
+
+func _aggiorna_punti() -> void:
+	_nascondi_pillole()
 	for c in punti_box.get_children():
 		punti_box.remove_child(c)
 		c.queue_free()
-	var punti: Array = regole.punteggi(partita.stato)
+	var punti: Array = _punti_ora()
 	var mostra: bool = bool(aspetto.get("mostra_punti", true)) or partita.finita()
 	var nomi := _nomi()
 	var piccoli := nomi.size() > 6
@@ -3074,6 +3204,18 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and e.keycode == KEY_Z and (e.ctrl_pressed or e.meta_pressed) and partita != null:
 		_annulla()
 
+## M81.4: più mosse sulla stessa carta: un menu con i nomi delle mosse, accanto al tocco.
+func _scegli_tra(mosse: Array) -> void:
+	var menu := PopupMenu.new()
+	menu.add_theme_font_size_override("font_size", 18)
+	menu.add_theme_constant_override("v_separation", 22)   # voci alte almeno 44: si toccano col dito
+	for i in mosse.size():
+		menu.add_item(Lingua.g(str(mosse[i].get("testo", ""))), i)
+	add_child(menu)
+	menu.popup_hide.connect(menu.queue_free, CONNECT_DEFERRED)
+	menu.id_pressed.connect(func(i: int): _mossa_umana(mosse[i]))
+	menu.popup(Rect2i(Vector2i(get_global_mouse_position()), Vector2i(160, 0)))
+
 ## Tasto destro su un dado: scegli il risultato. La mossa che l'ha tirato si rigioca con quel risultato.
 func _scegli_dado(percorso: String, indice: int, dado: Dictionary) -> void:
 	if modo == "online" or partita == null:
@@ -3108,6 +3250,7 @@ func _tempo_scaduto(_zona: String) -> void:
 			return
 
 func _mostra_regole(scheda := -1) -> void:
+	Suoni.suona("foglio-gira")
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	v.custom_minimum_size = Vector2(432, 0)
@@ -3643,7 +3786,11 @@ func _attendi_online(codice: String) -> void:
 		chi_.text = tr("Al tavolo: ") + ", ".join(posti_s.filter(func(p): return p != null))
 		if not avviata[0] and posti_s.size() and posti_s.all(func(p): return p != null):
 			avviata[0] = true
-			_nuova_partita("online", int(d.seme), posti_s, rete.posto))
+			_nuova_partita("online", int(d.seme), posti_s, rete.posto)
+			# senza turni, o con finestre di risposta di pochi secondi, vedere tardi una mossa la fa perdere: si resta a un secondo.
+			# Senza il sorgente (build intera) non si sa: un secondo anche lì
+			var src: String = (partita.regole.get_script() as GDScript).source_code if partita else ""
+			rete.attesa_massima = 1.0 if _tempo_reale() or src == "" or src.contains("apri_finestra(") else 5.0)
 	rete.mossa_ricevuta.connect(_mossa_remota)
 
 func _mossa_remota(r: Dictionary) -> void:
@@ -3742,7 +3889,7 @@ class Cornice extends Control:
 			for a in 9:
 				var th := PI + k * 0.5 * PI + a / 8.0 * 0.5 * PI
 				pts.append(c[k] + Vector2(cos(th), sin(th)) * 14)
-			draw_colored_polygon(pts, Stile.ui.sunk)
+			draw_colored_polygon(pts, Stile._centro_di(Stile.fondo(), Stile.ui.sunk))
 		var pol := Stile.arrotondato(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), 14.0)
 		pol.append(pol[0])
 		draw_polyline(pol, Stile.ui.border, 1.0, true)

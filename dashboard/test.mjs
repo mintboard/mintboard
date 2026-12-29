@@ -23,7 +23,37 @@ assert.throws(() => senzaNascosti('.claude/settings.json'));
 assert.throws(() => senzaNascosti('fonti/../.claude'));
 assert.throws(() => senzaNascosti('asset\\.git'));
 assert.equal(senzaNascosti('fonti/regole.md'), 'fonti/regole.md');
+{ // nella copia di un gioco, e quindi nei pacchetti e nei link, niente che dica chi li ha ricevuti; i dati del gioco passano
+  const { PRIVATI_DIGITAL } = await import('./server.mjs'), { valoriSicuri } = await import('./public/lib.js');
+  for (const f of ['link.json', 'tracciamento.json', 'controllo.json', 'allenamenti.json', 'da-applicare.json', 'da-applicare-in-corso.json', 'tavolo-vero.json', 'verifica.json', 'anteprima.png']) assert.ok(PRIVATI_DIGITAL.test(f), f);
+  for (const f of ['regole.gd', 'aspetto.json', 'carte.json', 'fogli.json', 'ia.json', 'collegamenti-link.json', 'dorso.png']) assert.ok(!PRIVATI_DIGITAL.test(f), f);
+  // un colore o una misura di un gioco ricevuto non chiude l'attributo SVG; i testi restano interi
+  assert.deepEqual(valoriSicuri({ x: 1, colore: '"><script>', testo: 'l\'uno < "due"', speciali: { 2: { colore: 'red" onload="x' } }, w: ['"'] }), { x: 1, colore: 'script', testo: 'l\'uno < "due"', speciali: { 2: { colore: 'red onload=x' } }, w: [''] });
+  // e la pagina non ha script negli attributi: la regola di sicurezza della pagina li spegnerebbe
+  const fs = await import('node:fs');
+  for (const f of fs.readdirSync('dashboard/public').filter((x) => x.endsWith('.js'))) assert.ok(!/<[a-z][^>`]*\son(?:click|error|load|input|change)=/.test(fs.readFileSync('dashboard/public/' + f, 'utf8')), 'script in un attributo: ' + f);
+}
 console.log('ok sicurezza');
+
+{ // un'esportazione web fermata a metà o incompleta non tocca quella buona (l'esportazione è finta: niente Godot)
+  const fs = await import('node:fs'), os = await import('node:os');
+  const { esportaIntera } = await import('./server.mjs');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-web-')), dir = path.join(tmp, 'motore');
+  const finta = (nomi, testo, extra = {}) => async (indice) => { for (const n of nomi) fs.writeFileSync(path.join(path.dirname(indice), n), testo); return { codice: 0, ucciso: false, testo: '', ...extra }; };
+  const tutti = ['index.html', 'index.js', 'index.wasm', 'index.pck'];
+  const letti = () => fs.readdirSync(dir).sort().map((n) => `${n}=${fs.readFileSync(path.join(dir, n), 'utf8')}`).join(' ');
+  try {
+    await assert.rejects(esportaIntera(dir, finta(['index.js', 'index.pck'], 'a')), /manca index\.html, index\.wasm/);
+    assert.ok(!fs.existsSync(path.join(dir, 'index.pck')), 'la prima esportazione a metà non lascia un motore che sembra pronto');
+    await esportaIntera(dir, finta(tutti, 'b'));
+    const buona = letti();
+    await assert.rejects(esportaIntera(dir, finta(tutti, 'c', { codice: 1, ucciso: true })), /interrotta/);
+    await assert.rejects(esportaIntera(dir, finta(['index.pck'], 'c')), /manca/);
+    assert.equal(letti(), buona, 'quella di prima resta intera');
+    assert.ok(!fs.existsSync(`${dir}.nuovo`), 'niente cartelle di lavoro lasciate');
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  console.log('ok esportazione web intera o niente');
+}
 
 { // sicurezza, 2026-12-23: Markdown, percorsi, Claude Code, codice dei giochi, stanze, indirizzi malformati
   const fs = await import('node:fs'), os = await import('node:os'), http = await import('node:http');
@@ -53,9 +83,9 @@ console.log('ok sicurezza');
     const server = fs.readFileSync('dashboard/server.mjs', 'utf8');
     assert.ok(server.includes("'--setting-sources', ''") && !/'--setting-sources', '[^']/.test(server), 'le impostazioni .claude di un gioco non si caricano');
     // le chiamate pericolose si trovano; i giochi veri non ne hanno
-    for (const c of ['OS.execute("x", [])', 'var o = OS', 'OS . create_process("x", [])', 'OS.shell_open("x")', 'FileAccess.open("C:/x", FileAccess.READ)', 'FileAccess.open(p, FileAccess.READ)', 'FileAccess.open("res://nucleo/x.gd", FileAccess.WRITE)', 'DirAccess.remove_absolute(p)', 'FileAccess.get_file_as_string("res://../../x")', 'load("user://x.gd")', 'load(p)', 'JavaScriptBridge.eval("x")', 'HTTPRequest.new()', 'StreamPeerTCP.new()', 'Engine.get_singleton("O" + "S")', '@tool'])
+    for (const c of ['OS.execute("x", [])', 'var o = OS', 'OS . create_process("x", [])', 'OS.shell_open("x")', 'FileAccess.open("C:/x", FileAccess.READ)', 'FileAccess.open(p, FileAccess.READ)', 'FileAccess.open("res://nucleo/x.gd", FileAccess.WRITE)', 'DirAccess.remove_absolute(p)', 'load("res://".replace("res", "user") + "x.gd")', 'load("res://a" + p)', 'FileAccess.open("user://x.gd", FileAccess.WRITE)', 'FileAccess.open("user://x.gd", 2)', 'f.store_string(t)', 'var f = FileAccess', 'var c = load', 'ResourceLoader.load("user://x.gd")', 'load(get_script().resource_path.get_base_dir() + p)', 'load(get_script().resource_path.replace("res", "user"))', 'FileAccess.get_file_as_string("res://../../x")', 'load("user://x.gd")', 'load(p)', 'JavaScriptBridge.eval("x")', 'HTTPRequest.new()', 'StreamPeerTCP.new()', 'Engine.get_singleton("O" + "S")', '@tool'])
       assert.equal(codicePericoloso('extends RefCounted\n' + c).length, 1, 'non trovata: ' + c);
-    for (const c of ['FileAccess.get_file_as_string((get_script() as Script).resource_path.get_base_dir() + "/carte.json")', 'load(get_script().resource_path.get_base_dir().path_join("politica.gd"))', 'load("res://nucleo/x.gd")', 'FileAccess.open("user://x.json", FileAccess.WRITE)', 'if OS.has_feature("web"): pass'])
+    for (const c of ['FileAccess.get_file_as_string((get_script() as Script).resource_path.get_base_dir() + "/carte.json")', 'load(get_script().resource_path.get_base_dir().path_join("politica.gd"))', 'load("res://nucleo/x.gd")', 'FileAccess.open("user://x.json", FileAccess.READ)', 'if ResourceLoader.exists(p): pass', 'if OS.has_feature("web"): pass'])
       assert.deepEqual(codicePericoloso(c), [], 'falso allarme: ' + c);
     const veri = [...fs.readdirSync('giochi').map((g) => path.join('giochi', g, 'digital', 'regole.gd')), ...fs.readdirSync('digital/giochi').map((g) => path.join('digital/giochi', g, 'regole.gd'))].filter((p) => fs.existsSync(p));
     for (const p of veri) assert.deepEqual(codicePericoloso(fs.readFileSync(p, 'utf8')), [], p);
@@ -89,6 +119,7 @@ console.log('ok sicurezza');
     const a = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'A' })).j, b = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'B' })).j;
     const muovi = (posto, gettone) => chiedi('POST', '/api/stanze/mossa', { id, posto, gettone, n: 0, mossa: {} }).then((x) => x.st);
     assert.deepEqual([await muovi(0), await muovi(0, b.gettone), await muovi(0, a.gettone)], [403, 403, 200]);
+    assert.equal((await chiedi('POST', '/api/stanze/mossa', { id, posto: 0, gettone: a.gettone, n: 1, mossa: { x: 'a'.repeat(5000) } })).st, 413);
     assert.ok(!JSON.stringify((await chiedi('GET', `/api/stanze/stato?id=${id}`)).j).includes(a.gettone), 'i gettoni non si leggono dallo stato');
   } finally {
     if (srv?.exitCode === null) await new Promise((ok) => { srv.once('exit', ok); srv.kill(); });
@@ -774,23 +805,51 @@ console.log('ok conoscenza e template');
   const usate = new Set(fs.readdirSync(pub).filter((n) => n.endsWith('.js')).flatMap((n) => [...fs.readFileSync(path.join(pub, n), 'utf8').matchAll(/\b(?:t|tr)\('([\w.-]+)'/g)].map((m) => m[1])));
   assert.deepEqual([...usate].filter((k) => !T[k]), [], "t('chiave') senza voce in public/lingua.js");
   assert.equal(t('impostazioni'), 'Impostazioni');
+  // tedesco (lingua-de.js): stesse chiavi di T, stessi segnaposto {..}; una voce mancante ripiega sull'inglese, mai sull'italiano
+  const { DE } = await import('./public/lingua-de.js'), { locale, lingua } = await import('./public/lingua.js');
+  const segn = (x) => (String(x).match(/\{\w+\}/g) || []).sort().join();
+  assert.deepEqual(Object.keys(T).filter((k) => !String(DE[k] || '').trim()), [], 'voci senza tedesco in public/lingua-de.js');
+  assert.deepEqual(Object.keys(DE).filter((k) => !T[k]), [], 'voci tedesche che non esistono in T');
+  assert.deepEqual(Object.keys(T).filter((k) => segn(T[k][0]) !== segn(DE[k])), [], 'segnaposto diversi tra italiano e tedesco');
+  // in inglese «Details» non ripete il nome: era già così prima del tedesco
+  assert.deepEqual(Object.keys(T).filter((k) => segn(T[k][0]) !== segn(T[k][1])), ['d.dettagli'], 'segnaposto diversi tra italiano e inglese');
+  const scelta = (l) => { globalThis.localStorage = { getItem: () => l }; return [lingua(), locale(), t('impostazioni')]; };
+  assert.deepEqual(scelta('it'), ['it', 'it-IT', 'Impostazioni']);
+  assert.deepEqual(scelta('en'), ['en', 'en-US', 'Settings']);
+  assert.deepEqual(scelta('de'), ['de', 'de-DE', 'Einstellungen']);
+  assert.deepEqual(scelta('fr'), ['it', 'it-IT', 'Impostazioni']);
+  const tenuta = DE.impostazioni; delete DE.impostazioni;
+  assert.deepEqual(scelta('de'), ['de', 'de-DE', 'Settings'], 'senza la voce tedesca si mostra l\'inglese');
+  DE.impostazioni = tenuta;
+  assert.deepEqual(loc({ nome: 'Mazzo', nome_en: 'Deck', tema: 'Bosco', tema_de: 'Wald', tema_en: 'Forest' }), { nome: 'Deck', tema: 'Wald' }, 'loc in tedesco: _de, se no _en');
+  delete globalThis.localStorage;
   const { linguaTesto, notaLingua } = await import('./server.mjs');   // M61.2: la lingua del messaggio, poi quella dell'interfaccia
   assert.equal(linguaTesto('Make the cost red'), 'en');
   assert.equal(linguaTesto('Aggiungi una carta drago'), 'it');
   assert.equal(linguaTesto('ok'), null);
   assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'en' } }, 'ok'), /in English/);
   assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'en' } }, 'Aggiungi una carta'), /in italiano/);
+  // tedesco: dall'interfaccia e dal messaggio
+  assert.equal(linguaTesto('Mach die Kosten der Karte größer'), 'de');
+  assert.equal(linguaTesto('Füge eine Drachenkarte hinzu'), 'de');
+  assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'de' } }, 'ok'), /in German.*„du“/);
+  assert.match(notaLingua({ headers: {} }, 'Ich möchte eine neue Karte für das Spiel'), /in German/);
+  assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'de' } }, 'Make the cost of this card red'), /in English/);
   if (stub) for (const k of ['window', 'localStorage', 'document']) delete globalThis[k];
-  console.log(`ok lingue: ${Object.keys(T).length} voci it/en, ${usate.size} chiavi usate, nessuna mancante (M61.1)`);
+  console.log(`ok lingue: ${Object.keys(T).length} voci it/en/de, ${usate.size} chiavi usate, nessuna mancante (M61.1)`);
 }
 { // M61.5: la Digital in inglese: ogni tr("…") di tavolo e principale ha la sua voce in lingua.gd, con gli stessi %s / %d
   const dig = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', 'digital', 'interfaccia');
-  const voci = Object.fromEntries([...fs.readFileSync(path.join(dig, 'lingua.gd'), 'utf8').matchAll(/^\t"((?:[^"\\]|\\.)*)": "((?:[^"\\]|\\.)*)",/gm)].map((m) => [m[1], m[2]]));
+  const gd = fs.readFileSync(path.join(dig, 'lingua.gd'), 'utf8');
+  const dizionario = (nome) => { const da = gd.indexOf(`const ${nome} := {`); return Object.fromEntries([...gd.slice(da, gd.indexOf('\n}', da)).matchAll(/^\t"((?:[^"\\]|\\.)*)": "((?:[^"\\]|\\.)*)",/gm)].map((m) => [m[1], m[2]])); };
+  const voci = dizionario('EN'), tedesco = dizionario('DE');
   const usate = ['principale.gd', 'tavolo.gd'].flatMap((f) => [...fs.readFileSync(path.join(dig, f), 'utf8').matchAll(/\b(?:tr|Lingua\.t)\("((?:[^"\\]|\\.)*)"[,)]/g)].map((m) => m[1]));
   assert.deepEqual([...new Set(usate)].filter((k) => !(k in voci)), [], 'tr("…") senza voce in digital/interfaccia/lingua.gd');
   const segni = (s) => (s.match(/%[sd]/g) || []).join();
   assert.deepEqual(Object.keys(voci).filter((k) => segni(k) !== segni(voci[k])), [], 'segnaposti diversi tra italiano e inglese in lingua.gd');
-  console.log(`ok Digital in inglese: ${Object.keys(voci).length} voci, ${new Set(usate).size} tr() con la voce (M61.5)`);
+  assert.deepEqual(Object.keys(tedesco), Object.keys(voci), 'DE ed EN in lingua.gd devono avere le stesse chiavi');
+  assert.deepEqual(Object.keys(tedesco).filter((k) => segni(k) !== segni(tedesco[k])), [], 'segnaposti diversi tra italiano e tedesco in lingua.gd');
+  console.log(`ok Digital in inglese e tedesco: ${Object.keys(voci).length} voci, ${new Set(usate).size} tr() con la voce (M61.5)`);
 }
 { // tutti i regole.gd dei giochi si compilano col nucleo di oggi (M64.1: un nome in comune col nucleo li rompeva in silenzio)
   const { spawnSync } = await import('node:child_process');
@@ -807,6 +866,15 @@ console.log('ok conoscenza e template');
     const lg = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/lingua_gioco.gd'], { encoding: 'utf8', timeout: 120000 });
     assert.match(lg.stdout || '', /LINGUA GIOCO OK/, 'testi del gioco in inglese nella Digital: ' + (lg.stderr || '').split('\n').filter((l) => /LINGUA/.test(l)).join(' · '));
     console.log('ok testi del gioco in inglese nella Digital (M61.7)');
+    const rt = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/rete.gd'], { encoding: 'utf8', timeout: 60000 });
+    assert.match(rt.stdout || '', /ok rete/, 'partita online: ogni quanto si chiedono le mosse'); console.log('ok partita online: un secondo in gioco, al più cinque a tavolo fermo');
+    { // M81.4: un gioco di carte a dati si gioca col mouse, anche quando la stessa carta ha due mosse
+      const zz = 'digital/giochi/zz-carte-dati'; fs.mkdirSync(zz, { recursive: true });
+      fs.copyFileSync('motore-web/prove/giochi/maree/aspetto.json', zz + '/aspetto.json'); fs.writeFileSync(zz + '/regole.gd', 'extends "res://nucleo/carte_dati.gd"\n');
+      const cd = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--audio-driver', 'Dummy', '--path', 'digital', '-s', 'res://test/carte_dati.gd', '--', 'res://giochi/zz-carte-dati'], { encoding: 'utf8', timeout: 60000 });
+      fs.rmSync(zz, { recursive: true, force: true });
+      assert.ok(/^ok carte a dati/m.test(cd.stdout || ''), 'carte a dati: ' + ((cd.stderr || '') + (cd.stdout || '')).slice(-1500));
+    }
     // M68.6: nel link il gioco arriva in user://giochi/<slug>/ e ia.json accanto a regole.gd dà i pesi del Difficile
     const ip = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/ia_pacchetto.gd'], { encoding: 'utf8', timeout: 120000 });
     assert.match(ip.stdout || '', /IA PACCHETTO OK/, 'pesi allenati dal pacchetto del link: ' + (ip.stderr || '').split('\n').filter((l) => /SCRIPT ERROR|Assertion/.test(l)).join(' · '));
@@ -843,6 +911,24 @@ console.log('ok conoscenza e template');
   const gd = fs.readFileSync('digital/interfaccia/principale.gd', 'utf8');
   for (const t of ['chiaro', 'scuro']) assert.ok(gd.includes(fs.readFileSync(`marchio/simbolo-${t}.svg`, 'utf8').trim()), 'simbolo-' + t + ' diverso nella Digital');
   console.log('ok marchio Mintboard nelle pagine web e nella Digital (M65.4)');
+}
+{ // M78.4 (E15): l'inglese aggiunto dal server a regole.gd
+  const { daTradurre, conInglese, vociInglese } = await import('./testi-regole.mjs');
+  const src = 'const C := {"Rosso": 1}\nfunc info() -> Dictionary:\n\treturn {"nome": "Prova", "descrizione": "Gioco breve"}\nfunc f(x):\n\tscrivi("Vai a %s" % x)\n\tscrivi("Pesca %d carte" % x)\n';
+  const d = daTradurre(src, '', ['Mercato', '', null]);
+  assert.deepEqual(d, { campi: { nome: 'Prova', descrizione: 'Gioco breve' }, testi: ['Prova', 'Vai a %s', 'Pesca %d carte', 'Rosso', 'Mercato'] });
+  const T = new Map([['Prova', 'Test'], ['Gioco breve', 'Short "game"\nnow'], ['Vai a %s', 'Go to %s'], ['Pesca %d carte', 'Draw cards'], ['Rosso', 'Red'], ['Mercato', 'Market']]);
+  const uno = conInglese(src, d, T);
+  assert.ok(uno.includes('"descrizione_en": "Short \\"game\\"\\nnow", "descrizione": "Gioco breve"') && /func inglese\(\) -> Dictionary:\n\treturn \{\n\t\t"Prova": "Test",/.test(uno));
+  assert.ok(!vociInglese(uno).has('Pesca %d carte') && vociInglese(uno).size === 4, 'segnaposto diversi: resta l’italiano');
+  assert.deepEqual(daTradurre(uno, src, ['Mercato']), { campi: {}, testi: ['Pesca %d carte'] }, 'quello già tradotto non si rifà');
+  // un testo cambiato si ritraduce, quelli di prima restano; le voci nuove entrano nella funzione che c'è già
+  const due = uno.replace('"descrizione": "Gioco breve"', '"descrizione": "Gioco lungo"').replace('"Vai a %s" %', '"Corri a %s" %'), d2 = daTradurre(due, uno);
+  assert.deepEqual(d2, { campi: { descrizione: 'Gioco lungo' }, testi: ['Corri a %s', 'Pesca %d carte'] });
+  const tre = conInglese(due, d2, new Map([['Gioco lungo', 'Long game'], ['Corri a %s', 'Run to %s']]));
+  assert.ok(tre.includes('"descrizione_en": "Long game"') && !tre.includes('Short') && tre.match(/func inglese/g).length === 1 && vociInglese(tre).get('Corri a %s') === 'Run to %s' && vociInglese(tre).get('Rosso') === 'Red');
+  assert.match(conInglese(src.replace(/\t/g, '    '), d, T), /\n    return \{\n        "Prova": "Test",/, 'file con gli spazi: niente tabulazioni');
+  console.log('ok inglese di regole.gd aggiunto dal server (M78.4, E15)');
 }
 { // M61.7: i testi di regole.gd senza inglese in func inglese(); avviso, non errore (i giochi esistenti si traducono con l'ok del proprietario)
   const { senzaInglese } = await import('./testi-regole.mjs');
@@ -915,6 +1001,66 @@ console.log('ok conoscenza e template');
   for (const [k, x] of Object.entries(P.voci)) assert.ok(['verificato', 'stima'].includes(x.stato) && Number.isFinite(x.valore), `prezzi.json: ${k}`);
   console.log('ok stampa 3D: ricette, limiti e controllo e costi (M73.2-M73.4)');
 }
+{ // M78.2: il filo in breve per le sessioni nuove
+  const { filoBreve } = await import('./server.mjs');
+  const st = [{ ruolo: 'designer', testo: 'uno' }, { ruolo: 'co-designer', testo: 'ok uno' }, { ruolo: 'designer', testo: 'Aggiorna', interna: true }, { ruolo: 'co-designer', testo: 'fatto', file: ['digital/regole.gd'] }];
+  assert.equal(filoBreve(st, true), '- Aggiorna → file: digital/regole.gd');
+  assert.equal(filoBreve(st, false), '- designer: uno\n  co-designer: ok uno');
+  assert.equal(filoBreve(st.slice(0, 2), true) + filoBreve([], false), '');
+}
+{ // un JSON letto mentre si salva è intero: quello di prima o quello nuovo
+  const { scrivi } = await import('./server.mjs');
+  const tmp = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'mb-scrivi-')), p = path.join(tmp, 'carte.json'), grosso = (n) => JSON.stringify({ n, x: 'a'.repeat(400000) });
+  await scrivi(p, grosso(0));
+  let fine = false, letture = 0;
+  const leggi = (async () => { while (!fine) { JSON.parse(await fs.promises.readFile(p, 'utf8')); letture++; } })();
+  for (let i = 1; i <= 40; i++) await Promise.all([scrivi(p, grosso(i)), scrivi(p, grosso(-i))]);
+  fine = true; await leggi;
+  assert.ok(letture > 5 && fs.readdirSync(tmp).length === 1, 'nessuna lettura a metà, nessun file di passaggio rimasto');
+  try {   // un collegamento resta tale: cambia la destinazione, anche se non esisteva
+    const cartella = path.join(tmp, 'utente'), via = path.join(tmp, 'impostazioni.json');
+    fs.mkdirSync(cartella);
+    fs.symlinkSync(path.join('utente', 'impostazioni.json'), via);
+    for (const v of ['1', '2']) {
+      await scrivi(via, v);
+      assert.ok(fs.lstatSync(via).isSymbolicLink() && fs.readFileSync(path.join(cartella, 'impostazioni.json'), 'utf8') === v, 'il collegamento resta');
+    }
+    assert.deepEqual(fs.readdirSync(cartella), ['impostazioni.json']);
+  } catch (e) { if (e.code !== 'EPERM') throw e; console.log('salto scrivi su un collegamento: Windows non permette di crearlo (EPERM)'); }
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+{ // M81.3: riassunto, modello di partenza e domande sulle strategie entrano nel totale del turno dopo, una volta sola
+  const { usoSospeso, conSospesi } = await import('./server.mjs'), os = await import('node:os');
+  const d = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mb-uso-')), 'chat-digital'), u = (crediti, saldo) => ({ input: 10, output: 5, cache_lettura: 0, cache_scrittura: 0, costo_usd: 0.01, costo_turno_usd: 0.01, crediti, saldo });
+  await Promise.all([usoSospeso(d, 'riassunto', u(3, 97)), usoSospeso(d, 'modello', u(2, 95))]);
+  const r = await conSospesi(d, { ...u(20, 75), costo_sessione_usd: 1 });
+  assert.ok(r.crediti === 25 && r.saldo === 75 && r.output === 15 && r.costo_sessione_usd === 1, 'somma, saldo del turno, sessione intatta');
+  assert.deepEqual(r.altri.map((x) => [x.nome, x.crediti]), [['riassunto', 3], ['modello', 2]]);
+  assert.equal((await conSospesi(d, u(20, 55))).crediti, 20, 'contati una volta sola');
+  fs.rmSync(path.dirname(d), { recursive: true, force: true });
+  for (const l of fs.readFileSync('dashboard/server.mjs', 'utf8').matchAll(/[^\n]*(?:', 'insegna', |, 'modello', |, 'riassunto', )\d[^\n]*/g)) assert.ok(/usoSospeso\(/.test(l[0]), 'una chiamata AI fuori dal totale');
+  console.log('ok il totale del turno comprende le chiamate del server (M81.3)');
+}
+{ // pacchetto del link: carte e pezzi a 1024, mappe a 2048, le vesti (margini in pixel) come prima
+  const { misuraWeb } = await import('./server.mjs'), m = (r) => { const x = misuraWeb(r); return [x.larga, x.oltre / 1024]; };
+  for (const r of ['immagini/carte/a.jpg', 'res/componenti/mazzi/d.jpg', 'res/temi/x/ritagli/t.png', 'res/componenti/pezzi/p.png']) assert.deepEqual(m(r), [1024, 40], r);
+  for (const r of ['immagini/mappa.png', 'immagini/carte/pagine/p-1.png', 'res/componenti/tabelloni/t.png', 'asset/finali/x.png']) assert.deepEqual(m(r), [2048, 40], r);
+  assert.deepEqual(m('res/componenti/interfacce/legno/pannello.png'), [2048, 200]);
+  console.log('ok pacchetto del link: immagini a misura di schermo');
+}
+{ // memoria: file grandi sul disco, zip che si gonfiano, stanze con un tetto di byte
+  const { leggiZip } = await import('./estrai.mjs'), { rotteStanze } = await import('./stanze.mjs'), zlib = await import('node:zlib');
+  const dati = zlib.deflateRawSync(Buffer.alloc(3e6)), loc = Buffer.alloc(31), cen = Buffer.alloc(47), fine = Buffer.alloc(22);
+  loc.writeUInt16LE(1, 26); loc[30] = 97; cen.writeUInt32LE(0x02014b50, 0); cen.writeUInt16LE(8, 10); cen.writeUInt32LE(dati.length, 20); cen.writeUInt16LE(1, 28); cen[46] = 97;
+  fine.writeUInt32LE(0x06054b50, 0); fine.writeUInt16LE(2, 10); fine.writeUInt32LE(31 + dati.length, 16);
+  const zip = Buffer.concat([loc, dati, cen, cen, fine]);   // due voci sugli stessi dati: conta il totale
+  assert.equal(leggiZip(zip).a.length, 3e6); assert.throws(() => leggiZip(zip, 5e6), /troppo grande/); assert.throws(() => leggiZip(zip, 1e6), /troppo grande/);
+  const r = rotteStanze(async (x) => Buffer.from(JSON.stringify(x))), apri = async () => { const { id } = await r['POST /api/stanze']({ gioco: 'zz', posti: 1 }); return { id, ...(await r['POST /api/stanze/entra']({ id })), n: 0 }; };
+  const riempi = async (s) => { for (;; s.n++) await r['POST /api/stanze/mossa']({ id: s.id, posto: 0, gettone: s.gettone, n: s.n, mossa: 'x'.repeat(100_000) }); };
+  let aperte = 0, e; do { e = await riempi(await apri()).catch((x) => x); aperte++; } while (e.status === 409 && aperte < 100);
+  assert.ok(e.status === 429 && aperte > 30 && aperte < 40, `il totale delle stanze ha un tetto: ${e.message}, ${aperte}`);
+  console.log('ok memoria: zip e stanze hanno un tetto');
+}
 { // M75: MCP + CLI. L'MCP (stdio) ha 2 strumenti; search trova l'operazione; call la esegue sulla dashboard; AI e cancellazioni chiedono conferma
   const http = await import('node:http');
   const { spawn } = await import('node:child_process');
@@ -942,6 +1088,17 @@ console.log('ok conoscenza e template');
   const sconosciuta = await rpc('tools/call', { name: 'mintboard_call', arguments: { op: 'rm.rf' } });
   assert.ok(sconosciuta.result.isError);
   mcp.kill(); finta.close();
+  const { execFileSync } = await import('node:child_process');
+  const prova = (file, agente) => execFileSync(process.execPath, [file, 'setup', agente, '--dry-run'], { encoding: 'utf8' });
+  const qui = path.resolve('cli/mintboard.mjs');
+  assert.ok(/claude mcp add --scope user mintboard -- node .*mintboard\.mjs"? mcp/.test(prova(qui, 'claude-code')), 'setup Claude Code dalla cartella: niente npx');
+  const cx = prova(qui, 'codex');
+  assert.ok(/codex mcp add mintboard -- node .*mintboard\.mjs"? mcp/.test(cx) && cx.includes(path.join('.agents', 'skills', 'mintboard')), 'setup Codex dalla cartella');
+  const { cp, mkdtemp, rm } = await import('node:fs/promises');
+  const tmp = await mkdtemp(path.join((await import('node:os')).tmpdir(), 'mb-npm-'));
+  await cp('cli', path.join(tmp, 'node_modules', 'mintboard'), { recursive: true });
+  assert.ok(prova(path.join(tmp, 'node_modules', 'mintboard', 'mintboard.mjs'), 'codex').includes(`codex mcp add mintboard -- npx -y mintboard@${JSON.parse(fs.readFileSync('cli/package.json', 'utf8')).version} mcp`), 'setup da npm: registra npx');
+  await rm(tmp, { recursive: true, force: true });
   console.log('ok MCP + CLI: 2 strumenti, ricerca, chiamata e conferma per AI e cancellazioni (M75.1-M75.2)');
 }
 { // M55.1: il percorso del proprietario nell'editor di carte, 3 giri in un browser headless: zero errori in console, nessun blocco oltre 300 ms
@@ -959,4 +1116,76 @@ console.log('ok conoscenza e template');
       console.log(`ok e2e editor di carte: ${r.giri} giri, apertura ${r.tempi.join('/')} ms, nessun errore né blocco${lenti.length ? ` (esportazione: ${lenti.join('; ')})` : ''} (M55.1, ${r.browser})`);
     }
   }
+}
+if (fs.existsSync('digital/componenti/interfacce/interfacce.json')) { // M76: nei pacchetti va solo la veste scelta, e ogni pezzo del catalogo esiste
+  const { pezziVeste } = await import('./server.mjs');
+  assert.deepEqual(await pezziVeste({}), []);
+  assert.deepEqual(await pezziVeste({ interfaccia: 'non-esiste', materiale: '../x' }), []);
+  const legno = await pezziVeste({ interfaccia: 'legno', materiale: 'rovere' });
+  assert.ok(legno.includes('componenti/interfacce/legno/pannello.png') && legno.includes('componenti/interfacce/materiali/rovere.jpg'));
+  assert.ok(legno.every((f) => /interfacce\/(legno\/|materiali\/rovere)/.test(f) && !/anteprima/.test(f)), 'solo i pezzi scelti');
+  const { vestePerTema } = await import('./server.mjs');
+  assert.equal((await vestePerTema('fattoria')).interfaccia, 'legno');
+  assert.deepEqual(await vestePerTema('non-esiste'), {});
+  const bozze = JSON.parse(fs.readFileSync('digital/componenti/interfacce/interfacce.json', 'utf8')).vesti.filter((v) => v.bozza);
+  for (const v of bozze) for (const t of v.temi) assert.notEqual((await vestePerTema(t)).interfaccia, v.id, 'una veste in bozza non si assegna');
+  console.log(`ok vesti: ${legno.length} immagini nel pacchetto, solo quelle scelte (M76.3)`);
+}
+{ // M79.1: il wasm già compresso con brotli, solo a chi lo accetta e solo se non è più vecchio dell'originale
+  const http = await import('node:http'), os = await import('node:os'), { brotliCompressSync } = await import('node:zlib');
+  const { serveFile } = await import('./server.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-br-')), f = path.join(dir, 'index.wasm'), dati = Buffer.alloc(5000, 'godot');
+  fs.writeFileSync(f, dati);
+  const srv = http.createServer((req, res) => serveFile(req, res, null, f, false, true));
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  const chiedi = (h) => new Promise((ok, ko) => http.get({ port: srv.address().port, host: '127.0.0.1', headers: h }, (r) => { const b = []; r.on('data', (x) => b.push(x)); r.on('end', () => ok({ stato: r.statusCode, h: r.headers, corpo: Buffer.concat(b) })); }).on('error', ko));
+  try {
+    const senza = await chiedi({ 'accept-encoding': 'gzip, br' });
+    assert.ok(!senza.h['content-encoding'] && !senza.h.vary && senza.corpo.equals(dati), 'senza .br tutto come prima');
+    const br = brotliCompressSync(dati);
+    fs.writeFileSync(`${f}.br`, br);
+    const con = await chiedi({ 'accept-encoding': 'gzip, deflate, br, zstd' });
+    assert.ok(con.h['content-encoding'] === 'br' && con.corpo.equals(br) && +con.h['content-length'] === br.length && con.h['content-type'] === 'application/wasm' && con.h.vary === 'Accept-Encoding');
+    assert.equal((await chiedi({ 'accept-encoding': 'br', 'if-none-match': con.h.etag })).stato, 304);
+    for (const a of ['gzip', 'br;q=0', 'br;q=0.0', 'gzip, br;q=0, deflate']) {
+      const r = await chiedi({ 'accept-encoding': a });
+      assert.ok(!r.h['content-encoding'] && r.corpo.equals(dati) && r.h.vary === 'Accept-Encoding' && r.h.etag !== con.h.etag, `non lo accetta: ${a}`);
+    }
+    assert.equal((await chiedi({ 'accept-encoding': 'gzip;q=0.5, br;q=0.9' })).h['content-encoding'], 'br');
+    const ieri = new Date(Date.now() - 86400000);
+    fs.utimesSync(`${f}.br`, ieri, ieri);
+    const vecchio = await chiedi({ 'accept-encoding': 'br' });
+    assert.ok(!vecchio.h['content-encoding'] && vecchio.corpo.equals(dati), '.br più vecchio del motore: si ignora');
+    console.log('ok motore web: brotli pronto, assente e vecchio (M79.1)');
+  } finally { srv.closeAllConnections(); srv.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+}
+{ // ogni modello offerto (modelli.json e template) ha i suoi file in git: sul PC c'erano, online no
+  const { spawnSync } = await import('node:child_process');
+  const git = spawnSync('git', ['ls-files', 'digital/giochi'], { encoding: 'utf8' });
+  const ids = JSON.parse(fs.readFileSync('digital/modelli.json', 'utf8')).map((m) => m.id);
+  if (fs.existsSync('template-giochi/catalogo.json')) for (const t of JSON.parse(fs.readFileSync('template-giochi/catalogo.json', 'utf8')).template || []) if (t.modello_digitale) ids.push(t.modello_digitale);
+  if (git.status === 0 && git.stdout) {
+    const tracciati = new Set(git.stdout.split('\n'));
+    for (const id of ids) for (const f of ['regole.gd', 'aspetto.json']) assert.ok(tracciati.has(`digital/giochi/${id}/${f}`), `modello «${id}»: ${f} non è in git, online non ci sarebbe`);
+    console.log(`ok modelli: ${ids.length} voci, tutte con i file in git`);
+  }
+}
+{ // M59.1b: il motore web dei link sta sotto 5 MB: immagini, suoni e modelli del catalogo viaggiano col gioco. Ogni file pesante deve essere escluso dal preset
+  const preset = fs.readFileSync('digital/export_presets.cfg', 'utf8').split('[preset.').find((x) => x.includes('name="Web motore"'));
+  const filtri = preset.match(/exclude_filter="([^"]*)"/)[1].split(',').map((f) => new RegExp(`^${f.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`, 'i'));
+  const dentro = ['componenti', 'temi'].flatMap((d) => fs.readdirSync(`digital/${d}`, { recursive: true }).map((f) => `${d}/${String(f).replace(/\\/g, '/')}`))
+    .filter((f) => /\.(png|jpe?g|webp|svg|ogg|wav|mp3|glb)$/i.test(f) && !filtri.some((r) => r.test(f)));
+  const peso = dentro.reduce((n, f) => n + fs.statSync(`digital/${f}`).size, 0);
+  assert.ok(peso < 1024 * 1024, `il motore web porta ${(peso / 1048576).toFixed(1)} MB di catalogo: escludi in export_presets.cfg ${dentro.slice(0, 5).join(', ')}`);
+  console.log(`ok motore web: ${dentro.length} file del catalogo (${Math.round(peso / 1024)} KB) nel preset (M59.1b)`);
+}
+{
+  // velocità: l'editor di carte legge i modelli in una risposta sola, con tutti i file; il decimale del tavolo vero ha la sua lingua
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs'), srv = readFileSync('dashboard/server.mjs', 'utf8');
+  assert.ok(srv.includes("'GET /api/pacchetti/file'") && readFileSync('dashboard/public/carte.js', 'utf8').includes("'/api/pacchetti/file'"), 'modelli di carta in una richiesta');
+  assert.equal((await import('./public/tavolo-vero.js')).formato(1.5), '1,5');
+  // i prezzi dell'app sono quelli che si pagano davvero (online/ non c'è nella versione pubblica)
+  const app = readFileSync('dashboard/public/app.js', 'utf8');
+  if (existsSync('online/porta/server.mjs')) for (const [, id, cent] of readFileSync('online/porta/server.mjs', 'utf8').matchAll(/^  '?(pro|pro-plus|ultra)'?: \{ nome: '[^']+', centesimi: (\d+), mese: true/gm)) assert.ok(app.includes(`id: '${id}', nome:`) && new RegExp(`id: '${id}'[^\n]*euro: ${cent / 100},`).test(app), `prezzo di ${id} diverso fra app e pagamenti`);
+  console.log('ok velocità dell\'editor e prezzi uguali ai pagamenti');
 }

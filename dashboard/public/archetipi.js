@@ -1,21 +1,21 @@
-import { slugify } from './lib.js';
-/* M53.6: i 10 archetipi di impaginazione. Le posizioni vengono dagli archetipi misurati,
+import { slugify } from './lib.js'; import { t as tr } from './lingua.js';
+/* M53.6: i 10 archetipi di impaginazione. Le posizioni vengono dagli archetipi misurati (contesto/shufflekit-editor.md),
  * la grafica è nostra (specifiche di Design in contesto/piano.md): fondo crema, inchiostro #1E2230, filetti da 2, angoli 10,
  * costo nel cerchio M48, statistiche in riquadro scuro, pillole per tipo, gemma della rarità a rombo, codice del set in basso a destra.
  * Unità 0,1 mm come il resto dell'editor: poker 630 × 880, tarocco 700 × 1200, orizzontale 880 × 630.
  * Ogni archetipo ha la sua palette (1 · 2 · 3 → primario · secondario · fondo) e 3 carte d'esempio coi nostri costi. */
 
-export const FORMATI = { poker: { w: 630, h: 880, nome: 'Poker 63 × 88' }, tarocco: { w: 700, h: 1200, nome: 'Tarocco 70 × 120' }, orizzontale: { w: 880, h: 630, nome: 'Orizzontale 88 × 63' } };
+export const FORMATI = { poker: { w: 630, h: 880, nome: `${tr('x.oggetti.poker')} 63 × 88` }, tarocco: { w: 700, h: 1200, nome: `${tr('x.oggetti.tarocco')} 70 × 120` }, orizzontale: { w: 880, h: 630, nome: `${tr('x.archetipi.orizzontale')} 88 × 63` } };
 // M57.7: i formati di Nuova collezione (misure in decimi di mm, come gli altri); «mm:63x88» è un formato personalizzato
-Object.assign(FORMATI, { bridge: { w: 570, h: 890, nome: 'Bridge 57 × 89' }, mini: { w: 440, h: 630, nome: 'Mini 44 × 63' }, quadrata: { w: 700, h: 700, nome: 'Quadrata 70 × 70' }, grande: { w: 890, h: 1270, nome: 'Grande 89 × 127' } });
+Object.assign(FORMATI, { bridge: { w: 570, h: 890, nome: `${tr('x.oggetti.bridge')} 57 × 89` }, mini: { w: 440, h: 630, nome: `${tr('x.oggetti.mini')} 44 × 63` }, quadrata: { w: 700, h: 700, nome: `${tr('x.oggetti.quadrata')} 70 × 70` }, grande: { w: 890, h: 1270, nome: `${tr('x.oggetti.grande')} 89 × 127` } });
 // M57.8b (richiesta 35 §2): plance, tappetini e segnapunti; «-o» = orizzontale
 Object.assign(FORMATI, { a4: { w: 2100, h: 2970, nome: 'A4 210 × 297' }, 'a4-o': { w: 2970, h: 2100, nome: 'A4 297 × 210' }, a5: { w: 1480, h: 2100, nome: 'A5 148 × 210' }, 'a5-o': { w: 2100, h: 1480, nome: 'A5 210 × 148' },
-  'plancia-q': { w: 2500, h: 2500, nome: 'Quadrata 250 × 250' }, tappetino: { w: 6000, h: 3500, nome: 'Tappetino 600 × 350' }, 'a3-o': { w: 4200, h: 2970, nome: 'A3 420 × 297' }, a3: { w: 2970, h: 4200, nome: 'A3 297 × 420' },
-  mezzo: { w: 3500, h: 3000, nome: 'Mezzo tappetino 350 × 300' }, 'mezzo-v': { w: 3000, h: 3500, nome: 'Mezzo tappetino 300 × 350' }, striscia: { w: 3000, h: 600, nome: 'Striscia 300 × 60' },
-  'bordo-a4': { w: 2970, h: 2100, nome: 'Bordo A4 297 × 210' }, 'bordo-q': { w: 2500, h: 2500, nome: 'Bordo quadrato 250 × 250' } });
+  'plancia-q': { w: 2500, h: 2500, nome: `${tr('x.oggetti.quadrata')} 250 × 250` }, tappetino: { w: 6000, h: 3500, nome: `${tr('x.oggetti.tappetino')} 600 × 350` }, 'a3-o': { w: 4200, h: 2970, nome: 'A3 420 × 297' }, a3: { w: 2970, h: 4200, nome: 'A3 297 × 420' },
+  mezzo: { w: 3500, h: 3000, nome: `${tr('x.oggetti.mezzo')} 350 × 300` }, 'mezzo-v': { w: 3000, h: 3500, nome: `${tr('x.oggetti.mezzo')} 300 × 350` }, striscia: { w: 3000, h: 600, nome: `${tr('x.oggetti.striscia')} 300 × 60` },
+  'bordo-a4': { w: 2970, h: 2100, nome: `${tr('x.oggetti.bordo_a4')} 297 × 210` }, 'bordo-q': { w: 2500, h: 2500, nome: `${tr('x.oggetti.bordo_q')} 250 × 250` } });
 /** «A4 297 × 210» → ['A4', '297 × 210'] */
 export const nomeFormato = (f) => { const m = /^(.*?)\s(\d.*)$/.exec(f.nome); return m ? [m[1], m[2]] : [f.nome, '']; };
-export const formatoMm = (f) => { const m = /^mm:(\d{2,4})x(\d{2,4})$/.exec(String(f || '')); return m && { w: m[1] * 10, h: m[2] * 10, nome: `Personalizzato ${m[1]} × ${m[2]}` }; };
+export const formatoMm = (f) => { const m = /^mm:(\d{2,4})x(\d{2,4})$/.exec(String(f || '')); return m && { w: m[1] * 10, h: m[2] * 10, nome: `${tr('x.archetipi.personalizzato', { w: m[1], h: m[2] })}` }; };
 export const dimFormato = (f) => FORMATI[f] || formatoMm(f) || FORMATI.poker;
 
 const INK = '#1E2230', CREMA = '#F4EFE6', BIANCO = '#FFFFFF', GRIGIO = '#8A8A93';

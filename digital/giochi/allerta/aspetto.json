@@ -1,0 +1,60 @@
+{
+  "versione": 1,
+  "tema": "crisi-moderna",
+  "tavolo": {
+    "colore": "#1E2A36"
+  },
+  "nascosto": false,
+  "mostra_punti": false,
+  "carte": {
+    "stile": "minimale"
+  },
+  "zone": [
+    {
+      "id": "mappa",
+      "tipo": "mappa",
+      "stile": "mondo",
+      "dati": "rete",
+      "x": 0.4,
+      "y": 0.37,
+      "larghezza": 0.76,
+      "altezza": 0.6,
+      "etichetta": "Il mondo"
+    },
+    {
+      "id": "antidoti",
+      "tipo": "fila",
+      "dati": "antidoti_v",
+      "scala": 0.5,
+      "x": 0.89,
+      "y": 0.42,
+      "etichetta": "Antidoti"
+    },
+    {
+      "id": "mazzo",
+      "tipo": "mazzo",
+      "dati": "mazzo",
+      "x": 0.89,
+      "y": 0.62,
+      "etichetta": "Mazzo"
+    },
+    {
+      "id": "altri",
+      "tipo": "plancia",
+      "dati": "plance",
+      "di": "altri",
+      "x": 0.88,
+      "y": 0.04,
+      "larghezza": 0.22,
+      "altezza": 0.12
+    },
+    {
+      "id": "mano",
+      "tipo": "mano",
+      "dati": "mani",
+      "di": "io",
+      "x": 0.36,
+      "y": 0.84
+    }
+  ]
+}

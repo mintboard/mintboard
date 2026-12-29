@@ -2,7 +2,7 @@
 import { t as tr, lingua } from './lingua.js';
 import { esc, slugify } from './lib.js';
 
-const lin = () => (lingua() === 'en' ? 1 : 0);
+const lin = () => (lingua() === 'it' ? 0 : 1);   // nomi [it, en] delle ricette: in tedesco l'inglese
 const IC = {
   ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   avviso: '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>',

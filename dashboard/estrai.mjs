@@ -7,14 +7,17 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { execFile } from 'node:child_process';
 
+const MAX_APERTO = 150 * 1024 * 1024;   // un file piccolo può aprirsi in gigabyte: oltre, non si legge
+const leggiFile = async (f) => { if ((await fs.stat(f)).size > MAX_APERTO) throw new Error('Il file è troppo grande da leggere'); return fs.readFile(f); };
 /** I file di uno zip (docx, odt): nome → Buffer. Legge la directory centrale; metodi 0 (stored) e 8 (deflate). */
-export function leggiZip(buf) {
+export function leggiZip(buf, massimo = MAX_APERTO) {
   let fine = buf.length - 22;
   while (fine >= 0 && buf.readUInt32LE(fine) !== 0x06054b50) fine--;
   if (fine < 0) throw new Error('Non è uno zip valido');
   const n = buf.readUInt16LE(fine + 10);
   let p = buf.readUInt32LE(fine + 16);
   const out = {};
+  let resto = massimo;
   for (let i = 0; i < n; i++) {
     if (buf.readUInt32LE(p) !== 0x02014b50) break;
     const metodo = buf.readUInt16LE(p + 10), compresso = buf.readUInt32LE(p + 20);
@@ -24,7 +27,10 @@ export function leggiZip(buf) {
     const inizio = locale + 30 + buf.readUInt16LE(locale + 26) + buf.readUInt16LE(locale + 28);
     const dati = buf.subarray(inizio, inizio + compresso);
     if (metodo === 0) out[nome] = dati;
-    else if (metodo === 8) out[nome] = zlib.inflateRawSync(dati);
+    else if (metodo === 8) {
+      try { out[nome] = zlib.inflateRawSync(dati, { maxOutputLength: Math.max(1, resto) }); } catch (e) { throw e.code === 'ERR_BUFFER_TOO_LARGE' ? new Error('Il file, aperto, è troppo grande da leggere') : e; }
+      resto -= out[nome].length;
+    }
     p += 46 + lNome + lExtra + lComm;
   }
   return out;
@@ -104,19 +110,19 @@ export async function estraiTesto(file) {
     testo = await esegui(trovaPdftotext(), ['-enc', 'UTF-8', file, '-']);
     pagine = Math.max(1, testo.split('\f').filter((p, i, a) => p.trim() || i < a.length - 1).length);
   } else if (est === '.docx') {
-    const z = leggiZip(await fs.readFile(file));
+    const z = leggiZip(await leggiFile(file));
     if (!z['word/document.xml']) throw new Error('Il file Word non ha il documento');
     testo = testoDocx(z['word/document.xml'].toString('utf8'));
     pagine = Math.max(1, (z['docProps/app.xml']?.toString('utf8').match(/<Pages>(\d+)<\/Pages>/)?.[1] | 0) || Math.ceil(testo.length / 3000));
   } else if (est === '.odt') {
-    const z = leggiZip(await fs.readFile(file));
+    const z = leggiZip(await leggiFile(file));
     testo = testoOdt(z['content.xml']?.toString('utf8') || '');
     pagine = Math.max(1, Math.ceil(testo.length / 3000));
   } else if (est === '.xlsx') {
-    testo = testoXlsx(leggiZip(await fs.readFile(file)));
+    testo = testoXlsx(leggiZip(await leggiFile(file)));
     pagine = Math.max(1, Math.ceil(testo.length / 3000));
   } else if (est === '.pptx') {
-    testo = testoPptx(leggiZip(await fs.readFile(file)));
+    testo = testoPptx(leggiZip(await leggiFile(file)));
     pagine = Math.max(1, (testo.match(/^## Diapositiva/gm) || []).length);
   } else if (['.txt', '.md', '.markdown'].includes(est)) {
     testo = await fs.readFile(file, 'utf8');

@@ -1,0 +1,89 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#5A3A22"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Il banchetto delle volpi",
+    "giocatori": [
+      2,
+      5
+    ],
+    "descrizione": "Scegli un boccone, passa il vassoio e spera che torni qualcosa di buono.",
+    "regole_brevi": "Tutti scelgono in segreto una carta, la scoprono insieme e passano la mano.\nIl verso cambia a ogni portata. Finite le carte si segnano i punti e si sparecchia.\nTre portate. Punti: 5 ogni coppia di Uva, 10 ogni tre Funghi, 1, 2 o 3 per i Formaggi, 6 a chi ha più More, 3 punti la Torta.",
+    "mazzo": {
+      "semi": {
+        "Uva": "#8257A8",
+        "Funghi": "#8A5F41",
+        "Formaggio": "#E8C23F",
+        "More": "#3E6FB5"
+      },
+      "carte": [
+        {
+          "nome": "Uva",
+          "seme": "Uva",
+          "copie": 22
+        },
+        {
+          "nome": "Funghi",
+          "seme": "Funghi",
+          "copie": 22
+        },
+        {
+          "nome": "Caprino",
+          "seme": "Formaggio",
+          "valore": 1,
+          "copie": 8
+        },
+        {
+          "nome": "Pecorino",
+          "seme": "Formaggio",
+          "valore": 2,
+          "copie": 14
+        },
+        {
+          "nome": "Erborinato",
+          "seme": "Formaggio",
+          "valore": 3,
+          "copie": 8
+        },
+        {
+          "nome": "More",
+          "seme": "More",
+          "copie": 22
+        },
+        {
+          "nome": "Torta",
+          "copie": 12,
+          "testo": "3 punti"
+        }
+      ]
+    },
+    "mano": 7,
+    "draft": {
+      "passa": "alterna",
+      "azzera": true
+    },
+    "fine": [
+      {
+        "round": 3
+      }
+    ],
+    "punti": [
+      {
+        "valori": true
+      },
+      {
+        "carta": "Torta",
+        "punti": 3
+      },
+      {
+        "maggioranza": "More",
+        "punti": 6
+      }
+    ]
+  }
+}

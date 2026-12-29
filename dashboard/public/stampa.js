@@ -2,6 +2,7 @@
  * Il PDF è scritto a mano (come pdfDaJpeg): una XObject JPEG a 300 dpi per carta, riusata per tutte le copie; misure in mm.
  * Specifiche di Design: contesto/piano.md, "M49, specifiche di Design". */
 import { esc } from './lib.js';
+import { t } from './lingua.js';
 
 const PT = 72 / 25.4;            // punti PDF per mm
 const DPI = 300;
@@ -10,17 +11,17 @@ const CROCINO = 5;               // crocini esterni lunghi 5 mm, staccati 1 mm d
 export const CARTE_FOGLIO = { A4: [210, 297], Letter: [215.9, 279.4] };
 /** M57.8b: plance, tappetini e segnapunti su A4 o A3 nei due versi, o su una pagina su misura (l'oggetto più abbondanza e margine, per la tipografia). */
 export const FOGLI_OGGETTO = { A4: [210, 297], A4o: [297, 210], A3: [297, 420], A3o: [420, 297] };
-export const NOME_FOGLIO = { A4o: 'A4 orizz.', A3o: 'A3 orizz.', Misura: 'Su misura' };
+export const NOME_FOGLIO = { A4o: t('x.stampa.a4_orizz'), A3o: t('x.stampa.a3_orizz'), Misura: t('x.stampa.su_misura') };
 export const dimFoglio = (foglio, w = 0, h = 0, b = 0) => (foglio === 'Misura' ? [w + 2 * b + 2 * MARGINE, h + 2 * b + 2 * MARGINE] : CARTE_FOGLIO[foglio] || FOGLI_OGGETTO[foglio]);
 /** I fogli in cui l'oggetto w × h mm (più abbondanza b) sta intero, poi Su misura. */
 export const fogliPer = (w, h, b = 0) => [...Object.keys(FOGLI_OGGETTO).filter((k) => { const [pw, ph] = FOGLI_OGGETTO[k]; return w + 2 * b <= pw - 2 * MARGINE && h + 2 * b <= ph - 2 * MARGINE; }), 'Misura'];
 export const FORMATI = [
   { k: 'magic', nome: 'Magic', w: 63, h: 88, bustine: '66 × 91' },
   { k: 'ygo', nome: 'Yu-Gi-Oh', w: 59, h: 86, bustine: '62 × 89' },
-  { k: 'mini-us', nome: 'Mini americano', w: 41, h: 63, bustine: '44 × 67' },
-  { k: 'mini-eu', nome: 'Mini euro', w: 44, h: 68, bustine: '47 × 71' },
-  { k: 'tarocchi', nome: 'Tarocchi', w: 70, h: 120, bustine: '73 × 123' },
-  { k: 'libero', nome: 'Personalizzato' },
+  { k: 'mini-us', nome: t('x.stampa.mini_us'), w: 41, h: 63, bustine: '44 × 67' },
+  { k: 'mini-eu', nome: t('x.stampa.mini_eu'), w: 44, h: 68, bustine: '47 × 71' },
+  { k: 'tarocchi', nome: t('x.stampa.tarocchi'), w: 70, h: 120, bustine: '73 × 123' },
+  { k: 'libero', nome: t('d.personalizzato') },
 ];
 
 /** M50.3: segni di registrazione generici per plotter diversi da Silhouette: tre quadrati pieni da 5 mm a 5 mm dagli angoli
@@ -228,8 +229,8 @@ export function foglioDiProva(foglio = 'A4') {
   L.push([x, y, x + 100, y]);
   for (let i = 0; i <= 100; i++) L.push([x + i, y, x + i, y + (i % 10 === 0 ? 6 : i % 5 === 0 ? 4 : 2.5)]);
   L.push([x, 70, x + 63, 70], [x + 63, 70, x + 63, 158], [x + 63, 158, x, 158], [x, 158, x, 70]);
-  const testi = [{ x: 20, y: 25, size: 14, t: 'Foglio di prova' }, { x: 20, y: 60, size: 9, t: 'Questa linea deve misurare 10 cm esatti col righello.' },
-    { x: 90, y: 90, size: 9, t: 'Questo riquadro: 63 × 88 mm (carta Magic).' }, { x: 90, y: 100, size: 9, t: 'Se misura meno, nella stampa togli «adatta alla pagina»' }, { x: 90, y: 106, size: 9, t: 'e scegli scala 100% (dimensione reale).' }];
+  const testi = [{ x: 20, y: 25, size: 14, t: t('x.stampa.prova') }, { x: 20, y: 60, size: 9, t: t('x.stampa.prova_linea') },
+    { x: 90, y: 90, size: 9, t: t('x.stampa.prova_riquadro') }, { x: 90, y: 100, size: 9, t: t('x.stampa.prova_meno') }, { x: 90, y: 106, size: 9, t: t('x.stampa.prova_scala') }];
   for (let i = 0; i <= 10; i++) testi.push({ x: x + i * 10 - 1, y: y + 11, size: 7, t: String(i) });
   return scriviPdf([{ linee: L, testi }], pw, ph, []);
 }
@@ -274,25 +275,25 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
   const opzioni = () => {
     const G0 = griglia({ foglio: o.foglio, ...mis(), b: 0 });
     if (oggetto) return `<div class="seg st-seg">${fogliPer(oggetto.w, oggetto.h, o.b).map((k) => `<button type="button" data-foglio="${k}" aria-pressed="${o.foglio === k}">${NOME_FOGLIO[k] || k}</button>`).join('')}</div>
-        <p class="hint">${oggetto.w} × ${oggetto.h} mm, a misura reale${o.foglio === 'Misura' ? ' su una pagina della sua misura (per la tipografia)' : ''}</p>
-        <div class="st-opz"><label class="st-int"><input type="checkbox" role="switch" data-abb${o.b ? ' checked' : ''}><span>Abbondanza 3 mm</span></label>${interruttore('grigio', 'Bianco e nero')}</div>`;
+        <p class="hint">${t('x.stampa.misura_reale', { w: oggetto.w, h: oggetto.h })}${o.foglio === 'Misura' ? t('x.stampa.pagina_sua') : ''}</p>
+        <div class="st-opz"><label class="st-int"><input type="checkbox" role="switch" data-abb${o.b ? ' checked' : ''}><span>${t('x.stampa.abbondanza')}</span></label>${interruttore('grigio', t('x.stampa.bn'))}</div>`;
     return `<div class="seg st-seg">${Object.keys(CARTE_FOGLIO).map((k) => `<button type="button" data-foglio="${k}" aria-pressed="${o.foglio === k}">${k}</button>`).join('')}</div>
         <div class="st-pillole">${FORMATI.map((x) => `<button type="button" class="ce-pill${o.formato === x.k ? ' attiva' : ''}" data-formato="${x.k}">${x.nome}${x.w ? ` <span class="mono">${x.w}×${x.h}</span>` : ''}</button>`).join('')}</div>
-        ${o.formato === 'libero' ? `<div class="st-libero"><label>L <input type="number" min="20" max="200" step="0.5" value="${o.w}" data-mm="w"> mm</label><label>A <input type="number" min="20" max="280" step="0.5" value="${o.h}" data-mm="h"> mm</label></div>` : ''}
-        ${Math.abs(mis().w / mis().h / (63 / 88) - 1) > 0.03 ? '<p class="hint st-prop">Proporzioni diverse dalla carta: i bordi vengono tagliati</p>' : ''}
-        <p class="hint">${G0.posti.length} per foglio${G0.posti.length ? ` (${G0.cols}×${G0.righe})` : ' : la carta non sta nel foglio'}${o.b ? ` · con abbondanza ${per()}` : ''}${mis().bustine ? ` · bustine ${mis().bustine} mm` : ''}</p>
+        ${o.formato === 'libero' ? `<div class="st-libero"><label>${t('x.stampa.larg_l')} <input type="number" min="20" max="200" step="0.5" value="${o.w}" data-mm="w"> mm</label><label>${t('x.stampa.alt_a')} <input type="number" min="20" max="280" step="0.5" value="${o.h}" data-mm="h"> mm</label></div>` : ''}
+        ${Math.abs(mis().w / mis().h / (63 / 88) - 1) > 0.03 ? `<p class="hint st-prop">${t('x.stampa.proporzioni')}</p>` : ''}
+        <p class="hint">${t('x.stampa.per_foglio', { n: G0.posti.length })}${G0.posti.length ? ` (${G0.cols}×${G0.righe})` : t('x.stampa.non_sta')}${o.b ? t('x.stampa.con_abb', { n: per() }) : ''}${mis().bustine ? t('x.stampa.bustine', { x: mis().bustine }) : ''}</p>
         <div class="st-opz">
-          ${interruttore('duplex', 'Fronte e retro', o.duplex ? `<label class="st-int st-sotto"><input type="checkbox" role="switch" data-o="corto"${o.corto ? ' checked' : ''}><span>Gira sul lato corto</span></label>${visibili().some((c) => c.retro) ? `<p class="hint st-sotto st-lungo">Carte a due facce: stampa fronte/retro, lato ${o.corto ? 'corto' : 'lungo'}. Le carte a una faccia hanno il dorso del mazzo.</p>` : ''}` : '')}
-          ${interruttore('grigio', 'Bianco e nero')}
-          <label class="st-int"><input type="checkbox" role="switch" data-abb${o.b ? ' checked' : ''}><span>Abbondanza 3 mm</span></label>
+          ${interruttore('duplex', t('x.stampa.fronte_retro'), o.duplex ? `<label class="st-int st-sotto"><input type="checkbox" role="switch" data-o="corto"${o.corto ? ' checked' : ''}><span>${t('x.stampa.lato_corto')}</span></label>${visibili().some((c) => c.retro) ? `<p class="hint st-sotto st-lungo">${o.corto ? t('x.stampa.due_facce_corto') : t('x.stampa.due_facce_lungo')}</p>` : ''}` : '')}
+          ${interruttore('grigio', t('x.stampa.bn'))}
+          <label class="st-int"><input type="checkbox" role="switch" data-abb${o.b ? ' checked' : ''}><span>${t('x.stampa.abbondanza')}</span></label>
         </div>
-        <fieldset class="st-linee"><legend>Linee</legend>
-          ${interruttore('crocini', 'Crocini di taglio')}
-          ${interruttore('guide', 'Guide fino al bordo')}
-          <div class="seg st-seg" aria-label="Spessore">${[['sottile', 'Sottile'], ['medio', 'Medio'], ['spesso', 'Spesso']].map(([k, n]) => `<button type="button" data-lin="spessore" data-v="${k}" aria-pressed="${o.spessore === k}">${n}</button>`).join('')}</div>
-          <div class="seg st-seg" aria-label="Colore delle guide">${[['grigio', 'Grigio'], ['nero', 'Nero'], ['cobalto', 'Cobalto']].map(([k, n]) => `<button type="button" data-lin="colore" data-v="${k}" aria-pressed="${o.colore === k}">${n}</button>`).join('')}</div>
+        <fieldset class="st-linee"><legend>${t('x.stampa.linee')}</legend>
+          ${interruttore('crocini', t('x.stampa.crocini'))}
+          ${interruttore('guide', t('x.stampa.guide'))}
+          <div class="seg st-seg" aria-label="${t('x.stampa.spessore')}">${[['sottile', t('x.stampa.sottile')], ['medio', t('x.stampa.medio')], ['spesso', t('x.stampa.spesso')]].map(([k, n]) => `<button type="button" data-lin="spessore" data-v="${k}" aria-pressed="${o.spessore === k}">${n}</button>`).join('')}</div>
+          <div class="seg st-seg" aria-label="${t('x.stampa.colore_guide')}">${[['grigio', t('dv.c.grigio')], ['nero', t('dv.c.nero')], ['cobalto', t('x.stampa.cobalto')]].map(([k, n]) => `<button type="button" data-lin="colore" data-v="${k}" aria-pressed="${o.colore === k}">${n}</button>`).join('')}</div>
         </fieldset>
-        <p class="st-avviso" role="note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Stampa al 100% (scala reale), senza «adatta alla pagina», o ${oggetto ? 'la stampa esce più piccola' : 'le carte escono più piccole'}. Carta consigliata 250-300 g/m². <a href="#" data-prova>Foglio di prova</a></span></p>`;
+        <p class="st-avviso" role="note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${oggetto ? t('x.stampa.avviso_ogg') : t('x.stampa.avviso_carte')} <a href="#" data-prova>${t('x.stampa.prova')}</a></span></p>`;
   };
   const disegna = () => {
     if (!oggetto) localStorage.setItem('reiner.stampa', JSON.stringify({ foglio: o.foglio, formato: o.formato, w: o.w, h: o.h, guide: o.guide, spessore: o.spessore, colore: o.colore, plotter: o.plotter }));
@@ -303,17 +304,17 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
     const nSil = postiSilhouette(griglia(opz())).length;
     dlg.innerHTML = `<form method="dialog" class="st">
       <div class="st-sx">
-        <header class="st-testa"><h2>Stampa</h2></header>
-        <div class="seg st-seg">${[['tutto', 'Tutte'], ['selezionate', `Selezionate (${selezionate.size})`], ['questa', 'Questa']].map(([k, n]) => `<button type="button" data-modo="${k}" aria-pressed="${modo === k}"${(k === 'selezionate' && !selezionate.size) || (k === 'questa' && !questa) ? ' disabled' : ''}>${n}</button>`).join('')}</div>
-        <ul class="st-lista">${visibili().map((c) => `<li${c.src ? '' : ' class="senza"'}><img src="${esc(c.mini || (typeof c.src === 'string' ? c.src : ''))}" alt=""><span title="${esc(c.nome)}">${esc(c.nome)}${c.src ? '' : ' <i>senza immagine: salvala</i>'}</span><span class="st-q"><button type="button" data-q="${esc(c.id)}" data-d="-1" aria-label="Una copia in meno">−</button><b>${quante[c.id] || 0}</b><button type="button" data-q="${esc(c.id)}" data-d="1" aria-label="Una copia in più">+</button></span></li>`).join('')}</ul>
-        <p class="st-tot">${nc} ${(oggetto?.nomi || ['carta', 'carte'])[nc === 1 ? 0 : 1]} · ${nf} ${nf === 1 ? 'foglio' : 'fogli'}${pag ? ' · disposte a mano' : ''}</p>
+        <header class="st-testa"><h2>${t('d.stampa')}</h2></header>
+        <div class="seg st-seg">${[['tutto', t('d.tutte')], ['selezionate', t('x.stampa.selezionate', { n: selezionate.size })], ['questa', t('x.stampa.questa')]].map(([k, n]) => `<button type="button" data-modo="${k}" aria-pressed="${modo === k}"${(k === 'selezionate' && !selezionate.size) || (k === 'questa' && !questa) ? ' disabled' : ''}>${n}</button>`).join('')}</div>
+        <ul class="st-lista">${visibili().map((c) => `<li${c.src ? '' : ' class="senza"'}><img src="${esc(c.mini || (typeof c.src === 'string' ? c.src : ''))}" alt=""><span title="${esc(c.nome)}">${esc(c.nome)}${c.src ? '' : ` <i>${t('x.stampa.senza_img')}</i>`}</span><span class="st-q"><button type="button" data-q="${esc(c.id)}" data-d="-1" aria-label="${t('x.stampa.copia_meno')}">−</button><b>${quante[c.id] || 0}</b><button type="button" data-q="${esc(c.id)}" data-d="1" aria-label="${t('x.stampa.copia_piu')}">+</button></span></li>`).join('')}</ul>
+        <p class="st-tot">${nc} ${(oggetto?.nomi || [t('fg.carta'), t('x.stampa.carte')])[nc === 1 ? 0 : 1]} · ${nf} ${nf === 1 ? t('x.stampa.foglio_min') : t('x.stampa.fogli_min')}${pag ? t('x.stampa.a_mano') : ''}</p>
         ${opzioni()}
-        <div class="st-azioni" data-azioni><button type="button" class="btn ghost" data-silhouette${nc && nSil && !o.duplex ? '' : ' disabled'} title="${o.duplex ? 'Print & Cut stampa solo il fronte: spegni Fronte e retro' : !nSil ? 'Con questo formato gli angoli dei segni di registrazione non restano liberi' : 'Un SVG per foglio: carte e linee di taglio su due livelli; i segni di registrazione li aggiunge Silhouette Studio'}">Esporta per Silhouette</button><button type="button" class="btn ghost" data-editor${per() && seq.length ? '' : ' disabled'}>Disponi a mano</button><button type="button" class="btn ink" data-pdf${nc && per() ? '' : ' disabled'}>Scarica PDF</button></div>
-        ${nSil && !o.duplex ? `<p class="hint st-sil">Silhouette: ${nSil} per foglio, gli angoli restano liberi per i segni di registrazione</p>` : ''}
+        <div class="st-azioni" data-azioni><button type="button" class="btn ghost" data-silhouette${nc && nSil && !o.duplex ? '' : ' disabled'} title="${o.duplex ? t('x.stampa.sil_duplex') : !nSil ? t('x.stampa.sil_angoli') : t('x.stampa.sil_info')}">${t('x.stampa.esporta_sil')}</button><button type="button" class="btn ghost" data-editor${per() && seq.length ? '' : ' disabled'}>${t('x.stampa.disponi')}</button><button type="button" class="btn ink" data-pdf${nc && per() ? '' : ' disabled'}>${t('x.stampa.scarica_pdf')}</button></div>
+        ${nSil && !o.duplex ? `<p class="hint st-sil">${t('x.stampa.sil_nota', { n: nSil })}</p>` : ''}
         <div class="st-barra" data-barra hidden><span data-barra-t></span><progress max="1" value="0"></progress></div>
       </div>
-      <div class="st-dx"><button class="btn ghost icon st-chiudi" value="chiudi" aria-label="Chiudi" title="Chiudi (Esc)">×</button>
-        <div class="st-nav"><button type="button" class="btn ghost small icon" data-pag="-1" aria-label="Foglio precedente"${pagina > 0 ? '' : ' disabled'}>‹</button><span>Foglio ${out.length ? Math.floor(pagina / (o.duplex ? 2 : 1)) + 1 : 0} di ${nf}${out[pagina] ? ` · <b>${out[pagina].lato === 'fronte' ? 'Fronte' : 'Retro'}</b>` : ''}</span><button type="button" class="btn ghost small icon" data-pag="1" aria-label="Foglio successivo"${pagina < out.length - 1 ? '' : ' disabled'}>›</button></div>
+      <div class="st-dx"><button class="btn ghost icon st-chiudi" value="chiudi" aria-label="${t('lk.chiudi')}" title="${t('lk.chiudi')} (Esc)">×</button>
+        <div class="st-nav"><button type="button" class="btn ghost small icon" data-pag="-1" aria-label="${t('x.stampa.foglio_prec')}"${pagina > 0 ? '' : ' disabled'}>‹</button><span>${t('x.stampa.foglio_i_di', { i: out.length ? Math.floor(pagina / (o.duplex ? 2 : 1)) + 1 : 0, n: nf })}${out[pagina] ? ` · <b>${out[pagina].lato === 'fronte' ? t('d.fronte') : t('d.retro')}</b>` : ''}</span><button type="button" class="btn ghost small icon" data-pag="1" aria-label="${t('x.stampa.foglio_succ')}"${pagina < out.length - 1 ? '' : ' disabled'}>›</button></div>
         <div class="st-tela" data-anteprima></div>
       </div></form>`;
     anteprima(out[pagina]);
@@ -331,31 +332,31 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
     const casella = (id, pi, i) => {
       const p = G.posti[i], s = `${pi}:${i}`;
       return `<div class="se-slot${id ? ' piena' : ''}${sel.has(s) ? ' scelta' : ''}" data-slot="${s}" style="left:${p.x * K}px;top:${p.y * K}px;width:${p.w * K}px;height:${p.h * K}px">${id
-        ? `<img src="${esc(url(id))}" alt="${esc(perId.get(id)?.nome || '')}" draggable="false"><button type="button" class="se-x" data-svuota="${s}" aria-label="Svuota la casella">×</button>`
-        : `<button type="button" class="se-piu" data-piu="${s}" aria-label="${oggetto ? 'Metti qui' : 'Metti una carta'}">+</button>`}${piu === s ? `<div class="se-pop" role="menu">${mancano.length ? mancano.map((c) => `<button type="button" role="menuitem" data-metti="${esc(c.id)}" data-a="${s}"><img src="${esc(url(c.id))}" alt="">${esc(c.nome)}</button>`).join('') : `<p class="hint">${oggetto ? 'Già tutto disposto' : 'Tutte le carte sono già disposte'}</p>`}</div>` : ''}</div>`;
+        ? `<img src="${esc(url(id))}" alt="${esc(perId.get(id)?.nome || '')}" draggable="false"><button type="button" class="se-x" data-svuota="${s}" aria-label="${t('x.stampa.svuota_casella')}">×</button>`
+        : `<button type="button" class="se-piu" data-piu="${s}" aria-label="${oggetto ? t('x.stampa.metti_qui') : t('x.stampa.metti_carta')}">+</button>`}${piu === s ? `<div class="se-pop" role="menu">${mancano.length ? mancano.map((c) => `<button type="button" role="menuitem" data-metti="${esc(c.id)}" data-a="${s}"><img src="${esc(url(c.id))}" alt="">${esc(c.nome)}</button>`).join('') : `<p class="hint">${oggetto ? t('x.stampa.tutto_disposto') : t('x.stampa.tutte_disposte')}</p>`}</div>` : ''}</div>`;
     };
     dlg.innerHTML = `<div class="se">
-      <header class="se-testa"><button type="button" class="btn ghost small" data-indietro>← Stampa</button><b>${esc(titolo)}</b><span class="se-sp"></span>
-        <button type="button" class="btn ghost small icon" data-annulla aria-label="Annulla (Ctrl+Z)" title="Annulla (Ctrl+Z)"${storia.length ? '' : ' disabled'}>↶</button><button type="button" class="btn ghost small icon" data-ripeti aria-label="Ripeti (Ctrl+Y)" title="Ripeti (Ctrl+Y)"${futuro.length ? '' : ' disabled'}>↷</button>
-        ${o.plotter ? `<span class="hint se-plotter">Plotter: ${PLOTTER[o.plotter]}</span>` : ''}<button type="button" class="btn ink" data-pdf${pag.flat().some(Boolean) ? '' : ' disabled'}>Scarica PDF</button>
-        <details class="se-menu se-esporta"><summary class="btn ghost small icon" aria-label="Altre uscite">⋯</summary><div role="menu">
-          <button type="button" data-silhouette${o.duplex ? ' disabled' : ''}>Esporta per Silhouette</button>
-          <button type="button" data-taglio="cricut">File di taglio per Cricut (SVG)</button>
-          <button type="button" data-taglio="brother">File di taglio per Brother ScanNCut (SVG)</button>
-          <button type="button" data-taglio="dxf">File di taglio DXF (altri plotter)</button>
-          <label class="st-int se-segni"><input type="checkbox" role="switch" data-o="segni"${o.segni ? ' checked' : ''}><span>Segni di registrazione generici</span></label>
+      <header class="se-testa"><button type="button" class="btn ghost small" data-indietro>← ${t('d.stampa')}</button><b>${esc(titolo)}</b><span class="se-sp"></span>
+        <button type="button" class="btn ghost small icon" data-annulla aria-label="${t('d.annulla_ctrl_z')}" title="${t('d.annulla_ctrl_z')}"${storia.length ? '' : ' disabled'}>↶</button><button type="button" class="btn ghost small icon" data-ripeti aria-label="${t('x.stampa.ripeti_y')}" title="${t('x.stampa.ripeti_y')}"${futuro.length ? '' : ' disabled'}>↷</button>
+        ${o.plotter ? `<span class="hint se-plotter">Plotter: ${PLOTTER[o.plotter]}</span>` : ''}<button type="button" class="btn ink" data-pdf${pag.flat().some(Boolean) ? '' : ' disabled'}>${t('x.stampa.scarica_pdf')}</button>
+        <details class="se-menu se-esporta"><summary class="btn ghost small icon" aria-label="${t('x.stampa.altre_uscite')}">⋯</summary><div role="menu">
+          <button type="button" data-silhouette${o.duplex ? ' disabled' : ''}>${t('x.stampa.esporta_sil')}</button>
+          <button type="button" data-taglio="cricut">${t('x.stampa.taglio_cricut')}</button>
+          <button type="button" data-taglio="brother">${t('x.stampa.taglio_brother')}</button>
+          <button type="button" data-taglio="dxf">${t('x.stampa.taglio_dxf')}</button>
+          <label class="st-int se-segni"><input type="checkbox" role="switch" data-o="segni"${o.segni ? ' checked' : ''}><span>${t('x.stampa.segni_generici')}</span></label>
         </div></details></header>
       <aside class="se-sx">
-        <input type="search" class="se-cerca" data-cerca placeholder="${oggetto ? 'Cerca per nome' : 'Cerca una carta'}" value="${esc(cerca)}">
-        <ul class="se-carte">${vis.map((c) => { const n = posate(c.id), q = quante[c.id] || 0; return `<li data-carta="${esc(c.id)}" title="${esc(c.nome)}" data-nome="${esc(c.nome.toLowerCase())}"${cerca && !c.nome.toLowerCase().includes(cerca) ? ' hidden' : ''}><img src="${esc(url(c.id))}" alt="" draggable="false"><span title="${esc(c.nome)}">${esc(c.nome)}</span><span class="se-cont${q && n >= q ? ' fatto' : ''}">${q && n >= q ? '✓ ' : ''}${n} / ${q}</span><span class="st-q"><button type="button" data-q="${esc(c.id)}" data-d="-1" aria-label="Una copia in meno">−</button><button type="button" data-q="${esc(c.id)}" data-d="1" aria-label="Una copia in più">+</button></span></li>`; }).join('')}</ul>
-        <button type="button" class="btn ghost se-riempi" data-riempi>Riempi automaticamente</button>
+        <input type="search" class="se-cerca" data-cerca placeholder="${oggetto ? t('x.stampa.cerca_nome') : t('x.stampa.cerca_carta')}" value="${esc(cerca)}">
+        <ul class="se-carte">${vis.map((c) => { const n = posate(c.id), q = quante[c.id] || 0; return `<li data-carta="${esc(c.id)}" title="${esc(c.nome)}" data-nome="${esc(c.nome.toLowerCase())}"${cerca && !c.nome.toLowerCase().includes(cerca) ? ' hidden' : ''}><img src="${esc(url(c.id))}" alt="" draggable="false"><span title="${esc(c.nome)}">${esc(c.nome)}</span><span class="se-cont${q && n >= q ? ' fatto' : ''}">${q && n >= q ? '✓ ' : ''}${n} / ${q}</span><span class="st-q"><button type="button" data-q="${esc(c.id)}" data-d="-1" aria-label="${t('x.stampa.copia_meno')}">−</button><button type="button" data-q="${esc(c.id)}" data-d="1" aria-label="${t('x.stampa.copia_piu')}">+</button></span></li>`; }).join('')}</ul>
+        <button type="button" class="btn ghost se-riempi" data-riempi>${t('x.stampa.riempi')}</button>
       </aside>
       <main class="se-pagine" data-pagine>
-        ${pag.map((ids, pi) => `<section class="se-pagina"><header><span>Pagina ${pi + 1}</span><details class="se-menu"><summary aria-label="Azioni della pagina">⋯</summary><div role="menu"><button type="button" data-pg="duplica" data-p="${pi}">Duplica pagina</button><button type="button" data-pg="svuota" data-p="${pi}">Svuota pagina</button><button type="button" data-pg="elimina" data-p="${pi}"${pag.length > 1 ? '' : ' disabled'}>Elimina pagina</button></div></details></header>
+        ${pag.map((ids, pi) => `<section class="se-pagina"><header><span>${t('x.stampa.pagina_n', { n: pi + 1 })}</span><details class="se-menu"><summary aria-label="${t('x.stampa.azioni_pagina')}">⋯</summary><div role="menu"><button type="button" data-pg="duplica" data-p="${pi}">${t('x.stampa.duplica_pagina')}</button><button type="button" data-pg="svuota" data-p="${pi}">${t('x.stampa.svuota_pagina')}</button><button type="button" data-pg="elimina" data-p="${pi}"${pag.length > 1 ? '' : ' disabled'}>${t('x.stampa.elimina_pagina')}</button></div></details></header>
           <div class="se-foglio" style="width:${G.pw * K}px;height:${G.ph * K}px"><svg class="se-linee" viewBox="0 0 ${G.pw} ${G.ph}" aria-hidden="true">${svgTratti(T(), 0.3)}${segni().map((q) => `<rect x="${q.x}" y="${q.y}" width="${q.s}" height="${q.s}"/>`).join('')}</svg>${ids.map((id, i) => casella(id, pi, i)).join('')}</div></section>`).join('')}
-        <button type="button" class="btn ghost se-add" data-addpag>+ Aggiungi pagina</button>
+        <button type="button" class="btn ghost se-add" data-addpag>+ ${t('x.stampa.aggiungi_pagina')}</button>
       </main>
-      <div class="se-zoom"><button type="button" data-zoom="-1" aria-label="Riduci">−</button><span>${Math.round(zoom * 100)}%</span><button type="button" data-zoom="1" aria-label="Ingrandisci">+</button></div>
+      <div class="se-zoom"><button type="button" data-zoom="-1" aria-label="${t('d.riduci')}">−</button><span>${Math.round(zoom * 100)}%</span><button type="button" data-zoom="1" aria-label="${t('x.stampa.ingrandisci')}">+</button></div>
       <aside class="se-dx">${opzioni()}<div class="st-barra" data-barra hidden><span data-barra-t></span><progress max="1" value="0"></progress></div></aside>
     </div>`;
     const nuovo = dlg.querySelector('[data-pagine]'); [nuovo.scrollTop, nuovo.scrollLeft] = sc;
@@ -440,17 +441,17 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
     const g0 = ++gen, box = dlg.querySelector('[data-anteprima]'), G = griglia(opz());
     const linee = pg && pg.lato === 'fronte' ? T() : [];
     const img = async (c) => (pg.lato === 'retro' ? (await prepara(await dorsoDi(c), c.w, c.h, o.b, o.grigio)).url : (await prepara(await srcDi(c.c), c.w, c.h, o.b, o.grigio)).url);
-    const svg = (imgs) => `<svg viewBox="0 0 ${G.pw} ${G.ph}" class="st-foglio"${G.pw > G.ph ? ' style="width:100%;height:auto"' : ''} role="img" aria-label="Anteprima del foglio"><rect width="${G.pw}" height="${G.ph}" fill="#FFFFFF"/>${(pg?.carte || []).map((c, i) => (imgs[i] ? `<image href="${imgs[i]}" x="${c.x - o.b}" y="${c.y - o.b}" width="${c.w + 2 * o.b}" height="${c.h + 2 * o.b}" preserveAspectRatio="none"/>` : `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="#E6E6EA"/>`)).join('')}${svgTratti(linee, 0.3)}</svg>`;
+    const svg = (imgs) => `<svg viewBox="0 0 ${G.pw} ${G.ph}" class="st-foglio"${G.pw > G.ph ? ' style="width:100%;height:auto"' : ''} role="img" aria-label="${t('x.stampa.anteprima_foglio')}"><rect width="${G.pw}" height="${G.ph}" fill="#FFFFFF"/>${(pg?.carte || []).map((c, i) => (imgs[i] ? `<image href="${imgs[i]}" x="${c.x - o.b}" y="${c.y - o.b}" width="${c.w + 2 * o.b}" height="${c.h + 2 * o.b}" preserveAspectRatio="none"/>` : `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="#E6E6EA"/>`)).join('')}${svgTratti(linee, 0.3)}</svg>`;
     box.innerHTML = svg([]);
     if (!pg) return;
-    try { const imgs = await Promise.all(pg.carte.map(img)); if (g0 === gen) box.innerHTML = svg(imgs); } catch (e) { toast(`Anteprima: ${e.message}`, true); }
+    try { const imgs = await Promise.all(pg.carte.map(img)); if (g0 === gen) box.innerHTML = svg(imgs); } catch (e) { toast(t('x.stampa.anteprima_err', { e: e.message }), true); }
   };
   const scarica = async () => {
     const { G, out } = fg();
     const barra = dlg.querySelector('[data-barra]'), pr = barra.querySelector('progress');
     barra.hidden = false; dlg.querySelector('[data-pdf]').disabled = true;
     const nf = disp().length;
-    barra.querySelector('[data-barra-t]').textContent = `Preparo ${nf} ${nf === 1 ? 'foglio' : 'fogli'}…`;
+    barra.querySelector('[data-barra-t]').textContent = nf === 1 ? t('x.stampa.preparo_1', { n: nf }) : t('x.stampa.preparo_n', { n: nf });
     try {
       const uniche = [...new Set(out.flatMap((pg) => pg.carte.map((c) => c.c)).filter(Boolean))], indice = new Map(), immagini = [];
       for (const [i, c] of uniche.entries()) { indice.set(c, immagini.length); immagini.push(await prepara(await srcDi(c), mis().w, mis().h, o.b, o.grigio)); pr.value = (i + 1) / (uniche.length + 1); }
@@ -463,7 +464,7 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
       const u = URL.createObjectURL(scriviPdf(pagine, G.pw, G.ph, immagini));
       const a = Object.assign(document.createElement('a'), { href: u, download: `${nomeFile}-${o.foglio.toLowerCase()}-${mis().w}x${mis().h}${o.duplex ? '-fronte-retro' : ''}${o.grigio ? '-bn' : ''}.pdf` });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
-      pr.value = 1; toast(`PDF pronto: ${out.length} ${out.length === 1 ? 'pagina' : 'pagine'}. Stampa al 100%`);
+      pr.value = 1; toast(out.length === 1 ? t('x.stampa.pdf_1', { n: out.length }) : t('x.stampa.pdf_n', { n: out.length }));
     } catch (e) { toast(e.message, true); }
     barra.hidden = true; dlg.querySelector('[data-pdf]').disabled = false;
   };
@@ -480,7 +481,7 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
       await new Promise((ok) => setTimeout(ok, 400));
     }
-    toast(`${fronti.length} ${fronti.length === 1 ? 'file' : 'file'} di taglio per ${PLOTTER[tipo]}: stampa il PDF con la stessa impaginazione${o.segni ? ' (segni di registrazione accesi)' : ''}, poi taglia`);
+    toast(t('x.stampa.taglio_pronto', { n: fronti.length, p: PLOTTER[tipo], s: o.segni ? t('x.stampa.segni_accesi') : '' }));
     disegna();
   };
   /** Un SVG per foglio (Studio apre una pagina per file), con gli angoli liberi per i segni di registrazione. */
@@ -488,7 +489,7 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
     const seq = disp().flat().filter(Boolean).map((id) => perId.get(id)), G = griglia(opz()), posti = postiSilhouette(G);
     const barra = dlg.querySelector('[data-barra]'), pr = barra.querySelector('progress');
     const nf = Math.ceil(seq.length / posti.length);
-    barra.hidden = false; barra.querySelector('[data-barra-t]').textContent = `Preparo ${nf} ${nf === 1 ? 'foglio' : 'fogli'} per Silhouette (${posti.length} carte per foglio)…`;
+    barra.hidden = false; barra.querySelector('[data-barra-t]').textContent = nf === 1 ? t('x.stampa.preparo_sil_1', { n: nf, c: posti.length }) : t('x.stampa.preparo_sil_n', { n: nf, c: posti.length });
     try {
       for (let f = 0; f < nf; f++) {
         const qui = seq.slice(f * posti.length, (f + 1) * posti.length);
@@ -500,7 +501,7 @@ export function apriStampa({ carte, dorso, modo, selezionate = new Set(), questa
         pr.value = (f + 1) / nf;
         await new Promise((ok) => setTimeout(ok, 400));   // più scaricamenti di fila: il browser li accetta se non partono insieme
       }
-      toast(`${nf} ${nf === 1 ? 'file' : 'file'} per Silhouette: aprili in Studio, attiva i segni di registrazione (tipo 1), stampa e poi taglia il livello Taglio`);
+      toast(t('x.stampa.sil_pronto', { n: nf }));
     } catch (e) { toast(e.message, true); }
     barra.hidden = true;
   };

@@ -1,0 +1,86 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#2A5F6B"
+  },
+  "nascosto": false,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Sette conchiglie",
+    "giocatori": [
+      1,
+      6
+    ],
+    "descrizione": "Cinque dadi, tre lanci e una scheda da riempire.",
+    "regole_brevi": "Tira i dadi fino a tre volte: prima di ritirare tocca quelli da tenere.\nPoi segna il risultato in una casella libera, anche se vale 0.\nCon almeno 42 punti nelle prime sei caselle prendi 25 punti di premio.\nLa partita finisce quando tutte le schede sono piene.",
+    "dadi": {
+      "quanti": 5,
+      "facce": 6,
+      "lanci": 3,
+      "scheda": [
+        {
+          "nome": "Uni",
+          "faccia": 1
+        },
+        {
+          "nome": "Due",
+          "faccia": 2
+        },
+        {
+          "nome": "Tre",
+          "faccia": 3
+        },
+        {
+          "nome": "Quattro",
+          "faccia": 4
+        },
+        {
+          "nome": "Cinque",
+          "faccia": 5
+        },
+        {
+          "nome": "Sei",
+          "faccia": 6
+        },
+        {
+          "nome": "Tris",
+          "uguali": 3,
+          "punti": "somma"
+        },
+        {
+          "nome": "Poker",
+          "uguali": 4,
+          "punti": 30
+        },
+        {
+          "nome": "Tre e due",
+          "gruppi": [
+            3,
+            2
+          ],
+          "punti": 25
+        },
+        {
+          "nome": "Scala corta",
+          "scala": 4,
+          "punti": 25
+        },
+        {
+          "nome": "Scala lunga",
+          "scala": 5,
+          "punti": 40
+        },
+        {
+          "nome": "Marea",
+          "punti": "somma"
+        }
+      ],
+      "premio": {
+        "prime": 6,
+        "almeno": 42,
+        "punti": 25
+      }
+    }
+  }
+}

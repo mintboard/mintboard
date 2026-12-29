@@ -1,0 +1,255 @@
+{
+  "versione": 1,
+  "tavolo": {
+    "colore": "#27506B"
+  },
+  "nascosto": true,
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Cantiere delle nuvole",
+    "giocatori": [
+      2,
+      4
+    ],
+    "descrizione": "Parti con pochi soffi di vento e costruisci il mazzo che fa volare i castelli.",
+    "regole_brevi": "Ogni turno hai 5 carte del tuo mazzo, 1 azione e 1 acquisto.\nPrima giochi le azioni, poi i soffi, poi compri: la carta comprata va nei tuoi scarti.\nA fine turno scarti tutto e peschi 5 carte. Finito il mazzo, si rimescolano gli scarti.\nLa partita finisce quando finiscono i Castelli o tre pile. Contano i punti di tutte le tue carte.",
+    "risorse": {
+      "soffi": 0,
+      "azioni": 1,
+      "acquisti": 1
+    },
+    "mano": 5,
+    "mercato": true,
+    "mazzo": {
+      "semi": {
+        "vento": "#6FB1DE",
+        "mestiere": "#E07F35",
+        "castello": "#8257A8"
+      },
+      "carte": [
+        {
+          "nome": "Folata",
+          "seme": "vento",
+          "costo": {
+            "soffi": 3
+          },
+          "copie": 20,
+          "testo": "+2 soffi"
+        },
+        {
+          "nome": "Tempesta",
+          "seme": "vento",
+          "costo": {
+            "soffi": 6
+          },
+          "copie": 16,
+          "testo": "+3 soffi"
+        },
+        {
+          "nome": "Aquilone",
+          "seme": "mestiere",
+          "costo": {
+            "soffi": 3
+          },
+          "per_giocare": {
+            "azioni": 1
+          },
+          "copie": 10,
+          "testo": "+1 carta, +2 azioni"
+        },
+        {
+          "nome": "Officina",
+          "seme": "mestiere",
+          "costo": {
+            "soffi": 4
+          },
+          "per_giocare": {
+            "azioni": 1
+          },
+          "copie": 10,
+          "testo": "+3 carte"
+        },
+        {
+          "nome": "Fiera",
+          "seme": "mestiere",
+          "costo": {
+            "soffi": 5
+          },
+          "per_giocare": {
+            "azioni": 1
+          },
+          "copie": 10,
+          "testo": "+1 carta, +1 azione, +1 acquisto, +1 soffio"
+        },
+        {
+          "nome": "Spazzacielo",
+          "seme": "mestiere",
+          "costo": {
+            "soffi": 4
+          },
+          "per_giocare": {
+            "azioni": 1
+          },
+          "copie": 10,
+          "testo": "Elimina fino a 2 carte"
+        },
+        {
+          "nome": "Bufera",
+          "seme": "mestiere",
+          "costo": {
+            "soffi": 4
+          },
+          "per_giocare": {
+            "azioni": 1
+          },
+          "copie": 10,
+          "testo": "+2 soffi, scegli chi scarta 1"
+        },
+        {
+          "nome": "Torretta",
+          "seme": "castello",
+          "valore": 1,
+          "costo": {
+            "soffi": 2
+          },
+          "copie": 10
+        },
+        {
+          "nome": "Rocca",
+          "seme": "castello",
+          "valore": 3,
+          "costo": {
+            "soffi": 5
+          },
+          "copie": 10
+        },
+        {
+          "nome": "Castello",
+          "seme": "castello",
+          "valore": 6,
+          "costo": {
+            "soffi": 8
+          },
+          "copie": 8
+        }
+      ]
+    },
+    "mazzetto": {
+      "carte": [
+        {
+          "nome": "Brezza",
+          "seme": "vento",
+          "copie": 7,
+          "testo": "+1 soffio",
+          "colore": "#6FB1DE"
+        },
+        {
+          "nome": "Torretta",
+          "seme": "castello",
+          "valore": 1,
+          "costo": {
+            "soffi": 2
+          },
+          "copie": 3
+        }
+      ]
+    },
+    "turno": [
+      {
+        "scegli": [
+          "gioca"
+        ],
+        "volte": "libere"
+      },
+      {
+        "scegli": [
+          "compra_mercato"
+        ],
+        "volte": "libere"
+      }
+    ],
+    "poteri": {
+      "Brezza": [
+        {
+          "prendi": {
+            "soffi": 1
+          }
+        }
+      ],
+      "Folata": [
+        {
+          "prendi": {
+            "soffi": 2
+          }
+        }
+      ],
+      "Tempesta": [
+        {
+          "prendi": {
+            "soffi": 3
+          }
+        }
+      ],
+      "Aquilone": [
+        {
+          "pesca": 1
+        },
+        {
+          "prendi": {
+            "azioni": 2
+          }
+        }
+      ],
+      "Officina": [
+        {
+          "pesca": 3
+        }
+      ],
+      "Fiera": [
+        {
+          "pesca": 1
+        },
+        {
+          "prendi": {
+            "azioni": 1,
+            "acquisti": 1,
+            "soffi": 1
+          }
+        }
+      ],
+      "Spazzacielo": [
+        {
+          "elimina": 2
+        }
+      ],
+      "Bufera": [
+        {
+          "prendi": {
+            "soffi": 2
+          }
+        },
+        {
+          "scartano": 1,
+          "da": "scelto"
+        }
+      ]
+    },
+    "fine": [
+      {
+        "pila": "Castello"
+      },
+      {
+        "pile_vuote": 3
+      },
+      {
+        "round": 30
+      }
+    ],
+    "punti": [
+      {
+        "valori": true
+      }
+    ]
+  }
+}

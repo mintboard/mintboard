@@ -1,6 +1,11 @@
 // Helper puri, condivisi da browser (app.js), server (server.mjs) e test (test.mjs).
-
+import { t as tr } from './lingua.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// I valori di un disegno finiscono negli attributi SVG: in un gioco ricevuto, colori e misure potrebbero chiudere l'attributo e aprire un tag. I testi passano da esc()
+const TESTI_DISEGNO = new Set(['id', 'testo', 'nome', 'etichetta', 'src', 'titolo', 'campo', 'valore', 'icona', 'immagine']);
+export const valoriSicuri = (o) => (typeof o === 'string' ? o.replace(/["<>]/g, '') : Array.isArray(o) ? o.map(valoriSicuri)
+  : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' && TESTI_DISEGNO.has(k) ? v : valoriSicuri(v)])) : o);
 
 export const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -64,7 +69,7 @@ const FIGURE = [
   [/^componente:([a-z]+)\/([a-z0-9_\/-]+)$/, (n, a, b) => `<img class="comp comp-${a}" src="/componenti/${a}/${b}.png" alt="${n}" title="${n}" loading="lazy">`],
   [/^modello:([a-z0-9_-]+)$/, (n, a) => `<img class="comp comp-tavoli" src="/modelli/${a}.png" alt="${n}" title="${n}" loading="lazy">`],
   [/^libreria:([a-z]+)\/([a-z0-9_-]+)$/, (n, a, b) => `<span class="lib-fig" data-lib-fig="${a}/${b}"><b>${n}</b></span>`],
-  [/^tema:([a-z0-9_-]+)$/, (n, a) => `<img class="comp comp-tavoli" src="/temi/${a}/ambiente.png" alt="${n}" title="${n}" loading="lazy" onerror="this.remove()">`],
+  [/^tema:([a-z0-9_-]+)$/, (n, a) => `<img class="comp comp-tavoli" src="/temi/${a}/ambiente.png" alt="${n}" title="${n}" loading="lazy" data-err="togli">`],
 ];
 // Immagini e link in un passaggio solo, con i soli indirizzi qui sopra e http(s). I tag fatti si mettono da parte (\0n\0) e tornano
 // alla fine: nessuna sostituzione dopo può entrare in un attributo e aprirlo.
@@ -97,7 +102,7 @@ export function md(text) {
       out.push(`<section class="domanda"><p class="domanda-titolo">${inline(l.replace(/^\s*❓\s*/, ''))}</p>`);
       i++; continue;
     }
-    if (/^\s*➡/.test(l)) { out.push(`<p class="consiglio"><b>Consiglio</b> ${inline(l.replace(/^\s*➡\s*(\*\*)?Consiglio:?(\*\*)?\s*/, ''))}</p>`); i++; continue; }
+    if (/^\s*➡/.test(l)) { out.push(`<p class="consiglio"><b>${tr('x.lib.consiglio')}</b> ${inline(l.replace(/^\s*➡\s*(\*\*)?Consiglio:?(\*\*)?\s*/, ''))}</p>`); i++; continue; }
     // le domande dell'intervista si chiamano D1, D2…: le opzioni "- [ ] …" che seguono diventano bottoni
     const dm = /\*\*(D\d+)\b/.exec(l); if (dm) domanda = dm[1];
     if (/^```/.test(l)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
@@ -124,7 +129,7 @@ export function md(text) {
         const comp = fig ? (fig[1] ? `${fig[1]}.stile:${fig[2]}` : fig[3] ? `carte.mazzo:${fig[3]}` : fig[5] ? `tabellone.modello:${fig[5]}` : `tema:${fig[4]}`) : '';
         const bottone = `<button type="button" class="scelta" aria-pressed="false" data-d="${esc(domanda)}" data-v="${esc(v)}"${comp ? ` data-componente="${esc(comp)}"` : ''}>${inline(t)}</button>`;
         // un mazzo si può anche ispezionare (tutte le carte): card di scelta con il pulsante accanto
-        return fig?.[3] ? `<div class="scelta-card">${bottone}<button type="button" class="btn small" data-isp-chat="${esc(fig[3])}">Ispeziona</button></div>` : bottone; }).join('')}</div>`); continue; }
+        return fig?.[3] ? `<div class="scelta-card">${bottone}<button type="button" class="btn small" data-isp-chat="${esc(fig[3])}">${tr('x.lib.ispeziona')}</button></div>` : bottone; }).join('')}</div>`); continue; }
       out.push(`<${tag}>${buf.map((b) => `<li>${inline(b)}</li>`).join('')}</${tag}>`); continue;
     }
     if (!l.trim() || /^\s*[-*]\s*$/.test(l)) { i++; continue; }
@@ -138,14 +143,15 @@ export function md(text) {
 
 /* ---------- M14: la bozza dell'editor delle caselle (giochi/<g>/caselle-bozza.json) ---------- */
 // In pixel nel suo contenitore; Applica la traduce nelle frazioni di aspetto.json (modello M13).
-export const TIPI_EFFETTO = ['prendi', 'paga', 'scambia', 'muovi', 'pesca', 'punti'];
+export const TIPI_EFFETTO = ['prendi', 'paga', 'scambia', 'muovi', 'fermo', 'ancora', 'pesca', 'punti'];
+export const SOLO_PERCORSO = ['muovi', 'fermo', 'ancora']; export const nomeEffetto = (k) => ({ prendi: tr('x.lib.ef_prendi'), paga: tr('x.lib.ef_paga'), scambia: tr('x.lib.ef_scambia'), muovi: tr('x.lib.ef_muovi'), fermo: tr('x.lib.ef_fermo'), ancora: tr('x.lib.ef_ancora'), pesca: tr('x.lib.ef_pesca'), punti: tr('x.lib.ef_punti') }[k] || k); export const nomeForma = (f) => ({ quadrato: tr('x.lib.quadrato'), cerchio: tr('x.lib.cerchio'), triangolo: tr('x.lib.triangolo'), rettangolo: tr('x.lib.rettangolo') }[f] || f);
 
 export const bozzaVuota = () => ({
   contenitori: [{ id: 'tabellone', nome: 'Tabellone comune', w: 960, h: 600 }, { id: 'plancia', nome: 'Plancia del giocatore', w: 640, h: 400 }],
   caselle: [], tratte: [], percorsi: [], risorse: [], partita: { lavoratori: 2, round: 4 }, modificata: '', applicata: '',
 });
 
-/** Gli effetti di una casella diventano l'azione del motore: {prendi, paga, punti, muovi, pesca}. */
+/** Gli effetti di una casella diventano l'azione del motore: {prendi, paga, punti, muovi, fermo, ancora, pesca}. */
 export function azioneDaEffetti(effetti = []) {
   const az = {};
   const somma = (k, r, n) => { if (!r || !n) return; az[k] = az[k] || {}; az[k][r] = (az[k][r] || 0) + Number(n); };
@@ -155,6 +161,8 @@ export function azioneDaEffetti(effetti = []) {
     else if (e.tipo === 'scambia') { somma('paga', e.risorsa, e.n); somma('prendi', e.risorsa2, e.n2); }
     else if (e.tipo === 'punti') az.punti = (az.punti || 0) + Number(e.n || 0);
     else if (e.tipo === 'muovi') az.muovi = (az.muovi || 0) + Number(e.n || 0) * (e.indietro ? -1 : 1);
+    else if (e.tipo === 'fermo') az.fermo = (az.fermo || 0) + Number(e.n || 0);
+    else if (e.tipo === 'ancora') az.ancora = true;
     else if (e.tipo === 'pesca') { az.pesca = az.pesca || {}; az.pesca[e.mazzo || 'mazzo'] = (az.pesca[e.mazzo || 'mazzo'] || 0) + Number(e.n || 0); }
   }
   return az;
@@ -165,7 +173,7 @@ export function righeEffetti(effetti = []) {
   return effetti.map((e) => ({
     prendi: `+${e.n ?? '?'} ${e.risorsa || '?'}`, paga: `−${e.n ?? '?'} ${e.risorsa || '?'}`,
     scambia: `${e.n ?? '?'} ${e.risorsa || '?'} → ${e.n2 ?? '?'} ${e.risorsa2 || '?'}`,
-    muovi: `${e.indietro ? 'indietro' : 'avanti'} ${e.n ?? '?'}`, pesca: `pesca ${e.n ?? '?'}`, punti: `${Number(e.n) >= 0 ? '+' : ''}${e.n ?? '?'} punti`,
+    muovi: `${e.indietro ? tr('x.lib.indietro') : tr('x.lib.avanti')} ${e.n ?? '?'}`, fermo: tr(Number(e.n) === 1 ? 'x.lib.salta1' : 'x.lib.salta', { n: e.n ?? '?' }), ancora: tr('x.lib.ritira'), pesca: tr('x.lib.pesca', { n: e.n ?? '?' }), punti: tr('x.lib.punti', { s: Number(e.n) >= 0 ? '+' : '', n: e.n ?? '?' }),
   }[e.tipo] || ''));
 }
 
@@ -174,19 +182,19 @@ export const percorsoDi = (b, id) => (b.percorsi || []).find((p) => p.caselle.in
 /** Conti, avvisi (non bloccano) ed errori (bloccano Applica), ognuno con la casella da mostrare. */
 export function controllaBozza(b) {
   const ids = new Set(b.caselle.map((c) => c.id));
-  const nome = (c) => { const p = percorsoDi(b, c.id); return c.nome || righeEffetti(c.effetti)[0] || (p ? `${c.forma} ${p.caselle.indexOf(c.id)} del percorso` : `${c.forma} senza nome`); };
+  const nome = (c) => { const p = percorsoDi(b, c.id); return c.nome || righeEffetti(c.effetti)[0] || (p ? `${tr('x.lib.del_percorso', { f: nomeForma(c.forma), n: (p.da || 0) + p.caselle.indexOf(c.id) })}` : tr('x.lib.senza_nome', { f: nomeForma(c.forma) })); };
   const avvisi = [], errori = [];
   const senza = b.caselle.filter((c) => !(c.effetti || []).length);
-  for (const c of senza) avvisi.push({ testo: `«${nome(c)}» senza azione`, id: c.id });
-  for (const t of b.tratte) if (!ids.has(t.da) || !ids.has(t.a)) errori.push({ testo: 'Una tratta ha un capo eliminato', id: ids.has(t.da) ? t.da : t.a, tratta: t.id });
-  for (const p of b.percorsi) if (p.caselle.filter((id) => ids.has(id)).length < 2) errori.push({ testo: `Il percorso «${p.nome || 'senza nome'}» ha una casella sola`, id: p.caselle[0] });
+  for (const c of senza) avvisi.push({ testo: tr('x.lib.senza_azione', { x: nome(c) }), id: c.id });
+  for (const t of b.tratte) if (!ids.has(t.da) || !ids.has(t.a)) errori.push({ testo: tr('x.lib.tratta_capo'), id: ids.has(t.da) ? t.da : t.a, tratta: t.id });
+  for (const p of b.percorsi) if (p.caselle.filter((id) => ids.has(id)).length < 2) errori.push({ testo: tr('x.lib.percorso_uno', { x: p.nome || tr('x.lib.senza_nome_p') }), id: p.caselle[0] });
   for (const c of b.caselle) {
     for (const e of c.effetti || []) {
-      if (e.tipo === 'muovi' && !percorsoDi(b, c.id)) errori.push({ testo: `«${nome(c)}»: Muovi funziona solo in un percorso`, id: c.id });
+      if (SOLO_PERCORSO.includes(e.tipo) && !percorsoDi(b, c.id)) errori.push({ testo: tr('x.lib.solo_percorso', { x: nome(c), e: nomeEffetto(e.tipo) }), id: c.id });
       const vuota = (v) => v === '' || v === undefined || v === null || Number.isNaN(Number(v));
-      if (e.tipo !== 'punti' && (vuota(e.n) || Number(e.n) === 0)) errori.push({ testo: `«${nome(c)}»: quantità vuota`, id: c.id });
-      if (e.tipo === 'scambia' && (vuota(e.n2) || !e.risorsa2)) errori.push({ testo: `«${nome(c)}»: lo scambio non dice cosa prendi`, id: c.id });
-      if (['prendi', 'paga', 'scambia'].includes(e.tipo) && !e.risorsa) errori.push({ testo: `«${nome(c)}»: manca la risorsa`, id: c.id });
+      if (!['punti', 'ancora'].includes(e.tipo) && (vuota(e.n) || Number(e.n) === 0)) errori.push({ testo: tr('x.lib.quantita_vuota', { x: nome(c) }), id: c.id });
+      if (e.tipo === 'scambia' && (vuota(e.n2) || !e.risorsa2)) errori.push({ testo: tr('x.lib.scambio_cosa', { x: nome(c) }), id: c.id });
+      if (['prendi', 'paga', 'scambia'].includes(e.tipo) && !e.risorsa) errori.push({ testo: tr('x.lib.manca_risorsa', { x: nome(c) }), id: c.id });
     }
   }
   let celle = 0, numeri = 0;
@@ -196,7 +204,7 @@ export function controllaBozza(b) {
     const accese = celleAccese(k);
     celle += accese.length;
     const senzaT = accese.filter((c) => !k.celle?.[c]?.terreno);
-    if (senzaT.length) avvisi.push({ testo: `${senzaT.length} ${senzaT.length === 1 ? 'cella accesa' : 'celle accese'} senza terreno in «${k.nome}»`, cella: [k.id, senzaT[0]] });
+    if (senzaT.length) avvisi.push({ testo: tr(senzaT.length === 1 ? 'x.lib.senza_terreno1' : 'x.lib.senza_terreno', { n: senzaT.length, k: k.nome }), cella: [k.id, senzaT[0]] });
     for (const c of accese) { const x = k.celle?.[c] || {}; if (x.terreno) terreni.add(x.terreno); if (x.numero !== undefined && x.numero !== '') numeri++; effettiGriglia.push(...(x.effetti || [])); }
   }
   let regioni = 0;
@@ -204,8 +212,8 @@ export function controllaBozza(b) {
   for (const k of b.contenitori.filter((x) => x.modo === 'territori' && x.territori?.regioni?.length)) {
     regioni += k.territori.regioni.length;
     const senzaG = k.territori.regioni.filter((r) => !r.gruppo);
-    if (senzaG.length) avvisi.push({ testo: `${senzaG.length} ${senzaG.length === 1 ? 'regione' : 'regioni'} senza gruppo in «${k.nome}»`, regione: [k.id, senzaG[0].id] });
-    for (const riga of rapportoEquilibrio(k.territori, b.partita?.giocatori || 4).righe) if (riga.stato === 'sistema') equilibrio.push({ testo: `Equilibrio: ${riga.frase}`, regione: [k.id, riga.regioni[0]] });
+    if (senzaG.length) avvisi.push({ testo: tr(senzaG.length === 1 ? 'x.lib.senza_gruppo1' : 'x.lib.senza_gruppo', { n: senzaG.length, k: k.nome }), regione: [k.id, senzaG[0].id] });
+    for (const riga of rapportoEquilibrio(k.territori, b.partita?.giocatori || 4).righe) if (riga.stato === 'sistema') equilibrio.push({ testo: tr('x.lib.equilibrio_frase', { x: riga.frase }), regione: [k.id, riga.regioni[0]] });
   }
   const risorse = [...new Set([...b.caselle.flatMap((c) => c.effetti || []), ...effettiGriglia].flatMap((e) => [e.risorsa, e.risorsa2]).filter(Boolean))];
   const contenitori = new Set([...b.caselle.map((c) => c.contenitore || 'tabellone'), ...b.contenitori.filter((x) => x.modo === 'griglia' && celleAccese(x).length).map((x) => x.id)]).size;
@@ -221,9 +229,10 @@ export function bozzaInAspetto(b, aspetto = {}) {
     const p = percorsoDi(b, c.id);
     const out = { id: c.id, forma: c.forma, x: r2((c.x + c.w / 2) / k.w), y: r2((c.y + c.h / 2) / k.h), l: r2(c.w / k.w), h: r2(c.h / k.h),
       contenitore: c.contenitore || 'tabellone', nome: c.nome || '', azione: azioneDaEffetti(c.effetti), posti: Number(c.posti ?? 1) };
-    if (p) out.ordine = p.caselle.indexOf(c.id);
+    if (p) out.ordine = (p.da || 0) + p.caselle.indexOf(c.id);
     if (c.chi && c.chi !== 'tutti') out.chi = c.chi;
     if (c.una_volta) out.una_volta = true;
+    if (c.illimitato) out.illimitato = true;
     if (c.colore) out.colore = c.colore;   // M33.3: il colore della casella e il suo significato (la legenda sul tavolo)
     if (c.significato) out.significato = c.significato;
     return out;
@@ -278,6 +287,7 @@ export function bozzaInAspetto(b, aspetto = {}) {
     : Object.keys(territori).length ? 'territori'
     : Object.keys(griglie).length && !caselle.some((c) => c.posti > 0) ? 'posa' : 'lavoratori';
   const partita = { ...(aspetto.partita || {}), ...(b.partita || {}), tipo };
+  if (tipo === 'percorso') { delete partita.lavoratori; delete partita.round; for (const c of caselle) if (!c.posti) delete c.posti; }   // lì non vogliono dire niente, e il controllo dei dati le rifiuta
   const out = { ...aspetto, caselle, tratte, partita, griglie, territori };
   if (!Object.keys(griglie).length) delete out.griglie;
   if (!Object.keys(territori).length) delete out.territori;
@@ -298,6 +308,8 @@ export function aspettoInBozza(aspetto = {}) {
     ...Object.entries(az.prendi || {}).map(([r, n]) => ({ tipo: 'prendi', n, risorsa: r })),
     ...(az.punti !== undefined ? [{ tipo: 'punti', n: az.punti }] : []),
     ...(az.muovi ? [{ tipo: 'muovi', n: Math.abs(az.muovi), indietro: az.muovi < 0 }] : []),
+    ...(az.fermo ? [{ tipo: 'fermo', n: az.fermo }] : []),
+    ...(az.ancora ? [{ tipo: 'ancora' }] : []),
   ];
   for (const [cid, gdef] of Object.entries(aspetto.griglie || {})) {
     const k = b.contenitori.find((x) => x.id === cid);
@@ -317,13 +329,13 @@ export function aspettoInBozza(aspetto = {}) {
     const k = dim[c.contenitore || 'tabellone'] || dim.tabellone;
     const w = (c.l ?? 0.16) * k.w, h = (c.h ?? 0.2) * k.h;
     return { id: c.id || `c${i}`, forma: c.forma || 'quadrato', x: (c.x ?? 0.5) * k.w - w / 2, y: (c.y ?? 0.5) * k.h - h / 2, w, h,
-      contenitore: c.contenitore || 'tabellone', nome: c.nome || '', effetti: effetti(c.azione), posti: c.posti ?? 1, chi: c.chi || 'tutti', una_volta: Boolean(c.una_volta),
+      contenitore: c.contenitore || 'tabellone', nome: c.nome || '', effetti: effetti(c.azione), posti: c.posti ?? (aspetto.partita?.tipo === 'percorso' ? 0 : 1), chi: c.chi || 'tutti', una_volta: Boolean(c.una_volta), ...(c.illimitato ? { illimitato: true } : {}),
       ...(c.colore ? { colore: c.colore } : {}), ...(c.significato ? { significato: c.significato } : {}) };
   });
   b.tratte = (aspetto.tratte || []).map((t, i) => ({ id: `t${i}`, da: t.da, a: t.a, posti: t.posti || 0, colore: t.colore || '', senso: t.senso || 'doppio' }));
   for (const c of aspetto.caselle || []) for (const altro of c.collegamenti || []) b.tratte.push({ id: `t${b.tratte.length}`, da: c.id, a: altro, posti: 0, senso: 'doppio' });
   const conOrdine = (aspetto.caselle || []).filter((c) => c.ordine !== undefined).sort((x, y) => x.ordine - y.ordine);
-  if (conOrdine.length) b.percorsi = [{ id: 'p0', nome: 'Percorso', caselle: conOrdine.map((c) => c.id), anello: false, vince: aspetto.partita?.tipo === 'percorso' }];
+  if (conOrdine.length) b.percorsi = [{ id: 'p0', nome: 'Percorso', caselle: conOrdine.map((c) => c.id), anello: false, vince: aspetto.partita?.tipo === 'percorso', ...(conOrdine[0].ordine ? { da: conOrdine[0].ordine } : {}) }];
   b.risorse = Object.keys(aspetto.risorse || {});
   b.partita = { lavoratori: aspetto.partita?.lavoratori ?? 2, round: aspetto.partita?.round ?? 4 };
   return b;
@@ -428,7 +440,7 @@ export function distribuisci(k, numeri = [], regole = {}, caso = Math.random) {
   const libere = accese.filter((c) => !k.celle?.[c]?.bloccata);
   const sacco = [];
   for (const t of k.terreni || []) for (let i = 0; i < (t.quanti || 0); i++) sacco.push(t.nome);
-  if (sacco.length < libere.length) return { celle: k.celle, avviso: `Servono ${libere.length} terreni per le celle libere: ne hai ${sacco.length}. Aumenta le quantità.` };
+  if (sacco.length < libere.length) return { celle: k.celle, avviso: tr('x.lib.servono_terreni', { n: libere.length, m: sacco.length }) };
   const mescola = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const esistenti = new Set(accese);
   for (let tentativo = 0; tentativo < 400; tentativo++) {
@@ -437,13 +449,13 @@ export function distribuisci(k, numeri = [], regole = {}, caso = Math.random) {
     libere.forEach((c, i) => { celle[c] = { ...(celle[c] || {}), terreno: terreni[i] }; delete celle[c].numero; });
     const conNumero = accese.filter((c) => !celle[c]?.bloccata && celle[c]?.terreno !== regole.deserto);
     const nums = mescola([...numeri]);
-    if (numeri.length && nums.length < conNumero.length) return { celle: k.celle, avviso: `Servono ${conNumero.length} numeri: ne hai ${numeri.length}.` };
+    if (numeri.length && nums.length < conNumero.length) return { celle: k.celle, avviso: tr('x.lib.servono_numeri', { n: conNumero.length, m: numeri.length }) };
     conNumero.forEach((c, i) => { if (numeri.length) celle[c].numero = nums[i]; });
     const caldo = (c) => [6, 8].includes(Number(celle[c]?.numero));
     const ok = !regole.seiOtto || !accese.some((c) => caldo(c) && viciniGriglia(gr, c, esistenti).some(caldo));
     if (ok) return { celle, avviso: '' };
   }
-  return { celle: k.celle, avviso: 'Con queste quantità i 6 e gli 8 finiscono sempre vicini: togli qualche 6 o 8, o allarga la griglia.' };
+  return { celle: k.celle, avviso: tr('x.lib.sei_otto') };
 }
 
 /** I numeri di Catan: 2-12 senza il 7, quanti ne servono per n celle. */
@@ -698,23 +710,23 @@ export function rapportoEquilibrio(t, giocatori = 4) {
   const elenco = (ids) => ids.map(nome).join(', ');
   const righe = [];
   const n = t.regioni.length, rr = n / giocatori;
-  righe.push({ id: 'regioni', titolo: 'Regioni per giocatore', valore: rr.toFixed(1).replace('.0', ''), stato: rr >= 6 && rr <= 10 ? 'ok' : rr < 5 || rr > 12 ? 'sistema' : 'guarda', regioni: [],
-    frase: rr >= 6 && rr <= 10 ? `Con ${giocatori} giocatori ci sono ${Math.round(rr)} regioni a testa: va bene.` : rr < 6 ? `Con ${giocatori} giocatori ci sono solo ${Math.round(rr)} regioni a testa: lo scontro arriva subito. Togli giocatori o aggiungi regioni.` : `Con ${giocatori} giocatori ci sono ${Math.round(rr)} regioni a testa: troppo spazio, ognuno gioca da solo. Togli qualche regione.` });
+  righe.push({ id: 'regioni', titolo: tr('x.lib.eq_regioni'), valore: rr.toFixed(1).replace('.0', ''), stato: rr >= 6 && rr <= 10 ? 'ok' : rr < 5 || rr > 12 ? 'sistema' : 'guarda', regioni: [],
+    frase: rr >= 6 && rr <= 10 ? tr('x.lib.eq_reg_ok', { g: giocatori, n: Math.round(rr) }) : rr < 6 ? tr('x.lib.eq_reg_poche', { g: giocatori, n: Math.round(rr) }) : tr('x.lib.eq_reg_troppe', { g: giocatori, n: Math.round(rr) }) });
   const fortezze = t.regioni.filter((r) => v[r.id].size === 1).map((r) => r.id), incroci = t.regioni.filter((r) => v[r.id].size >= 6).map((r) => r.id);
   const nv = t.regioni.map((r) => v[r.id].size);
-  righe.push({ id: 'vicini', titolo: 'Vicini', valore: nv.length ? `${Math.min(...nv)}-${Math.max(...nv)}` : '—', stato: fortezze.length || incroci.length ? 'guarda' : 'ok', regioni: [...fortezze, ...incroci],
-    frase: !fortezze.length && !incroci.length ? 'Ogni regione ha da 2 a 5 vicine: va bene.' : [fortezze.length ? `${elenco(fortezze)} ${fortezze.length === 1 ? 'ha una sola vicina: è una fortezza' : 'hanno una sola vicina: sono fortezze'}.` : '', incroci.map((id) => `${nome(id)} ha ${v[id].size} vicine: è un incrocio difficile da tenere.`).join(' ')].filter(Boolean).join(' '), correzione: fortezze.length || incroci.length ? { tipo: 'mostra', testo: 'Mostra' } : null });
+  righe.push({ id: 'vicini', titolo: tr('x.lib.eq_vicini'), valore: nv.length ? `${Math.min(...nv)}-${Math.max(...nv)}` : '—', stato: fortezze.length || incroci.length ? 'guarda' : 'ok', regioni: [...fortezze, ...incroci],
+    frase: !fortezze.length && !incroci.length ? tr('x.lib.eq_vicini_ok') : [fortezze.length ? tr(fortezze.length === 1 ? 'x.lib.fortezza1' : 'x.lib.fortezze', { x: elenco(fortezze) }) : '', incroci.map((id) => tr('x.lib.incrocio', { x: nome(id), n: v[id].size })).join(' ')].filter(Boolean).join(' '), correzione: fortezze.length || incroci.length ? { tipo: 'mostra', testo: tr('d.mostra') } : null });
   const pezzi = componenti(t), isolate = pezzi.slice(1).flat();
-  righe.push({ id: 'collegata', titolo: 'Collegata', valore: pezzi.length <= 1 ? 'sì' : `${pezzi.length} pezzi`, stato: isolate.length ? 'sistema' : 'ok', regioni: isolate, frase: isolate.length ? `${elenco(isolate)} non ${isolate.length === 1 ? 'è collegata' : 'sono collegate'} al resto: aggiungi un confine o una rotta.` : 'Da ogni regione si arriva a tutte le altre.' });
+  righe.push({ id: 'collegata', titolo: tr('x.lib.eq_collegata'), valore: pezzi.length <= 1 ? tr('x.lib.si') : tr('x.lib.pezzi', { n: pezzi.length }), stato: isolate.length ? 'sistema' : 'ok', regioni: isolate, frase: isolate.length ? tr(isolate.length === 1 ? 'x.lib.isolata1' : 'x.lib.isolate', { x: elenco(isolate) }) : tr('x.lib.eq_raggiungi') });
   const str = strozzature(t);
-  righe.push({ id: 'strozzature', titolo: 'Strozzature', valore: String(str.length), stato: str.length <= 2 ? 'ok' : 'guarda', regioni: str,
-    frase: !str.length ? 'Nessuna strozzatura.' : str.length === 1 ? `Una sola strozzatura: ${nome(str[0])}.` : str.length === 2 ? `Due strozzature: ${elenco(str)}.` : `${str.length} strozzature (${elenco(str)}): chi le prende divide la mappa. Aggiungi un passaggio alternativo.` });
+  righe.push({ id: 'strozzature', titolo: tr('x.lib.eq_strozzature'), valore: String(str.length), stato: str.length <= 2 ? 'ok' : 'guarda', regioni: str,
+    frase: !str.length ? tr('x.lib.strozz_0') : str.length === 1 ? tr('x.lib.strozz_1', { x: nome(str[0]) }) : str.length === 2 ? tr('x.lib.strozz_2', { x: elenco(str) }) : tr('x.lib.strozz_n', { n: str.length, x: elenco(str) }) });
   for (const g of t.gruppi) {
     const ig = infoGruppo(t, g.id), b = Number(g.bonus || 0), c = ig.consigliato;
     const stato = Math.abs(b - c) <= 1 ? 'ok' : 'guarda';
-    righe.push({ id: `gruppo-${g.id}`, titolo: `Gruppo ${g.nome}`, valore: `+${b}`, stato, regioni: t.regioni.filter((r) => r.gruppo === g.id).map((r) => r.id),
-      frase: stato === 'ok' ? `${g.nome}: ${ig.regioni} regioni, ${ig.ingressi} ingressi, bonus +${b}: giusto.` : b > c ? `${g.nome} si tiene con ${ig.ingressi} ingressi: il bonus +${b} è alto, prova +${c}.` : `${g.nome} ha ${ig.ingressi} ingressi da difendere: il bonus +${b} è basso, prova +${c}.`,
-      correzione: stato === 'ok' ? null : { tipo: 'bonus', gruppo: g.id, valore: c, testo: `Usa +${c}` } });
+    righe.push({ id: `gruppo-${g.id}`, titolo: tr('x.lib.eq_gruppo', { x: g.nome }), valore: `+${b}`, stato, regioni: t.regioni.filter((r) => r.gruppo === g.id).map((r) => r.id),
+      frase: stato === 'ok' ? tr('x.lib.gr_ok', { x: g.nome, r: ig.regioni, i: ig.ingressi, b }) : b > c ? tr('x.lib.gr_alto', { x: g.nome, i: ig.ingressi, b, c }) : tr('x.lib.gr_basso', { x: g.nome, i: ig.ingressi, b, c }),
+      correzione: stato === 'ok' ? null : { tipo: 'bonus', gruppo: g.id, valore: c, testo: tr('x.lib.usa', { n: c }) } });
   }
   const partenze = t.regioni.filter((r) => r.partenza).sort((a, b) => a.partenza - b.partenza);
   if (partenze.length >= 2) {
@@ -727,8 +739,8 @@ export function rapportoEquilibrio(t, giocatori = 4) {
     const scarto = media ? Math.round(((proprie[i] - media) / media) * 100) : 0;
     const vic = partenze.map((p) => v[p.id].size);
     const altri = vic.filter((_, j) => j !== i);
-    righe.push({ id: 'partenze', titolo: 'Partenze', valore: proprie.join(' · '), stato: scarto <= 20 ? 'ok' : 'guarda', regioni: scarto > 20 ? [partenze[i].id] : partenze.map((p) => p.id),
-      frase: scarto <= 20 ? 'Le partenze sono alla pari.' : `La partenza ${partenze[i].partenza} ha ${vic[i]} vicine, le altre ${Math.round(altri.reduce((s, x) => s + x, 0) / (altri.length || 1))}: è avvantaggiata del ${scarto}%.`, correzione: scarto > 20 ? { tipo: 'mostra', testo: 'Mostra' } : null });
+    righe.push({ id: 'partenze', titolo: tr('x.lib.eq_partenze'), valore: proprie.join(' · '), stato: scarto <= 20 ? 'ok' : 'guarda', regioni: scarto > 20 ? [partenze[i].id] : partenze.map((p) => p.id),
+      frase: scarto <= 20 ? tr('x.lib.part_pari') : tr('x.lib.part_vant', { p: partenze[i].partenza, n: vic[i], m: Math.round(altri.reduce((s, x) => s + x, 0) / (altri.length || 1)), s: scarto }), correzione: scarto > 20 ? { tipo: 'mostra', testo: tr('d.mostra') } : null });
   }
   const prod = {};
   for (const r of t.regioni) if (r.produce?.risorsa) prod[r.produce.risorsa] = (prod[r.produce.risorsa] || 0) + Number(r.produce.n || 1);
@@ -736,8 +748,8 @@ export function rapportoEquilibrio(t, giocatori = 4) {
   if (tipi.length >= 2) {
     const media = tipi.reduce((s, k) => s + prod[k], 0) / tipi.length;
     const fuori = tipi.map((k) => [k, Math.round(((prod[k] - media) / media) * 100)]).filter(([, p]) => Math.abs(p) > 15);
-    righe.push({ id: 'risorse', titolo: 'Risorse', valore: tipi.map((k) => `${k} ${prod[k]}`).join(' · '), stato: fuori.length ? 'guarda' : 'ok', regioni: [],
-      frase: !fuori.length ? 'Le risorse sono distribuite in modo simile.' : fuori.map(([k, p]) => (p < 0 ? `${k} è rara (${-p}% sotto la media): aggiungine o alzane i numeri.` : `${k} è abbondante (${p}% sopra la media).`)).join(' ') });
+    righe.push({ id: 'risorse', titolo: tr('x.lib.eq_risorse'), valore: tipi.map((k) => `${k} ${prod[k]}`).join(' · '), stato: fuori.length ? 'guarda' : 'ok', regioni: [],
+      frase: !fuori.length ? tr('x.lib.ris_pari') : fuori.map(([k, p]) => (p < 0 ? tr('x.lib.ris_rara', { x: k, p: -p }) : tr('x.lib.ris_tanta', { x: k, p }))).join(' ') });
   }
   const conta = (s) => righe.filter((r) => r.stato === s).length;
   return { righe, riassunto: { ok: conta('ok'), guarda: conta('guarda'), sistema: conta('sistema') } };

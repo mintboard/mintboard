@@ -1,0 +1,28 @@
+{
+  "versione": 1,
+  "tavolo": { "colore": "#3B2A2A" },
+  "mostra_punti": true,
+  "partita": {
+    "tipo": "carte",
+    "nome": "Sigilli in busta chiusa",
+    "giocatori": [2, 4],
+    "descrizione": "Offerte segrete per i sigilli dell'archivio.",
+    "regole_brevi": "Si scoprono due sigilli. Tutti offrono in segreto, la più alta vince.\nPrima di ogni asta arrivano 2 monete.\nPunti: 6 ogni coppia dello stesso sigillo, 2 la Ceralacca. La Borsa rende 3 monete.",
+    "risorse": { "monete": 6 },
+    "rendita": { "monete": 2 },
+    "asta": { "tipo": "segreta", "moneta": "monete", "lotto": 2, "apre": "vincitore" },
+    "mazzo": {
+      "semi": { "Corvo": "#3B3B42", "Cervo": "#8A5F41", "Trota": "#3AA6A0" },
+      "carte": [
+        { "nome": "Corvo", "seme": "Corvo", "copie": 6 },
+        { "nome": "Cervo", "seme": "Cervo", "copie": 6 },
+        { "nome": "Trota", "seme": "Trota", "copie": 6 },
+        { "nome": "Ceralacca", "copie": 4, "testo": "2 punti" },
+        { "nome": "Borsa", "copie": 4, "testo": "Prendi 3 monete" }
+      ]
+    },
+    "poteri": { "Borsa": [{ "prendi": { "monete": 3 } }] },
+    "fine": [{ "mazzo_vuoto": true }],
+    "punti": [{ "gruppo": "stesso_seme", "quanti": 2, "punti": 6 }, { "carta": "Ceralacca", "punti": 2 }]
+  }
+}
