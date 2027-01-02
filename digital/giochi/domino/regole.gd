@@ -6,9 +6,9 @@ extends "res://nucleo/regole.gd"
 ## Da trasformare: le tessere (fino al doppio-nove, tessere con simboli), come si attaccano, il punteggio.
 
 func info() -> Dictionary:
-	return {"nome": "Domino", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Attacca le tessere alla fila con lo stesso numero e resta senza tessere per primo.",
-		"regole_brevi": "Ognuno pesca 7 tessere (5 in 3 o 4 giocatori). Comincia chi ha il doppio più alto.\nAl tuo turno attacchi una tessera a un estremo della fila: il numero che tocca deve essere uguale. Clicchi la tessera, poi la tessera in fondo alla fila dove la vuoi attaccare (la prima o l'ultima).\nSe non puoi, peschi dal mucchio; se il mucchio è finito, passi.\nVince chi finisce le tessere. Se nessuno può più giocare, vince chi ha meno puntini in mano.\nIl vincitore segna tutti i puntini rimasti in mano agli altri.\nNella fila la metà in alto di ogni tessera è quella rivolta a sinistra."}
+	return {"nome_en": "Dominoes", "nome": "Domino", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Attach tiles to the line with the same number and be the first to run out.", "descrizione": "Attacca le tessere alla fila con lo stesso numero e resta senza tessere per primo.",
+		"regole_brevi_en": "Each player draws 7 tiles (5 with 3 or 4 players). Whoever has the highest double starts.\nOn your turn attach a tile to one end of the line: the number that touches must be the same. Click the tile, then the tile at the end of the line where you want to attach it (the first or the last).\nIf you cannot, you draw from the boneyard; if the boneyard is empty, you pass.\nWhoever runs out of tiles wins. If nobody can play any more, the player with the fewest pips in hand wins.\nThe winner scores all the pips left in the other hands.\nIn the line, the top half of each tile is the one facing left.", "regole_brevi": "Ognuno pesca 7 tessere (5 in 3 o 4 giocatori). Comincia chi ha il doppio più alto.\nAl tuo turno attacchi una tessera a un estremo della fila: il numero che tocca deve essere uguale. Clicchi la tessera, poi la tessera in fondo alla fila dove la vuoi attaccare (la prima o l'ultima).\nSe non puoi, peschi dal mucchio; se il mucchio è finito, passi.\nVince chi finisce le tessere. Se nessuno può più giocare, vince chi ha meno puntini in mano.\nIl vincitore segna tutti i puntini rimasti in mano agli altri.\nNella fila la metà in alto di ogni tessera è quella rivolta a sinistra."}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
 	var mucchio := []
@@ -160,3 +160,25 @@ func determinizza(stato: Dictionary, g: int, rng: RandomNumberGenerator) -> Dict
 
 func riepilogo(stato: Dictionary, g: int) -> Array:
 	return [{"testo": "Mucchio", "valore": str(stato.mucchio.size())}]
+
+func inglese() -> Dictionary:
+	return {
+		"Domino": "Dominoes",
+		"Comincia %s.": "First to play: %s.",
+		"Gioca %s": "Play %s",
+		"%s a destra": "%s on the right",
+		"%s a sinistra": "%s on the left",
+		"Pesca dal mucchio": "Draw from the boneyard",
+		"Passa": "Pass",
+		"%s passa.": "%s passes.",
+		"%s pesca.": "%s draws.",
+		"Estremi: %d … %d": "Ends: %d … %d",
+		"%s gioca %d|%d.": "%s plays %d|%d.",
+		"Gioco bloccato e pari: nessuno vince.": "Blocked game and a tie: nobody wins.",
+		"%s %s e segna %d punti.": "%s %s: %d points.",
+		"ha meno puntini": "has fewer pips",
+		"finisce le tessere": "runs out of tiles",
+		"Mucchio": "Boneyard",
+		"%s ha meno puntini e segna %d punti.": "%s has fewer pips: %d points.",
+		"%s finisce le tessere e segna %d punti.": "%s runs out of tiles: %d points.",
+	}

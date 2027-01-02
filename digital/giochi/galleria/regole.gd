@@ -19,9 +19,9 @@ const RILANCI := [1, 2, 3, 5, 8, 12, 20]
 
 func info() -> Dictionary:
 	return {
-		"nome": "Galleria", "giocatori": {"min": 3, "max": 5},
-		"descrizione": "Compra e vendi quadri all'asta: il valore di un pittore lo decidete voi, comprando.",
-		"regole_brevi": "Al tuo turno metti all'asta un quadro della tua mano.\nGli altri, uno alla volta, offrono di più o passano; il banditore decide per ultimo se tenerlo pagando la banca.\nChi vince paga il banditore: vendere bene è importante quanto comprare.\nQuando esce il quinto quadro di un pittore la stagione finisce: i tre pittori più usciti valgono 30, 20 e 10 (si somma ai valori delle stagioni prima) e chi ha i loro quadri li vende.\nDopo tre stagioni vince chi ha più soldi.",
+		"nome_en": "Gallery", "nome": "Galleria", "giocatori": {"min": 3, "max": 5},
+		"descrizione_en": "Buy and sell paintings at auction: you decide what a painter is worth, by buying.", "descrizione": "Compra e vendi quadri all'asta: il valore di un pittore lo decidete voi, comprando.",
+		"regole_brevi_en": "On your turn put up for auction a painting from your hand.\nThe others, one at a time, bid higher or pass; the auctioneer decides last whether to keep it by paying the bank.\nThe winner pays the auctioneer: selling well matters as much as buying.\nWhen a painter's fifth painting comes out the season ends: the three painters seen most are worth 30, 20 and 10 (added to the values of earlier seasons) and whoever owns their paintings sells them.\nAfter three seasons the most money wins.", "regole_brevi": "Al tuo turno metti all'asta un quadro della tua mano.\nGli altri, uno alla volta, offrono di più o passano; il banditore decide per ultimo se tenerlo pagando la banca.\nChi vince paga il banditore: vendere bene è importante quanto comprare.\nQuando esce il quinto quadro di un pittore la stagione finisce: i tre pittori più usciti valgono 30, 20 e 10 (si somma ai valori delle stagioni prima) e chi ha i loro quadri li vende.\nDopo tre stagioni vince chi ha più soldi.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -281,3 +281,58 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 			ignote = ignote.slice(k)
 	c.mazzo = ignote
 	return determinizza_segreti(c, g, rng)
+
+func inglese() -> Dictionary:
+	return {
+		"a giro": "once around",
+		"a prezzo fisso": "fixed price",
+		"Galleria": "Gallery",
+		"Quadro di %s · asta %s": "Painting by %s · auction: %s",
+		"Metti all'asta %s": "Put %s up for auction",
+		"Passa (niente da vendere)": "Pass (nothing to sell)",
+		"Aggiungi un %s (asta %s)": "Add one %s (auction: %s)",
+		"Vendi da solo (asta a giro)": "Sell it alone (once-around auction)",
+		"Offri 0": "Bid 0",
+		"Offri %d in segreto": "Bid %d in secret",
+		"Prezzo %d": "Price %d",
+		"Passa": "Pass",
+		"Compra a %d": "Buy at %d",
+		"Lascia il quadro": "Leave the painting",
+		"Offri %d": "Bid %d",
+		"%s mette all'asta un %s.": "%s puts up for auction: %s.",
+		"È il quinto %s: la stagione finisce.": "It is the fifth %s: the season ends.",
+		"All'asta %s: %s": "Auction, %s: %s",
+		"%s aggiunge un secondo %s: si vendono insieme.": "%s adds a second %s: they are sold together.",
+		"Offerte scoperte: ": "Bids revealed: ",
+		"%s fissa il prezzo a %d.": "%s sets the price at %d.",
+		"%s rilancia a %d.": "%s raises to %d.",
+		"%s offre %d.": "%s bids %d.",
+		"Nessuna offerta: %s tiene il quadro gratis.": "No bids: free painting for %s.",
+		"%s compra %s per %d.": "%s buys %s for %d.",
+		"un ": "one ",
+		"Le mani sono vuote: la stagione finisce.": "Hands are empty: the season ends.",
+		"Fine stagione %d: valgono %s.": "End of season %d: values are %s.",
+		"%d (di %s)": "%d (by %s)",
+		"Nessun quadro": "No paintings",
+		"Ocra": "Ochre",
+		"Indaco": "Indigo",
+		"Cinabro": "Cinnabar",
+		"Salvia": "Sage",
+		"All'asta": "Up for auction",
+		"Offerta": "Bid",
+		"Usciti in questa stagione": "Seen this season",
+		"Valore dei pittori": "Painters' value",
+		"Soldi": "Money",
+		"Ocra %d": "Ochre %d",
+		"Indaco %d": "Indigo %d",
+		"Cinabro %d": "Cinnabar %d",
+		"Salvia %d": "Sage %d",
+		"aperta": "open",
+		"nascosta": "sealed",
+		"doppia": "double",
+		"Offerte scoperte: %s.": "Bids revealed: %s.",
+		"un %s": "one %s",
+		"un %s e un %s": "one %s and one %s",
+		"nessuna": "none",
+		"monete": "coins",
+	}

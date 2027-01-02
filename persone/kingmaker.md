@@ -1,5 +1,5 @@
 ---
-nome: Giocatore che decide il vincitore
+nome: Kingmaker
 eta: 20-50
 esperienza: media
 forza: 0.4
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 35
 ---
 
-# Giocatore che decide il vincitore
+# Kingmaker
 
-- Stile: quando non può più vincere, aiuta o danneggia un altro e decide chi vince.
-- Cosa segnala nel report: se chi è indietro può decidere la partita, finali già decisi a metà.
+- Style: when they can no longer win, helps or hurts someone else and decides who wins.
+- What they flag in the report: whoever is behind deciding the game, endings already settled halfway.

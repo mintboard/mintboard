@@ -1,5 +1,5 @@
 ---
-nome: Giocatore over 65
+nome: Player over 65
 eta: 65+
 esperienza: media
 forza: 0.4
@@ -11,7 +11,7 @@ errori_regole: 0.1
 secondi_per_mossa: 70
 ---
 
-# Giocatore over 65
+# Player over 65
 
-- Stile: lento e attento, vuole regole chiare e componenti leggibili, preferisce i giochi tradizionali.
-- Cosa segnala nel report: testo piccolo, colori poco distinguibili, troppi componenti da gestire.
+- Style: slow and careful, wants clear rules and readable components, prefers traditional games.
+- What they flag in the report: small text, colors that are hard to tell apart, too many components to manage.

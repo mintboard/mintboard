@@ -17,6 +17,7 @@ const Blocco = preload("res://interfaccia/blocco.gd")
 const Suoni = preload("res://interfaccia/suoni.gd")
 
 signal mossa_scelta(mossa: Dictionary)
+signal rifiutata   # M82.10: un pezzo trascinato dove non può andare (torna a posto)
 signal piu_mosse(mosse: Array)   # M81.4: lo stesso posto ha più mosse (gioca o scarta la carta): si chiede quale
 signal evento_finito
 signal modifica_dado(percorso: String, indice: int, dado: Dictionary)   # tasto destro su un dado
@@ -271,7 +272,7 @@ func _disegna_primo() -> void:
 	if chi < 0 or not _rect_giocatore.has(chi):
 		return
 	var f := Stile.font_ui(600)
-	var testo := "Primo giocatore"
+	var testo := Lingua.t("Primo giocatore")
 	var w := 24.0 + 8.0 + f.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 12.0
 	var r: Rect2 = _rect_giocatore[chi]
 	var meta := Vector2(r.end.x - w - 12.0, r.position.y - 17.0)   # Design: copre il bordo per un terzo (9 px dentro)
@@ -474,7 +475,7 @@ func _disegna_conta() -> void:
 		var c: Dictionary = _conte[k]
 		if (c.r as Rect2).has_point(_mouse):
 			var f := Stile.font_ui(600)
-			var t := "%d %s" % [int(c.n), "carta" if int(c.n) == 1 else "carte"]
+			var t := Lingua.t("%d carta" if int(c.n) == 1 else "%d carte") % int(c.n)
 			var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 20.0
 			var pos := _mouse * zoom + pan + Vector2(14, -34)
 			pos.x = minf(pos.x, size.x - w - 6)
@@ -499,7 +500,7 @@ func _disegna_sovrimpressioni() -> void:
 		_disegna_barra_ctx()
 		if not _avviso_bloccato.is_empty() and Time.get_ticks_msec() / 1000.0 < float(_avviso_bloccato.fino):
 			var fa := Stile.font_ui(500)
-			var ta := "Bloccato: sbloccalo per spostarlo"
+			var ta := Lingua.t("Bloccato: sbloccalo per spostarlo")
 			var wa := fa.get_string_size(ta, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 24
 			var pa: Vector2 = _avviso_bloccato.pos + Vector2(14, 14)
 			Stile._rett(self, Rect2(pa, Vector2(wa, 30)), Color(Color("#0B0B0C"), 0.85), 10)
@@ -508,7 +509,7 @@ func _disegna_sovrimpressioni() -> void:
 		if suggerimento_chiuso:
 			return
 		var f := Stile.font_ui(400)
-		var t := "Clic per selezionare, doppio clic per una carta, Maiusc per sceglierne più d'uno"
+		var t := Lingua.t("Clic per selezionare, doppio clic per una carta, Maiusc per sceglierne più d'uno")
 		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 32.0 + 28.0
 		# il posto si sceglie una volta, entrando: mentre si trascina il suggerimento non salta
 		if _posto_sugg.x < 0:
@@ -617,7 +618,10 @@ func _valore(z: Dictionary):
 
 ## M36.7: la chiave di una carta per i gruppi (id o titolo).
 static func chiave_carta(c) -> String:
-	return str(c.get("id", c.get("titolo", c.get("nome", "")))) if c is Dictionary else str(c)
+	if not c is Dictionary:
+		return str(c)
+	var v := Lingua.vera(c)
+	return str(v.get("id", v.get("titolo", v.get("nome", ""))))
 
 ## M36.7: i gruppi fatti a mano dal designer in Modifica il tavolo. Un gruppo ha "origine" (la zona da cui viene) e
 ## "solo" (le chiavi delle sue carte); la zona d'origine non le mostra più. Solo per una lista di carte. Gli indici veri
@@ -2046,7 +2050,7 @@ func _zona(z: Dictionary, f: Font) -> void:
 				draw_string(f, Vector2(x_ini, yc - dcd.y / 2 - 6), _nome(g), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Stile.PIANO_TESTO, 0.5 if _segno_g(g) in ["fuori", "eliminato"] else 0.9))
 				if _segno_g(g) == "protetto":
 					var wp := f.get_string_size("protetto", HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 30
-					_tag(Vector2(x_ini + f.get_string_size(_nome(g), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 10 + wp / 2, yc - dcd.y / 2 - 11), "protetto", f, true)
+					_tag(Vector2(x_ini + f.get_string_size(_nome(g), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 10 + wp / 2, yc - dcd.y / 2 - 11), Lingua.t("protetto"), f, true)
 				for i in fila_g.size():
 					var rc := Rect2(Vector2(x_ini + i * dcd.x * 0.78, yc - dcd.y / 2 + 4), dcd)
 					var luogo_d := {"zona": id, "indice": i, "g": g}
@@ -2073,11 +2077,11 @@ func _zona(z: Dictionary, f: Font) -> void:
 				Stile.carta(self, Rect2(p - dn / 2, dn), v.get("carta", v) if v.get("carta") is Dictionary else v)
 				if v.has("vita"):
 					Stile._gettone(self, f, p + Vector2(-dn.x / 2, dn.y * 0.36), dn.x * 0.17, Color("#B8392E"), str(v.vita), 1.0)
-					_testo_centrato(f, "vita", p + Vector2(-dn.x / 2, dn.y * 0.36 + dn.x * 0.32), 12, Stile.PIANO_TENUE)
+					_testo_centrato(f, Lingua.t("vita"), p + Vector2(-dn.x / 2, dn.y * 0.36 + dn.x * 0.32), 12, Stile.PIANO_TENUE)
 				if v.has("attacco"):
 					Stile._gettone(self, f, p + Vector2(dn.x / 2, dn.y * 0.36), dn.x * 0.17, Stile.CARTA_SCURA, str(v.attacco), 1.0)
-					_testo_centrato(f, "attacco", p + Vector2(dn.x / 2, dn.y * 0.36 + dn.x * 0.32), 12, Stile.PIANO_TENUE)
-			_testo_centrato(f, ("%s · %d nel castello" % [et, castello]) if et != "" else "%d nel castello" % castello, p + Vector2(0, dn.y / 2 + 28), 15, Stile.PIANO_TENUE)
+					_testo_centrato(f, Lingua.t("attacco"), p + Vector2(dn.x / 2, dn.y * 0.36 + dn.x * 0.32), 12, Stile.PIANO_TENUE)
+			_testo_centrato(f, (et + " · " if et != "" else "") + Lingua.t("%d nel castello") % castello, p + Vector2(0, dn.y / 2 + 28), 15, Stile.PIANO_TENUE)
 			_rect_zona[id] = Rect2(p - dn / 2, dn)
 		"fiche":
 			# richiesta 16 (The Gang): fiche da poker con da 1 a 6 stelle. dati: [{stelle, colore, giocatore?}]
@@ -2143,7 +2147,7 @@ func _zona(z: Dictionary, f: Font) -> void:
 					var dr := dcf * (0.75 if futuro else 1.0)
 					r = Rect2(p + Vector2((j - (n_riga - 1) / 2.0) * dr.x * 1.12 - dr.x / 2, (-dcf.y * 0.58 if not futuro else dcf.y * 0.62) - dr.y / 2), dr)
 					if futuro and i == attuali:
-						draw_string(f, Vector2(r.position.x - 70, r.get_center().y + 6), "futuro", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Stile.PIANO_TENUE)
+						draw_string(f, Vector2(r.position.x - 70, r.get_center().y + 6), Lingua.t("futuro"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Stile.PIANO_TENUE)
 				if _ingresso.get("zona", "") == id and int(_ingresso.get("indice", -1)) == i and _p < 1.0:
 					r.position = (_ingresso.da as Vector2).lerp(r.position, _p)
 				if _sopra == luogo_f and _ruolo(luogo_f) != "":
@@ -2197,7 +2201,7 @@ func _zona(z: Dictionary, f: Font) -> void:
 				for i in mini(5, ceili(pila.size() / 4.0)):
 					Stile.carta(self, Rect2(c - piccola / 2 + Vector2(i * 2, -i * 2), piccola), {"coperta": true})
 				if _etichetta_su(Rect2(c - piccola / 2, piccola)):   # M57.8d: sul tavolo stretto resta il numero sulla pila
-					_testo_centrato(f, ("%s · %d carte" % [et, pila.size()]) if et != "" else "%d carte" % pila.size(), c + Vector2(0, piccola.y / 2 + 24), 16, Stile.PIANO_TENUE)
+					_testo_centrato(f, (et + " · " if et != "" else "") + Lingua.t("%d carte") % pila.size(), c + Vector2(0, piccola.y / 2 + 24), 16, Stile.PIANO_TENUE)
 				_conte.append({"r": Rect2(c - piccola / 2, piccola).grow(6), "n": pila.size(), "carta": Rect2(c - piccola / 2, piccola)})
 			_rect_zona[id] = Rect2(p - dc * 0.4, dc * 0.8)
 		"colonne":
@@ -2704,7 +2708,7 @@ func _rendita_e_bonus(z: Dictionary, v, o: Vector2, lato: float, f: Font) -> voi
 				draw_rect(r, Color(Stile.ui.accent, 0.8), false, 2.0)
 				if not occupate.has(str(d.cella)):
 					_testo_centrato(f, str(d.valore), r.position + Vector2(lato * 0.78, lato * 0.3), int(lato * 0.24), Color("#8A6A1A"))
-			_testo_centrato(f, "rendita %d" % attuale, o + Vector2(lato * 1.2, -8), 14, Stile.PIANO_TESTO)
+			_testo_centrato(f, Lingua.t("rendita %d") % attuale, o + Vector2(lato * 1.2, -8), 14, Stile.PIANO_TESTO)
 	if z.has("bonus"):
 		var bonus = vista.get(str(z.bonus), {})
 		if bonus is Dictionary:
@@ -2896,7 +2900,7 @@ func _esagoni(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			if att != null and int(att) == k:
 				Stile._rett(self, Rect2(Vector2(xs[k], y0), Vector2(xs[k + 1] - xs[k], y1 - y0)), Color(1, 1, 1, 0.14), 6)
 			if k < nomi.size():
-				_tag(Vector2((xs[k] + xs[k + 1]) / 2, y0 - 12), str(nomi[k]) + (" · attivo" if att != null and int(att) == k else ""), f)
+				_tag(Vector2((xs[k] + xs[k + 1]) / 2, y0 - 12), Lingua.g(str(nomi[k])) + (Lingua.t(" · attivo") if att != null and int(att) == k else ""), f)
 		for k in range(1, xs.size() - 1):
 			var y := y0
 			while y < y1:
@@ -3424,25 +3428,25 @@ func _righe_azione(az, i: int, ordine: Array, caselle: Array) -> Array:
 	var lista := func(d: Dictionary) -> String:
 		var p := []
 		for k in d:
-			p.append("%d%s%s" % [int(d[k]), char(160), k])   # spazio che non va a capo: "1 oro" resta insieme
+			p.append("%d%s%s" % [int(d[k]), char(160), Lingua.g(str(k))])   # spazio che non va a capo: "1 oro" resta insieme
 		return " · ".join(p)
 	if az.get("paga") is Dictionary and not az.paga.is_empty():
-		out.append("paga " + lista.call(az.paga))
+		out.append(Lingua.t("paga") + " " + lista.call(az.paga))
 	if az.get("prendi") is Dictionary and not az.prendi.is_empty():
-		out.append("prendi " + lista.call(az.prendi))
+		out.append(Lingua.t("prendi") + " " + lista.call(az.prendi))
 	if az.has("punti"):
-		out.append("%+d punti" % int(az.punti))
+		out.append(Lingua.g("%+d punti" % int(az.punti)))
 	if az.has("muovi"):
 		var m := int(az.muovi)
 		var nb := char(160)   # spazi che non vanno a capo: "di 2 → 7" resta insieme
-		var t := ("avanti di" + nb + "%d" % m) if m >= 0 else ("indietro di" + nb + "%d" % -m)
+		var t := Lingua.g("avanti di %d" % m if m >= 0 else "indietro di %d" % -m).replace(" ", nb)
 		if i in ordine:   # il numero della casella d'arrivo
 			t += nb + "→" + nb + "%d" % int(caselle[ordine[clampi(ordine.find(i) + m, 0, ordine.size() - 1)]].ordine)
 		out.append(t)
 	if int(az.get("fermo", 0)) > 0:
-		out.append("salti un turno" if int(az.fermo) == 1 else "salti %d turni" % int(az.fermo))
+		out.append(Lingua.g("salti un turno" if int(az.fermo) == 1 else "salti %d turni" % int(az.fermo)))
 	if az.get("ancora", false):
-		out.append("ritiri il dado")
+		out.append(Lingua.g("ritiri il dado"))
 	return out
 
 ## Le righe spezzate sulle parole per stare in largo.
@@ -3764,7 +3768,7 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 				_contenuto({"numero_dado": int(c.numero)}, cen + Vector2(0, -r.size.y * 0.04), minf(r.size.x, r.size.y) * 1.1, false)
 			if c.has("partenza"):
 				Stile._tondo(self, cen + Vector2(r.size.x * 0.28, -r.size.y * 0.22), 6, _colore_giocatore(int(c.partenza) - 1), 1.0)
-			var testo_c := Regole.azione_testo(c.get("azione", {}))
+			var testo_c := Lingua.g(Regole.azione_testo(c.get("azione", {})))
 			if testo_c != "":
 				_testo_centrato(f, testo_c, cen + Vector2(0, -r.size.y * 0.3), int(clampf(r.size.y * 0.12, 9, 12)), Stile.CARTA_SCURA)
 			var pz_c: Array = c.get("pezzi", [])
@@ -3832,7 +3836,7 @@ func _caselle_zona(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			else:
 				_icona_famiglia(pos_b, rb, fam, true)
 		elif piccola and az is Dictionary and (int(az.get("fermo", 0)) > 0 or az.get("ancora", false)):
-			var testo_e := "salta %d" % int(az.fermo) if int(az.get("fermo", 0)) > 0 else "ritira"
+			var testo_e := Lingua.t("salta %d") % int(az.fermo) if int(az.get("fermo", 0)) > 0 else Lingua.t("ritira")
 			var re := Rect2(pos_b - Vector2(rb, rb), Vector2(fh.get_string_size(testo_e, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8, 16))
 			Stile._rett(self, re, Color(FAMIGLIE_AZIONE.paga if testo_e != "ritira" else FAMIGLIE_AZIONE.prendi), 6)
 			draw_string(fh, re.position + Vector2(4, 12), testo_e, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Stile.PIANO_TESTO)
@@ -4090,7 +4094,7 @@ func _luoghi(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			Stile._rett(self, r, Color("#2A2F36") if not scop else Color("#3A4A3A"), 12)
 			Stile._bordo(self, r.grow(-4), Color(Stile.PIANO_TESTO, 0.5), 9, 2)
 			_testo_centrato(f, "?", r.get_center() + Vector2(0, 14), int(r.size.y * 0.4), Color(Stile.PIANO_TESTO, 0.8))
-			_testo_centrato(f, str(l.get("testo", "si scopre più avanti" if not scop else "da esplorare")), Vector2(r.get_center().x, r.end.y - 12), 12, Stile.PIANO_TENUE)
+			_testo_centrato(f, str(l.get("testo", Lingua.t("si scopre più avanti") if not scop else Lingua.t("da esplorare"))), Vector2(r.get_center().x, r.end.y - 12), 12, Stile.PIANO_TENUE)
 			var luogo_c := {"zona": id, "indice": i}
 			_luce(r, luogo_c, 12)
 			_posto(luogo_c, r)
@@ -4105,7 +4109,7 @@ func _luoghi(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		var y := r.position.y + dim + 10
 		var rr := clampf(r.size.y * 0.08, 6, 11)
 		if l.get("costo") is Dictionary and not (l.costo as Dictionary).is_empty():
-			draw_string(f, Vector2(r.position.x + 10, y + rr * 1.5), "paga", HORIZONTAL_ALIGNMENT_LEFT, -1, int(rr * 1.4), Color(ink, 0.7))
+			draw_string(f, Vector2(r.position.x + 10, y + rr * 1.5), Lingua.t("paga"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(rr * 1.4), Color(ink, 0.7))
 			Stile.riga_risorse(self, Vector2(r.position.x + 10 + rr * 3.6, y + rr * 1.1), rr, l.costo, ink)
 			y += rr * 2.6
 		if l.get("premio") is Dictionary and not (l.premio as Dictionary).is_empty():
@@ -4137,7 +4141,7 @@ func _luoghi(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		var xs := r.end.x - 10
 		for segno in [["requisito", "#B8392E"], ["filtro", "#3A2E24"], ["aumento", "#8A5A2B"]]:
 			if str(l.get(segno[0], "")) != "":
-				var testo_s := ("solo " if segno[0] == "filtro" else "") + str(l[segno[0]])
+				var testo_s := (Lingua.t("solo") + " " if segno[0] == "filtro" else "") + str(l[segno[0]])
 				if f.get_string_size(testo_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x > r.size.x * 0.5:
 					# troppo lungo: un'icona (il testo intero sta in Ispeziona), mai una bandiera troncata
 					_icona_segno(Vector2(xs - 12, r.position.y + 16), 11, str(segno[0]))
@@ -4179,7 +4183,7 @@ func _risorse_in(pos: Vector2, rr: float, ris: Dictionary, zona: String, g: int,
 		var def_r = Stile.risorse.get(str(k), {})
 		if not (def_r is Dictionary and (def_r.has("forma") or def_r.has("immagine") or def_r.has("segnalino"))):
 			# senza icona si scrive il nome: l'icona arriva con il tema
-			var tn := "%s %s" % [str(def_r.get("etichetta", k) if def_r is Dictionary else k).to_lower(), str(ris[k])]
+			var tn := "%s %s" % [Lingua.g(str(def_r.get("etichetta", k) if def_r is Dictionary else k)).to_lower(), str(ris[k])]
 			draw_string(f, Vector2(x, pos.y + dim * 0.36), tn, HORIZONTAL_ALIGNMENT_LEFT, -1, dim, col)
 			x += f.get_string_size(tn, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x + rr * 1.4
 			continue
@@ -4912,7 +4916,7 @@ func _riquadro(r: Rect2, g: int, d: Dictionary, id: String, f: Font) -> void:
 		_risorse_in(Vector2(x0, y), rr, d.get("risorse", {}), id, g, f, pel.testo)
 	var y2 := y + rr * 2.6
 	var carte: Array = d.get("carte", [])
-	draw_string(f, Vector2(x0, y2 + 5), "%d carte" % carte.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, pel.tenue)
+	draw_string(f, Vector2(x0, y2 + 5), Lingua.t("%d carte") % carte.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, pel.tenue)
 	var pezzi: Array = d.get("pezzi", [])
 	for k in pezzi.size():
 		if pezzi[k] is Dictionary:
@@ -4956,7 +4960,7 @@ func _pannello_cornice(r: Rect2, g: int, d: Dictionary, id: String, interattiva:
 	if bool(d.get("schermo", false)) and g != io:
 		_paravento(Vector2(x0 + 22, y_c + 12), 12, g)   # richiesta 17: agli altri si vede solo lo schermo
 		var ft := Stile.font_ui(500)
-		_tag(Vector2(x0 + 50 + ft.get_string_size("denaro nascosto", HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x / 2 + 8, y_c + 12), "denaro nascosto", ft)
+		_tag(Vector2(x0 + 50 + ft.get_string_size(Lingua.t("denaro nascosto"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x / 2 + 8, y_c + 12), Lingua.t("denaro nascosto"), ft)
 		_ultima_larghezza_chip = 160
 	else:
 		_chip_tagliate = false
@@ -4981,7 +4985,7 @@ func _chip_risorse(pos: Vector2, ris: Dictionary, zona: String, g: int, grande: 
 	for k in ris:
 		var def_r = Stile.risorse.get(str(k), {})
 		var con_icona: bool = def_r is Dictionary and (def_r.has("forma") or def_r.has("immagine") or def_r.has("segnalino"))
-		var nome := str(def_r.get("etichetta", k) if def_r is Dictionary else k).to_lower()
+		var nome := Lingua.g(str(def_r.get("etichetta", k) if def_r is Dictionary else k)).to_lower()
 		var num := str(ris[k])
 		var wn := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x   # la chip ha sempre il nome (Design, M20.4)
 		var wv := mono.get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x
@@ -5152,7 +5156,7 @@ func _clessidra(z: Dictionary, v, p: Vector2, f: Font) -> void:
 	Stile.clessidra(self, p, h, resta, not c.is_empty() and secondi > 0.0 and not bool(c.get("ferma", false)))
 	var testo := "%d:%02d" % [int(ceil(secondi)) / 60, int(ceil(secondi)) % 60]
 	if not c.is_empty() and secondi <= 0.0:
-		testo = "Tempo!"
+		testo = Lingua.t("Tempo!")
 	_testo_centrato(f, testo, p + Vector2(0, h / 2 + 28), 20, Color("#FF7A6B") if secondi <= 5.0 and not c.is_empty() else Stile.PIANO_TESTO)
 	var et := str(z.get("etichetta", ""))
 	if et != "":
@@ -5458,7 +5462,7 @@ func _fondo_mappa(r: Rect2, stile: String, z: Dictionary, f: Font) -> void:
 				draw_line(c, c + Vector2(rng.randf_range(-3, 3), -rng.randf_range(4, 8)), Color("#8A9A4A", 0.6), 1.5)
 		"valli":
 			# montagne in alto, colline al centro, pianura in basso (come Barrage)
-			var fasce := [["Montagne", "#9AA3A8"], ["Colline", "#8FB070"], ["Pianura", "#C9D8A0"]]
+			var fasce := [[Lingua.t("Montagne"), "#9AA3A8"], [Lingua.t("Colline"), "#8FB070"], [Lingua.t("Pianura"), "#C9D8A0"]]
 			var trama_v := Stile.da_tema("plancia.png") if bool(z.get("trama", false)) else null
 			if trama_v:
 				Stile.rett_trama(self, r, trama_v, 1.0, maxf(r.size.x, r.size.y))
@@ -5770,7 +5774,7 @@ func _inseguimento(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		draw_line(Vector2(a, yb), Vector2(b, yb), Stile.PIANO_TESTO, 2.0, true)
 		for x in [a, b]:
 			draw_line(Vector2(x, yb - 6), Vector2(x, yb + 6), Stile.PIANO_TESTO, 2.0, true)
-		_tag(Vector2((a + b) / 2, yb + 16), "distanza %d" % absi(int(pos[1]) - int(pos[0])), f)
+		_tag(Vector2((a + b) / 2, yb + 16), Lingua.t("distanza %d") % absi(int(pos[1]) - int(pos[0])), f)
 	_rect_zona[id] = Rect2(Vector2(x0, p.y - ch / 2), Vector2(larg, ch + 40))
 
 ## Richiesta 17 (Kingdomino): tessere a due caselle (terreno e 0-3 corone per casella), in colonna, con il numero;
@@ -6044,7 +6048,7 @@ func _cerchio(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			Stile._bordo(self, r.grow(2), Stile.PIANO_TESTO, 14, 2)   # il turno: filo chiaro, il colore resta nella striscia
 		draw_string(f, r.position + Vector2(14, 20), _nome(g), HORIZONTAL_ALIGNMENT_LEFT, dp.x - 50, 14, Stile.PIANO_TESTO)
 		if g == io:
-			_tag(r.position + Vector2(14 + f.get_string_size(_nome(g), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 8 + (f.get_string_size("tu", HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16) / 2, 15), "tu", f)
+			_tag(r.position + Vector2(14 + f.get_string_size(_nome(g), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 8 + (f.get_string_size(Lingua.t("tu"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16) / 2, 15), Lingua.t("tu"), f)
 		var fuori_g := _segno_g(g) in ["fuori", "eliminato"]
 		if d.has("personaggio"):
 			draw_string(f, r.position + Vector2(14, 37), str(d.personaggio), HORIZONTAL_ALIGNMENT_LEFT, dp.x - 24, 12, Stile.PIANO_TENUE)
@@ -6070,7 +6074,7 @@ func _cerchio(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			dd = mini(dd, vivi.size() - dd)
 			var a_tiro := portata > 0 and dd <= portata
 			var cd := Vector2(c.x, r.position.y - 14)
-			_tag(cd, "distanza %d%s" % [dd, " · a tiro" if a_tiro else ""], f)
+			_tag(cd, Lingua.t("distanza %d") % dd + (" · " + Lingua.t("a tiro") if a_tiro else ""), f)
 		# richiesta 17 (Avalon): la squadra scelta ha l'alone; il voto resta coperto finché non si scopre per tutti
 		var squadra = _da_zona(z, "squadra")
 		if squadra is Array and g in squadra:
@@ -6082,7 +6086,7 @@ func _cerchio(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			if scoperti:
 				var si := str(voti[str(g)]) == "si"
 				Stile._rett(self, vr, Color("#2E9E5B") if si else Color("#B8392E"), 4)
-				_testo_centrato(f, "sì" if si else "no", vr.get_center() + Vector2(0, 5), 12, Stile.PIANO_TESTO)
+				_testo_centrato(f, Lingua.t("sì") if si else Lingua.t("no"), vr.get_center() + Vector2(0, 5), 12, Stile.PIANO_TESTO)
 			else:
 				Stile.carta(self, vr, {"coperta": true})
 		var luogo_c := {"zona": id, "indice": g}
@@ -6121,7 +6125,7 @@ func _tag(c: Vector2, t: String, f: Font, scudo := false) -> Rect2:
 ## Il testo del segno: "fuori dal round", "eliminato · <ruolo>" (il ruolo si scopre alla morte), "protetto".
 func _testo_segno(g: int) -> String:
 	var s := _segno_g(g)
-	var t := {"fuori": "fuori dal round", "eliminato": "eliminato", "protetto": "protetto"}.get(s, "") as String
+	var t := Lingua.t({"fuori": "fuori dal round", "eliminato": "eliminato", "protetto": "protetto"}.get(s, " ") as String).strip_edges()
 	var ruolo = (vista.get("ruoli", []) as Array)[g] if vista.get("ruoli") is Array and g < (vista.ruoli as Array).size() else null
 	if s == "eliminato" and ruolo != null and str(ruolo) != "":
 		t += " · " + (str(ruolo.get("nome", ruolo.get("titolo", ""))) if ruolo is Dictionary else str(ruolo))
@@ -6136,12 +6140,12 @@ func _segni_su(r: Rect2, g: int, f: Font) -> void:
 		_tag(r.get_center(), _testo_segno(g), f)
 	elif s == "protetto":
 		var w := f.get_string_size("protetto", HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 30
-		_tag(Vector2(r.end.x - w / 2 - 8, r.position.y - 4), "protetto", f, true)
+		_tag(Vector2(r.end.x - w / 2 - 8, r.position.y - 4), Lingua.t("protetto"), f, true)
 
 func _targa_giocatore(f: Font, g: int, c: Vector2, dim: int) -> void:
 	var turno := int(vista.get("turno", -1)) == g
 	var segno := _segno_g(g)
-	var t: String = _nome(g) + ("  ·  di turno" if turno else "") + str({"fuori": "  ·  fuori dal round", "eliminato": "  ·  eliminato"}.get(segno, ""))
+	var t: String = _nome(g) + ("  ·  " + Lingua.t("di turno") if turno else "") + ("  ·  " + Lingua.t("fuori dal round" if segno == "fuori" else "eliminato") if segno in ["fuori", "eliminato"] else "")
 	var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x
 	var pal := dim * 0.7 if turno else 0.0
 	c.y = clampf(c.y, dim * 0.8 + 12, size.y - dim * 0.4 - 12)
@@ -6151,7 +6155,7 @@ func _targa_giocatore(f: Font, g: int, c: Vector2, dim: int) -> void:
 		draw_circle(Vector2(r.position.x + 8 + dim * 0.25, c.y), dim * 0.25, _colore_giocatore(g), true, -1.0, true)
 	draw_string(f, Vector2(r.position.x + 8 + pal, c.y + (f.get_ascent(dim) - f.get_descent(dim)) / 2), t, HORIZONTAL_ALIGNMENT_LEFT, -1, dim, Color(Stile.PIANO_TESTO, 0.5 if segno in ["fuori", "eliminato"] else 1.0))
 	if segno == "protetto":
-		_tag(Vector2(r.end.x + 46, c.y), "protetto", f, true)
+		_tag(Vector2(r.end.x + 46, c.y), Lingua.t("protetto"), f, true)
 
 func _testo_centrato(f: Font, t: String, c: Vector2, dim: int, col: Color) -> void:
 	if dim <= 0:
@@ -6228,7 +6232,7 @@ func _rect_vista_intera() -> Rect2:
 func _disegna_vista_intera(f: Font) -> void:
 	var r := _rect_vista_intera()
 	Stile._rett(self, r, Color(Stile.PIANO_PANNELLO, 0.92), 15)
-	draw_string(f, r.position + Vector2(14, 20), "Vista intera  (0)", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Stile.PIANO_TESTO)
+	draw_string(f, r.position + Vector2(14, 20), Lingua.t("Vista intera  (0)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Stile.PIANO_TESTO)
 
 func _unhandled_key_input(e: InputEvent) -> void:
 	if disponi and e is InputEventKey and e.pressed and not e.echo:
@@ -6850,7 +6854,7 @@ func _disegna_barra_ctx() -> void:
 		if str(l[1]) in _selezione:
 			cima = cima.merge(l[0])
 	var rs := Rect2(sel.position * zoom + pan, sel.size * zoom)
-	var larghe: Array = voci.map(func(v): return 16.0 + 6.0 + f.get_string_size(str(v[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 24.0)
+	var larghe: Array = voci.map(func(v): return 16.0 + 6.0 + f.get_string_size(Lingua.t(str(v[1])), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 24.0)
 	var w: float = larghe.reduce(func(a, b): return a + b, 0.0) + (voci.size() - 1)
 	var y := cima.position.y * zoom + pan.y - 8.0 - 40.0
 	var x := clampf(rs.get_center().x - w / 2.0, 4.0, size.x - w - 4.0)
@@ -6895,7 +6899,7 @@ func _disegna_barra_ctx() -> void:
 			draw_line(Vector2(x, y + 8), Vector2(x, y + 32), Color(Stile.PIANO_TESTO, 0.2), 1.0)
 		var spenta: bool = voci[k].size() > 3 and bool(voci[k][3])
 		_icona_ctx(str(voci[k][0]), r.position + Vector2(12, 12), 0.4 if spenta else 1.0)
-		draw_string(f, r.position + Vector2(34, 25), str(voci[k][1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(Stile.PIANO_TESTO, 0.4 if spenta else 1.0))
+		draw_string(f, r.position + Vector2(34, 25), Lingua.t(str(voci[k][1])), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(Stile.PIANO_TESTO, 0.4 if spenta else 1.0))
 		_barra_ctx.append({"r": r, "azione": voci[k][0], "tip": voci[k][2], "spenta": spenta})
 		x += larghe[k] + 1
 
@@ -6974,7 +6978,7 @@ func _lascia_carta(fatto: Dictionary, pt: Vector2) -> void:
 		base["id"] = "%s-gruppo-%d" % [origine, n]
 		base["origine"] = origine
 		base["solo"] = [chiave]
-		base["etichetta"] = "%s · gruppo %d" % [str(base.get("etichetta", origine)).split(" (")[0], n]
+		base["etichetta"] = Lingua.t("%s · gruppo %d") % [str(base.get("etichetta", origine)).split(" (")[0], n]
 		base["x"] = clampf(pt.x / (size.x / zoom), 0.05, 0.95)
 		base["y"] = clampf(pt.y / (size.y / zoom), 0.05, 0.95)
 		zone.append(base)
@@ -7235,7 +7239,7 @@ func _disegna_disponi() -> void:
 					Stile._bordo(self, m, COB, 3, 2)
 		var nome := _nome_zona(z)
 		if str(z.get("gruppo_vista", "")) != "" and scelta:
-			nome = "Gruppo · %d" % _membri(id).size()
+			nome = Lingua.t("Gruppo · %d") % _membri(id).size()
 			if linguette.any(func(l): return str(l[1]) == nome):
 				continue
 		var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16
@@ -7301,7 +7305,7 @@ func _disegna_disponi() -> void:
 		Stile.carta(self, Rect2(pt - dc / 2.0, dc), _sposta.carta, true, 0.85)
 		var dove := _zona_in(pt)
 		var parente: bool = not dove.is_empty() and (str(dove.get("origine", dove.get("id", ""))) == str(_sposta.da_zona).split("-gruppo-")[0])
-		var testo := "Nuovo gruppo" if not parente else ("Rimetti qui" if str(dove.get("id", "")) == str(_sposta.da_zona) else "Aggiungi a %s" % _nome_zona(dove))
+		var testo := Lingua.t("Nuovo gruppo") if not parente else (Lingua.t("Rimetti qui") if str(dove.get("id", "")) == str(_sposta.da_zona) else Lingua.t("Aggiungi a %s") % _nome_zona(dove))
 		var w2 := f.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 18
 		Stile._rett(self, Rect2(pt + Vector2(-w2 / 2.0, dc.y / 2.0 + 6), Vector2(w2, 24)), COB, 12)
 		draw_string(f, pt + Vector2(-w2 / 2.0 + 9, dc.y / 2.0 + 23), testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
@@ -7538,11 +7542,14 @@ func _input_tavolo(e: InputEvent) -> void:
 				var rz: Rect2 = rm if rm != null else _rect_zona.get(tr.meta, Rect2())
 				if not mosso or rz.grow(24).has_point(Transform2D(0.0, Vector2(zoom, zoom), 0.0, pan).affine_inverse() * e.position):
 					_scegli(tr.luogo)
+				else:
+					rifiutata.emit()
 			elif mosso:
 				if _ruolo(l) == "meta":
 					_scegli(l)
 				else:
 					_scelto = {}
+					rifiutata.emit()
 			queue_redraw()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
 		# tasto destro su una carta: la carta nel dettaglio
@@ -7622,7 +7629,7 @@ func _regioni(z: Dictionary, v, p: Vector2, f: Font) -> void:
 		var coste: Dictionary = reg.get("coste", {})
 		for cs in coste:
 			var dir := Vector2(coste[cs][0], coste[cs][1]) if coste[cs] is Array else Vector2.ZERO
-			etichette.append([c + dir * minf(tot.x, tot.y) * 0.1, "costa " + str(cs)])
+			etichette.append([c + dir * minf(tot.x, tot.y) * 0.1, Lingua.t("costa %s") % str(cs)])
 		var pz: Array = reg.get("pezzi", [])
 		for k in pz.size():
 			var off := Vector2((k - (pz.size() - 1) / 2.0) * rr * 2.2, rr * 0.9)
@@ -7931,13 +7938,13 @@ func _disegna_dettaglio(f: Font) -> void:
 	Stile.carta(self, rc, _dettaglio)
 	if _dettaglio.get("retro") is Dictionary:   # M51.6: Gira, sotto la carta a sinistra
 		var fg := Stile.font_ui(600)
-		var wg := 18.0 + fg.get_string_size("↻  Gira  (F)", HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 18.0
+		var wg := 18.0 + fg.get_string_size(Lingua.t("↻  Gira  (F)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 18.0
 		_rect_gira = Rect2(Vector2(maxf(rc.position.x - wg - 16.0, 16.0), rc.end.y - 44.0), Vector2(wg, 44))
 		Stile._rett(self, _rect_gira, Stile.PIANO_TESTO, 12)
-		draw_string(fg, _rect_gira.position + Vector2(18, 28), "↻  Gira  (F)", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#0B0B0C"))
+		draw_string(fg, _rect_gira.position + Vector2(18, 28), Lingua.t("↻  Gira  (F)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#0B0B0C"))
 	var nota := tr("Clic per chiudere")
 	if _dettaglio_lista.size() > 1:
-		nota = "%d di %d  ·  ‹ › per scorrere  ·  clic fuori per chiudere" % [_dettaglio_i + 1, _dettaglio_lista.size()]
+		nota = Lingua.t("%d di %d  ·  ‹ › per scorrere  ·  clic fuori per chiudere") % [_dettaglio_i + 1, _dettaglio_lista.size()]
 		for verso in ["indietro", "avanti"]:
 			var cx := rc.position.x - 44.0 if verso == "indietro" else rc.end.x + 44.0
 			var c := Vector2(cx, rc.get_center().y)
@@ -7949,7 +7956,7 @@ func _disegna_dettaglio(f: Font) -> void:
 	# M38/M41.4: "Modifica" accanto alla carta, in basso a destra, avorio pieno e grande: si vede anche nell'anteprima rimpicciolita; solo per il designer
 	if puo_modificare and (_dettaglio.get("nome") is String or _dettaglio.get("titolo") is String):
 		var fm := Stile.font_ui(600)
-		var w := 16.0 + 18.0 + 10.0 + fm.get_string_size("Modifica", HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 18.0
+		var w := 16.0 + 18.0 + 10.0 + fm.get_string_size(Lingua.t("Modifica"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 18.0
 		_rect_modifica = Rect2(Vector2(minf(rc.end.x + 16.0, size.x - w - 16.0), rc.end.y - 48.0), Vector2(w, 48))
 		Stile._rett(self, _rect_modifica, Stile.PIANO_TESTO, 12)
 		var inchiostro := Color("#0B0B0C")
@@ -7957,7 +7964,7 @@ func _disegna_dettaglio(f: Font) -> void:
 		draw_line(o + Vector2(2, 17), o + Vector2(15, 4), inchiostro, 2.4, true)
 		draw_line(o + Vector2(13, 1), o + Vector2(18, 6), inchiostro, 2.4, true)
 		draw_line(o + Vector2(1, 18), o + Vector2(5, 18), inchiostro, 1.8, true)
-		draw_string(fm, _rect_modifica.position + Vector2(44, 31), "Modifica", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, inchiostro)
+		draw_string(fm, _rect_modifica.position + Vector2(44, 31), Lingua.t("Modifica"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, inchiostro)
 
 ## C'è una carta ingrandita sotto il mouse (allora i pannelli sopra il tavolo si nascondono, Design M63).
 func _ingrandita_attiva() -> bool:
@@ -8099,7 +8106,7 @@ func _ventaglio(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			totale[ic] = int(totale.get(ic, 0)) + int(conta[ic])
 	var testo := "  ".join(totale.keys().map(func(k): return "%s %d" % [k, totale[k]]))
 	if testo != "":
-		_testo_centrato(f, "Icone visibili: " + testo, p + Vector2(0, -dc.y / 2 - 14), 15, Stile.PIANO_TESTO)
+		_testo_centrato(f, Lingua.t("Icone visibili:") + " " + testo, p + Vector2(0, -dc.y / 2 - 14), 15, Stile.PIANO_TESTO)
 	_rect_zona[id] = Rect2(p - Vector2(passo * maxf(1, pile.size()) / 2, dc.y / 2), Vector2(passo * maxf(1, pile.size()), dc.y))
 
 ## Quadrante a semicerchio (Wavelength): dati = {"sinistra", "destra" (gli estremi), "bersaglio": gradi o null se
@@ -8126,7 +8133,7 @@ func _quadrante(z: Dictionary, v, p: Vector2, f: Font) -> void:
 			draw_colored_polygon(pts, Color(fascia[2]))
 	else:
 		draw_colored_polygon(arco, Color("#2B4E78"))
-		_testo_centrato(f, "bersaglio nascosto", c + Vector2(0, -R * 0.5), 15, Color(1, 1, 1, 0.5))
+		_testo_centrato(f, Lingua.t("bersaglio nascosto"), c + Vector2(0, -R * 0.5), 15, Color(1, 1, 1, 0.5))
 	draw_polyline(arco.slice(1), Color("#E9DCC0"), 3.0, true)
 	var lan := deg_to_rad(float(d.get("lancetta", 90)))
 	draw_line(c, c + Vector2(cos(PI + lan), sin(PI + lan)) * R * 0.95, Stile.PIANO_TESTO, 5.0, true)

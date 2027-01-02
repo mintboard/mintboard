@@ -1,5 +1,5 @@
 ---
-nome: Genitore che gioca con i figli
+nome: Parent playing with their kids
 eta: 35-50
 esperienza: media
 forza: 0.45
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 40
 ---
 
-# Genitore che gioca con i figli
+# Parent playing with their kids
 
-- Stile: vuole che la partita resti equilibrata per tutti, aiuta i più piccoli, evita di stravincere.
-- Cosa segnala nel report: partite in cui un giocatore resta indietro senza possibilità di rimonta.
+- Style: wants the game to stay balanced for everyone, helps the youngest, avoids crushing wins.
+- What they flag in the report: games where a player falls behind with no chance to catch up.

@@ -21,9 +21,9 @@ const VICINI := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1
 
 func info() -> Dictionary:
 	return {
-		"nome": "Terre mutevoli", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Cambia la terra attorno a te, costruisci e migliora i binari: tre settori da conquistare.",
-		"regole_brevi": "Ognuno ha un terreno di casa. Al tuo turno fai una cosa: trasforma un esagono vicino alle tue case di un passo verso il tuo terreno (1 vanga), costruisci una casa su un esagono vicino del tuo terreno (2 monete), migliora un binario vicino (2 monete), oppure riposa (+1 moneta).\nOgni turno ricevi 1 vanga e 1 moneta.\nDopo 10 turni a testa: 2 punti per casa, i punti dei binari migliorati e 3 punti a chi ha più case in ogni settore.",
+		"nome_en": "Shifting Lands", "nome": "Terre mutevoli", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Change the land around you, build and improve the rails: three sectors to conquer.", "descrizione": "Cambia la terra attorno a te, costruisci e migliora i binari: tre settori da conquistare.",
+		"regole_brevi_en": "Everyone has a home terrain. On your turn do one thing: turn a hex next to your houses one step towards your terrain (1 shovel), build a house on a neighbouring hex of your terrain (2 coins), improve a neighbouring rail (2 coins), or rest (+1 coin).\nEach turn you get 1 shovel and 1 coin.\nAfter 10 turns each: 2 points per house, the points of the rails you improved and 3 points to whoever has the most houses in each sector.", "regole_brevi": "Ognuno ha un terreno di casa. Al tuo turno fai una cosa: trasforma un esagono vicino alle tue case di un passo verso il tuo terreno (1 vanga), costruisci una casa su un esagono vicino del tuo terreno (2 monete), migliora un binario vicino (2 monete), oppure riposa (+1 moneta).\nOgni turno ricevi 1 vanga e 1 moneta.\nDopo 10 turni a testa: 2 punti per casa, i punti dei binari migliorati e 3 punti a chi ha più case in ogni settore.",
 	}
 
 ## Le celle del rettangolo in coordinate assiali, come le disegna la zona esagoni con colonne e righe.
@@ -189,3 +189,36 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Turno", "valore": "%d / %d" % [int(s.giro) + 1, TURNI]}, {"testo": "Il tuo terreno", "valore": str(s.casa[g])}]
+
+func inglese() -> Dictionary:
+	return {
+		"Ovest": "West",
+		"Valle": "Valley",
+		"Est": "East",
+		"Terre mutevoli": "Shifting Lands",
+		"Ognuno parte da una casa sul suo terreno.": "Everyone starts from a house on their own terrain.",
+		"Migliora il binario a %s (2 monete)": "Improve the rail to %s (2 coins)",
+		"Costruisci una casa (2 monete)": "Build a house (2 coins)",
+		"Trasforma %s in %s (1 vanga)": "Turn %s into %s (1 shovel)",
+		"Riposa (+1 moneta)": "Rest (+1 coin)",
+		"%s trasforma %s in %s (%s).": "%s turns %s into %s (%s).",
+		"%s costruisce una casa (%s).": "%s builds a house (%s).",
+		"%s migliora un binario a %s (%d collegamenti).": "%s improves a rail to %s (%d links).",
+		"%s riposa.": "%s rests.",
+		"Le terre si fermano: si contano i punti.": "The lands come to rest: points are counted.",
+		"Turno": "Turn",
+		"Il tuo terreno": "Your terrain",
+		"Vanghe": "Shovels",
+		"Monete": "Coins",
+		"marrone": "brown",
+		"pianura": "plains",
+		"palude": "swamp",
+		"lago": "lake",
+		"foresta": "forest",
+		"montagna": "mountain",
+		"deserto": "desert",
+		"giallo": "yellow",
+		"verde": "green",
+		"monete": "coins",
+		"campo": "field",
+	}

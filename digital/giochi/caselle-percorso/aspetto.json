@@ -7,7 +7,9 @@
   "partita": {
     "tipo": "percorso",
     "nome": "Sentiero delle caselle",
-    "descrizione": "Un percorso fatto solo di caselle: tira il dado, avanza, la casella fa quello che dice."
+    "descrizione": "Un percorso fatto solo di caselle: tira il dado, avanza, la casella fa quello che dice.",
+    "nome_en": "Path of Spaces",
+    "descrizione_en": "A path made only of spaces: roll the die, move forward, the space does what it says."
   },
   "caselle": [
     {

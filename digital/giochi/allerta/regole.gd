@@ -22,9 +22,9 @@ const FOCOLAI := 8
 
 func info() -> Dictionary:
 	return {
-		"nome": "Allerta", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Tutti insieme contro tre contagi: muovetevi tra le città, curate, scoprite i tre antidoti prima che sia tardi.",
-		"regole_brevi": "Siete una squadra: vincete o perdete insieme.\nAl tuo turno fai 4 azioni: spostati in una città collegata, cura (togli un cubetto del colore che scegli; se c'è l'antidoto li togli tutti), o ad Altavilla scarta 3 carte dello stesso colore per scoprire l'antidoto di quel colore, o dai una carta a un compagno nella tua stessa città.\nPoi peschi 2 carte: un'Allerta fa arrivare 3 cubetti in una città e accelera il contagio. Infine il contagio mette un cubetto in 2-4 città.\nUna città con 3 cubetti di un colore che ne riceve un altro scoppia: un cubetto a ogni vicina.\nVincete con i 3 antidoti. Perdete a 8 focolai, se finisce una scorta di cubetti o se finisce il mazzo.",
+		"nome_en": "Outbreak", "nome": "Allerta", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "All together against three plagues: move between cities, treat them and find the three antidotes before it is too late.", "descrizione": "Tutti insieme contro tre contagi: muovetevi tra le città, curate, scoprite i tre antidoti prima che sia tardi.",
+		"regole_brevi_en": "You are a team: you win or lose together.\nOn your turn you take 4 actions: move to a connected city, treat (remove one cube of the colour you choose; with the antidote you remove them all), or in Altavilla discard 3 cards of the same colour to find that colour's antidote, or give a card to a teammate in the same city.\nThen you draw 2 cards: an Outbreak puts 3 cubes in one city and speeds up the infection. Finally the infection puts one cube in 2-4 cities.\nA city with 3 cubes of one colour that receives another one erupts: one cube to each neighbour.\nYou win with all 3 antidotes. You lose at 8 eruptions, if a supply of cubes runs out or if the deck runs out.", "regole_brevi": "Siete una squadra: vincete o perdete insieme.\nAl tuo turno fai 4 azioni: spostati in una città collegata, cura (togli un cubetto del colore che scegli; se c'è l'antidoto li togli tutti), o ad Altavilla scarta 3 carte dello stesso colore per scoprire l'antidoto di quel colore, o dai una carta a un compagno nella tua stessa città.\nPoi peschi 2 carte: un'Allerta fa arrivare 3 cubetti in una città e accelera il contagio. Infine il contagio mette un cubetto in 2-4 città.\nUna città con 3 cubetti di un colore che ne riceve un altro scoppia: un cubetto a ogni vicina.\nVincete con i 3 antidoti. Perdete a 8 focolai, se finisce una scorta di cubetti o se finisce il mazzo.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -275,3 +275,56 @@ func valuta(s: Dictionary, g: int) -> float:
 			if not s.antidoti.has(c):
 				vicino += float(mini(int(n[c]), CARTE_ANTIDOTO))
 	return 40.0 * float(s.antidoti.size()) - 8.0 * float(s.focolai) - float(cubi) + 2.0 * vicino
+
+func inglese() -> Dictionary:
+	return {
+		"Altavilla": "Altavilla",
+		"Brumaria": "Brumaria",
+		"Corvara": "Corvara",
+		"Dunberg": "Dunberg",
+		"Esmira": "Esmira",
+		"Fontesol": "Fontesol",
+		"Granadal": "Granadal",
+		"Hollin": "Hollin",
+		"Isparta": "Isparta",
+		"Jadeport": "Jadeport",
+		"Kirovo": "Kirovo",
+		"Lunhai": "Lunhai",
+		"Allerta": "Outbreak",
+		"Allerta!": "Outbreak!",
+		"3 cubetti e il contagio accelera": "3 cubes and the infection speeds up",
+		"Il contagio è partito in 8 città. Tutti partono da Altavilla, il centro di ricerca.": "The infection has started in 8 cities. Everyone starts from Altavilla, the research centre.",
+		"Focolaio a %s!": "Eruption in %s!",
+		"%d focolai": "%d eruptions",
+		"finiti i cubetti %s": "no %s cubes left",
+		"Avete perso: %s.": "You have lost: %s.",
+		"Vai a %s": "Go to %s",
+		"Cura il contagio %s a %s": "Treat the %s infection in %s",
+		"Scopri l'antidoto %s (%d carte)": "Find the %s antidote (%d cards)",
+		"Dai %s a %s": "Give %s to %s",
+		"%s va a %s.": "%s goes to %s.",
+		"%s cura %s a %s.": "%s treats %s in %s.",
+		"%s scopre l'antidoto %s!": "%s finds the %s antidote!",
+		"Tutti e tre gli antidoti: avete vinto!": "All three antidotes: you have won!",
+		"%s dà %s a %s.": "%s gives %s to %s.",
+		"troppo tempo": "too much time",
+		"finito il mazzo": "the deck ran out",
+		"Allerta! %s riceve 3 cubetti.": "Outbreak! 3 cubes in %s.",
+		"Antidoti": "Antidotes",
+		"%d di 3": "%d of 3",
+		"Focolai": "Eruptions",
+		"%d di %d": "%d of %d",
+		"Contagio": "Infection",
+		"Mazzo": "Deck",
+		"Azioni": "Actions",
+		"Antidoto ": "Antidote ",
+		"da scoprire": "to be found",
+		"Il mondo": "The world",
+		"scoperto": "found",
+		"Antidoto %s": "%s antidote",
+		"a %s": "in %s",
+		"%s ✚": "%s ✚",
+		"blu": "blue",
+		"giallo": "yellow",
+		"rosso": "red",
+	}

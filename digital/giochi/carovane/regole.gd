@@ -10,9 +10,9 @@ const ROUND := 3
 
 func info() -> Dictionary:
 	return {
-		"nome": "Carovane", "giocatori": {"min": 2, "max": 7},
-		"descrizione": "Scegli una carta, passa le altre: componi la carovana più ricca senza regalare troppo ai vicini.",
-		"regole_brevi": "In ogni round ricevi 5 carte. Al tuo turno tienine una (cliccala): le altre passano al vicino.\nNei round 1 e 3 le carte vanno a sinistra, nel round 2 a destra.\nOgni carta ha dei punti; ogni set di quattro merci diverse vale 6 punti in più; chi ha più carte di una merce prende 4 punti.\nDopo tre round vince chi ha più punti.",
+		"nome_en": "Caravans", "nome": "Carovane", "giocatori": {"min": 2, "max": 7},
+		"descrizione_en": "Pick a card, pass the rest: build the richest caravan without giving your neighbours too much.", "descrizione": "Scegli una carta, passa le altre: componi la carovana più ricca senza regalare troppo ai vicini.",
+		"regole_brevi_en": "Each round you get 5 cards. On your turn keep one (click it): the others go to your neighbour.\nIn rounds 1 and 3 cards go to the left, in round 2 to the right.\nEach card has points; each set of four different goods is worth 6 extra points; whoever has the most cards of a good takes 4 points.\nAfter three rounds the most points wins.", "regole_brevi": "In ogni round ricevi 5 carte. Al tuo turno tienine una (cliccala): le altre passano al vicino.\nNei round 1 e 3 le carte vanno a sinistra, nel round 2 a destra.\nOgni carta ha dei punti; ogni set di quattro merci diverse vale 6 punti in più; chi ha più carte di una merce prende 4 punti.\nDopo tre round vince chi ha più punti.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -115,3 +115,19 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 			ignote = ignote.slice(k)
 	c.mazzo = ignote
 	return c
+
+func inglese() -> Dictionary:
+	return {
+		"Carovane": "Caravans",
+		"Tieni %s (%d)": "Keep %s (%d)",
+		"%s tiene %s.": "%s keeps %s.",
+		"Le carovane partono: si contano i punti.": "The caravans set off: points are counted.",
+		"Round %d: nuove carte.": "Round %d: new cards.",
+		"Carovana vuota": "Empty caravan",
+		"%d di %d": "%d of %d",
+		"Seta": "Silk",
+		"Spezie": "Spices",
+		"Sale": "Salt",
+		"Incenso": "Incense",
+		"Round": "Round",
+	}

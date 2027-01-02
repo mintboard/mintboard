@@ -1,5 +1,5 @@
 ---
-nome: Bluffatore da party game
+nome: Party game bluffer
 eta: 18-40
 esperienza: media
 forza: 0.5
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 30
 ---
 
-# Bluffatore da party game
+# Party game bluffer
 
-- Stile: mente, contratta, legge gli altri; brilla nei giochi di deduzione e negoziazione.
-- Cosa segnala nel report: se il bluff non ha mai senso, se un giocatore muto vince comunque.
+- Style: lies, bargains, reads the others; shines in deduction and negotiation games.
+- What they flag in the report: bluffing that never makes sense, or a silent player winning anyway.

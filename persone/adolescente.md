@@ -1,5 +1,5 @@
 ---
-nome: Adolescente 13-17
+nome: Teenager 13-17
 eta: 13-17
 esperienza: media
 forza: 0.5
@@ -11,7 +11,7 @@ errori_regole: 0.08
 secondi_per_mossa: 20
 ---
 
-# Adolescente 13-17
+# Teenager 13-17
 
-- Stile: veloce, competitivo, prova le mosse spettacolari, poco paziente con la preparazione.
-- Cosa segnala nel report: preparazione lunga, partite sbilanciate a favore di chi conosce il gioco.
+- Style: fast, competitive, tries spectacular moves, little patience for setup.
+- What they flag in the report: long setup, games skewed in favor of whoever knows the game.

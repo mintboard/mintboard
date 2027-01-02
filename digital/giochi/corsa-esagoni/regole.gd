@@ -11,10 +11,10 @@ const LIMITE := 80
 
 func info() -> Dictionary:
 	return {
-		"nome": "Corsa agli esagoni",
+		"nome_en": "Hex Race", "nome": "Corsa agli esagoni",
 		"giocatori": {"min": 2, "max": 2},
-		"descrizione": "Porta una pedina dall'altra parte del tabellone prima del tuo avversario.",
-		"regole_brevi": "Ognuno ha 4 pedine sul proprio lato del tabellone.\nAl tuo turno sposti una pedina su un esagono vicino: prima clicchi la pedina, poi dove va.\nSe l'esagono vicino ha una pedina avversaria, la catturi.\nVince chi arriva sul lato di partenza dell'avversario, o chi cattura tutte le sue pedine.\nL'esagono d'oro al centro non dà vantaggi: è solo il crocevia.",
+		"descrizione_en": "Take one pawn to the other side of the board before your opponent.", "descrizione": "Porta una pedina dall'altra parte del tabellone prima del tuo avversario.",
+		"regole_brevi_en": "Each player has 4 pawns on their own side of the board.\nOn your turn move one pawn to a neighbouring hex: first click the pawn, then where it goes.\nIf the neighbouring hex holds an opposing pawn, you capture it.\nYou win by reaching your opponent's starting side, or by capturing all their pawns.\nThe golden hex in the centre gives no advantage: it is just the crossroads.", "regole_brevi": "Ognuno ha 4 pedine sul proprio lato del tabellone.\nAl tuo turno sposti una pedina su un esagono vicino: prima clicchi la pedina, poi dove va.\nSe l'esagono vicino ha una pedina avversaria, la catturi.\nVince chi arriva sul lato di partenza dell'avversario, o chi cattura tutte le sue pedine.\nL'esagono d'oro al centro non dà vantaggi: è solo il crocevia.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -131,3 +131,24 @@ func tutorial() -> Array:
 		{"testo": "Prova adesso: muovi una pedina in avanti.", "zona": "tabellone", "attendi": "mossa"},
 		{"testo": "Ottimo. Ora gioca contro l'AI: tasto destro annulla la selezione, Annulla torna indietro di una mossa."},
 	]
+
+func inglese() -> Dictionary:
+	return {
+		"Corsa agli esagoni": "Hex Race",
+		"Cattura in %s": "Capture on %s",
+		"Muovi in %s": "Move to %s",
+		"Passa (nessuna pedina può muovere)": "Pass (no pawn can move)",
+		"%s passa.": "%s passes.",
+		"%s cattura una pedina in %s.": "%s captures a pawn on %s.",
+		"%s muove da %s a %s.": "%s moves from %s to %s.",
+		"%s arriva dall'altra parte e vince!": "%s reaches the other side: victory!",
+		"%s ha catturato tutte le pedine avversarie!": "%s has captured all the opposing pawns!",
+		"Limite di %d mosse raggiunto.": "Limit of %d moves reached.",
+		"Questo è il tabellone: 37 esagoni. Le tue pedine rosse partono dal lato in basso.": "This is the board: 37 hexes. Your red pawns start from the bottom side.",
+		"Qui vedi quanto è avanti la pedina migliore di ciascuno: chi arriva a 6 vince.": "Here you see how far each player's best pawn is: whoever reaches 6 wins.",
+		"Per muovere: clicca una tua pedina (si illumina), poi l'esagono vicino dove vuoi andare.": "To move: click one of your pawns (it lights up), then the neighbouring hex where you want to go.",
+		"Se sull'esagono vicino c'è una pedina blu, la catturi. Attento: lei può fare lo stesso con te.": "If there is a blue pawn on the neighbouring hex, you capture it. Careful: it can do the same to you.",
+		"Prova adesso: muovi una pedina in avanti.": "Try now: move a pawn forward.",
+		"Ottimo. Ora gioca contro l'AI: tasto destro annulla la selezione, Annulla torna indietro di una mossa.": "Great. Now play against the AI: right-click clears the selection, Undo goes back one move.",
+		"Avanzamento (6 = vittoria)": "Progress (6 = victory)",
+	}

@@ -4,6 +4,7 @@
       "file": "gemma-bianca.png",
       "id": "gemma-bianca",
       "nome": "Gemma bianca",
+      "nome_en": "White gem",
       "sinonimi": [
         "perla",
         "mana bianco"
@@ -14,6 +15,7 @@
       "file": "gemma-blu.png",
       "id": "gemma-blu",
       "nome": "Gemma blu",
+      "nome_en": "Blue gem",
       "sinonimi": [
         "zaffiro",
         "mana blu"
@@ -24,6 +26,7 @@
       "file": "gemma-nera.png",
       "id": "gemma-nera",
       "nome": "Gemma nera",
+      "nome_en": "Black gem",
       "sinonimi": [
         "ossidiana",
         "mana nero"
@@ -34,6 +37,7 @@
       "file": "gemma-rossa.png",
       "id": "gemma-rossa",
       "nome": "Gemma rossa",
+      "nome_en": "Red gem",
       "sinonimi": [
         "rubino",
         "mana rosso"
@@ -44,6 +48,7 @@
       "file": "gemma-verde.png",
       "id": "gemma-verde",
       "nome": "Gemma verde",
+      "nome_en": "Green gem",
       "sinonimi": [
         "smeraldo",
         "mana verde"
@@ -54,6 +59,7 @@
       "file": "gemma-gialla.png",
       "id": "gemma-gialla",
       "nome": "Gemma gialla",
+      "nome_en": "Yellow gem",
       "sinonimi": [
         "topazio"
       ],
@@ -63,6 +69,7 @@
       "file": "gemma-viola.png",
       "id": "gemma-viola",
       "nome": "Gemma viola",
+      "nome_en": "Purple gem",
       "sinonimi": [
         "ametista"
       ],
@@ -72,6 +79,7 @@
       "file": "gemma-incolore.png",
       "id": "gemma-incolore",
       "nome": "Gemma incolore",
+      "nome_en": "Colorless gem",
       "sinonimi": [
         "cristallo",
         "generico"
@@ -82,6 +90,7 @@
       "file": "moneta.png",
       "id": "moneta",
       "nome": "Moneta",
+      "nome_en": "Coin",
       "sinonimi": [
         "oro",
         "soldi"
@@ -92,6 +101,7 @@
       "file": "clessidra.png",
       "id": "clessidra",
       "nome": "Clessidra",
+      "nome_en": "Hourglass",
       "sinonimi": [
         "tempo"
       ],
@@ -101,6 +111,7 @@
       "file": "occhio.png",
       "id": "occhio",
       "nome": "Occhio",
+      "nome_en": "Eye",
       "sinonimi": [
         "vista",
         "spia"
@@ -111,6 +122,7 @@
       "file": "spada.png",
       "id": "spada",
       "nome": "Spada",
+      "nome_en": "Sword",
       "sinonimi": [
         "attacco"
       ],
@@ -120,6 +132,7 @@
       "file": "scudo.png",
       "id": "scudo",
       "nome": "Scudo",
+      "nome_en": "Shield",
       "sinonimi": [
         "difesa"
       ],
@@ -129,6 +142,7 @@
       "file": "ghiaccio.png",
       "id": "ghiaccio",
       "nome": "Ghiaccio",
+      "nome_en": "Ice",
       "sinonimi": [
         "neve",
         "fiocco"
@@ -139,6 +153,7 @@
       "file": "nuvola.png",
       "id": "nuvola",
       "nome": "Nuvola",
+      "nome_en": "Cloud",
       "sinonimi": [
         "cielo"
       ],
@@ -148,6 +163,7 @@
       "file": "montagna.png",
       "id": "montagna",
       "nome": "Montagna",
+      "nome_en": "Mountain",
       "sinonimi": [
         "monte",
         "vetta"
@@ -158,6 +174,7 @@
       "file": "punti-natura.png",
       "id": "punti-natura",
       "nome": "Punti natura",
+      "nome_en": "Nature points",
       "sinonimi": [
         "germoglio",
         "natura"
@@ -168,6 +185,7 @@
       "file": "preghiera.png",
       "id": "preghiera",
       "nome": "Preghiera",
+      "nome_en": "Prayer",
       "sinonimi": [
         "fede",
         "punti preghiera"
@@ -178,6 +196,7 @@
       "file": "pioggia.png",
       "id": "pioggia",
       "nome": "Pioggia",
+      "nome_en": "Rain",
       "sinonimi": [
         "acqua piovana"
       ],
@@ -187,6 +206,7 @@
       "file": "neve.png",
       "id": "neve",
       "nome": "Neve",
+      "nome_en": "Snow",
       "sinonimi": [
         "inverno"
       ],
@@ -196,6 +216,7 @@
       "file": "gemma-arancione.png",
       "id": "gemma-arancione",
       "nome": "Gemma arancione",
+      "nome_en": "Orange gem",
       "sinonimi": [
         "ambra"
       ],
@@ -205,6 +226,7 @@
       "file": "gemma-rosa.png",
       "id": "gemma-rosa",
       "nome": "Gemma rosa",
+      "nome_en": "Pink gem",
       "sinonimi": [
         "quarzo rosa"
       ],
@@ -214,6 +236,7 @@
       "file": "gemma-turchese.png",
       "id": "gemma-turchese",
       "nome": "Gemma turchese",
+      "nome_en": "Turquoise gem",
       "sinonimi": [
         "acquamarina"
       ],
@@ -223,6 +246,7 @@
       "file": "gemma-marrone.png",
       "id": "gemma-marrone",
       "nome": "Gemma marrone",
+      "nome_en": "Brown gem",
       "sinonimi": [
         "occhio di tigre"
       ],
@@ -232,6 +256,7 @@
       "file": "gemma-argento.png",
       "id": "gemma-argento",
       "nome": "Gemma argento",
+      "nome_en": "Silver gem",
       "sinonimi": [
         "diamante",
         "argento"
@@ -242,6 +267,7 @@
       "file": "gemma-oro.png",
       "id": "gemma-oro",
       "nome": "Gemma oro",
+      "nome_en": "Gold gem",
       "sinonimi": [
         "oro",
         "citrino"
@@ -252,6 +278,7 @@
       "file": "punti-vittoria.png",
       "id": "punti-vittoria",
       "nome": "Punti vittoria",
+      "nome_en": "Victory points",
       "sinonimi": [
         "PV",
         "alloro",
@@ -263,6 +290,7 @@
       "file": "cibo.png",
       "id": "cibo",
       "nome": "Cibo",
+      "nome_en": "Food",
       "sinonimi": [
         "carne",
         "pasto"
@@ -273,6 +301,7 @@
       "file": "conoscenza.png",
       "id": "conoscenza",
       "nome": "Conoscenza",
+      "nome_en": "Knowledge",
       "sinonimi": [
         "libro",
         "sapere",
@@ -284,6 +313,7 @@
       "file": "forza.png",
       "id": "forza",
       "nome": "Forza",
+      "nome_en": "Strength",
       "sinonimi": [
         "pugno",
         "potenza"
@@ -294,6 +324,7 @@
       "file": "magia.png",
       "id": "magia",
       "nome": "Magia",
+      "nome_en": "Magic",
       "sinonimi": [
         "bacchetta",
         "incantesimo"
@@ -304,6 +335,7 @@
       "file": "tempo.png",
       "id": "tempo",
       "nome": "Tempo",
+      "nome_en": "Time",
       "sinonimi": [
         "orologio",
         "turno"
@@ -314,6 +346,7 @@
       "file": "azione.png",
       "id": "azione",
       "nome": "Azione",
+      "nome_en": "Action",
       "sinonimi": [
         "mossa",
         "mano"
@@ -324,6 +357,7 @@
       "file": "influenza.png",
       "id": "influenza",
       "nome": "Influenza",
+      "nome_en": "Influence",
       "sinonimi": [
         "megafono",
         "voce"
@@ -334,6 +368,7 @@
       "file": "salute.png",
       "id": "salute",
       "nome": "Salute",
+      "nome_en": "Health",
       "sinonimi": [
         "cerotto",
         "cura"
@@ -344,6 +379,7 @@
       "file": "freccia.png",
       "id": "freccia",
       "nome": "Freccia",
+      "nome_en": "Arrow",
       "sinonimi": [
         "tiro",
         "gittata"
@@ -354,6 +390,7 @@
       "file": "lavoro.png",
       "id": "lavoro",
       "nome": "Lavoro",
+      "nome_en": "Work",
       "sinonimi": [
         "martello",
         "costruzione"
@@ -364,6 +401,7 @@
       "file": "veleno.png",
       "id": "veleno",
       "nome": "Veleno",
+      "nome_en": "Poison",
       "sinonimi": [
         "tossina"
       ],
@@ -373,6 +411,7 @@
       "file": "fortuna.png",
       "id": "fortuna",
       "nome": "Fortuna",
+      "nome_en": "Luck",
       "sinonimi": [
         "quadrifoglio"
       ],
@@ -382,6 +421,7 @@
       "file": "dado.png",
       "id": "dado",
       "nome": "Dado",
+      "nome_en": "Die",
       "sinonimi": [
         "tiro di dado",
         "caso"
@@ -392,6 +432,7 @@
       "file": "carta.png",
       "id": "carta",
       "nome": "Carta",
+      "nome_en": "Card",
       "sinonimi": [
         "pesca"
       ],
@@ -401,6 +442,7 @@
       "file": "bandiera.png",
       "id": "bandiera",
       "nome": "Bandiera",
+      "nome_en": "Flag",
       "sinonimi": [
         "territorio",
         "conquista"
@@ -411,6 +453,7 @@
       "file": "corona.png",
       "id": "corona",
       "nome": "Corona",
+      "nome_en": "Crown",
       "sinonimi": [
         "regno",
         "potere"
@@ -421,6 +464,7 @@
       "file": "chiave.png",
       "id": "chiave",
       "nome": "Chiave",
+      "nome_en": "Key",
       "sinonimi": [
         "accesso"
       ],
@@ -430,6 +474,7 @@
       "file": "esplorazione.png",
       "id": "esplorazione",
       "nome": "Esplorazione",
+      "nome_en": "Exploration",
       "sinonimi": [
         "bussola",
         "viaggio"
@@ -440,6 +485,7 @@
       "file": "campana.png",
       "id": "campana",
       "nome": "Campana",
+      "nome_en": "Bell",
       "sinonimi": [
         "allarme",
         "chiamata"
@@ -450,6 +496,7 @@
       "file": "porto.png",
       "id": "porto",
       "nome": "Porto",
+      "nome_en": "Harbor",
       "sinonimi": [
         "ancora",
         "nave"
@@ -460,6 +507,7 @@
       "file": "idea.png",
       "id": "idea",
       "nome": "Idea",
+      "nome_en": "Idea",
       "sinonimi": [
         "lampadina",
         "ricerca"
@@ -470,6 +518,7 @@
       "file": "sole.png",
       "id": "sole",
       "nome": "Sole",
+      "nome_en": "Sun",
       "sinonimi": [
         "luce",
         "giorno"
@@ -480,6 +529,7 @@
       "file": "luna.png",
       "id": "luna",
       "nome": "Luna",
+      "nome_en": "Moon",
       "sinonimi": [
         "notte"
       ],
@@ -489,6 +539,7 @@
       "file": "fuoco.png",
       "id": "fuoco",
       "nome": "Fuoco",
+      "nome_en": "Fire",
       "sinonimi": [
         "fiamma",
         "incendio"
@@ -499,6 +550,7 @@
       "file": "acqua.png",
       "id": "acqua",
       "nome": "Acqua",
+      "nome_en": "Water",
       "sinonimi": [
         "goccia"
       ],
@@ -508,6 +560,7 @@
       "file": "foglia.png",
       "id": "foglia",
       "nome": "Foglia",
+      "nome_en": "Leaf",
       "sinonimi": [
         "pianta"
       ],
@@ -517,6 +570,7 @@
       "file": "pietra.png",
       "id": "pietra",
       "nome": "Pietra",
+      "nome_en": "Stone",
       "sinonimi": [
         "roccia",
         "sasso"
@@ -527,6 +581,7 @@
       "file": "legno.png",
       "id": "legno",
       "nome": "Legno",
+      "nome_en": "Wood",
       "sinonimi": [
         "tronco"
       ],
@@ -536,6 +591,7 @@
       "file": "mare.png",
       "id": "mare",
       "nome": "Mare",
+      "nome_en": "Sea",
       "sinonimi": [
         "onda",
         "oceano"
@@ -546,6 +602,7 @@
       "file": "fulmine.png",
       "id": "fulmine",
       "nome": "Fulmine",
+      "nome_en": "Lightning",
       "sinonimi": [
         "elettricità",
         "tuono"
@@ -556,6 +613,7 @@
       "file": "vento.png",
       "id": "vento",
       "nome": "Vento",
+      "nome_en": "Wind",
       "sinonimi": [
         "aria"
       ],
@@ -565,6 +623,7 @@
       "file": "stella.png",
       "id": "stella",
       "nome": "Stella",
+      "nome_en": "Star",
       "sinonimi": [
         "fama"
       ],
@@ -574,6 +633,7 @@
       "file": "cuore.png",
       "id": "cuore",
       "nome": "Cuore",
+      "nome_en": "Heart",
       "sinonimi": [
         "vita",
         "amore"
@@ -584,6 +644,7 @@
       "file": "fantasma.png",
       "id": "fantasma",
       "nome": "Fantasma",
+      "nome_en": "Ghost",
       "sinonimi": [
         "teschio",
         "morte",
@@ -595,6 +656,7 @@
       "file": "ingranaggio.png",
       "id": "ingranaggio",
       "nome": "Ingranaggio",
+      "nome_en": "Gear",
       "sinonimi": [
         "macchina",
         "tecnologia"
@@ -605,6 +667,7 @@
       "file": "energia.png",
       "id": "energia",
       "nome": "Energia",
+      "nome_en": "Energy",
       "sinonimi": [
         "scintilla"
       ],
@@ -614,6 +677,7 @@
       "file": "bosco.png",
       "id": "bosco",
       "nome": "Bosco",
+      "nome_en": "Forest",
       "sinonimi": [
         "pino",
         "albero",
@@ -626,6 +690,7 @@
       "file": "numero-0.png",
       "id": "numero-0",
       "nome": "Numero 0",
+      "nome_en": "Number 0",
       "sinonimi": [
         "0"
       ],
@@ -636,6 +701,7 @@
       "file": "numero-1.png",
       "id": "numero-1",
       "nome": "Numero 1",
+      "nome_en": "Number 1",
       "sinonimi": [
         "1"
       ],
@@ -646,6 +712,7 @@
       "file": "numero-2.png",
       "id": "numero-2",
       "nome": "Numero 2",
+      "nome_en": "Number 2",
       "sinonimi": [
         "2"
       ],
@@ -656,6 +723,7 @@
       "file": "numero-3.png",
       "id": "numero-3",
       "nome": "Numero 3",
+      "nome_en": "Number 3",
       "sinonimi": [
         "3"
       ],
@@ -666,6 +734,7 @@
       "file": "numero-4.png",
       "id": "numero-4",
       "nome": "Numero 4",
+      "nome_en": "Number 4",
       "sinonimi": [
         "4"
       ],
@@ -676,6 +745,7 @@
       "file": "numero-5.png",
       "id": "numero-5",
       "nome": "Numero 5",
+      "nome_en": "Number 5",
       "sinonimi": [
         "5"
       ],
@@ -686,6 +756,7 @@
       "file": "numero-6.png",
       "id": "numero-6",
       "nome": "Numero 6",
+      "nome_en": "Number 6",
       "sinonimi": [
         "6"
       ],
@@ -696,6 +767,7 @@
       "file": "numero-7.png",
       "id": "numero-7",
       "nome": "Numero 7",
+      "nome_en": "Number 7",
       "sinonimi": [
         "7"
       ],
@@ -706,6 +778,7 @@
       "file": "numero-8.png",
       "id": "numero-8",
       "nome": "Numero 8",
+      "nome_en": "Number 8",
       "sinonimi": [
         "8"
       ],
@@ -716,6 +789,7 @@
       "file": "numero-9.png",
       "id": "numero-9",
       "nome": "Numero 9",
+      "nome_en": "Number 9",
       "sinonimi": [
         "9"
       ],
@@ -726,6 +800,7 @@
       "file": "numero-x.png",
       "id": "numero-x",
       "nome": "Numero X",
+      "nome_en": "Number X",
       "sinonimi": [
         "x",
         "variabile",
@@ -738,6 +813,7 @@
       "file": "forma-cerchio.png",
       "id": "forma-cerchio",
       "nome": "Cerchio",
+      "nome_en": "Circle",
       "sinonimi": [
         "forma",
         "tondo",
@@ -750,6 +826,7 @@
       "file": "forma-quadrato.png",
       "id": "forma-quadrato",
       "nome": "Quadrato",
+      "nome_en": "Square",
       "sinonimi": [
         "forma",
         "quadro"
@@ -761,6 +838,7 @@
       "file": "forma-triangolo.png",
       "id": "forma-triangolo",
       "nome": "Triangolo",
+      "nome_en": "Triangle",
       "sinonimi": [
         "forma"
       ],
@@ -771,6 +849,7 @@
       "file": "forma-rettangolo.png",
       "id": "forma-rettangolo",
       "nome": "Rettangolo",
+      "nome_en": "Rectangle",
       "sinonimi": [
         "forma"
       ],
@@ -781,6 +860,7 @@
       "file": "forma-rombo.png",
       "id": "forma-rombo",
       "nome": "Rombo",
+      "nome_en": "Diamond shape",
       "sinonimi": [
         "forma",
         "diamante",
@@ -793,6 +873,7 @@
       "file": "forma-pentagono.png",
       "id": "forma-pentagono",
       "nome": "Pentagono",
+      "nome_en": "Pentagon",
       "sinonimi": [
         "forma"
       ],
@@ -803,6 +884,7 @@
       "file": "forma-esagono.png",
       "id": "forma-esagono",
       "nome": "Esagono",
+      "nome_en": "Hexagon",
       "sinonimi": [
         "forma"
       ],
@@ -813,6 +895,7 @@
       "file": "forma-stella.png",
       "id": "forma-stella",
       "nome": "Stella",
+      "nome_en": "Star",
       "sinonimi": [
         "forma",
         "star"
@@ -824,6 +907,7 @@
       "file": "forma-croce.png",
       "id": "forma-croce",
       "nome": "Croce",
+      "nome_en": "Cross",
       "sinonimi": [
         "forma",
         "più",
@@ -836,6 +920,7 @@
       "file": "forma-cuore.png",
       "id": "forma-cuore",
       "nome": "Cuore",
+      "nome_en": "Heart",
       "sinonimi": [
         "forma",
         "vita",
@@ -848,6 +933,7 @@
       "file": "colore-rosso.png",
       "id": "colore-rosso",
       "nome": "Rosso",
+      "nome_en": "Red",
       "sinonimi": [
         "colore",
         "rosso"
@@ -859,6 +945,7 @@
       "file": "colore-arancio.png",
       "id": "colore-arancio",
       "nome": "Arancio",
+      "nome_en": "Orange",
       "sinonimi": [
         "colore",
         "arancio"
@@ -870,6 +957,7 @@
       "file": "colore-giallo.png",
       "id": "colore-giallo",
       "nome": "Giallo",
+      "nome_en": "Yellow",
       "sinonimi": [
         "colore",
         "giallo"
@@ -881,6 +969,7 @@
       "file": "colore-verde.png",
       "id": "colore-verde",
       "nome": "Verde",
+      "nome_en": "Green",
       "sinonimi": [
         "colore",
         "verde"
@@ -892,6 +981,7 @@
       "file": "colore-blu.png",
       "id": "colore-blu",
       "nome": "Blu",
+      "nome_en": "Blue",
       "sinonimi": [
         "colore",
         "blu"
@@ -903,6 +993,7 @@
       "file": "colore-viola.png",
       "id": "colore-viola",
       "nome": "Viola",
+      "nome_en": "Purple",
       "sinonimi": [
         "colore",
         "viola"
@@ -914,6 +1005,7 @@
       "file": "colore-rosa.png",
       "id": "colore-rosa",
       "nome": "Rosa",
+      "nome_en": "Pink",
       "sinonimi": [
         "colore",
         "rosa"
@@ -925,6 +1017,7 @@
       "file": "colore-marrone.png",
       "id": "colore-marrone",
       "nome": "Marrone",
+      "nome_en": "Brown",
       "sinonimi": [
         "colore",
         "marrone"
@@ -936,6 +1029,7 @@
       "file": "colore-grigio.png",
       "id": "colore-grigio",
       "nome": "Grigio",
+      "nome_en": "Gray",
       "sinonimi": [
         "colore",
         "grigio"
@@ -947,6 +1041,7 @@
       "file": "colore-nero.png",
       "id": "colore-nero",
       "nome": "Nero",
+      "nome_en": "Black",
       "sinonimi": [
         "colore",
         "nero"
@@ -958,6 +1053,7 @@
       "file": "colore-bianco.png",
       "id": "colore-bianco",
       "nome": "Bianco",
+      "nome_en": "White",
       "sinonimi": [
         "colore",
         "bianco"
@@ -969,6 +1065,7 @@
       "file": "colore-turchese.png",
       "id": "colore-turchese",
       "nome": "Turchese",
+      "nome_en": "Turquoise",
       "sinonimi": [
         "colore",
         "turchese"
@@ -979,6 +1076,7 @@
       "file": "pesca-carte.png",
       "id": "pesca-carte",
       "nome": "Pesca carte",
+      "nome_en": "Draw cards",
       "sinonimi": [
         "pesca",
         "pescare"
@@ -989,6 +1087,7 @@
       "file": "scarta-carte.png",
       "id": "scarta-carte",
       "nome": "Scarta carte",
+      "nome_en": "Discard cards",
       "sinonimi": [
         "scarta",
         "scartare"
@@ -999,6 +1098,7 @@
       "file": "pecora.png",
       "id": "pecora",
       "nome": "Pecora",
+      "nome_en": "Sheep",
       "sinonimi": [],
       "stile": null
     },
@@ -1006,6 +1106,7 @@
       "file": "bacca.png",
       "id": "bacca",
       "nome": "Bacca",
+      "nome_en": "Berry",
       "sinonimi": [],
       "stile": null
     },
@@ -1013,6 +1114,7 @@
       "file": "resina.png",
       "id": "resina",
       "nome": "Resina",
+      "nome_en": "Resin",
       "sinonimi": [],
       "stile": null
     },
@@ -1020,6 +1122,7 @@
       "file": "insetto.png",
       "id": "insetto",
       "nome": "Insetto",
+      "nome_en": "Insect",
       "sinonimi": [],
       "stile": null
     },
@@ -1027,6 +1130,7 @@
       "file": "pesce.png",
       "id": "pesce",
       "nome": "Pesce",
+      "nome_en": "Fish",
       "sinonimi": [],
       "stile": null
     },
@@ -1034,6 +1138,7 @@
       "file": "topo.png",
       "id": "topo",
       "nome": "Topo",
+      "nome_en": "Mouse",
       "sinonimi": [],
       "stile": null
     },
@@ -1041,6 +1146,7 @@
       "file": "oro.png",
       "id": "oro",
       "nome": "Oro",
+      "nome_en": "Gold",
       "sinonimi": [],
       "stile": null
     },
@@ -1048,6 +1154,7 @@
       "file": "argento.png",
       "id": "argento",
       "nome": "Argento",
+      "nome_en": "Silver",
       "sinonimi": [],
       "stile": null
     },
@@ -1055,6 +1162,7 @@
       "file": "rame.png",
       "id": "rame",
       "nome": "Rame",
+      "nome_en": "Copper",
       "sinonimi": [],
       "stile": null
     },
@@ -1062,6 +1170,7 @@
       "file": "acciaio.png",
       "id": "acciaio",
       "nome": "Acciaio",
+      "nome_en": "Steel",
       "sinonimi": [],
       "stile": null
     },
@@ -1069,6 +1178,7 @@
       "file": "ceramica.png",
       "id": "ceramica",
       "nome": "Ceramica",
+      "nome_en": "Ceramic",
       "sinonimi": [],
       "stile": null
     },
@@ -1076,6 +1186,7 @@
       "file": "pane.png",
       "id": "pane",
       "nome": "Pane",
+      "nome_en": "Bread",
       "sinonimi": [],
       "stile": null
     },
@@ -1083,6 +1194,7 @@
       "file": "frutta.png",
       "id": "frutta",
       "nome": "Frutta",
+      "nome_en": "Fruit",
       "sinonimi": [],
       "stile": null
     },
@@ -1090,6 +1202,7 @@
       "file": "mela.png",
       "id": "mela",
       "nome": "Mela",
+      "nome_en": "Apple",
       "sinonimi": [],
       "stile": null
     },
@@ -1097,6 +1210,7 @@
       "file": "petrolio.png",
       "id": "petrolio",
       "nome": "Petrolio",
+      "nome_en": "Oil",
       "sinonimi": [],
       "stile": null
     },
@@ -1104,6 +1218,7 @@
       "file": "elettricita.png",
       "id": "elettricita",
       "nome": "Elettricità",
+      "nome_en": "Electricity",
       "sinonimi": [],
       "stile": null
     },
@@ -1111,6 +1226,7 @@
       "file": "sabbia.png",
       "id": "sabbia",
       "nome": "Sabbia",
+      "nome_en": "Sand",
       "sinonimi": [],
       "stile": null
     },
@@ -1118,6 +1234,7 @@
       "file": "plastica.png",
       "id": "plastica",
       "nome": "Plastica",
+      "nome_en": "Plastic",
       "sinonimi": [],
       "stile": null
     },
@@ -1125,6 +1242,7 @@
       "file": "erba.png",
       "id": "erba",
       "nome": "Erba",
+      "nome_en": "Grass",
       "sinonimi": [],
       "stile": null
     },
@@ -1132,6 +1250,7 @@
       "file": "fiori.png",
       "id": "fiori",
       "nome": "Fiori",
+      "nome_en": "Flowers",
       "sinonimi": [],
       "stile": null
     },
@@ -1139,6 +1258,7 @@
       "file": "spezie.png",
       "id": "spezie",
       "nome": "Spezie",
+      "nome_en": "Spices",
       "sinonimi": [],
       "stile": null
     },
@@ -1146,6 +1266,7 @@
       "file": "cemento.png",
       "id": "cemento",
       "nome": "Cemento",
+      "nome_en": "Cement",
       "sinonimi": [],
       "stile": null
     },
@@ -1153,6 +1274,7 @@
       "file": "mattone.png",
       "id": "mattone",
       "nome": "Mattone",
+      "nome_en": "Brick",
       "sinonimi": [],
       "stile": null
     },
@@ -1160,6 +1282,7 @@
       "file": "fango.png",
       "id": "fango",
       "nome": "Fango",
+      "nome_en": "Mud",
       "sinonimi": [],
       "stile": null
     },
@@ -1167,6 +1290,7 @@
       "file": "automobile.png",
       "id": "automobile",
       "nome": "Automobile",
+      "nome_en": "Car",
       "sinonimi": [],
       "stile": null
     },
@@ -1174,6 +1298,7 @@
       "file": "moto.png",
       "id": "moto",
       "nome": "Moto",
+      "nome_en": "Motorcycle",
       "sinonimi": [],
       "stile": null
     },
@@ -1181,6 +1306,7 @@
       "file": "contadino.png",
       "id": "contadino",
       "nome": "Contadino",
+      "nome_en": "Farmer",
       "sinonimi": [],
       "stile": null
     },
@@ -1188,6 +1314,7 @@
       "file": "persona.png",
       "id": "persona",
       "nome": "Persona",
+      "nome_en": "Person",
       "sinonimi": [],
       "stile": null
     },
@@ -1195,6 +1322,7 @@
       "file": "cavallo.png",
       "id": "cavallo",
       "nome": "Cavallo",
+      "nome_en": "Horse",
       "sinonimi": [],
       "stile": null
     },
@@ -1202,6 +1330,7 @@
       "file": "uva.png",
       "id": "uva",
       "nome": "Uva",
+      "nome_en": "Grapes",
       "sinonimi": [],
       "stile": null
     },
@@ -1209,6 +1338,7 @@
       "file": "latte.png",
       "id": "latte",
       "nome": "Latte",
+      "nome_en": "Milk",
       "sinonimi": [],
       "stile": null
     },
@@ -1216,6 +1346,7 @@
       "file": "uovo.png",
       "id": "uovo",
       "nome": "Uovo",
+      "nome_en": "Egg",
       "sinonimi": [],
       "stile": null
     },
@@ -1223,6 +1354,7 @@
       "file": "lana.png",
       "id": "lana",
       "nome": "Lana",
+      "nome_en": "Wool",
       "sinonimi": [],
       "stile": null
     },
@@ -1230,6 +1362,7 @@
       "file": "sale.png",
       "id": "sale",
       "nome": "Sale",
+      "nome_en": "Salt",
       "sinonimi": [],
       "stile": null
     },
@@ -1237,6 +1370,7 @@
       "file": "vetro.png",
       "id": "vetro",
       "nome": "Vetro",
+      "nome_en": "Glass",
       "sinonimi": [],
       "stile": null
     },
@@ -1244,6 +1378,7 @@
       "file": "meeple.png",
       "id": "meeple",
       "nome": "Meeple",
+      "nome_en": "Meeple",
       "sinonimi": [],
       "stile": null
     },
@@ -1251,6 +1386,7 @@
       "file": "lavoratori.png",
       "id": "lavoratori",
       "nome": "Lavoratori",
+      "nome_en": "Workers",
       "sinonimi": [],
       "stile": null
     },
@@ -1258,6 +1394,7 @@
       "file": "mucca.png",
       "id": "mucca",
       "nome": "Mucca",
+      "nome_en": "Cow",
       "sinonimi": [],
       "stile": null
     },
@@ -1265,6 +1402,7 @@
       "file": "maiale.png",
       "id": "maiale",
       "nome": "Maiale",
+      "nome_en": "Pig",
       "sinonimi": [],
       "stile": null
     },
@@ -1272,6 +1410,7 @@
       "file": "capra.png",
       "id": "capra",
       "nome": "Capra",
+      "nome_en": "Goat",
       "sinonimi": [],
       "stile": null
     },
@@ -1279,6 +1418,7 @@
       "file": "gallina.png",
       "id": "gallina",
       "nome": "Gallina",
+      "nome_en": "Hen",
       "sinonimi": [],
       "stile": null
     },
@@ -1286,6 +1426,7 @@
       "file": "treno.png",
       "id": "treno",
       "nome": "Treno",
+      "nome_en": "Train",
       "sinonimi": [],
       "stile": null
     },
@@ -1293,6 +1434,7 @@
       "file": "binari.png",
       "id": "binari",
       "nome": "Binari",
+      "nome_en": "Rails",
       "sinonimi": [],
       "stile": null
     },
@@ -1300,6 +1442,7 @@
       "file": "edificio.png",
       "id": "edificio",
       "nome": "Edificio",
+      "nome_en": "Building",
       "sinonimi": [],
       "stile": null
     },
@@ -1307,6 +1450,7 @@
       "file": "villaggio.png",
       "id": "villaggio",
       "nome": "Villaggio",
+      "nome_en": "Village",
       "sinonimi": [],
       "stile": null
     },
@@ -1314,6 +1458,7 @@
       "file": "citta.png",
       "id": "citta",
       "nome": "Città",
+      "nome_en": "City",
       "sinonimi": [],
       "stile": null
     },
@@ -1321,6 +1466,7 @@
       "file": "strada.png",
       "id": "strada",
       "nome": "Strada",
+      "nome_en": "Road",
       "sinonimi": [],
       "stile": null
     },
@@ -1328,6 +1474,7 @@
       "file": "nave.png",
       "id": "nave",
       "nome": "Nave",
+      "nome_en": "Ship",
       "sinonimi": [],
       "stile": null
     },
@@ -1335,6 +1482,7 @@
       "file": "secondi.png",
       "id": "secondi",
       "nome": "Secondi",
+      "nome_en": "Seconds",
       "sinonimi": [],
       "stile": null
     },
@@ -1342,6 +1490,7 @@
       "file": "castello.png",
       "id": "castello",
       "nome": "Castello",
+      "nome_en": "Castle",
       "sinonimi": [],
       "stile": null
     },
@@ -1349,6 +1498,7 @@
       "file": "ponte.png",
       "id": "ponte",
       "nome": "Ponte",
+      "nome_en": "Bridge",
       "sinonimi": [],
       "stile": null
     },
@@ -1356,6 +1506,7 @@
       "file": "torre.png",
       "id": "torre",
       "nome": "Torre",
+      "nome_en": "Tower",
       "sinonimi": [],
       "stile": null
     },
@@ -1363,6 +1514,7 @@
       "file": "mulino.png",
       "id": "mulino",
       "nome": "Mulino",
+      "nome_en": "Mill",
       "sinonimi": [],
       "stile": null
     },
@@ -1370,6 +1522,7 @@
       "file": "fiche-rossa.png",
       "id": "fiche-rossa",
       "nome": "Fiche rossa",
+      "nome_en": "Red chip",
       "sinonimi": [],
       "stile": null
     },
@@ -1377,6 +1530,7 @@
       "file": "fiche-blu.png",
       "id": "fiche-blu",
       "nome": "Fiche blu",
+      "nome_en": "Blue chip",
       "sinonimi": [],
       "stile": null
     },
@@ -1384,6 +1538,7 @@
       "file": "fiche-verde.png",
       "id": "fiche-verde",
       "nome": "Fiche verde",
+      "nome_en": "Green chip",
       "sinonimi": [],
       "stile": null
     },
@@ -1391,6 +1546,7 @@
       "file": "fiche-nera.png",
       "id": "fiche-nera",
       "nome": "Fiche nera",
+      "nome_en": "Black chip",
       "sinonimi": [],
       "stile": null
     },
@@ -1398,6 +1554,7 @@
       "file": "fiche-bianca.png",
       "id": "fiche-bianca",
       "nome": "Fiche bianca",
+      "nome_en": "White chip",
       "sinonimi": [],
       "stile": null
     },
@@ -1405,6 +1562,7 @@
       "file": "carte.png",
       "id": "carte",
       "nome": "Carte",
+      "nome_en": "Cards",
       "sinonimi": [],
       "stile": null
     },
@@ -1412,6 +1570,7 @@
       "file": "dadi.png",
       "id": "dadi",
       "nome": "Dadi",
+      "nome_en": "Dice",
       "sinonimi": [],
       "stile": null
     },
@@ -1419,6 +1578,7 @@
       "file": "strumento.png",
       "id": "strumento",
       "nome": "Strumento",
+      "nome_en": "Tool",
       "sinonimi": [],
       "stile": null
     },
@@ -1426,6 +1586,7 @@
       "file": "moneta--grecia-mitologia.png",
       "id": "moneta",
       "nome": "Moneta",
+      "nome_en": "Coin",
       "sinonimi": [
         "dracma",
         "civetta"
@@ -1436,6 +1597,7 @@
       "file": "punti-vittoria--grecia-mitologia.png",
       "id": "punti-vittoria",
       "nome": "Punti vittoria",
+      "nome_en": "Victory points",
       "sinonimi": [
         "alloro",
         "gloria"
@@ -1446,6 +1608,7 @@
       "file": "azione--grecia-mitologia.png",
       "id": "azione",
       "nome": "Azione",
+      "nome_en": "Action",
       "sinonimi": [
         "mano"
       ],
@@ -1455,6 +1618,7 @@
       "file": "tempo--grecia-mitologia.png",
       "id": "tempo",
       "nome": "Tempo",
+      "nome_en": "Time",
       "sinonimi": [
         "clessidra"
       ],
@@ -1464,6 +1628,7 @@
       "file": "forza--grecia-mitologia.png",
       "id": "forza",
       "nome": "Forza",
+      "nome_en": "Strength",
       "sinonimi": [
         "braccio"
       ],
@@ -1473,6 +1638,7 @@
       "file": "magia--grecia-mitologia.png",
       "id": "magia",
       "nome": "Magia",
+      "nome_en": "Magic",
       "sinonimi": [
         "fulmine",
         "favore divino"
@@ -1483,6 +1649,7 @@
       "file": "salute--grecia-mitologia.png",
       "id": "salute",
       "nome": "Salute",
+      "nome_en": "Health",
       "sinonimi": [
         "cuore",
         "vita"
@@ -1493,6 +1660,7 @@
       "file": "conoscenza--grecia-mitologia.png",
       "id": "conoscenza",
       "nome": "Conoscenza",
+      "nome_en": "Knowledge",
       "sinonimi": [
         "pergamena",
         "sapere"
@@ -1503,6 +1671,7 @@
       "file": "influenza--grecia-mitologia.png",
       "id": "influenza",
       "nome": "Influenza",
+      "nome_en": "Influence",
       "sinonimi": [
         "elmo",
         "potere"
@@ -1513,6 +1682,7 @@
       "file": "moneta--western.png",
       "id": "moneta",
       "nome": "Moneta",
+      "nome_en": "Coin",
       "sinonimi": [
         "dollaro",
         "bisonte"
@@ -1523,6 +1693,7 @@
       "file": "punti-vittoria--western.png",
       "id": "punti-vittoria",
       "nome": "Punti vittoria",
+      "nome_en": "Victory points",
       "sinonimi": [
         "ferro di cavallo",
         "fortuna"
@@ -1533,6 +1704,7 @@
       "file": "azione--western.png",
       "id": "azione",
       "nome": "Azione",
+      "nome_en": "Action",
       "sinonimi": [
         "stivale",
         "speroni"
@@ -1543,6 +1715,7 @@
       "file": "tempo--western.png",
       "id": "tempo",
       "nome": "Tempo",
+      "nome_en": "Time",
       "sinonimi": [
         "orologio da taschino"
       ],
@@ -1552,6 +1725,7 @@
       "file": "forza--western.png",
       "id": "forza",
       "nome": "Forza",
+      "nome_en": "Strength",
       "sinonimi": [
         "pugno",
         "guanto"
@@ -1562,6 +1736,7 @@
       "file": "magia--western.png",
       "id": "magia",
       "nome": "Magia",
+      "nome_en": "Magic",
       "sinonimi": [
         "elisir",
         "tonico"
@@ -1572,6 +1747,7 @@
       "file": "salute--western.png",
       "id": "salute",
       "nome": "Salute",
+      "nome_en": "Health",
       "sinonimi": [
         "borraccia",
         "acqua"
@@ -1582,6 +1758,7 @@
       "file": "conoscenza--western.png",
       "id": "conoscenza",
       "nome": "Conoscenza",
+      "nome_en": "Knowledge",
       "sinonimi": [
         "mappa",
         "pista"
@@ -1592,6 +1769,7 @@
       "file": "influenza--western.png",
       "id": "influenza",
       "nome": "Influenza",
+      "nome_en": "Influence",
       "sinonimi": [
         "stella da sceriffo",
         "legge"
@@ -1602,6 +1780,7 @@
       "file": "moneta--fantasy-avventura.png",
       "id": "moneta",
       "nome": "Moneta",
+      "nome_en": "Coin",
       "sinonimi": [
         "drago",
         "oro"
@@ -1612,6 +1791,7 @@
       "file": "punti-vittoria--fantasy-avventura.png",
       "id": "punti-vittoria",
       "nome": "Punti vittoria",
+      "nome_en": "Victory points",
       "sinonimi": [
         "coppa",
         "trofeo"
@@ -1622,6 +1802,7 @@
       "file": "tempo--fantasy-avventura.png",
       "id": "tempo",
       "nome": "Tempo",
+      "nome_en": "Time",
       "sinonimi": [
         "candela"
       ],
@@ -1631,6 +1812,7 @@
       "file": "forza--fantasy-avventura.png",
       "id": "forza",
       "nome": "Forza",
+      "nome_en": "Strength",
       "sinonimi": [
         "pugno",
         "guanto d'arme"
@@ -1641,6 +1823,7 @@
       "file": "magia--fantasy-avventura.png",
       "id": "magia",
       "nome": "Magia",
+      "nome_en": "Magic",
       "sinonimi": [
         "bastone",
         "incantesimo"
@@ -1651,6 +1834,7 @@
       "file": "salute--fantasy-avventura.png",
       "id": "salute",
       "nome": "Salute",
+      "nome_en": "Health",
       "sinonimi": [
         "pozione",
         "cura"
@@ -1661,6 +1845,7 @@
       "file": "influenza--fantasy-avventura.png",
       "id": "influenza",
       "nome": "Influenza",
+      "nome_en": "Influence",
       "sinonimi": [
         "stendardo",
         "regno"
@@ -1671,6 +1856,7 @@
       "file": "moneta--spazio.png",
       "id": "moneta",
       "nome": "Moneta",
+      "nome_en": "Coin",
       "sinonimi": [
         "credito",
         "chip"
@@ -1681,6 +1867,7 @@
       "file": "punti-vittoria--spazio.png",
       "id": "punti-vittoria",
       "nome": "Punti vittoria",
+      "nome_en": "Victory points",
       "sinonimi": [
         "pianeta",
         "colonia"
@@ -1691,6 +1878,7 @@
       "file": "azione--spazio.png",
       "id": "azione",
       "nome": "Azione",
+      "nome_en": "Action",
       "sinonimi": [
         "razzo",
         "spinta"
@@ -1701,6 +1889,7 @@
       "file": "tempo--spazio.png",
       "id": "tempo",
       "nome": "Tempo",
+      "nome_en": "Time",
       "sinonimi": [
         "timer",
         "turno"
@@ -1711,6 +1900,7 @@
       "file": "forza--spazio.png",
       "id": "forza",
       "nome": "Forza",
+      "nome_en": "Strength",
       "sinonimi": [
         "braccio robotico",
         "industria"
@@ -1721,6 +1911,7 @@
       "file": "magia--spazio.png",
       "id": "magia",
       "nome": "Magia",
+      "nome_en": "Magic",
       "sinonimi": [
         "atomo",
         "energia"
@@ -1731,6 +1922,7 @@
       "file": "salute--spazio.png",
       "id": "salute",
       "nome": "Salute",
+      "nome_en": "Health",
       "sinonimi": [
         "capsula",
         "cura"
@@ -1741,6 +1933,7 @@
       "file": "conoscenza--spazio.png",
       "id": "conoscenza",
       "nome": "Conoscenza",
+      "nome_en": "Knowledge",
       "sinonimi": [
         "dati",
         "tablet",
@@ -1752,6 +1945,7 @@
       "file": "influenza--spazio.png",
       "id": "influenza",
       "nome": "Influenza",
+      "nome_en": "Influence",
       "sinonimi": [
         "antenna",
         "segnale",

@@ -1,5 +1,5 @@
 ---
-nome: Wargamer e simulazionista
+nome: Wargamer and simulationist
 eta: 30-60
 esperienza: alta
 forza: 0.85
@@ -11,7 +11,7 @@ errori_regole: 0.01
 secondi_per_mossa: 120
 ---
 
-# Wargamer e simulazionista
+# Wargamer and simulationist
 
-- Stile: tollera regole lunghe e molte eccezioni, cerca profondità e conflitto.
-- Cosa segnala nel report: se il gioco è troppo leggero, se la casualità annulla le decisioni.
+- Style: tolerates long rules and many exceptions, looks for depth and conflict.
+- What they flag in the report: the game being too light, or randomness canceling decisions.

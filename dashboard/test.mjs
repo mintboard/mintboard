@@ -1,6 +1,7 @@
 // Self-check: node dashboard/test.mjs
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { rimetti } from './prova-italiano.mjs';   // per primo
 import { inside, ammessa, senzaNascosti } from './server.mjs';
 import { parseCSV, toCSV, findTable, replaceTableRows, section, slugify, md, bozzaVuota, controllaBozza, bozzaInAspetto, aspettoInBozza, grigliaPredefinita, chiaviGriglia, viciniGriglia, distribuisci, numeriCatan, generaMappa, viciniTerritori, componenti, unisciRegioni, rapportoEquilibrio, infoGruppo } from './public/lib.js';
 
@@ -17,7 +18,7 @@ assert.ok(!ammessa(rq('evil.com:4747'), u('/api/giochi')), 'DNS rebinding');
 assert.ok(!ammessa(rq('127.0.0.1:4747', 'https://evil.com'), u('/api/chat')), 'altro sito');
 assert.ok(!ammessa(rq('127.0.0.1:4747', 'null'), u('/api/upload')), 'origine null');
 assert.ok(!ammessa(rq('localhost:4747', 'http://localhost:3000'), u('/api/file')), 'altra porta');
-assert.ok(ammessa(rq('192.168.1.5:4747', 'http://192.168.1.5:4747', '192.168.1.9'), u('/api/stanze/mossa')));
+for (const p of ['/gioca/x/', '/motore/', '/motore-web/', '/pacchetto/x.json', '/api/stanze', '/api/arrivo', '/api/giochi']) assert.ok(!ammessa(rq('192.168.1.5:4747', undefined, '192.168.1.9'), u(p)), `solo questo computer: ${p}`);
 assert.ok(!ammessa(rq('192.168.1.5:4747', undefined, '192.168.1.9'), u('/api/chat')), 'rete locale: niente chat');
 assert.throws(() => senzaNascosti('.claude/settings.json'));
 assert.throws(() => senzaNascosti('fonti/../.claude'));
@@ -25,7 +26,7 @@ assert.throws(() => senzaNascosti('asset\\.git'));
 assert.equal(senzaNascosti('fonti/regole.md'), 'fonti/regole.md');
 { // nella copia di un gioco, e quindi nei pacchetti e nei link, niente che dica chi li ha ricevuti; i dati del gioco passano
   const { PRIVATI_DIGITAL } = await import('./server.mjs'), { valoriSicuri } = await import('./public/lib.js');
-  for (const f of ['link.json', 'tracciamento.json', 'controllo.json', 'allenamenti.json', 'da-applicare.json', 'da-applicare-in-corso.json', 'tavolo-vero.json', 'verifica.json', 'anteprima.png']) assert.ok(PRIVATI_DIGITAL.test(f), f);
+  for (const f of ['link.json', 'link-chiavi.json', 'tracciamento.json', 'controllo.json', 'allenamenti.json', 'da-applicare.json', 'da-applicare-in-corso.json', 'tavolo-vero.json', 'verifica.json', 'anteprima.png']) assert.ok(PRIVATI_DIGITAL.test(f), f);
   for (const f of ['regole.gd', 'aspetto.json', 'carte.json', 'fogli.json', 'ia.json', 'collegamenti-link.json', 'dorso.png']) assert.ok(!PRIVATI_DIGITAL.test(f), f);
   // un colore o una misura di un gioco ricevuto non chiude l'attributo SVG; i testi restano interi
   assert.deepEqual(valoriSicuri({ x: 1, colore: '"><script>', testo: 'l\'uno < "due"', speciali: { 2: { colore: 'red" onload="x' } }, w: ['"'] }), { x: 1, colore: 'script', testo: 'l\'uno < "due"', speciali: { 2: { colore: 'red onload=x' } }, w: [''] });
@@ -92,7 +93,7 @@ console.log('ok sicurezza');
     // il server vero, senza Godot: il codice pericoloso si ferma (428) finché il designer non conferma proprio quei file
     fs.writeFileSync(path.join(gioco, 'digital', 'regole.gd'), 'extends RefCounted\nfunc _init():\n\tOS.execute("calc", [])\n');
     const porta = await new Promise((ok) => { const s = http.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
-    srv = spawn(process.execPath, ['dashboard/server.mjs'], { env: { ...process.env, PORT: String(porta), HOST: '127.0.0.1', MINTBOARD_ONLINE: '', GODOT_BIN: '', LOCALAPPDATA: tmp }, stdio: ['ignore', 'pipe', 'ignore'] });
+    srv = spawn(process.execPath, ['dashboard/server.mjs'], { env: { ...process.env, PORT: String(porta), HOST: '127.0.0.1', MINTBOARD_ONLINE: '', GODOT_BIN: '', LOCALAPPDATA: tmp, CLAUDE_BIN: path.join(tmp, 'claude-finto') }, stdio: ['ignore', 'pipe', 'ignore'] });
     await new Promise((ok, ko) => { srv.stdout.once('data', ok); srv.once('exit', () => ko(new Error('il server non parte'))); });
     const chiedi = (method, p, corpo) => new Promise((ok, ko) => { const r = http.request({ host: '127.0.0.1', port: porta, method, path: p }, (x) => { let b = ''; x.on('data', (c) => { b += c; }); x.on('end', () => ok({ st: x.statusCode, h: x.headers, j: (() => { try { return JSON.parse(b); } catch { return b; } })() })); }); r.on('error', ko); r.end(corpo && JSON.stringify(corpo)); });
     assert.equal((await chiedi('GET', '//')).st, 400, 'un indirizzo malformato non ferma il server');
@@ -114,13 +115,34 @@ console.log('ok sicurezza');
     fs.writeFileSync(path.join(gioco, 'digital', 'build', 'web', 'index.html'), '<script>alert(1)</script>');
     fs.writeFileSync(path.join(gioco, 'digital', 'build', 'pacchetto.json'), '{}');
     assert.deepEqual([(await chiedi('GET', `/gioca/${slug}/`)).st, (await chiedi('GET', `/pacchetto/${slug}.json`)).st], [409, 409]);
-    // stanze: si muove solo per il posto di cui si ha il gettone
-    const { id } = (await chiedi('POST', '/api/stanze', { gioco: 'zz', posti: 2, seme: 1 })).j;
-    const a = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'A' })).j, b = (await chiedi('POST', '/api/stanze/entra', { id, nome: 'B' })).j;
-    const muovi = (posto, gettone) => chiedi('POST', '/api/stanze/mossa', { id, posto, gettone, n: 0, mossa: {} }).then((x) => x.st);
-    assert.deepEqual([await muovi(0), await muovi(0, b.gettone), await muovi(0, a.gettone)], [403, 403, 200]);
-    assert.equal((await chiedi('POST', '/api/stanze/mossa', { id, posto: 0, gettone: a.gettone, n: 1, mossa: { x: 'a'.repeat(5000) } })).st, 413);
-    assert.ok(!JSON.stringify((await chiedi('GET', `/api/stanze/stato?id=${id}`)).j).includes(a.gettone), 'i gettoni non si leggono dallo stato');
+    // nella versione da scaricare niente link, tracciamento, catalogo e stanze
+    for (const [m, v] of [['POST', '/api/stanze'], ['POST', '/api/stanze/entra'], ['POST', '/api/digital/link'], ['POST', '/api/traccia'], ['GET', '/api/arrivo'], ['GET', '/api/catalogo'], ['GET', '/arrivo.html'], ['GET', '/link.js']]) assert.ok([404, 405].includes((await chiedi(m, `${v}?g=${slug}`, m === 'POST' ? {} : undefined)).st), `assente: ${v}`);
+    { // salvataggi: chi legge mentre si salva trova il file intero, e un caricamento interrotto non toglie l'immagine di prima
+      const grande = path.join(gioco, 'grande.md'), lunghi = new Set(), misure = [1_500_000, 3_000_000];
+      fs.writeFileSync(grande, 'x'.repeat(misure[0]));
+      let salvo = true;
+      const scritture = (async () => { for (let i = 0; i < 12; i++) assert.equal((await chiedi('PUT', `/api/file?g=${slug}&p=grande.md`, { text: 'x'.repeat(misure[i % 2]) })).st, 200); })().finally(() => { salvo = false; });
+      while (salvo) { lunghi.add(fs.statSync(grande).size); await new Promise((r) => setImmediate(r)); }
+      await scritture;
+      assert.deepEqual([...lunghi].filter((n) => !misure.includes(n)), [], 'letto un file scritto a metà');
+      for (const [via, cartella, file] of [['digital/immagine?uso=dorso', 'digital/immagini', 'dorso-1.png'], ['tema/carica?tipo=ambiente', 'digital/tema', 'ambiente.png']]) {
+        fs.mkdirSync(path.join(gioco, cartella), { recursive: true });
+        fs.writeFileSync(path.join(gioco, cartella, file), 'prima');
+        await new Promise((ok) => { const r = http.request({ host: '127.0.0.1', port: porta, method: 'POST', path: `/api/${via}&g=${slug}`, headers: { 'Content-Length': 100_000 } }); r.on('error', ok); r.write('a'.repeat(1000)); setTimeout(() => r.destroy(new Error('interrotto')), 200); });
+        await new Promise((ok) => setTimeout(ok, 200));
+        assert.equal(fs.readFileSync(path.join(gioco, cartella, file), 'utf8'), 'prima', `${via}: caricamento interrotto`);
+      }
+    }
+    if (process.platform !== 'win32') {   // su Windows Claude Code è un .exe: qui un finto che spezza un accento tra due pezzi
+      const riga = Buffer.from(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: 'perché' } } }) + '\n' + JSON.stringify({ type: 'result', result: 'perché', usage: {} }) + '\n');
+      const taglio = riga.indexOf(0xc3) + 1;
+      fs.writeFileSync(path.join(tmp, 'claude-finto'), `#!${process.execPath}\nconst b = Buffer.from('${riga.toString('base64')}', 'base64'); process.stdout.write(b.subarray(0, ${taglio})); setTimeout(() => process.stdout.write(b.subarray(${taglio})), 300);\n`, { mode: 0o755 });
+      assert.equal((await chiedi('POST', `/api/chat?g=${slug}`, { testo: 'ciao' })).st, 200);
+      const storico = fs.readFileSync(path.join(gioco, 'chat', 'storico.jsonl'), 'utf8');
+      assert.ok(storico.includes('"testo":"perché"'), 'accento rotto nella risposta: ' + storico);
+    }
+    const { nomeScaricato } = await import('./server.mjs');
+    assert.deepEqual(['attachment; filename="Sconto 50%.csv"', "attachment; filename*=UTF-8''Citt%C3%A0.csv", null].map(nomeScaricato), ['Sconto 50%.csv', 'Città.csv', '']);
   } finally {
     if (srv?.exitCode === null) await new Promise((ok) => { srv.once('exit', ok); srv.kill(); });
     for (const d of [gioco, path.resolve('digital/giochi', slug)]) fs.rmSync(d, { recursive: true, force: true });
@@ -436,6 +458,8 @@ console.log('ok conoscenza e template');
     }
     assert.equal(areeDi(modelloBase('segnapunti', 'striscia'))[0].caselle.length, 31, 'striscia da 0 a 30');
     assert.equal(areeDi(modelloBase('tappetino', 'tappetino')).find((a) => a.ruolo === 'scarti').nome, 'Scarti');
+    { const { scriviPdf } = await import('./public/stampa.js'), pdf = Buffer.from(await new Blob([scriviPdf([{ posti: [], segni: [], testi: [{ x: 1, y: 1, size: 9, t: 'l’œuvre “ñ” …' }] }], 210, 297, [])].flat()).arrayBuffer()).toString('latin1');
+      assert(pdf.includes('l\\222\\234uvre \\223\\361\\224 \\205'), 'PDF: apostrofo, œ e virgolette in WinAnsi'); }
     const { fogliPer, griglia } = await import('./public/stampa.js');
     assert.deepEqual(fogliPer(297, 210), ['A3o', 'Misura'], 'una plancia A4 orizzontale sta su A3 orizzontale, non su A4');
     assert.deepEqual(fogliPer(600, 350), ['Misura'], 'il tappetino va su misura');
@@ -794,34 +818,17 @@ console.log('ok conoscenza e template');
   const stub = !globalThis.window;
   if (stub) Object.assign(globalThis, { window: { fetch: globalThis.fetch }, localStorage: { getItem: () => null }, document: { documentElement: {} } });
   const { T, t, loc } = await import('./public/lingua.js');
+  rimetti();
   // M61.5: in inglese i campi _en della ricerca prendono il posto di quelli italiani, se pieni
   globalThis.localStorage = { getItem: () => 'en' };
   assert.deepEqual(loc({ nome: 'Mazzo', nome_en: 'Deck', voci: [{ come: 'piatto', come_en: '' }] }), { nome: 'Deck', voci: [{ come: 'piatto' }] }, "loc: _en se c'è, se no l'italiano");
-  delete globalThis.localStorage;
-  assert.deepEqual(loc({ nome: 'Mazzo', nome_en: 'Deck' }), { nome: 'Mazzo', nome_en: 'Deck' }, 'loc in italiano non tocca niente');
   const senza = Object.entries(T).filter(([, v]) => !Array.isArray(v) || !String(v[0] || '').trim() || !String(v[1] || '').trim()).map(([k]) => k);
   assert.deepEqual(senza, [], 'voci senza inglese in public/lingua.js');
   const pub = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), 'public');
   const usate = new Set(fs.readdirSync(pub).filter((n) => n.endsWith('.js')).flatMap((n) => [...fs.readFileSync(path.join(pub, n), 'utf8').matchAll(/\b(?:t|tr)\('([\w.-]+)'/g)].map((m) => m[1])));
   assert.deepEqual([...usate].filter((k) => !T[k]), [], "t('chiave') senza voce in public/lingua.js");
-  assert.equal(t('impostazioni'), 'Impostazioni');
-  // tedesco (lingua-de.js): stesse chiavi di T, stessi segnaposto {..}; una voce mancante ripiega sull'inglese, mai sull'italiano
-  const { DE } = await import('./public/lingua-de.js'), { locale, lingua } = await import('./public/lingua.js');
-  const segn = (x) => (String(x).match(/\{\w+\}/g) || []).sort().join();
-  assert.deepEqual(Object.keys(T).filter((k) => !String(DE[k] || '').trim()), [], 'voci senza tedesco in public/lingua-de.js');
-  assert.deepEqual(Object.keys(DE).filter((k) => !T[k]), [], 'voci tedesche che non esistono in T');
-  assert.deepEqual(Object.keys(T).filter((k) => segn(T[k][0]) !== segn(DE[k])), [], 'segnaposto diversi tra italiano e tedesco');
-  // in inglese «Details» non ripete il nome: era già così prima del tedesco
-  assert.deepEqual(Object.keys(T).filter((k) => segn(T[k][0]) !== segn(T[k][1])), ['d.dettagli'], 'segnaposto diversi tra italiano e inglese');
-  const scelta = (l) => { globalThis.localStorage = { getItem: () => l }; return [lingua(), locale(), t('impostazioni')]; };
-  assert.deepEqual(scelta('it'), ['it', 'it-IT', 'Impostazioni']);
-  assert.deepEqual(scelta('en'), ['en', 'en-US', 'Settings']);
-  assert.deepEqual(scelta('de'), ['de', 'de-DE', 'Einstellungen']);
-  assert.deepEqual(scelta('fr'), ['it', 'it-IT', 'Impostazioni']);
-  const tenuta = DE.impostazioni; delete DE.impostazioni;
-  assert.deepEqual(scelta('de'), ['de', 'de-DE', 'Settings'], 'senza la voce tedesca si mostra l\'inglese');
-  DE.impostazioni = tenuta;
-  assert.deepEqual(loc({ nome: 'Mazzo', nome_en: 'Deck', tema: 'Bosco', tema_de: 'Wald', tema_en: 'Forest' }), { nome: 'Deck', tema: 'Wald' }, 'loc in tedesco: _de, se no _en');
+  globalThis.localStorage = { getItem: () => 'de' };   // una scelta rimasta da una versione di prima non conta più
+  { const { lingua, locale, LINGUE } = await import('./public/lingua.js'); assert.deepEqual([lingua(), locale(), t('impostazioni'), LINGUE.length], ['en', 'en-US', 'Settings', 1]); }
   delete globalThis.localStorage;
   const { linguaTesto, notaLingua } = await import('./server.mjs');   // M61.2: la lingua del messaggio, poi quella dell'interfaccia
   assert.equal(linguaTesto('Make the cost red'), 'en');
@@ -832,9 +839,20 @@ console.log('ok conoscenza e template');
   // tedesco: dall'interfaccia e dal messaggio
   assert.equal(linguaTesto('Mach die Kosten der Karte größer'), 'de');
   assert.equal(linguaTesto('Füge eine Drachenkarte hinzu'), 'de');
-  assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'de' } }, 'ok'), /in German.*„du“/);
+  assert.match(notaLingua({ headers: {} }, 'ok'), /in English/);
   assert.match(notaLingua({ headers: {} }, 'Ich möchte eine neue Karte für das Spiel'), /in German/);
   assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'de' } }, 'Make the cost of this card red'), /in English/);
+  // francese, spagnolo e italiano si somigliano: frasi vere, anche corte
+  for (const [l, frasi] of Object.entries({
+    fr: ['Ajoute une carte dragon', 'Ajoute un dragon', 'Change le coût', 'Où est la règle ?', 'Il y a trop de cartes', 'Je veux changer le dos', 'Peux-tu ajouter un joueur ?', 'C’est trop long', 'J’aimerais plus de cartes'],
+    es: ['Añade una carta de dragón', 'Haz el coste más rojo', '¿Dónde está el mazo?', 'Quiero cambiar el dorso', 'Pon dos cartas más', 'El juego es muy largo', 'Cambia las reglas'],
+    it: ['Aggiungi una carta drago', 'Fai il costo rosso', 'Dove metto la plancia?', 'Modifica il mazzo', 'Vorrei più carte', 'Cambia il dorso delle carte', 'Il gioco è troppo lungo', 'Metti due carte in più'],
+    en: ['Make the cost red', 'Add a dragon card please'],
+    de: ['Ich will die Regeln ändern', 'Wo ist das Deck?'],
+  })) for (const x of frasi) assert.equal(linguaTesto(x) ?? l, l, x);   // nel dubbio (null) vale l'interfaccia, mai un'altra lingua
+  for (const x of ['Ajoute une carte dragon', 'Añade una carta de dragón', 'Aggiungi una carta drago']) assert(linguaTesto(x), `lingua chiara: ${x}`);
+  for (const x of ['ok', 'Dragon', 'una carta', 'la carte']) assert.equal(linguaTesto(x), null, `nel dubbio l'interfaccia: ${x}`);
+  assert.match(notaLingua({ headers: { 'x-reiner-lingua': 'it' } }, 'Añade una carta de dragón'), /in neutral Spanish/);
   if (stub) for (const k of ['window', 'localStorage', 'document']) delete globalThis[k];
   console.log(`ok lingue: ${Object.keys(T).length} voci it/en/de, ${usate.size} chiavi usate, nessuna mancante (M61.1)`);
 }
@@ -842,14 +860,12 @@ console.log('ok conoscenza e template');
   const dig = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', 'digital', 'interfaccia');
   const gd = fs.readFileSync(path.join(dig, 'lingua.gd'), 'utf8');
   const dizionario = (nome) => { const da = gd.indexOf(`const ${nome} := {`); return Object.fromEntries([...gd.slice(da, gd.indexOf('\n}', da)).matchAll(/^\t"((?:[^"\\]|\\.)*)": "((?:[^"\\]|\\.)*)",/gm)].map((m) => [m[1], m[2]])); };
-  const voci = dizionario('EN'), tedesco = dizionario('DE');
+  const voci = dizionario('EN');
   const usate = ['principale.gd', 'tavolo.gd'].flatMap((f) => [...fs.readFileSync(path.join(dig, f), 'utf8').matchAll(/\b(?:tr|Lingua\.t)\("((?:[^"\\]|\\.)*)"[,)]/g)].map((m) => m[1]));
   assert.deepEqual([...new Set(usate)].filter((k) => !(k in voci)), [], 'tr("…") senza voce in digital/interfaccia/lingua.gd');
   const segni = (s) => (s.match(/%[sd]/g) || []).join();
   assert.deepEqual(Object.keys(voci).filter((k) => segni(k) !== segni(voci[k])), [], 'segnaposti diversi tra italiano e inglese in lingua.gd');
-  assert.deepEqual(Object.keys(tedesco), Object.keys(voci), 'DE ed EN in lingua.gd devono avere le stesse chiavi');
-  assert.deepEqual(Object.keys(tedesco).filter((k) => segni(k) !== segni(tedesco[k])), [], 'segnaposti diversi tra italiano e tedesco in lingua.gd');
-  console.log(`ok Digital in inglese e tedesco: ${Object.keys(voci).length} voci, ${new Set(usate).size} tr() con la voce (M61.5)`);
+  console.log(`ok Digital in inglese, tedesco, francese e spagnolo: ${Object.keys(voci).length} voci, ${new Set(usate).size} tr() con la voce (M61.5)`);
 }
 { // tutti i regole.gd dei giochi si compilano col nucleo di oggi (M64.1: un nome in comune col nucleo li rompeva in silenzio)
   const { spawnSync } = await import('node:child_process');
@@ -866,8 +882,51 @@ console.log('ok conoscenza e template');
     const lg = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/lingua_gioco.gd'], { encoding: 'utf8', timeout: 120000 });
     assert.match(lg.stdout || '', /LINGUA GIOCO OK/, 'testi del gioco in inglese nella Digital: ' + (lg.stderr || '').split('\n').filter((l) => /LINGUA/.test(l)).join(' · '));
     console.log('ok testi del gioco in inglese nella Digital (M61.7)');
-    const rt = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/rete.gd'], { encoding: 'utf8', timeout: 60000 });
-    assert.match(rt.stdout || '', /ok rete/, 'partita online: ogni quanto si chiedono le mosse'); console.log('ok partita online: un secondo in gioco, al più cinque a tavolo fermo');
+    { // gli elenchi dello studio: ogni voce mostrata ha il suo inglese, e i modelli si chiamano come al tavolo
+      const J = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), c = J('digital/componenti/catalogo.json'), senza = [];
+      const serve = (dove, x, campi) => campi.filter((k) => x[k] && !x[`${k}_en`]).forEach((k) => senza.push(`${dove}/${x.id ?? x.nome}: ${k}`));
+      const mod = J('digital/modelli.json'); mod.forEach((m) => serve('modelli', m, ['nome', 'genere', 'descrizione']));
+      c.pezzi.forEach((g) => { serve('pezzi', g, ['categoria']); g.voci.forEach((v) => serve('pezzi', v, ['nome', 'uso'])); });
+      for (const k of ['carte', 'tavoli', 'plance']) c[k].forEach((v) => serve(k, v, ['nome', 'come']));
+      J('digital/temi/temi.json').temi.forEach((v) => serve('temi', v, ['nome', 'ambientazione', 'atmosfera']));
+      J('digital/componenti/mazzi/mazzi.json').mazzi.forEach((v) => { serve('mazzi', v, ['nome']); if (v.speciali) serve('mazzi', v.speciali, ['nome']); v.semi.forEach(([s]) => v.nomi_semi_en?.[s] || senza.push(`mazzi/${v.id}: ${s}`)); });
+      J('digital/componenti/tabelloni/tabelloni.json').tabelloni.forEach((v) => serve('tabelloni', v, ['nome', 'giocatori']));
+      for (const [f, k] of [['costi', 'costi'], ['risorse', 'risorse'], ['simboli', 'voci']]) J(`digital/componenti/${f}/${f}.json`)[k].forEach((v) => serve(f, v, ['nome']));
+      J('conoscenza/categorie.json').forEach((v) => serve('categorie', v, ['nome', 'gruppo', 'descrizione']));
+      Object.entries(J('digital/componenti/carte/cornici/cornici.json').cornici).forEach(([id, v]) => serve('cornici', { id, ...v }, ['nome']));
+      assert.deepEqual(senza, [], 'voci degli elenchi senza inglese');
+      for (const m of mod) assert.ok(fs.readFileSync(`digital/giochi/${m.id}/regole.gd`, 'utf8').includes(`"nome_en": "${m.nome_en}"`), `${m.id}: nome inglese diverso da quello al tavolo`);
+      { // i template delle carte: ogni testo d'esempio ha l'inglese, e dal tipo in inglese si ritrova il file dell'icona
+        const { traduciEsempi, slugTipi } = await import('./public/carte.js'), { COLLEZIONE, ARCHETIPI, modelliPacchetto } = await import('./public/archetipi.js');
+        const EN = J('digital/componenti/modelli-en.json'), SEGNO = '\u0001', segnati = Object.fromEntries(Object.entries(EN).map(([k, v]) => [k, v + SEGNO])), italiani = new Set(), icone = {};
+        const guarda = (x, k = '') => { if (typeof x === 'string') { if (['nome', 'tipo', 'testo', 'ambientazione', 'tratti', 'badge', 'set', 'design'].includes(k) && /[a-zà-ù]{2}/i.test(x) && !x.includes(SEGNO)) italiani.add(x); } else if (x && typeof x === 'object') for (const [q, v] of Object.entries(x)) if (q !== 'valori' && q !== 'elementi') guarda(v, q || k); };
+        const pacchetti = fs.readdirSync('digital/componenti/pacchetti').filter((f) => f.endsWith('.json')).map((f) => J(`digital/componenti/pacchetti/${f}`));
+        guarda(traduciEsempi([...COLLEZIONE, ...traduciEsempi(pacchetti, segnati).flatMap(modelliPacchetto), ...Object.values(ARCHETIPI)], segnati));
+        for (const d of fs.readdirSync('digital/componenti/modelli')) {
+          const f = `digital/componenti/modelli/${d}/slot.json`; if (!fs.existsSync(f)) continue;
+          const slot = J(f); for (const s of Object.values(traduciEsempi(slot, segnati))) if (s && typeof s.testo === 'string') guarda(s.testo, 'testo');
+          for (const [en, it] of Object.entries(slugTipi(slot.icona_tipo?.valori, EN))) { assert.ok(!icone[en] || icone[en] === it, `icona ${en}: due file diversi`); icone[en] = it; }
+        }
+        assert.deepEqual([...italiani], [], 'testi dei template senza inglese (digital/componenti/modelli-en.json)');
+      }
+      console.log('ok elenchi dello studio in inglese');
+    }
+    { // i giochi d'esempio giocati a caso in inglese: nessuna parola delle voci italiane di inglese() resta sul tavolo (né in mosse, cronaca, tutorial)
+      const { vociInglese } = await import('./testi-regole.mjs');
+      const giochi = fs.readdirSync('digital/giochi').filter((g) => fs.existsSync(`digital/giochi/${g}/regole.gd`) && !fs.existsSync(`giochi/${g}`));   // non le copie dei giochi di chi usa lo studio
+      const parole = (s) => s.toLowerCase().match(/[a-zà-ù]{3,}/g) || [], it = new Set(), en = new Set();
+      for (const g of giochi) {
+        const src = fs.readFileSync(`digital/giochi/${g}/regole.gd`, 'utf8');
+        for (const [i, e] of vociInglese(src)) { parole(i).forEach((x) => it.add(x)); parole(e).forEach((x) => en.add(x)); }
+        for (const m of src.matchAll(/"\w+_en": ("(?:[^"\\]|\\.)*")/g)) parole(JSON.parse(m[1])).forEach((x) => en.add(x));
+      }
+      const gi = spawnSync(process.env.GODOT_BIN || path.join(dir, exe), ['--headless', '--path', 'digital', '-s', 'res://test/giochi_inglese.gd', '--', ...giochi], { encoding: 'utf8', timeout: 180000, maxBuffer: 1 << 26 });
+      assert.match(gi.stdout || '', /GIOCHI IN INGLESE FINE/, 'i giochi d\'esempio si giocano in inglese: ' + (gi.stderr || '').slice(-800));
+      const righe = gi.stdout.split('\n').filter((l) => l.startsWith('TESTO\t')).map((l) => l.split('\t')), resti = righe.filter((l) => parole(JSON.parse(l[2])).some((x) => it.has(x) && !en.has(x)));
+      assert.ok(righe.length > giochi.length * 20, 'testi raccolti');
+      assert.deepEqual(resti.map((l) => l.slice(1).join(': ')), [], 'testi rimasti in italiano nei giochi d\'esempio');
+      console.log(`ok ${giochi.length} giochi d'esempio in inglese (${righe.length} testi)`);
+    }
     { // M81.4: un gioco di carte a dati si gioca col mouse, anche quando la stessa carta ha due mosse
       const zz = 'digital/giochi/zz-carte-dati'; fs.mkdirSync(zz, { recursive: true });
       fs.copyFileSync('motore-web/prove/giochi/maree/aspetto.json', zz + '/aspetto.json'); fs.writeFileSync(zz + '/regole.gd', 'extends "res://nucleo/carte_dati.gd"\n');
@@ -1049,16 +1108,12 @@ console.log('ok conoscenza e template');
   console.log('ok pacchetto del link: immagini a misura di schermo');
 }
 { // memoria: file grandi sul disco, zip che si gonfiano, stanze con un tetto di byte
-  const { leggiZip } = await import('./estrai.mjs'), { rotteStanze } = await import('./stanze.mjs'), zlib = await import('node:zlib');
+  const { leggiZip } = await import('./estrai.mjs'), zlib = await import('node:zlib');
   const dati = zlib.deflateRawSync(Buffer.alloc(3e6)), loc = Buffer.alloc(31), cen = Buffer.alloc(47), fine = Buffer.alloc(22);
   loc.writeUInt16LE(1, 26); loc[30] = 97; cen.writeUInt32LE(0x02014b50, 0); cen.writeUInt16LE(8, 10); cen.writeUInt32LE(dati.length, 20); cen.writeUInt16LE(1, 28); cen[46] = 97;
   fine.writeUInt32LE(0x06054b50, 0); fine.writeUInt16LE(2, 10); fine.writeUInt32LE(31 + dati.length, 16);
   const zip = Buffer.concat([loc, dati, cen, cen, fine]);   // due voci sugli stessi dati: conta il totale
   assert.equal(leggiZip(zip).a.length, 3e6); assert.throws(() => leggiZip(zip, 5e6), /troppo grande/); assert.throws(() => leggiZip(zip, 1e6), /troppo grande/);
-  const r = rotteStanze(async (x) => Buffer.from(JSON.stringify(x))), apri = async () => { const { id } = await r['POST /api/stanze']({ gioco: 'zz', posti: 1 }); return { id, ...(await r['POST /api/stanze/entra']({ id })), n: 0 }; };
-  const riempi = async (s) => { for (;; s.n++) await r['POST /api/stanze/mossa']({ id: s.id, posto: 0, gettone: s.gettone, n: s.n, mossa: 'x'.repeat(100_000) }); };
-  let aperte = 0, e; do { e = await riempi(await apri()).catch((x) => x); aperte++; } while (e.status === 409 && aperte < 100);
-  assert.ok(e.status === 429 && aperte > 30 && aperte < 40, `il totale delle stanze ha un tetto: ${e.message}, ${aperte}`);
   console.log('ok memoria: zip e stanze hanno un tetto');
 }
 { // M75: MCP + CLI. L'MCP (stdio) ha 2 strumenti; search trova l'operazione; call la esegue sulla dashboard; AI e cancellazioni chiedono conferma
@@ -1183,7 +1238,7 @@ if (fs.existsSync('digital/componenti/interfacce/interfacce.json')) { // M76: ne
   // velocità: l'editor di carte legge i modelli in una risposta sola, con tutti i file; il decimale del tavolo vero ha la sua lingua
   const { readdirSync, readFileSync, existsSync } = await import('node:fs'), srv = readFileSync('dashboard/server.mjs', 'utf8');
   assert.ok(srv.includes("'GET /api/pacchetti/file'") && readFileSync('dashboard/public/carte.js', 'utf8').includes("'/api/pacchetti/file'"), 'modelli di carta in una richiesta');
-  assert.equal((await import('./public/tavolo-vero.js')).formato(1.5), '1,5');
+  assert.equal((await import('./public/tavolo-vero.js')).formato(1.5), (await import('./public/lingua.js')).lingua() === 'it' ? '1,5' : '1.5');
   // i prezzi dell'app sono quelli che si pagano davvero (online/ non c'è nella versione pubblica)
   const app = readFileSync('dashboard/public/app.js', 'utf8');
   if (existsSync('online/porta/server.mjs')) for (const [, id, cent] of readFileSync('online/porta/server.mjs', 'utf8').matchAll(/^  '?(pro|pro-plus|ultra)'?: \{ nome: '[^']+', centesimi: (\d+), mese: true/gm)) assert.ok(app.includes(`id: '${id}', nome:`) && new RegExp(`id: '${id}'[^\n]*euro: ${cent / 100},`).test(app), `prezzo di ${id} diverso fra app e pagamenti`);

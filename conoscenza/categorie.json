@@ -2,10 +2,20 @@
  {
   "nome_bgg": "Abstract Strategy",
   "nome": "Strategia astratta",
+  "nome_en": "Abstract Strategy",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Giochi senza tema o quasi, con informazione completa e poca fortuna: conta solo il ragionamento.",
+  "descrizione_en": "Games with little or no theme, full information and little luck: only reasoning counts.",
   "esempi": [
    "Scacchi",
+   "Go",
+   "Azul",
+   "Santorini",
+   "Hive"
+  ],
+  "esempi_en": [
+   "Chess",
    "Go",
    "Azul",
    "Santorini",
@@ -15,8 +25,11 @@
  {
   "nome_bgg": "Action / Dexterity",
   "nome": "Azione e destrezza",
+  "nome_en": "Action / Dexterity",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Giochi in cui contano la mano ferma, la mira o i riflessi.",
+  "descrizione_en": "Games where a steady hand, aim or reflexes matter.",
   "esempi": [
    "Jenga",
    "Crokinole",
@@ -26,8 +39,11 @@
  {
   "nome_bgg": "Adventure",
   "nome": "Avventura",
+  "nome_en": "Adventure",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Esplorazione, missioni e personaggi che vivono una storia.",
+  "descrizione_en": "Exploration, quests and characters living a story.",
   "esempi": [
    "HeroQuest",
    "Gloomhaven",
@@ -37,8 +53,11 @@
  {
   "nome_bgg": "Bluffing",
   "nome": "Bluff",
+  "nome_en": "Bluffing",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Vince chi sa ingannare e leggere gli altri.",
+  "descrizione_en": "The winner is whoever can deceive and read the others.",
   "esempi": [
    "Poker",
    "Skull",
@@ -48,8 +67,11 @@
  {
   "nome_bgg": "Card Game",
   "nome": "Gioco di carte",
+  "nome_en": "Card Game",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Il gioco si basa principalmente su carte.",
+  "descrizione_en": "The game is based mainly on cards.",
   "esempi": [
    "Briscola",
    "Dominion",
@@ -59,10 +81,18 @@
  {
   "nome_bgg": "Children's Game",
   "nome": "Per bambini",
+  "nome_en": "Children's Game",
   "gruppo": "Pubblico",
+  "gruppo_en": "Audience",
   "descrizione": "Pensato per bambini: regole semplici, partite brevi.",
+  "descrizione_en": "Made for children: simple rules, short games.",
   "esempi": [
    "Il frutteto (Obstgarten)",
+   "Rhino Hero",
+   "Memory"
+  ],
+  "esempi_en": [
+   "Orchard (Obstgarten)",
    "Rhino Hero",
    "Memory"
   ]
@@ -70,8 +100,11 @@
  {
   "nome_bgg": "City Building",
   "nome": "Costruzione di città",
+  "nome_en": "City Building",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Si costruisce e si sviluppa una città o un insediamento.",
+  "descrizione_en": "You build and develop a city or a settlement.",
   "esempi": [
    "Suburbia",
    "Machi Koro",
@@ -81,8 +114,11 @@
  {
   "nome_bgg": "Civilization",
   "nome": "Civiltà",
+  "nome_en": "Civilization",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Si guida un popolo attraverso le epoche: tecnologia, cultura, conquiste.",
+  "descrizione_en": "You lead a people through the ages: technology, culture, conquest.",
   "esempi": [
    "Through the Ages",
    "Sid Meier's Civilization",
@@ -92,21 +128,37 @@
  {
   "nome_bgg": "Collectible Components",
   "nome": "Componenti da collezione",
+  "nome_en": "Collectible Components",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Carte o miniature si comprano in buste e si collezionano.",
+  "descrizione_en": "Cards or miniatures are bought in packs and collected.",
   "esempi": [
    "Magic: The Gathering",
    "Pokémon (gioco di carte)",
+   "Heroclix"
+  ],
+  "esempi_en": [
+   "Magic: The Gathering",
+   "Pokémon (card game)",
    "Heroclix"
   ]
  },
  {
   "nome_bgg": "Deduction",
   "nome": "Deduzione",
+  "nome_en": "Deduction",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si scopre un'informazione nascosta ragionando sugli indizi.",
+  "descrizione_en": "You uncover hidden information by reasoning on clues.",
   "esempi": [
    "Cluedo",
+   "Mastermind",
+   "Codenames"
+  ],
+  "esempi_en": [
+   "Clue",
    "Mastermind",
    "Codenames"
   ]
@@ -114,8 +166,11 @@
  {
   "nome_bgg": "Dice",
   "nome": "Dadi",
+  "nome_en": "Dice",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "I dadi sono al centro del gioco.",
+  "descrizione_en": "Dice are at the heart of the game.",
   "esempi": [
    "Yahtzee",
    "King of Tokyo",
@@ -125,8 +180,11 @@
  {
   "nome_bgg": "Economic",
   "nome": "Economico",
+  "nome_en": "Economic",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Denaro, mercati, produzione e investimenti.",
+  "descrizione_en": "Money, markets, production and investments.",
   "esempi": [
    "Power Grid",
    "Brass",
@@ -136,19 +194,30 @@
  {
   "nome_bgg": "Educational",
   "nome": "Educativo",
+  "nome_en": "Educational",
   "gruppo": "Pubblico",
+  "gruppo_en": "Audience",
   "descrizione": "Insegna qualcosa mentre si gioca.",
+  "descrizione_en": "It teaches something while you play.",
   "esempi": [
    "Timeline",
    "Wingspan (in parte)",
    "Scarabeo"
+  ],
+  "esempi_en": [
+   "Timeline",
+   "Wingspan (in part)",
+   "Scrabble"
   ]
  },
  {
   "nome_bgg": "Electronic",
   "nome": "Elettronico",
+  "nome_en": "Electronic",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Usa componenti elettronici o un'app come parte del gioco.",
+  "descrizione_en": "It uses electronic components or an app as part of the game.",
   "esempi": [
    "Mansions of Madness (app)",
    "Simon",
@@ -158,8 +227,11 @@
  {
   "nome_bgg": "Environmental",
   "nome": "Ambiente",
+  "nome_en": "Environmental",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Natura, ecologia e cambiamento climatico.",
+  "descrizione_en": "Nature, ecology and climate change.",
   "esempi": [
    "Wingspan",
    "Photosynthesis",
@@ -169,18 +241,28 @@
  {
   "nome_bgg": "Expansion for Base-game",
   "nome": "Espansione",
+  "nome_en": "Expansion for Base-game",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Un'espansione che richiede il gioco base.",
+  "descrizione_en": "An expansion that requires the base game.",
   "esempi": [
    "Catan: Città e Cavalieri",
    "Carcassonne: Locande e Cattedrali"
+  ],
+  "esempi_en": [
+   "Catan: Cities & Knights",
+   "Carcassonne: Inns & Cathedrals"
   ]
  },
  {
   "nome_bgg": "Exploration",
   "nome": "Esplorazione",
+  "nome_en": "Exploration",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si scopre una mappa o un mondo durante la partita.",
+  "descrizione_en": "You discover a map or a world during the game.",
   "esempi": [
    "Mage Knight",
    "Lewis & Clark",
@@ -190,17 +272,26 @@
  {
   "nome_bgg": "Fan Expansion",
   "nome": "Espansione dei fan",
+  "nome_en": "Fan Expansion",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Espansione non ufficiale creata dalla comunità.",
+  "descrizione_en": "An unofficial expansion made by the community.",
   "esempi": [
    "varie espansioni non ufficiali su BGG"
+  ],
+  "esempi_en": [
+   "various unofficial expansions on BGG"
   ]
  },
  {
   "nome_bgg": "Fantasy",
   "nome": "Fantasy",
+  "nome_en": "Fantasy",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Magia, draghi, elfi, mondi immaginari.",
+  "descrizione_en": "Magic, dragons, elves, imaginary worlds.",
   "esempi": [
    "Small World",
    "Gloomhaven",
@@ -210,8 +301,11 @@
  {
   "nome_bgg": "Farming",
   "nome": "Agricoltura",
+  "nome_en": "Farming",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Campi, animali e raccolti.",
+  "descrizione_en": "Fields, animals and harvests.",
   "esempi": [
    "Agricola",
    "Caverna",
@@ -221,8 +315,11 @@
  {
   "nome_bgg": "Fighting",
   "nome": "Combattimento",
+  "nome_en": "Fighting",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Lo scontro diretto tra personaggi o eserciti è al centro.",
+  "descrizione_en": "Direct combat between characters or armies is central.",
   "esempi": [
    "King of Tokyo",
    "Unmatched",
@@ -232,10 +329,18 @@
  {
   "nome_bgg": "Game System",
   "nome": "Sistema di gioco",
+  "nome_en": "Game System",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Un insieme di regole che regge molti giochi diversi.",
+  "descrizione_en": "A set of rules that supports many different games.",
   "esempi": [
    "Mazzo francese",
+   "Piecepack",
+   "Looney Pyramids"
+  ],
+  "esempi_en": [
+   "Standard 52-card deck",
    "Piecepack",
    "Looney Pyramids"
   ]
@@ -243,8 +348,11 @@
  {
   "nome_bgg": "Horror",
   "nome": "Horror",
+  "nome_en": "Horror",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Paura, mostri, atmosfere cupe.",
+  "descrizione_en": "Fear, monsters, dark atmospheres.",
   "esempi": [
    "Arkham Horror",
    "Betrayal at House on the Hill",
@@ -254,8 +362,11 @@
  {
   "nome_bgg": "Humor",
   "nome": "Umorismo",
+  "nome_en": "Humor",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Il gioco punta a far ridere.",
+  "descrizione_en": "The game aims to make you laugh.",
   "esempi": [
    "Munchkin",
    "Exploding Kittens",
@@ -265,21 +376,37 @@
  {
   "nome_bgg": "Industry / Manufacturing",
   "nome": "Industria e produzione",
+  "nome_en": "Industry / Manufacturing",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Fabbriche, catene produttive, rivoluzione industriale.",
+  "descrizione_en": "Factories, production chains, industrial revolution.",
   "esempi": [
    "Brass",
    "Age of Steam (in parte)",
+   "Food Chain Magnate"
+  ],
+  "esempi_en": [
+   "Brass",
+   "Age of Steam (in part)",
    "Food Chain Magnate"
   ]
  },
  {
   "nome_bgg": "Maze",
   "nome": "Labirinto",
+  "nome_en": "Maze",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Ci si muove in un labirinto, spesso che cambia.",
+  "descrizione_en": "You move through a maze, often a changing one.",
   "esempi": [
    "Labirinto Magico",
+   "Magic Maze",
+   "Ricochet Robots"
+  ],
+  "esempi_en": [
+   "Labyrinth",
    "Magic Maze",
    "Ricochet Robots"
   ]
@@ -287,8 +414,11 @@
  {
   "nome_bgg": "Math",
   "nome": "Matematica",
+  "nome_en": "Math",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Calcoli e numeri sono parte del divertimento.",
+  "descrizione_en": "Calculations and numbers are part of the fun.",
   "esempi": [
    "Numbers League",
    "Sum Swamp",
@@ -298,8 +428,11 @@
  {
   "nome_bgg": "Mature / Adult",
   "nome": "Per adulti",
+  "nome_en": "Mature / Adult",
   "gruppo": "Pubblico",
+  "gruppo_en": "Audience",
   "descrizione": "Contenuti per adulti.",
+  "descrizione_en": "Content for adults.",
   "esempi": [
    "Cards Against Humanity",
    "Joking Hazard"
@@ -308,19 +441,30 @@
  {
   "nome_bgg": "Medical",
   "nome": "Medicina",
+  "nome_en": "Medical",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Malattie, ospedali e cure.",
+  "descrizione_en": "Diseases, hospitals and cures.",
   "esempi": [
    "Pandemic",
    "Operation (Allegro chirurgo)",
+   "Doctor Panic"
+  ],
+  "esempi_en": [
+   "Pandemic",
+   "Operation",
    "Doctor Panic"
   ]
  },
  {
   "nome_bgg": "Memory",
   "nome": "Memoria",
+  "nome_en": "Memory",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Ricordare è la chiave per vincere.",
+  "descrizione_en": "Remembering is the key to winning.",
   "esempi": [
    "Memory",
    "Hanabi"
@@ -329,8 +473,11 @@
  {
   "nome_bgg": "Miniatures",
   "nome": "Miniature",
+  "nome_en": "Miniatures",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Miniature dipinte o da dipingere come pezzi principali.",
+  "descrizione_en": "Miniatures, painted or to paint, as the main pieces.",
   "esempi": [
    "Warhammer 40,000",
    "Descent",
@@ -340,10 +487,18 @@
  {
   "nome_bgg": "Murder / Mystery",
   "nome": "Giallo",
+  "nome_en": "Murder / Mystery",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Omicidi e misteri da risolvere.",
+  "descrizione_en": "Murders and mysteries to solve.",
   "esempi": [
    "Cluedo",
+   "Sherlock Holmes Consulting Detective",
+   "Mysterium"
+  ],
+  "esempi_en": [
+   "Clue",
    "Sherlock Holmes Consulting Detective",
    "Mysterium"
   ]
@@ -351,8 +506,11 @@
  {
   "nome_bgg": "Music",
   "nome": "Musica",
+  "nome_en": "Music",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Musica, band e canzoni.",
+  "descrizione_en": "Music, bands and songs.",
   "esempi": [
    "Hitster"
   ]
@@ -360,8 +518,11 @@
  {
   "nome_bgg": "Mythology",
   "nome": "Mitologia",
+  "nome_en": "Mythology",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Dèi ed eroi delle mitologie antiche.",
+  "descrizione_en": "Gods and heroes of ancient mythologies.",
   "esempi": [
    "Cyclades",
    "Santorini",
@@ -371,8 +532,11 @@
  {
   "nome_bgg": "Nautical",
   "nome": "Mare e navigazione",
+  "nome_en": "Nautical",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Navi, porti, viaggi per mare.",
+  "descrizione_en": "Ships, ports, sea voyages.",
   "esempi": [
    "Merchants & Marauders",
    "Navegador",
@@ -382,8 +546,11 @@
  {
   "nome_bgg": "Negotiation",
   "nome": "Trattativa",
+  "nome_en": "Negotiation",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si tratta e si stringono accordi.",
+  "descrizione_en": "You bargain and make deals.",
   "esempi": [
    "Diplomacy",
    "Catan",
@@ -393,19 +560,30 @@
  {
   "nome_bgg": "Novel-based",
   "nome": "Dai romanzi",
+  "nome_en": "Novel-based",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ispirato a un romanzo o a una saga letteraria.",
+  "descrizione_en": "Inspired by a novel or a literary saga.",
   "esempi": [
    "Il Trono di Spade",
    "Dune",
    "Il Signore degli Anelli: La Compagnia dell'Anello"
+  ],
+  "esempi_en": [
+   "A Game of Thrones",
+   "Dune",
+   "The Lord of the Rings: The Fellowship of the Ring"
   ]
  },
  {
   "nome_bgg": "Number",
   "nome": "Numeri",
+  "nome_en": "Number",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "I numeri sono il cuore delle carte o delle scelte.",
+  "descrizione_en": "Numbers are at the heart of the cards or the choices.",
   "esempi": [
    "The Mind",
    "6 nimmt!",
@@ -415,8 +593,11 @@
  {
   "nome_bgg": "Party Game",
   "nome": "Party game",
+  "nome_en": "Party Game",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Per gruppi numerosi: regole brevi, interazione e risate.",
+  "descrizione_en": "For large groups: short rules, interaction and laughs.",
   "esempi": [
    "Dixit",
    "Codenames",
@@ -426,8 +607,11 @@
  {
   "nome_bgg": "Pirates",
   "nome": "Pirati",
+  "nome_en": "Pirates",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Pirati, tesori e abbordaggi.",
+  "descrizione_en": "Pirates, treasure and boarding.",
   "esempi": [
    "Libertalia",
    "Merchants & Marauders"
@@ -436,8 +620,11 @@
  {
   "nome_bgg": "Political",
   "nome": "Politica",
+  "nome_en": "Political",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Elezioni, governi, potere.",
+  "descrizione_en": "Elections, governments, power.",
   "esempi": [
    "Twilight Struggle",
    "Secret Hitler",
@@ -447,8 +634,11 @@
  {
   "nome_bgg": "Prehistoric",
   "nome": "Preistoria",
+  "nome_en": "Prehistoric",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Cavernicoli, dinosauri, l'alba dell'umanità.",
+  "descrizione_en": "Cave people, dinosaurs, the dawn of humanity.",
   "esempi": [
    "Stone Age",
    "Evolution",
@@ -458,18 +648,28 @@
  {
   "nome_bgg": "Print & Play",
   "nome": "Stampa e gioca",
+  "nome_en": "Print & Play",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Si scarica, si stampa e si gioca con materiali propri.",
+  "descrizione_en": "You download it, print it and play with your own materials.",
   "esempi": [
    "Love Letter (versioni gratuite)",
    "molti giochi indipendenti"
+  ],
+  "esempi_en": [
+   "Love Letter (free versions)",
+   "many independent games"
   ]
  },
  {
   "nome_bgg": "Puzzle",
   "nome": "Rompicapo",
+  "nome_en": "Puzzle",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si risolve un rompicapo, da soli o in competizione.",
+  "descrizione_en": "You solve a puzzle, alone or in competition.",
   "esempi": [
    "Ubongo",
    "Patchwork",
@@ -479,8 +679,11 @@
  {
   "nome_bgg": "Racing",
   "nome": "Corse",
+  "nome_en": "Racing",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Vince chi arriva prima.",
+  "descrizione_en": "The first to arrive wins.",
   "esempi": [
    "Formula D",
    "Camel Up",
@@ -490,8 +693,11 @@
  {
   "nome_bgg": "Real-time",
   "nome": "Tempo reale",
+  "nome_en": "Real-time",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si gioca tutti insieme senza turni.",
+  "descrizione_en": "Everyone plays at the same time, without turns.",
   "esempi": [
    "Galaxy Trucker",
    "Captain Sonar",
@@ -501,17 +707,26 @@
  {
   "nome_bgg": "Religious",
   "nome": "Religione",
+  "nome_en": "Religious",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Temi o storie religiose.",
+  "descrizione_en": "Religious themes or stories.",
   "esempi": [
    "Kemet (divinità, in parte)"
+  ],
+  "esempi_en": [
+   "Kemet (deities, in part)"
   ]
  },
  {
   "nome_bgg": "Science Fiction",
   "nome": "Fantascienza",
+  "nome_en": "Science Fiction",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Futuro, robot, alieni, tecnologia.",
+  "descrizione_en": "Future, robots, aliens, technology.",
   "esempi": [
    "Terraforming Mars",
    "Twilight Imperium",
@@ -521,8 +736,11 @@
  {
   "nome_bgg": "Space Exploration",
   "nome": "Esplorazione spaziale",
+  "nome_en": "Space Exploration",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Viaggi nello spazio e nuovi pianeti.",
+  "descrizione_en": "Space travel and new planets.",
   "esempi": [
    "Eclipse",
    "Twilight Imperium",
@@ -532,8 +750,11 @@
  {
   "nome_bgg": "Spies / Secret Agents",
   "nome": "Spie",
+  "nome_en": "Spies / Secret Agents",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Agenti segreti, codici e missioni nascoste.",
+  "descrizione_en": "Secret agents, codes and hidden missions.",
   "esempi": [
    "Codenames",
    "Spyfall",
@@ -543,8 +764,11 @@
  {
   "nome_bgg": "Sports",
   "nome": "Sport",
+  "nome_en": "Sports",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Calcio, ciclismo, basket e altri sport.",
+  "descrizione_en": "Football, cycling, basketball and other sports.",
   "esempi": [
    "Flamme Rouge",
    "Subbuteo",
@@ -554,8 +778,11 @@
  {
   "nome_bgg": "Territory Building",
   "nome": "Costruzione del territorio",
+  "nome_en": "Territory Building",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Si allarga e si sviluppa il proprio territorio.",
+  "descrizione_en": "You expand and develop your own territory.",
   "esempi": [
    "Carcassonne",
    "Kingdomino",
@@ -565,8 +792,11 @@
  {
   "nome_bgg": "Trains",
   "nome": "Treni",
+  "nome_en": "Trains",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ferrovie, linee e locomotive.",
+  "descrizione_en": "Railways, lines and locomotives.",
   "esempi": [
    "Ticket to Ride",
    "1830",
@@ -576,8 +806,11 @@
  {
   "nome_bgg": "Transportation",
   "nome": "Trasporti",
+  "nome_en": "Transportation",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Spostare merci e persone con mezzi diversi.",
+  "descrizione_en": "Moving goods and people by different means.",
   "esempi": [
    "Steam",
    "Merchants & Marauders"
@@ -586,8 +819,11 @@
  {
   "nome_bgg": "Travel",
   "nome": "Viaggi",
+  "nome_en": "Travel",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Viaggiare e visitare luoghi.",
+  "descrizione_en": "Traveling and visiting places.",
   "esempi": [
    "Tokaido",
    "Ticket to Ride",
@@ -597,8 +833,11 @@
  {
   "nome_bgg": "Trivia",
   "nome": "Quiz",
+  "nome_en": "Trivia",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Domande di cultura generale.",
+  "descrizione_en": "General knowledge questions.",
   "esempi": [
    "Trivial Pursuit",
    "Wits & Wagers",
@@ -608,8 +847,11 @@
  {
   "nome_bgg": "Video Game Theme",
   "nome": "Tema da videogioco",
+  "nome_en": "Video Game Theme",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ispirato a un videogioco.",
+  "descrizione_en": "Inspired by a video game.",
   "esempi": [
    "Sid Meier's Civilization",
    "Doom",
@@ -619,8 +861,11 @@
  {
   "nome_bgg": "Wargame",
   "nome": "Wargame",
+  "nome_en": "Wargame",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Simulazione di conflitti militari.",
+  "descrizione_en": "Simulation of military conflicts.",
   "esempi": [
    "Twilight Struggle",
    "Memoir '44",
@@ -630,10 +875,18 @@
  {
   "nome_bgg": "Word Game",
   "nome": "Parole",
+  "nome_en": "Word Game",
   "gruppo": "Genere",
+  "gruppo_en": "Genre",
   "descrizione": "Le parole sono il cuore del gioco.",
+  "descrizione_en": "Words are at the heart of the game.",
   "esempi": [
    "Scarabeo",
+   "Codenames",
+   "Just One"
+  ],
+  "esempi_en": [
+   "Scrabble",
    "Codenames",
    "Just One"
   ]
@@ -641,8 +894,11 @@
  {
   "nome_bgg": "Zombies",
   "nome": "Zombie",
+  "nome_en": "Zombies",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Sopravvivere ai morti viventi.",
+  "descrizione_en": "Surviving the living dead.",
   "esempi": [
    "Zombicide",
    "Dead of Winter",
@@ -652,8 +908,11 @@
  {
   "nome_bgg": "Animals",
   "nome": "Animali",
+  "nome_en": "Animals",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Animali come protagonisti.",
+  "descrizione_en": "Animals as the main characters.",
   "esempi": [
    "Wingspan",
    "Cascadia",
@@ -663,8 +922,11 @@
  {
   "nome_bgg": "Arabian",
   "nome": "Arabo",
+  "nome_en": "Arabian",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ambientazioni arabe, deserti, mercati e mille e una notte.",
+  "descrizione_en": "Arabian settings, deserts, markets and the Arabian Nights.",
   "esempi": [
    "Five Tribes",
    "Istanbul",
@@ -674,8 +936,11 @@
  {
   "nome_bgg": "Aviation / Flight",
   "nome": "Aviazione",
+  "nome_en": "Aviation / Flight",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Aerei e volo.",
+  "descrizione_en": "Airplanes and flight.",
   "esempi": [
    "Wings of Glory",
    "Sky Team"
@@ -684,17 +949,26 @@
  {
   "nome_bgg": "Book",
   "nome": "Libro",
+  "nome_en": "Book",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Il gioco è un libro o si gioca dentro un libro.",
+  "descrizione_en": "The game is a book or is played inside a book.",
   "esempi": [
    "librogame"
+  ],
+  "esempi_en": [
+   "gamebooks"
   ]
  },
  {
   "nome_bgg": "Comic Book / Strip",
   "nome": "Fumetto",
+  "nome_en": "Comic Book / Strip",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ispirato ai fumetti o con struttura a vignette.",
+  "descrizione_en": "Inspired by comics or built with panels.",
   "esempi": [
    "Marvel Champions",
    "Legendary",
@@ -704,18 +978,28 @@
  {
   "nome_bgg": "Mafia",
   "nome": "Mafia",
+  "nome_en": "Mafia",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Criminalità organizzata e boss.",
+  "descrizione_en": "Organized crime and bosses.",
   "esempi": [
    "Mafia de Cuba",
    "Lupus in tabula (Mafia)"
+  ],
+  "esempi_en": [
+   "Mafia de Cuba",
+   "Werewolf (Mafia)"
   ]
  },
  {
   "nome_bgg": "Medieval",
   "nome": "Medioevo",
+  "nome_en": "Medieval",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Cavalieri, castelli e feudi.",
+  "descrizione_en": "Knights, castles and fiefs.",
   "esempi": [
    "Carcassonne",
    "Caylus"
@@ -724,8 +1008,11 @@
  {
   "nome_bgg": "Movies / TV / Radio theme",
   "nome": "Film, TV e radio",
+  "nome_en": "Movies / TV / Radio theme",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Ispirato a film, serie o programmi.",
+  "descrizione_en": "Inspired by films, series or shows.",
   "esempi": [
    "Star Wars: Rebellion",
    "Jaws",
@@ -735,8 +1022,11 @@
  {
   "nome_bgg": "Renaissance",
   "nome": "Rinascimento",
+  "nome_en": "Renaissance",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "L'Europa del Rinascimento.",
+  "descrizione_en": "Renaissance Europe.",
   "esempi": [
    "Lorenzo il Magnifico",
    "Florenza",
@@ -746,8 +1036,11 @@
  {
   "nome_bgg": "Ancient",
   "nome": "Antichità",
+  "nome_en": "Ancient",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Egizi, greci, romani e altre civiltà antiche.",
+  "descrizione_en": "Egyptians, Greeks, Romans and other ancient civilizations.",
   "esempi": [
    "Concordia",
    "Cyclades",
@@ -757,18 +1050,28 @@
  {
   "nome_bgg": "Age of Reason",
   "nome": "Età dei lumi",
+  "nome_en": "Age of Reason",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Il Settecento, l'Illuminismo e le sue guerre.",
+  "descrizione_en": "The 1700s, the Enlightenment and its wars.",
   "esempi": [
    "Struggle of Empires",
    "Pax Renaissance (in parte)"
+  ],
+  "esempi_en": [
+   "Struggle of Empires",
+   "Pax Renaissance (in part)"
   ]
  },
  {
   "nome_bgg": "American Civil War",
   "nome": "Guerra civile americana",
+  "nome_en": "American Civil War",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "La guerra di secessione americana (1861-1865).",
+  "descrizione_en": "The American Civil War (1861-1865).",
   "esempi": [
    "For the People",
    "Battle Cry"
@@ -777,17 +1080,26 @@
  {
   "nome_bgg": "American Indian Wars",
   "nome": "Guerre indiane",
+  "nome_en": "American Indian Wars",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "I conflitti tra i nativi americani e i coloni.",
+  "descrizione_en": "The conflicts between Native Americans and settlers.",
   "esempi": [
    "Pochi titoli: cerca su BGG prima di usarla come riferimento"
+  ],
+  "esempi_en": [
+   "Few titles: search BGG before using it as a reference"
   ]
  },
  {
   "nome_bgg": "American Revolutionary War",
   "nome": "Guerra d'indipendenza americana",
+  "nome_en": "American Revolutionary War",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "La rivoluzione americana (1775-1783).",
+  "descrizione_en": "The American Revolution (1775-1783).",
   "esempi": [
    "1775: Rebellion",
    "Washington's War"
@@ -796,8 +1108,11 @@
  {
   "nome_bgg": "American West",
   "nome": "Far West",
+  "nome_en": "American West",
   "gruppo": "Tema",
+  "gruppo_en": "Theme",
   "descrizione": "Cowboy, frontiera e corsa all'oro.",
+  "descrizione_en": "Cowboys, the frontier and the gold rush.",
   "esempi": [
    "Colt Express",
    "Great Western Trail",
@@ -807,37 +1122,60 @@
  {
   "nome_bgg": "Civil War",
   "nome": "Guerra civile",
+  "nome_en": "Civil War",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Guerre civili in generale.",
+  "descrizione_en": "Civil wars in general.",
   "esempi": [
    "For the People",
    "Guerra civile spagnola (vari titoli)"
+  ],
+  "esempi_en": [
+   "For the People",
+   "Spanish Civil War (various titles)"
   ]
  },
  {
   "nome_bgg": "Korean War",
   "nome": "Guerra di Corea",
+  "nome_en": "Korean War",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "La guerra di Corea (1950-1953).",
+  "descrizione_en": "The Korean War (1950-1953).",
   "esempi": [
    "Pochi titoli: cerca su BGG"
+  ],
+  "esempi_en": [
+   "Few titles: search BGG"
   ]
  },
  {
   "nome_bgg": "Modern Warfare",
   "nome": "Guerra moderna",
+  "nome_en": "Modern Warfare",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Conflitti dalla seconda metà del Novecento a oggi.",
+  "descrizione_en": "Conflicts from the second half of the 1900s to today.",
   "esempi": [
    "Labyrinth: The War on Terror",
    "Next War (serie)"
+  ],
+  "esempi_en": [
+   "Labyrinth: The War on Terror",
+   "Next War (series)"
   ]
  },
  {
   "nome_bgg": "Napoleonic",
   "nome": "Età napoleonica",
+  "nome_en": "Napoleonic",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Le guerre napoleoniche.",
+  "descrizione_en": "The Napoleonic wars.",
   "esempi": [
    "Napoleon's Triumph",
    "Commands & Colors: Napoleonics"
@@ -846,26 +1184,41 @@
  {
   "nome_bgg": "Pike and Shot",
   "nome": "Picche e archibugi",
+  "nome_en": "Pike and Shot",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Il Cinquecento-Seicento militare: picchieri e archibugieri.",
+  "descrizione_en": "Warfare of the 1500s and 1600s: pikemen and arquebusiers.",
   "esempi": [
    "Pochi titoli: cerca su BGG"
+  ],
+  "esempi_en": [
+   "Few titles: search BGG"
   ]
  },
  {
   "nome_bgg": "Post-Napoleonic",
   "nome": "Dopo Napoleone",
+  "nome_en": "Post-Napoleonic",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Dall'Ottocento dopo Napoleone fino a fine secolo.",
+  "descrizione_en": "The 1800s from after Napoleon to the end of the century.",
   "esempi": [
    "Pochi titoli: cerca su BGG"
+  ],
+  "esempi_en": [
+   "Few titles: search BGG"
   ]
  },
  {
   "nome_bgg": "Vietnam War",
   "nome": "Guerra del Vietnam",
+  "nome_en": "Vietnam War",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "La guerra del Vietnam.",
+  "descrizione_en": "The Vietnam War.",
   "esempi": [
    "Fire in the Lake"
   ]
@@ -873,8 +1226,11 @@
  {
   "nome_bgg": "World War I",
   "nome": "Prima guerra mondiale",
+  "nome_en": "World War I",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "La Grande Guerra (1914-1918).",
+  "descrizione_en": "The Great War (1914-1918).",
   "esempi": [
    "Paths of Glory",
    "Wings of Glory"
@@ -883,8 +1239,11 @@
  {
   "nome_bgg": "World War II",
   "nome": "Seconda guerra mondiale",
+  "nome_en": "World War II",
   "gruppo": "Storia militare",
+  "gruppo_en": "Military history",
   "descrizione": "Il secondo conflitto mondiale (1939-1945).",
+  "descrizione_en": "The Second World War (1939-1945).",
   "esempi": [
    "Memoir '44",
    "Axis & Allies",
@@ -894,10 +1253,16 @@
  {
   "nome_bgg": "Third-party Expansion",
   "nome": "Espansione di terzi",
+  "nome_en": "Third-party Expansion",
   "gruppo": "Formato",
+  "gruppo_en": "Format",
   "descrizione": "Espansione pubblicata da un editore diverso da quello del gioco base.",
+  "descrizione_en": "An expansion published by a different publisher than the base game.",
   "esempi": [
    "varie espansioni su BGG"
+  ],
+  "esempi_en": [
+   "various expansions on BGG"
   ]
  }
 ]

@@ -1,5 +1,5 @@
 ---
-nome: Novizio adulto
+nome: Adult novice
 eta: 25-50
 esperienza: bassa
 forza: 0.3
@@ -11,7 +11,7 @@ errori_regole: 0.15
 secondi_per_mossa: 45
 ---
 
-# Novizio adulto
+# Adult novice
 
-- Stile: legge le regole una volta, sbaglia l'ordine delle fasi, sceglie le azioni più semplici.
-- Cosa segnala nel report: ordine delle fasi, iconografia, carte con testo ambiguo.
+- Style: reads the rules once, gets the order of phases wrong, picks the simplest actions.
+- What they flag in the report: order of phases, iconography, cards with ambiguous text.

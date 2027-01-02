@@ -2446,6 +2446,20 @@ textarea.fg-edit { field-sizing: content; max-height: 200px; line-height: 1.4; p
 .vt-voci small { display: block; color: var(--muted); font-size: .8rem; }
 .vt-blocco .row { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 1000px) { .vt { grid-template-columns: 1fr; } }
+/* M82.3: i dati per il catalogo (solo online) */
+.vt-form { margin-top: 22px; min-width: 0; }
+.vt-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+.vt-form legend { font-size: .84rem; color: var(--muted); margin-bottom: 6px; }
+.vt-numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.vt-numeri input { width: 100%; min-width: 0; }
+.vt-scelte { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.vt-scelte label { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: .9rem; }
+.vt-scelte label[hidden] { display: none; }
+.vt-scelte label.scelta { font-weight: 600; order: -1; }
+.vt-mecc { max-height: 180px; overflow-y: auto; align-content: flex-start; }
+.vt-immagini { display: flex; flex-wrap: wrap; gap: 8px; }
+.vt-errore { color: var(--err); }
+.vt-pagina, .vt-lato { min-width: 0; overflow-wrap: anywhere; }
 .vt-blocco .spacer { flex: 1; }
 /* M57.8c: le collezioni di carte nel mazzo della Digital (menu Altro) */
 .lov-coll { display: grid; gap: 2px; margin: 4px 0 0; padding: 8px 6px 4px; border: 0; border-top: 1px solid var(--border); }
@@ -2589,6 +2603,7 @@ a:not([class]):hover, .prose .wikilink:hover { color: var(--accent-hover); }
 .link-occhio { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 6px; color: var(--muted); cursor: pointer; display: grid; }
 .link-occhio[aria-pressed="true"] { color: var(--text); }
 .link-avviso { display: flex; align-items: flex-start; gap: 6px; font-size: .8rem; color: var(--muted); margin: 0 0 12px; }
+.link-fermo { display: block; color: var(--err); }
 .link-avviso svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--faint); }
 .link-protetto { display: inline-flex; vertical-align: -2px; margin-left: 6px; color: var(--faint); }
 .link-dlg-pw { width: min(420px, 94vw); }

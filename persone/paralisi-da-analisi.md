@@ -1,5 +1,5 @@
 ---
-nome: Giocatore lento (paralisi da analisi)
+nome: Slow player (analysis paralysis)
 eta: 25-55
 esperienza: alta
 forza: 0.85
@@ -11,7 +11,7 @@ errori_regole: 0.02
 secondi_per_mossa: 180
 ---
 
-# Giocatore lento (paralisi da analisi)
+# Slow player (analysis paralysis)
 
-- Stile: valuta ogni opzione prima di muovere, allunga molto la partita.
-- Cosa segnala nel report: durata reale contro durata dichiarata, turni con troppe opzioni.
+- Style: weighs every option before moving, makes the game much longer.
+- What they flag in the report: actual versus stated length, turns with too many options.

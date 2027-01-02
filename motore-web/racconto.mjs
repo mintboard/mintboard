@@ -1,4 +1,4 @@
-// Le regole a dati dette a parole, in italiano, inglese e tedesco, senza AI: le usa la pagina di gioco per le carte senza testo e le può
+// Le regole a dati dette a parole, in italiano, inglese, tedesco, francese e spagnolo, senza AI: le usa la pagina di gioco per le carte senza testo e le può
 // usare chi mostra il riassunto delle regole. Ogni voce di motore.mjs ha qui la sua frase (prove/parita.mjs lo controlla).
 const nomi = (o) => Object.entries(o || {}).map(([k, v]) => `${v} ${k}`).join(', ');
 const L = {
@@ -32,36 +32,22 @@ const L = {
     mazzetto: (l) => `Everyone has their own deck: ${l}. Bought cards go to your discard pile, reshuffled when your deck runs out`, risorse: (o) => `You start with ${o}`, rendita: (o) => `At the start of your turn: ${o}`, scartoRende: (o) => `A discarded card gives ${o}`, sconto: (k, o) => `${k} in front of you is worth ${o} on every payment`, costo: (k, o) => `${k} costs ${o}`,
     dadi: (n, f) => `${n} dice${f === 6 ? '' : ` with ${f} sides`}`, lanci: (n) => `Up to ${n} rolls per turn, keeping the dice you like; then you fill a box`, cas: { ogni: (f) => `each ${f}`, faccia: (f) => `the sum of the ${f}s`, uguali: (n) => `${n} equal dice`, gruppi: (g) => `groups of ${g.join(' and ')} equal dice`, scala: (n) => `${n} numbers in a row`, niente: 'any dice' }, somma: 'the sum of the dice', premio: (r) => `${r.punti} extra points if the first ${r.prime} boxes make at least ${r.almeno}`, rischio: (l) => `Roll as long as you like and add up: on a ${l.join(' or ')} you lose this turn's points`, vale: 'Roll, set aside dice that score and decide whether to push on; if nothing scores you lose this turn\'s points', minimo: (n) => `You need at least ${n} points to stop`,
   },
-  de: {
-    pt: (n) => `${n} ${Math.abs(n) === 1 ? 'Punkt' : 'Punkte'}`, o: ' oder ', volte: (n) => ` (${n}-mal)`, libere: ' (so oft du willst)',
-    azioni: { pesca_mazzo: 'eine Karte vom Deck ziehen', pesca_fila: 'eine Karte aus der Mitte nehmen', gioca: 'eine Karte ausspielen', scarta: 'eine Karte abwerfen', passa: 'passen', compra_fila: 'eine Karte aus der Mitte kaufen', compra_mercato: 'eine Karte vom Markt kaufen', incassa: (p) => `${nomi(p.incasso)} kassieren` },
-    da: { prossimo: 'vom nächsten Spieler', tutti: 'von jedem anderen Spieler', scelto: 'von einem Spieler deiner Wahl', piu_carte: 'vom Spieler mit den meisten Karten' },
-    pesca: (n) => `zieh ${n}`, ruba: (n, da) => `stiehl ${n} zufällig ${da}`, scartano: (n, uno) => (uno ? `wähl, wer ${n} zufällig abwirft` : `die anderen werfen ${n} zufällig ab`), ancora: 'du bist noch einmal am Zug', prendi: (o) => `du erhältst ${nomi(o)}`, colpisce: (n, da) => `nimm ${n} ${n === 1 ? 'Punkt' : 'Punkte'} ${da} weg`, scarti: (n) => `wirf ${n} nach Wahl ab`, elimina: (n) => `entferne bis zu ${n} Handkarten aus dem Spiel`,
-    fine: { mazzo_vuoto: () => 'wenn das Deck leer ist', davanti: (n) => `wenn jemand ${n} Karten vor sich liegen hat`, round: (n) => `nach ${n} ${n === 1 ? 'Runde' : 'Runden'}`, punti: (n) => (n < 0 ? `wenn jemand auf ${n} Punkte fällt` : `wenn jemand ${n} Punkte erreicht`), pile_vuote: (n) => `wenn ${n} Stapel leer sind`, pila: (n) => `wenn der Stapel ${n} leer ist` }, giro: ', nachdem die Runde zu Ende gespielt ist',
-    valori: 'die Summe der Werte', mano: (t) => `${t} für jede Karte, die auf der Hand bleibt`, seme: (s, t) => `${t} für jede ${s}-Karte`, valore: (v, t) => `${t} für jede Karte mit Wert ${v}`, carta: (c, t) => `${t} für jede Karte „${c}“`, risorsa: (r, n, t) => `${t} je ${n === 1 ? '' : `${n} `}${r}`, prese: (t) => `${t} für jeden Stich`, ultima: (t) => `${t} für den Gewinn des letzten Stichs`,
-    gruppi: { semi_diversi: 'Karten verschiedener Farben', stesso_seme: 'Karten derselben Farbe', stesso_valore: 'Karten desselben Werts', uguali: 'gleiche Karten' }, ogni: (n, che, t) => `${t} je ${n} ${che}`, scala: 'aufeinanderfolgende Werte derselben Farbe', magg: (s, t) => `${t} für die meisten ${s}-Karten`,
-    obbligo: { seme: 'Farbe muss bedient werden, wenn möglich', seme_poi_briscola: 'Farbe muss bedient werden; wer nicht kann, muss Trumpf spielen', nessuno: 'Du darfst jede beliebige Karte spielen' }, briscola: (b) => (!b ? 'Es gibt keinen Trumpf' : b === 'scoperta' ? 'Trumpf ist die Farbe der Karte, die nach dem Geben aufgedeckt wird' : `Trumpf ist immer ${b}`), vince: (l) => `Gewinnen immer: ${l}`, perde: (l) => `Stechen nie: ${l}`,
-    mani: (d) => (d === 'tutte' ? 'Das ganze Deck wird verteilt' : `Karten pro Person, Runde für Runde: ${d.join(', ')}`), pescaPresa: 'Nach jedem Stich ziehen alle nach, zuerst wer ihn gewonnen hat', promessa: (r) => `Alle sagen an, wie viele Stiche sie machen: richtig geraten ${r.giusta ?? 0} Punkte plus ${r.per_presa ?? 0} je Stich, falsch geraten ${r.scarto ?? 0} je Stich Abweichung`, vincolo: 'Wer zuletzt ansagt, darf die Summe nicht aufgehen lassen',
-    asta: { rilancio: 'Die Karten werden versteigert: Reihum wird erhöht oder gepasst, wer passt, ist raus', segreta: 'Die Karten werden versteigert: Alle bieten geheim, dann wird aufgedeckt; bei Gleichstand gewinnt, wer vom Eröffner aus zuerst kommt', giro: 'Die Karten werden versteigert: ein Gebot pro Person, immer höher als das letzte, oder passen' }, paga: (m) => `Das höchste Gebot gewinnt, zahlt in ${m} und legt die Karten vor sich aus`, lotto: (n) => `${n} Karten werden zusammen verkauft`, offertaMinima: (n) => `Mindestgebot: ${n}`, apreVince: 'Wer gewinnt, eröffnet die nächste Auktion',
-    draft: (r) => `Alle wählen geheim eine Karte, decken gleichzeitig auf, und die Handkarten wandern ${{ destra: 'nach rechts', alterna: 'abwechselnd nach links und nach rechts' }[r.passa] ?? 'nach links'}`, resto: (n) => (n === 1 ? 'Die letzte Karte jeder Hand wird abgeworfen' : `Die letzten ${n} Karten jeder Hand werden abgeworfen`), azzera: 'Am Ende einer Hand wird gewertet und die ausliegenden Karten werden entfernt',
-    mazzetto: (l) => `Alle haben ein eigenes Deck: ${l}. Gekaufte Karten kommen auf den eigenen Ablagestapel; ist das Deck leer, wird er neu gemischt`, risorse: (o) => `Du startest mit ${o}`, rendita: (o) => `Zu Beginn deines Zuges: ${o}`, scartoRende: (o) => `Eine abgeworfene Karte bringt ${o}`, sconto: (k, o) => `${k} vor dir zählt bei jeder Zahlung als ${o}`, costo: (k, o) => `${k} kostet ${o}`,
-    dadi: (n, f) => `${n} Würfel${f === 6 ? '' : ` mit ${f} Seiten`}`, lanci: (n) => `Bis zu ${n} Würfe pro Zug, du behältst beliebige Würfel; dann trägst du ein Feld ein`, cas: { ogni: (f) => `jede ${f}`, faccia: (f) => `Summe aller ${f}en`, uguali: (n) => `${n} gleiche Würfel`, gruppi: (g) => `Gruppen aus ${g.join(' und ')} gleichen Würfeln`, scala: (n) => `${n} Zahlen in Folge`, niente: 'beliebige Würfel' }, somma: 'Summe der Würfel', premio: (r) => `${r.punti} Bonuspunkte, wenn die ersten ${r.prime} Felder mindestens ${r.almeno} ergeben`, rischio: (l) => `Würfle, so oft du willst, und addiere: Bei ${l.join(' oder ')} verlierst du die Punkte des Zuges`, vale: 'Würfle, leg wertende Würfel beiseite und entscheide, ob du weiter riskierst; wertet nichts, verlierst du die Punkte des Zuges', minimo: (n) => `Zum Aufhören brauchst du mindestens ${n} Punkte`,
-  },
 };
-// una voce che manca in tedesco (per esempio una regola nuova) si dice in inglese, mai in italiano
-const ripiega = (en, de) => (de === undefined ? en : en && de && typeof en === 'object' && !Array.isArray(en) ? Object.fromEntries(Object.keys(en).map((k) => [k, ripiega(en[k], de[k])])) : de);
-L.de = ripiega(L.en, L.de);
+// una voce che manca in tedesco, francese o spagnolo (per esempio una regola nuova) si dice in inglese, mai in italiano
+export const ripiega = (en, de) => (de === undefined ? en : en && de && typeof en === 'object' && !Array.isArray(en) ? Object.fromEntries(Object.keys(en).map((k) => [k, ripiega(en[k], de[k])])) : de);
+/** Francese e spagnolo stanno in testi-fr.mjs e testi-es.mjs: chi li usa li carica e li registra qui. */
+export function registra(lingua, testi) { L[lingua] = ripiega(L.en, testi); }
 
 /** Che cosa fa una carta quando si gioca. */
 export function effetti(lista, lingua = 'it') {
-  const t = L[lingua];
+  const t = L[lingua] || L.en;
   return (lista || []).flatMap((e) => { const da = t.da[e.da] ?? (e.colpisce ? t.da.tutti : t.da.piu_carte);
     return [e.pesca && t.pesca(e.pesca), e.prendi && t.prendi(e.prendi), e.ruba && t.ruba(e.ruba, da), e.scartano && t.scartano(e.scartano, e.da === 'scelto'), e.colpisce && t.colpisce(e.colpisce, da), e.scarti && t.scarti(e.scarti), e.elimina && t.elimina(e.elimina), e.punti && t.pt(e.punti), e.ancora && t.ancora].filter(Boolean); }).join(', ');
 }
 
 /** { famiglia, turno, poteri, fine, punti }: elenchi di frasi, vuoti se non c'è niente da dire. */
 export function racconta(p, lingua = 'it') {
-  const t = L[lingua], r = p.prese, d = p.dadi, f = [];
+  const t = L[lingua] || L.en, r = p.prese, d = p.dadi, f = [];
   if (r) { f.push(t.obbligo[r.obbligo ?? 'seme'], t.briscola(r.briscola)); if (r.vince_sempre) f.push(t.vince(r.vince_sempre.join(', '))); if (r.perde_sempre) f.push(t.perde(r.perde_sempre.join(', '))); if (r.distribuisci) f.push(t.mani(r.distribuisci)); if (r.pesca) f.push(t.pescaPresa); if (r.promessa) f.push(t.promessa(r.promessa)); if (r.promessa?.ultimo_vincolato) f.push(t.vincolo); }
   if (p.draft) { f.push(t.draft(p.draft)); if (p.draft.resto) f.push(t.resto(p.draft.resto)); if (p.draft.azzera) f.push(t.azzera); }
   if (p.asta) { f.push(t.asta[p.asta.tipo], t.paga(p.asta.moneta)); if (p.asta.lotto > 1) f.push(t.lotto(p.asta.lotto)); if (p.asta.minimo > 1) f.push(t.offertaMinima(p.asta.minimo)); if (p.asta.apre === 'vincitore') f.push(t.apreVince); }

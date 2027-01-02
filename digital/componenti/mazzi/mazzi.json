@@ -4,6 +4,7 @@
     {
       "id": "spazio",
       "nome": "Missione spaziale",
+      "nome_en": "Space mission",
       "ispirato_a": [
         "The Crew"
       ],
@@ -35,6 +36,7 @@
       ],
       "speciali": {
         "nome": "Razzo",
+        "nome_en": "Rocket",
         "colore": "#1B1B1F",
         "simbolo": "razzo",
         "valori": [
@@ -55,11 +57,20 @@
         "editore": "KOSMOS",
         "tipo": "gioco di prese cooperativo",
         "fonte": "https://boardgamegeek.com/boardgame/284083"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "rosa": "pink",
+        "blu": "blue",
+        "verde": "green",
+        "giallo": "yellow",
+        "Razzo": "Rocket"
       }
     },
     {
       "id": "francesi",
       "nome": "Carte francesi classiche",
+      "nome_en": "Classic playing cards",
       "ispirato_a": [
         "Bridge",
         "Whist",
@@ -103,11 +114,19 @@
         "editore": null,
         "tipo": "gioco di carte tradizionale",
         "fonte": "https://boardgamegeek.com/boardgame/2181"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "cuori": "hearts",
+        "quadri": "diamonds",
+        "fiori": "clubs",
+        "picche": "spades"
       }
     },
     {
       "id": "napoletane",
       "nome": "Carte italiane regionali",
+      "nome_en": "Italian regional cards",
       "ispirato_a": [
         "Briscola",
         "Scopa",
@@ -151,11 +170,19 @@
         "editore": null,
         "tipo": "gioco di carte tradizionale",
         "fonte": "https://boardgamegeek.com/boardgame/11733"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "coppe": "cups",
+        "denari": "coins",
+        "spade": "swords",
+        "bastoni": "batons"
       }
     },
     {
       "id": "pirati",
       "nome": "Pirati",
+      "nome_en": "Pirates",
       "ispirato_a": [
         "Skull King"
       ],
@@ -187,6 +214,7 @@
       ],
       "speciali": {
         "nome": "Capitano",
+        "nome_en": "Captain",
         "colore": "#8E1B2E",
         "simbolo": "timone",
         "valori": [
@@ -208,11 +236,20 @@
         "editore": "Grandpa Beck's Games",
         "tipo": "gioco di prese con dichiarazione",
         "fonte": "https://boardgamegeek.com/boardgame/150145"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "pappagallo": "parrot",
+        "mappa": "map",
+        "forziere": "chest",
+        "bandiera": "flag",
+        "Capitano": "Captain"
       }
     },
     {
       "id": "fantasy-compagnia",
       "nome": "Compagnia fantasy",
+      "nome_en": "Fantasy fellowship",
       "ispirato_a": [
         "The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game"
       ],
@@ -244,6 +281,7 @@
       ],
       "speciali": {
         "nome": "Anello",
+        "nome_en": "Ring",
         "colore": "#C9A227",
         "simbolo": "anello",
         "valori": [
@@ -264,11 +302,20 @@
         "editore": "Office Dog",
         "tipo": "gioco di prese cooperativo",
         "fonte": "https://boardgamegeek.com/boardgame/429293"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "foreste": "forests",
+        "colline": "hills",
+        "montagne": "mountains",
+        "ombra": "shadow",
+        "Anello": "Ring"
       }
     },
     {
       "id": "volpe-bosco",
       "nome": "Fiaba del bosco",
+      "nome_en": "Forest fairy tale",
       "ispirato_a": [
         "The Fox in the Forest"
       ],
@@ -312,11 +359,19 @@
         "editore": "Foxtrot Games",
         "tipo": "gioco di prese per due",
         "fonte": "https://boardgamegeek.com/boardgame/221965"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "chiavi": "keys",
+        "luna": "moon",
+        "campane": "bells",
+        "rose": "roses"
       }
     },
     {
       "id": "gatti",
       "nome": "Gatti e scatole",
+      "nome_en": "Cats and boxes",
       "ispirato_a": [
         "Cat in the Box"
       ],
@@ -348,6 +403,7 @@
       ],
       "speciali": {
         "nome": "Gatto nero",
+        "nome_en": "Black cat",
         "colore": "#1B1B1F",
         "simbolo": "gatto",
         "valori": [
@@ -368,11 +424,20 @@
         "editore": "Ayatsurare Ningyoukan",
         "tipo": "gioco di prese con colori dichiarati",
         "fonte": "https://boardgamegeek.com/boardgame/324345"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "rosso": "red",
+        "blu": "blue",
+        "giallo": "yellow",
+        "verde": "green",
+        "Gatto nero": "Black cat"
       }
     },
     {
       "id": "maghi",
       "nome": "Maghi e profezie",
+      "nome_en": "Wizards and prophecies",
       "ispirato_a": [
         "Wizard"
       ],
@@ -404,6 +469,7 @@
       ],
       "speciali": {
         "nome": "Mago",
+        "nome_en": "Wizard",
         "colore": "#4B2E83",
         "simbolo": "stella",
         "valori": [
@@ -424,11 +490,20 @@
         "editore": "K. Fisher Enterprises Ltd.",
         "tipo": "gioco di prese con dichiarazione",
         "fonte": "https://boardgamegeek.com/boardgame/1465"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "umani": "humans",
+        "elfi": "elves",
+        "nani": "dwarves",
+        "giganti": "giants",
+        "Mago": "Wizard"
       }
     },
     {
       "id": "animaletti",
       "nome": "Animaletti carini",
+      "nome_en": "Cute critters",
       "ispirato_a": [
         "For Northwood!"
       ],
@@ -472,11 +547,19 @@
         "editore": "autopubblicato (print-and-play)",
         "tipo": "gioco di prese in solitario",
         "fonte": "https://boardgamegeek.com/boardgame/334590"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "foglie": "leaves",
+        "ghiande": "acorns",
+        "bacche": "berries",
+        "fiori": "clubs"
       }
     },
     {
       "id": "medievale",
       "nome": "Corte medievale",
+      "nome_en": "Medieval court",
       "ispirato_a": [
         "Tichu",
         "Le carte di corte dei tarocchi"
@@ -509,6 +592,7 @@
       ],
       "speciali": {
         "nome": "Re",
+        "nome_en": "King",
         "colore": "#C9A227",
         "simbolo": "corona",
         "valori": [
@@ -529,11 +613,24 @@
         "editore": "Fata Morgana",
         "tipo": "gioco di scarto a squadre",
         "fonte": "https://boardgamegeek.com/boardgame/215"
-      }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "scudi": "shields",
+        "torri": "towers",
+        "calici": "goblets",
+        "spighe": "wheat ears",
+        "Re": "King"
+      },
+      "ispirato_a_en": [
+        "Tichu",
+        "Tarot court cards"
+      ]
     },
     {
       "id": "circo",
       "nome": "Circo minimal",
+      "nome_en": "Minimal circus",
       "ispirato_a": [
         "Scout"
       ],
@@ -577,11 +674,19 @@
         "editore": "Oink Games",
         "tipo": "gioco di scarto a combinazioni",
         "fonte": "https://boardgamegeek.com/boardgame/291453"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "rosso": "red",
+        "giallo": "yellow",
+        "azzurro": "light blue",
+        "verde": "green"
       }
     },
     {
       "id": "mare-carta",
       "nome": "Mare di carta",
+      "nome_en": "Paper sea",
       "ispirato_a": [
         "Sea Salt & Paper"
       ],
@@ -613,6 +718,7 @@
       ],
       "speciali": {
         "nome": "Sirena",
+        "nome_en": "Mermaid",
         "colore": "#1F6F7A",
         "simbolo": "onda",
         "valori": [
@@ -634,11 +740,20 @@
         "editore": "Bombyx",
         "tipo": "collezione set con carte",
         "fonte": "https://boardgamegeek.com/boardgame/367220"
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "barche": "boats",
+        "pesci": "fish",
+        "conchiglie": "shells",
+        "granchi": "crabs",
+        "Sirena": "Mermaid"
       }
     },
     {
       "id": "stampa-magenta",
       "nome": "Stampa magenta",
+      "nome_en": "Magenta print",
       "ispirato_a": [
         "Hilt",
         "Magical Athlete"
@@ -717,11 +832,19 @@
           "h": 40,
           "colore": "#1A1A1A"
         }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "magenta": "magenta",
+        "inchiostro": "ink",
+        "albicocca": "apricot",
+        "crema": "cream"
       }
     },
     {
       "id": "folla-pop",
       "nome": "Folla pop",
+      "nome_en": "Pop crowd",
       "ispirato_a": [
         "Fame & Fable"
       ],
@@ -800,11 +923,19 @@
           "h": 22,
           "colore": "#121212"
         }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "verde acqua": "aqua green",
+        "corallo": "coral",
+        "mandarino": "tangerine",
+        "cobalto": "cobalt"
       }
     },
     {
       "id": "gotico-puntini",
       "nome": "Gotico a puntini",
+      "nome_en": "Dotted gothic",
       "ispirato_a": [
         "UnderQuest"
       ],
@@ -899,11 +1030,19 @@
           "h": 26,
           "colore": "#1A1A1A"
         }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "osso": "bone",
+        "sangue": "blood",
+        "viola": "purple",
+        "carbone": "charcoal"
       }
     },
     {
       "id": "avventura-dorata",
       "nome": "Avventura dorata",
+      "nome_en": "Golden adventure",
       "ispirato_a": [
         "giochi illustrati da Vincent Dutrait"
       ],
@@ -981,11 +1120,22 @@
           "h": 30,
           "colore": "#3B2414"
         }
-      }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "ocra": "ochre",
+        "terracotta": "terracotta",
+        "verde acqua": "aqua green",
+        "blu notte": "midnight blue"
+      },
+      "ispirato_a_en": [
+        "games illustrated by Vincent Dutrait"
+      ]
     },
     {
       "id": "anime",
       "nome": "Anime",
+      "nome_en": "Anime",
       "ispirato_a": [],
       "semi": [
         [
@@ -1061,11 +1211,19 @@
           "h": 26,
           "colore": "#2A2350"
         }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "rosa sakura": "sakura pink",
+        "menta": "mint",
+        "cielo": "sky",
+        "lilla": "lilac"
       }
     },
     {
       "id": "cartoon30",
       "nome": "Cartoon anni '30",
+      "nome_en": "1930s cartoon",
       "ispirato_a": [],
       "semi": [
         [
@@ -1139,6 +1297,13 @@
           "h": 28,
           "colore": "#2B2118"
         }
+      },
+      "nomi_semi": {},
+      "nomi_semi_en": {
+        "rosso sbiadito": "faded red",
+        "senape": "mustard",
+        "blu notte": "midnight blue",
+        "verde salvia": "sage green"
       }
     }
   ]

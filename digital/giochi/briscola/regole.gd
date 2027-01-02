@@ -8,9 +8,9 @@ const PUNTI := {"Asso": 11, "3": 10, "Re": 4, "Cavallo": 3, "Fante": 2}
 const FORZA := ["2", "4", "5", "6", "7", "Fante", "Cavallo", "Re", "3", "Asso"]
 
 func info() -> Dictionary:
-	return {"nome": "Briscola", "giocatori": {"min": 2, "max": 2},
-		"descrizione": "Il classico gioco di carte italiano con il mazzo napoletano: prendi le carte che valgono e supera i 60 punti.",
-		"regole_brevi": "Ognuno ha 3 carte. La carta scoperta sotto il mazzo decide la briscola, il seme più forte.\nA turno si gioca una carta: prende la briscola più alta; senza briscole, la più alta del seme giocato per primo.\nChi prende pesca per primo e gioca per primo la presa dopo.\nValori: Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2, le altre 0. Su 120 punti vince chi ne fa più di 60."}
+	return {"nome_en": "Briscola", "nome": "Briscola", "giocatori": {"min": 2, "max": 2},
+		"descrizione_en": "The classic Italian card game with the Neapolitan deck: take the cards that are worth points and get past 60.", "descrizione": "Il classico gioco di carte italiano con il mazzo napoletano: prendi le carte che valgono e supera i 60 punti.",
+		"regole_brevi_en": "Everyone has 3 cards. The face-up card under the deck sets the trump, the strongest suit.\nIn turn, each player plays one card: the highest trump takes the trick; with no trumps, the highest card of the suit led.\nThe winner of the trick draws first and leads the next one.\nValues: Ace 11, Three 10, King 4, Knight 3, Jack 2, all others 0. Out of 120 points, whoever gets more than 60 wins.", "regole_brevi": "Ognuno ha 3 carte. La carta scoperta sotto il mazzo decide la briscola, il seme più forte.\nA turno si gioca una carta: prende la briscola più alta; senza briscole, la più alta del seme giocato per primo.\nChi prende pesca per primo e gioca per primo la presa dopo.\nValori: Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2, le altre 0. Su 120 punti vince chi ne fa più di 60."}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
 	var mazzo := []
@@ -118,3 +118,24 @@ func determinizza(stato: Dictionary, g: int, rng: RandomNumberGenerator) -> Dict
 	if not s.mazzo.is_empty():
 		s.mazzo = [s.mazzo[0]] + ignote.slice(n_mano)
 	return s
+
+func inglese() -> Dictionary:
+	return {
+		"Coppe": "Cups",
+		"Denari": "Coins",
+		"Spade": "Swords",
+		"Bastoni": "Batons",
+		"Asso": "Ace",
+		"Fante": "Jack",
+		"Cavallo": "Knight",
+		"Re": "King",
+		"Briscola": "Briscola",
+		"Briscola: %s di %s": "Trump: %s of %s",
+		"Gioca %s di %s": "Play the %s of %s",
+		"%s gioca %s di %s": "%s plays the %s of %s",
+		"%s prende (%d punti)": "%s takes the trick (%d points)",
+		"%s prende %d punti": "%s takes %d points",
+		"Mazzo": "Deck",
+		"Prese": "Tricks",
+		"Le tue prese": "Your tricks",
+	}

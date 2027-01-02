@@ -1,6 +1,6 @@
 # Digital version: il gioco da tavolo diventa un videogioco
 
-La **Digital version** (questa cartella) è dove si prova e si pubblica il gioco (il tavolo sandbox 3D è stato tolto, M51.8): lo stesso gioco con le regole che il computer conosce e fa rispettare, giocabile contro l'AI, in locale passandosi il dispositivo e online, e pubblicabile sul web. Il link alla versione web è quello da mandare agli editori.
+La **Digital version** (questa cartella) è dove si prova e si pubblica il gioco (il tavolo sandbox 3D è stato tolto, M51.8): lo stesso gioco con le regole che il computer conosce e fa rispettare, giocabile contro l'AI, in locale passandosi il dispositivo e nel browser. Solo su app.mintboard.co: partite a distanza e link per gli editori.
 
 È il lavoro che fanno studi come Dire Wolf (Root, Everdell, Dune: Imperium, Cascadia, Clank!): regole automatiche, AI a più livelli, partite asincrone online, "come si gioca", tavolo animato. Qui il gioco nasce dalla chat della dashboard (scheda **Digital** del gioco), come un costruttore di app con l'AI.
 
@@ -11,7 +11,7 @@ La **Digital version** (questa cartella) è dove si prova e si pubblica il gioco
 | `nucleo/regole.gd` | il contratto delle regole che ogni gioco rispetta |
 | `nucleo/partita.gd` | la partita: stato, caso con seme, storia delle mosse, annulla |
 | `nucleo/ia.gd` | giocatori AI per qualsiasi gioco: facile, normale, difficile (Monte Carlo su stati determinizzati) |
-| `nucleo/rete.gd` | online a turni: stanze con codice, si scambiano solo le mosse |
+| `nucleo/rete.gd` | la comunicazione con la dashboard; solo su app.mintboard.co, le partite a distanza (stanze con codice, si scambiano solo le mosse) |
 | `interfaccia/` | menu, tavolo 2D disegnato da `aspetto.json`, carte, fine partita |
 | `giochi/<gioco>/` | `regole.gd` + `aspetto.json` di ogni gioco (copiati dalla dashboard da `giochi/<gioco>/digital/`) |
 | `giochi/briscola/` | gioco d'esempio completo, da leggere prima di scriverne uno |
@@ -237,13 +237,11 @@ Facile (quasi a caso) e Normale (segue le regole) non si allenano: sono il metro
 
 Prova: `test/allena.gd` (soglia, controlli, lega, e uno sfidante peggiore non viene mai promosso).
 
-## Online
-
-Le stanze vivono nel server della dashboard (`/api/stanze`): chi crea la partita riceve un codice di 4 lettere, gli altri entrano con quel codice. Tutti partono dallo stesso seme e si scambiano solo le mosse. In locale funziona sullo stesso computer; per giocare con altri computer della rete si avvia la dashboard con `HOST=0.0.0.0`; per Internet serve ospitare il server. Limite noto: le carte nascoste sono comunque nella memoria del client: per la versione pubblica serve un server che mandi a ognuno solo la sua vista.
 
 ## Web
 
-`Esporta per il web` (dashboard, scheda Digital) crea `giochi/<gioco>/digital/build/web/`, servita su `http://localhost:4747/gioca/<gioco>/`. Servono i modelli di esportazione di Godot (Editor → Gestisci modelli di esportazione). Per un link pubblico la cartella `web/` si carica su un hosting statico gratuito (Netlify, itch.io, GitHub Pages).
+`Esporta per il web` (dashboard, scheda Digital) crea `giochi/<gioco>/digital/build/web/`, servita su `http://localhost:4747/gioca/<gioco>/`. Servono i modelli di esportazione di Godot (Editor → Gestisci modelli di esportazione).
+
 
 
 ## Prossimi passi

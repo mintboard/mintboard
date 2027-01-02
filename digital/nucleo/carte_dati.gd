@@ -30,8 +30,12 @@ func _p() -> Dictionary:
 func info() -> Dictionary:
 	var p := _p()
 	var n: Array = p.get("giocatori", [2, 4])
-	return {"nome": str(p.get("nome", "Gioco di carte")), "giocatori": {"min": int(n[0]), "max": int(n[1])},
+	var out := {"nome": str(p.get("nome", "Gioco di carte")), "giocatori": {"min": int(n[0]), "max": int(n[1])},
 		"descrizione": str(p.get("descrizione", "")), "regole_brevi": str(p.get("regole_brevi", ""))}
+	for k in ["nome_en", "descrizione_en", "regole_brevi_en"]:   # l'inglese scritto nei dati
+		if str(p.get(k, "")) != "":
+			out[k] = str(p[k])
+	return out
 
 ## I nomi con cui i dati parlano di una carta: il suo nome, il suo seme, il suo valore.
 static func chiavi(c: Dictionary) -> Array:

@@ -9,9 +9,9 @@ const LIVELLI := 6
 
 func info() -> Dictionary:
 	return {
-		"nome": "Sintonia", "giocatori": {"min": 2, "max": 4}, "tempo_reale": true,
-		"descrizione": "Mettete le carte in ordine crescente senza parlarvi: conta solo il tempismo.",
-		"regole_brevi": "Non ci sono turni: chiunque può giocare quando vuole.\nGioca la tua carta più bassa quando senti che nessuno ne ha una più bassa: le carte devono uscire in ordine crescente.\nSe qualcuno aveva una carta più bassa di quella giocata perdete una vita e quelle carte si scartano.\nA ogni livello avete una carta in più a testa. Una stella, se siete tutti d'accordo, fa scartare a ognuno la carta più bassa.\nVincete se superate tutti i livelli prima di finire le vite.",
+		"nome_en": "In Tune", "nome": "Sintonia", "giocatori": {"min": 2, "max": 4}, "tempo_reale": true,
+		"descrizione_en": "Play your cards in rising order without talking: timing is all that counts.", "descrizione": "Mettete le carte in ordine crescente senza parlarvi: conta solo il tempismo.",
+		"regole_brevi_en": "There are no turns: anyone can play whenever they want.\nPlay your lowest card when you feel nobody has a lower one: cards must come out in rising order.\nIf someone had a card lower than the one played you lose a life and those cards are discarded.\nAt each level you have one more card each. A star, if you all agree, lets everyone discard their lowest card.\nYou win if you beat every level before your lives run out.", "regole_brevi": "Non ci sono turni: chiunque può giocare quando vuole.\nGioca la tua carta più bassa quando senti che nessuno ne ha una più bassa: le carte devono uscire in ordine crescente.\nSe qualcuno aveva una carta più bassa di quella giocata perdete una vita e quelle carte si scartano.\nA ogni livello avete una carta in più a testa. Una stella, se siete tutti d'accordo, fa scartare a ognuno la carta più bassa.\nVincete se superate tutti i livelli prima di finire le vite.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -143,3 +143,29 @@ func effetti(s: Dictionary, g: int) -> Array:
 	if s.proposta.is_empty():
 		return []
 	return [{"chi": str(s.giocatori[int(s.proposta.da)].nome), "testo": "propone la stella", "durata": "d'accordo %d di %d" % [s.proposta.si.size(), s.giocatori.size()]}]
+
+func inglese() -> Dictionary:
+	return {
+		"Sintonia": "In Tune",
+		"Livello %d: %d carte a testa.": "Level %d: %d cards each.",
+		"D'accordo: usiamo la stella": "Agreed: let's use the star",
+		"No": "No",
+		"Gioca il %d": "Play the %d",
+		"Proponi la stella": "Propose the star",
+		"Qualcuno non è d'accordo: niente stella.": "Someone does not agree: no star.",
+		"Tutti d'accordo: ognuno scarta la carta più bassa.": "All agreed: everyone discards their lowest card.",
+		"%s propone di usare la stella.": "%s proposes to use the star.",
+		"%s gioca il %d: c'erano %d carte più basse. Una vita in meno.": "%s plays the %d: there were %d lower cards. One life less.",
+		"%s gioca il %d.": "%s plays the %d.",
+		"Le vite sono finite.": "No lives left.",
+		"Tutti i livelli superati: siete in sintonia!": "Every level beaten: you are in tune!",
+		"Livello %d · vite %d · stelle %d": "Level %d · lives %d · stars %d",
+		"Livello": "Level",
+		"%d di %d": "%d of %d",
+		"Vite": "Lives",
+		"Stelle": "Stars",
+		"Carte di %s": "Cards: %s",
+		"propone la stella": "proposes the star",
+		"d'accordo %d di %d": "agreed %d of %d",
+		"Ultima carta giocata": "Last card played",
+	}

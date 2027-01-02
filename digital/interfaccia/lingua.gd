@@ -1,6 +1,6 @@
 extends RefCounted
-## M61.5: la lingua della Digital. Italiano di default; inglese o tedesco con ?lingua=en|de, con localStorage reiner.lingua
-## (la stessa chiave della dashboard e della pagina di arrivo) o con --lingua en|de. I testi fissi di Label, Button,
+## M61.5: la lingua della Digital. Italiano di default; le altre con ?lingua=en|de|fr|es, con localStorage reiner.lingua
+## (la stessa chiave della dashboard e della pagina di arrivo) o con --lingua en|de|fr|es. I testi fissi di Label, Button,
 ## tooltip e placeholder si traducono da soli (auto-translate di Godot); quelli composti passano da tr().
 ## Le parole seguono contesto/glossario-en.md e glossario-de.md. I testi del gioco (regole, carte, azioni) restano quelli
 ## del designer: in tedesco, come in inglese, quelli di inglese() e dei campi _en.
@@ -13,28 +13,26 @@ static func en() -> bool:
 static func de() -> bool:
 	return codice == "de"
 
-## Inglese o tedesco: i dati del gioco si mostrano in inglese (in tedesco non hanno una versione loro).
+static func fr() -> bool:
+	return codice == "fr"
+
+static func es() -> bool:
+	return codice == "es"
+
+## Ogni lingua oltre l'italiano: i dati del gioco si mostrano in inglese (le altre non hanno una versione loro).
 static func straniera() -> bool:
 	return codice != "it"
 
 ## Da chiamare una volta, prima di costruire l'interfaccia.
 static func scegli(args: PackedStringArray) -> void:
-	var l := ""
-	var i := args.find("--lingua")
-	if i >= 0 and i + 1 < args.size():
-		l = args[i + 1]
-	elif OS.has_feature("web"):
-		l = str(JavaScriptBridge.eval("(function(){try{return new URLSearchParams(location.search).get('lingua')||localStorage.getItem('reiner.lingua')||''}catch(e){return ''}})()", true))
-	codice = l if l in ["en", "de"] else "it"
+	codice = "en"   # la versione da scaricare si ferma qui
 	if codice != "it":
 		var voci := EN.duplicate()
-		if codice == "de":
-			voci.merge(DE, true)   # una voce tedesca mancante resta in inglese, mai in italiano
 		var t := Translation.new()
 		t.locale = codice
 		for k in voci:
 			t.add_message(k, voci[k])
-		t.add_message("Annulla", "Rückgängig" if codice == "de" else "Undo", "mossa")   # nella barra è la mossa da annullare; nei dialoghi è Cancel
+		t.add_message("Annulla", {"de": "Rückgängig", "fr": "Annuler", "es": "Deshacer"}.get(codice, "Undo"), "mossa")   # nella barra è la mossa da annullare; nei dialoghi è Cancel
 		TranslationServer.add_translation(t)
 	TranslationServer.set_locale(codice)
 
@@ -47,8 +45,16 @@ static func t(s: String) -> String:
 ## corrispondenza resta l'italiano. Limite noto: i segnaposto restano nell'ordine italiano.
 static var _esatte := {}
 static var _modelli: Array = []   # [{re: RegEx, en: String, tipi: Array di "s"/"d"}], i più lunghi prima
+static var _uno := RegEx.create_from_string("(?<![\\d.,])1 (point|coin|card|button|chip|cube|spot|resource)s\\b")   # «1 points» → «1 point»
 static var _fatti := {}           # testo → traduzione già cercata (la cronaca si ridisegna spesso)
-static func imposta_gioco(d: Dictionary) -> void:
+static func imposta_gioco(del_gioco: Dictionary, info := {}) -> void:
+	var d := COMUNI.duplicate()
+	var righe := str(info.get("regole_brevi", "")).split("\n", false)   # il tutorial di base mostra le regole brevi una riga alla volta
+	var righe_en := str(info.get("regole_brevi_en", "")).split("\n", false)
+	if righe.size() == righe_en.size():
+		for i in righe.size():
+			d[righe[i].strip_edges()] = righe_en[i].strip_edges()
+	d.merge(del_gioco, true)   # le voci del gioco vincono
 	_esatte = {}
 	_modelli = []
 	_fatti = {}
@@ -75,7 +81,7 @@ static func imposta_gioco(d: Dictionary) -> void:
 	_modelli.sort_custom(func(a, b): return a.n > b.n)
 
 static func g(s: String) -> String:
-	if codice == "it" or s == "" or (_esatte.is_empty() and _modelli.is_empty()):
+	if codice == "it" or s == "":
 		return s
 	if _esatte.has(s):
 		return _esatte[s]
@@ -89,17 +95,51 @@ static func g(s: String) -> String:
 		var pezzi: Array = []
 		for j in (m.tipi as Array).size():
 			var p := r.get_string(j + 1)
-			pezzi.append(int(p) if m.tipi[j] == "d" else str(_esatte.get(p, p)))
+			pezzi.append(int(p) if m.tipi[j] == "d" else g(p))
 		var en := str(m.en)
-		if en.begins_with("%s ") and not pezzi.is_empty() and str(pezzi[0]) in ["Tu", "You", "Du"]:
+		if en.begins_with("%s ") and not pezzi.is_empty() and str(pezzi[0]) in ["Tu", "You", "Du", "Toi", "Tú"]:
 			# il giocatore umano: «You take», non «You takes» (Orchestratore)
 			pezzi[0] = "You"
-			var verbo := en.substr(3).get_slice(" ", 0)
+			var verbo := en.substr(3).get_slice(" ", 0).rstrip(".:,!")
 			en = "%s " + _seconda_persona(verbo) + en.substr(3 + verbo.length())
-		out = en % pezzi
+		out = _uno.sub(en % pezzi, "1 $1", true)
 		break
+	if out == s and s.length() <= 80:   # un testo composto («2 legna, 1 oro», «sconti: nessuno»): un pezzo alla volta
+		for sep in [" (", "\n", " → ", " · ", ": ", ", "]:
+			var q := s.find(sep)
+			if q > 0 and (sep != " (" or s.ends_with(")")):
+				var fine := ")" if sep == " (" else ""
+				out = g(s.left(q)) + sep + g(s.substr(q + sep.length()).trim_suffix(fine)) + fine
+				break
+		if out == s and s.ends_with(".") and s.length() > 1:
+			out = g(s.left(-1)) + "."
 	_fatti[s] = out
 	return out
+
+## I testi del gioco dentro la vista (nomi e testi di carte, tessere, caselle), tradotti in una copia solo per il disegno: lo
+## stato resta com'è. Una carta tradotta tiene quella di prima in "_it", con cui la si riconosce nello stato.
+const CAMPI := ["titolo", "testo", "nome", "etichetta", "azione", "turno_di", "round_di", "esito", "estremi", "offerta",
+	"stato_partita", "personaggio", "motivo", "vuota", "in_ballo", "mie_prese"]
+static func vista(v):
+	return v if codice == "it" else _vista(v)
+
+static func _vista(x, campo := ""):
+	if x is String:
+		return g(x) if campo in CAMPI else x
+	if x is Array:
+		return x.map(func(y): return _vista(y, campo))
+	if not x is Dictionary:
+		return x
+	var out := {}
+	for k in x:
+		out[k] = x[k] if str(k) in ["giocatori", "log"] else _vista(x[k], str(k))
+	if ["nome", "titolo"].any(func(k): return x.get(k) is String) and CAMPI.any(func(k): return x.get(k) is String and out[k] != x[k]):
+		out["_it"] = x
+	return out
+
+## La carta com'è nello stato, da una carta presa dalla vista tradotta.
+static func vera(c: Dictionary) -> Dictionary:
+	return c.get("_it", c)
 
 ## «takes» → «take», «carries» → «carry», «has» → «have»: il verbo alla terza persona riportato a «you».
 static func _seconda_persona(v: String) -> String:
@@ -113,7 +153,225 @@ static func _seconda_persona(v: String) -> String:
 			return v.left(-2)
 	return v.left(-1) if v.ends_with("s") and not v.ends_with("ss") else v
 
+## I testi del nucleo (giochi a dati: carte, dadi, aste, caselle), uguali in tutti i giochi; quelli di un gioco stanno nel suo inglese().
+const COMUNI := {
+	"Si comincia.": "The game begins.",
+	"Fine della partita.": "End of the game.",
+	"Passa": "Pass",
+	"%s passa.": "%s passes.",
+	"%s pesca dal mazzo.": "%s draws from the deck.",
+	"%s pesca.": "%s draws.",
+	"%s prende %s.": "%s takes %s.",
+	"%s scarta %s.": "%s discards %s.",
+	"%s elimina %s.": "%s removes %s.",
+	"%s compra %s.": "%s buys %s.",
+	"%s incassa %s.": "%s collects %s.",
+	"%s gioca %s.": "%s plays %s.",
+	"Elimina %s": "Remove %s",
+	"Scarta %s": "Discard %s",
+	"Non eliminare": "Do not remove",
+	"Pesca dal mazzo": "Draw from the deck",
+	"Prendi %s": "Take %s",
+	"Gioca tutte le risorse": "Play all resources",
+	"Gioca %s": "Play %s",
+	"Compra %s": "Buy %s",
+	"Compra %s (%s)": "Buy %s (%s)",
+	"Incassa %s": "Collect %s",
+	"Ruba %d a %s": "Steal %d from %s",
+	"%s scarta %d": "%s discards %d",
+	"Togli %d punto a %s": "Take %d point from %s",
+	"Togli %d punti a %s": "Take %d points from %s",
+	"%s ruba una carta a %s.": "%s steals a card from %s.",
+	"%s toglie %d a %s.": "%s takes %d points from %s.",
+	"Nessuna carta": "No cards",
+	"Stagione": "Season",
+	"La tua plancia": "Your board",
+	"Dado": "Die",
+	"Dadi": "Dice",
+	"mazzo %d": "deck %d",
+	"scarti %d": "discards %d",
+	"La tua mano": "Your hand",
+	"La presa in corso": "Current trick",
+	"In vendita": "For sale",
+	"Il tuo mazzo": "Your deck",
+	"Al centro": "In the centre",
+	"Il mercato": "The market",
+	"Mazzo": "Deck",
+	"Scarti": "Discards",
+	"Round": "Round",
+	"Turno": "Turn",
+	"In mano a %s": "In hand: %s",
+	"Nessuna offerta: %s si scarta.": "No bids: %s is discarded.",
+	"Offerte: %s.": "Bids: %s.",
+	"%s vince %s per %d.": "%s wins %s for %d.",
+	"Non offro": "No bid",
+	"Offri %d": "Bid %d",
+	"%s ha deciso.": "%s has decided.",
+	"ha deciso": "has decided",
+	"%s offre %d.": "%s bids %d.",
+	"passa": "passes",
+	"offre %d": "bids %d",
+	"Tira il dado": "Roll the die",
+	"Tira i dadi": "Roll the dice",
+	"Tira ancora": "Roll again",
+	"Tieni il %d": "Keep the %d",
+	"Libera il %d": "Release the %d",
+	"Ritira %d dado": "Reroll %d die",
+	"Ritira %d dadi": "Reroll %d dice",
+	"Fermati: +%d": "Stop: +%d",
+	"Metti da parte %d e tira %d dado": "Set aside %d and roll %d die",
+	"Metti da parte %d e tira %d dadi": "Set aside %d and roll %d dice",
+	"%s segna %d in %s.": "%s scores %d in %s.",
+	"%s si ferma: +%d.": "%s stops: +%d.",
+	"%s tira %s": "%s rolls %s",
+	"perde %d.": "%d lost.",
+	"Lanci rimasti": "Rolls left",
+	"Lanci rimasti: %d": "Rolls left: %d",
+	"In ballo": "At stake",
+	"In ballo: %d": "At stake: %d",
+	"Tieni %s": "Keep %s",
+	"Tieni %s (%s)": "Keep %s (%s)",
+	"Scarta %s: +%s": "Discard %s: +%s",
+	"%s ha scelto.": "%s has chosen.",
+	"ha scelto": "has chosen",
+	"%s tiene %s.": "%s keeps %s.",
+	"Fine della mano %d.": "End of hand %d.",
+	"Le mani vanno": "Hands go",
+	"a sinistra": "to the left",
+	"a destra": "to the right",
+	"Mano %d: %d carte a testa, senza briscola.": "Hand %d: %d cards each, no trump.",
+	"Mano %d: %d carte a testa, briscola %s.": "Hand %d: %d cards each, trump: %s.",
+	"Prometti %d": "Promise %d",
+	"%s promette %d.": "%s promises %d.",
+	"%s vince la presa.": "%s wins the trick.",
+	"Meeple su %s (%s)": "Meeple on %s (%s)",
+	"Meeple su %s ()": "Meeple on %s",
+	"Meeple sulla tua %s (%s)": "Meeple on your %s (%s)",
+	"Chiudi il round": "Close the round",
+	"%s tira %d: serve il numero esatto, resta dov'è.": "%s rolls %d: no exact number, no move.",
+	"%s tira %d e arriva a %s: %s.": "%s rolls %d, to %s: %s.",
+	"%s tira %d e arriva a %s.": "%s rolls %d, to %s.",
+	"%s arriva in fondo e vince.": "%s reaches the end: victory.",
+	"%s prende %s: %s.": "%s takes %s: %s.",
+	"Le celle sono finite.": "No cells left.",
+	"%s chiude il round.": "%s closes the round.",
+	"%s va su %s: %s.": "%s goes to %s: %s.",
+	"%s va su %s.": "%s goes to %s.",
+	"%s salta il turno.": "%s skips the turn.",
+	"Round %d: i meeple tornano a casa.": "Round %d: the meeples go back home.",
+	"Rinforza %s (+2)": "Reinforce %s (+2)",
+	"Occupa %s da %s": "Occupy %s from %s",
+	"Attacca %s da %s (%d contro %d)": "Attack %s from %s (%d against %d)",
+	"%s rinforza %s.": "%s reinforces %s.",
+	"%s occupa %s con %d truppa.": "%s occupies %s with %d troop.",
+	"%s occupa %s con %d truppe.": "%s occupies %s with %d troops.",
+	"%s conquista %s da %s.": "%s conquers %s from %s.",
+	"paga %s": "pay %s",
+	"salti un turno": "skip a turn",
+	"salti %d turni": "skip %d turns",
+	"ritiri il dado": "reroll the die",
+	"prendi %s": "take %s",
+	"avanti di %d": "forward %d",
+	"indietro di %d": "back %d",
+	"+%d punti": "+%d points",
+	"+%d punto": "+%d point",
+	"%d punti": "%d points",
+	"%d punto": "%d point",
+	"%s prende il segnalino del primo giocatore.": "%s takes the first player marker.",
+	"Lascia passare": "Let it pass",
+	"in cima": "on top",
+	"in fondo": "at the bottom",
+	"Ora tocca a te: fai la tua prima mossa.": "Now it is your turn: make your first move.",
+	"costo: %s": "cost: %s",
+}
+
 const EN := {
+	# scritte sul piano
+	"Bloccato: sbloccalo per spostarlo": "Locked: unlock it to move it",
+	"Clic per selezionare, doppio clic per una carta, Maiusc per sceglierne più d'uno": "Click to select, double-click for one card, Shift to select several",
+	" · attivo": " · active",
+	"si scopre più avanti": "revealed later",
+	"da esplorare": "to explore",
+	"solo": "only",
+	"Tempo!": "Time!",
+	"Montagne": "Mountains",
+	"Colline": "Hills",
+	"Pianura": "Plains",
+	"fuori dal round": "out of the round",
+	"eliminato": "eliminated",
+	"di turno": "playing",
+	"costa %s": "%s coast",
+	"tu": "you",
+	"Impila": "Stack",
+	"Le carte in una pila sola": "Cards in a single pile",
+	"Impila solo carte della stessa fila": "Only cards of the same row can be stacked",
+	"Separa": "Separate",
+	"Rimette le carte dove erano": "Puts the cards back where they were",
+	"Raggruppa": "Group",
+	"Ctrl+Maiusc+G": "Ctrl+Shift+G",
+	"Torna a dimensione, rotazione e posizione originali": "Back to the original size, rotation and position",
+	"Ripristina": "Reset",
+	"Sblocca": "Unlock",
+	"Blocca": "Lock",
+	"Ruota": "Rotate",
+	" · turno %s": " · turn %s",
+	"cambiato:": "changed:",
+	"l'ultimo cambio": "the last change",
+	"Novizio": "Novice",
+	"Esperto ottimizzatore": "Expert optimiser",
+	"Amante dell'azzardo": "Gambler",
+	"Prudente": "Cautious",
+	"Casual sociale": "Casual and social",
+	"Aggressivo": "Aggressive",
+	"Accumulatore": "Hoarder",
+	"Una persona: gioca con il suo stile": "A persona: plays in its own style",
+	"2-4: il regolamento non lo dice": "2-4: the rulebook does not say",
+	"premi Fine turno": "press End turn",
+	"scegli sul tavolo": "choose on the table",
+	"è quella che il prototipo gioca": "the one the prototype plays",
+	"il file che hai caricato, così com'è": "the file you uploaded, as it is",
+	"Scrivi del testo": "Write some text",
+	"Pulisci": "Clear",
+	"Scrivi qui…": "Write here…",
+	"Penna": "Pen",
+	"Gomma": "Eraser",
+	"prendi": "take",
+	"%d carta": "%d card",
+	"salta %d": "skip %d",
+	"ritira": "reroll",
+	"Gruppo · %d": "Group · %d",
+	"Nuovo gruppo": "New group",
+	"Rimetti qui": "Put back here",
+	"Aggiungi a %s": "Add to %s",
+	"%d di %d  ·  ‹ › per scorrere  ·  clic fuori per chiudere": "%d of %d  ·  ‹ › to browse  ·  click outside to close",
+	"%s · gruppo %d": "%s · group %d",
+	"o": "or",
+	"%sentro %d s": "%swithin %d s",
+	"%s: clic per cambiare il nome": "%s: click to change the name",
+	"%s sta per giocare…": "%s is about to play…",
+	"%s giocatori": "%s players",
+	" · %d pag.": " · %d pages",
+	" di %s": " by %s",
+	"di lato: %s": "sideways: %s",
+	"oppure %s": "or %s",
+	"protetto": "protected",
+	"vita": "life",
+	"attacco": "attack",
+	"%d nel castello": "%d in the castle",
+	"%d carte": "%d cards",
+	"rendita %d": "income %d",
+	"denaro nascosto": "hidden money",
+	"distanza %d": "distance %d",
+	"a tiro": "in range",
+	"sì": "yes",
+	"no": "no",
+	"Modifica": "Edit",
+	"↻  Gira  (F)": "↻  Flip  (F)",
+	"Icone visibili:": "Visible icons:",
+	"bersaglio nascosto": "hidden target",
+	"futuro": "future",
+	"paga": "pay",
+	"Vista intera  (0)": "Full view  (0)",
 	# menu iniziale
 	"Gioco da tavolo": "Board game",
 	"Giocatori": "Players",
@@ -300,7 +558,9 @@ const EN := {
 	"Risultati": "Results",
 	"Torna alla fine": "Back to the end",
 	# online
+	"Il gioco è stato aggiornato mentre la stanza era aperta: ricaricate la pagina e createne una nuova.": "The game was updated while the room was open: everyone reload the page and create a new one.",
 	"Non riesco a creare la stanza: il server della dashboard è acceso? (%s)": "I can't create the room: is the dashboard server running? (%s)",
+	"STANZA": "ROOM",
 	"Stanza «%s» non trovata o piena.": "Room «%s» not found or full.",
 	"Dai questo codice agli altri giocatori. La partita parte quando tutti i posti sono presi.": "Give this code to the other players. The game starts when every seat is taken.",
 	"Copia il link per gli altri": "Copy the link for the others",
@@ -337,226 +597,3 @@ const EN := {
 	"%d in mano": "%d in hand",
 }
 
-const DE := {
-	# menu iniziale
-	"Gioco da tavolo": "Brettspiel",
-	"Giocatori": "Spieler",
-	"%d giocatori": "%d Spieler",
-	"%d-%d giocatori": "%d-%d Spieler",
-	"Gioca contro l'AI": "Gegen die KI spielen",
-	"Facile": "Leicht",
-	"Normale": "Normal",
-	"Difficile": "Schwer",
-	"Su misura": "Eigene",
-	"Personalizzato": "Eigene",
-	"Partita in locale · passatevi il dispositivo": "Lokale Partie · Gerät weiterreichen",
-	"Partita in locale": "Lokale Partie",
-	"Gioca online": "Online spielen",
-	"Il tuo nome": "Dein Name",
-	"Crea partita": "Partie erstellen",
-	"Giocatore": "Spieler",
-	"Codice": "Code",
-	"Entra": "Beitreten",
-	"Come si gioca": "So wird gespielt",
-	"Guarda due AI": "Zwei KIs zusehen",
-	"Guarda due AI che giocano": "Zwei KIs beim Spielen zusehen",
-	"Tutorial": "Tutorial",
-	"Fatto con Mintboard": "Erstellt mit Mintboard",
-	"Registrazione": "Aufzeichnung",
-	"Ti serve la password del prototipo: chiedila a chi ti ha invitato.": "Du brauchst das Passwort des Prototyps: Frag die Person, die dich eingeladen hat.",
-	"La partita verrà analizzata da AI Playtest": "Die Partie wird vom KI-Spieltest analysiert",
-	"Chiaro": "Hell",
-	"Scuro": "Dunkel",
-	"Tema: ": "Design: ",
-	"Torna al menu": "Zum Menü",
-	# prepara il tavolo
-	"Prepara il tavolo": "Tisch vorbereiten",
-	"Scegli quanti siete e chi siede a ogni posto: persone su questo dispositivo (vi passate lo schermo), AI di un livello o una persona, cioè un tipo di giocatore (novizio, esperto, amante del rischio…) per provare il gioco con giocatori diversi.": "Wähl, wie viele ihr seid und wer auf jedem Platz sitzt: Menschen an diesem Gerät (ihr reicht den Bildschirm weiter), eine KI einer bestimmten Stärke oder eine Persona, also ein Spielertyp (Neuling, Profi, Risikofreund…), um das Spiel mit verschiedenen Spielern zu testen.",
-	"Scegli quanti siete e chi siede a ogni posto: persone, AI o personas": "Wähl, wie viele ihr seid und wer auf jedem Platz sitzt: Menschen, KIs oder Personas",
-	"Persona su questo dispositivo": "Mensch an diesem Gerät",
-	"AI facile": "Leichte KI",
-	"AI normale": "Normale KI",
-	"AI difficile": "Schwere KI",
-	"Persona AI: %s": "KI-Persona: %s",
-	"(questo gioco si gioca in %d)": "(dieses Spiel spielt man zu %d)",
-	"Inizia la partita": "Partie starten",
-	"Indietro": "Zurück",
-	"Giocatore %d": "Spieler %d",
-	"Tu": "Du",
-	"Nome del giocatore": "Name des Spielers",
-	"Il nome di questo giocatore AI": "Name dieses KI-Spielers",
-	"Stile del compagno": "Stil des Partners",
-	"Avversari": "Gegner",
-	"Equilibrato": "Ausgewogen",
-	"Personas": "Personas",
-	"L'AI di base, senza uno stile preferito": "Die Basis-KI, ohne bevorzugten Stil",
-	"Salva": "Speichern",
-	# barra in alto e partita
-	"Modifica il tavolo": "Tisch bearbeiten",
-	"Regole": "Regeln",
-	"Annulla": "Abbrechen",
-	"Ricomincia": "Neu starten",
-	"Menu": "Menü",
-	"Altre opzioni": "Weitere Optionen",
-	"Torna indietro di una mossa (Ctrl+Z)": "Einen Zug zurück (Strg+Z)",
-	"Nuova partita da zero con gli stessi giocatori": "Neue Partie von vorn mit denselben Spielern",
-	"Veloce": "Schnell",
-	"Vista 3D": "3D-Ansicht",
-	"Suoni": "Sounds",
-	"Timer": "Timer",
-	"Foglietto": "Notizzettel",
-	"Un foglietto per scrivere e disegnare": "Ein Zettel zum Schreiben und Zeichnen",
-	"FOGLIETTO %d": "NOTIZZETTEL %d",
-	"Scrivi qui": "Hier schreiben",
-	"Insegna alle AI": "Den KIs beibringen",
-	"Scrivi un trucco o una strategia: le AI lo imparano": "Schreib einen Trick oder eine Strategie: Die KIs lernen daraus",
-	"Scrivi un trucco o una strategia (es. senza gallo, punta agli insetti presto)": "Schreib einen Trick oder eine Strategie (z. B. ohne Hahn früh auf Insekten setzen)",
-	"Invia": "Senden",
-	"Chiudi": "Schließen",
-	"Saltata": "Übersprungen",
-	"Ci penso…": "Ich überlege…",
-	"Salta": "Überspringen",
-	"Domanda %d di 3": "Frage %d von 3",
-	"Salvato nelle fonti: le AI lo useranno dalla prossima Prova il gioco": "In den Quellen gespeichert: Die KIs nutzen es ab dem nächsten „Spiel testen“",
-	"Non riesco a salvarlo: la dashboard è accesa?": "Speichern nicht möglich: Läuft das Dashboard?",
-	"Errore %d": "Fehler %d",
-	"Timer della partita": "Partie-Timer",
-	"Partita": "Partie",
-	"Turno": "Zug",
-	"Media del turno": "Zug im Schnitt",
-	"Azzera": "Zurücksetzen",
-	"Azzerare il timer?": "Timer zurücksetzen?",
-	"Riprendi": "Fortsetzen",
-	"Pausa": "Pause",
-	"Cronaca": "Verlauf",
-	"CRONACA": "VERLAUF",
-	"%d giocate": "%d gespielt",
-	"Apri la cronaca": "Verlauf öffnen",
-	"Chiudi la cronaca": "Verlauf schließen",
-	"EFFETTI IN GIOCO": "AKTIVE EFFEKTE",
-	"Tocca a te": "Du bist am Zug",
-	"Fine turno": "Zug beenden",
-	"Fine turno (Invio)": "Zug beenden (Enter)",
-	"Finisci il turno": "Beende deinen Zug",
-	"Hai finito le mosse: premi Fine turno": "Keine Züge mehr: Drück Zug beenden",
-	"Il primo che clicca vince": "Wer zuerst klickt, gewinnt",
-	"Puoi rispondere": "Du kannst reagieren",
-	"Gioca quando vuoi": "Spiel, wann du willst",
-	"Si gioca senza turni": "Hier wird ohne Züge gespielt",
-	"Primo giocatore": "Startspieler",
-	"Confermi: %s?": "Bestätigen: %s?",
-	"Sì": "Ja",
-	"Mossa inviata…": "Zug gesendet…",
-	"Scrivi": "Schreiben",
-	"Partita finita · ": "Spielende · ",
-	"pareggio": "unentschieden",
-	"vince %s": "%s gewinnt",
-	"Pareggio!": "Unentschieden!",
-	"Hai vinto!": "Du hast gewonnen!",
-	"Vince %s": "%s gewinnt",
-	"Guarda il tavolo": "Tisch ansehen",
-	"Rivincita": "Revanche",
-	"È il tuo turno a %s": "Du bist am Zug in %s",
-	"Questa partita usa le regole di prima del %s": "Diese Partie nutzt die Regeln von vor dem %s",
-	"Dado cambiato: %s": "Würfel geändert: %s",
-	" (%d mosse dopo non valgono più)": " (%d spätere Züge gelten nicht mehr)",
-	# passa il dispositivo (richiesta 37 §3)
-	"Passa il dispositivo a %s": "Gib das Gerät an %s weiter",
-	"Sono %s": "Ich bin %s",
-	"Sono pronto": "Ich bin bereit",
-	"Le carte degli altri restano coperte.": "Die Karten der anderen bleiben verdeckt.",
-	# tutorial
-	"Salta il tutorial": "Tutorial überspringen",
-	"Avanti": "Weiter",
-	"Gioca": "Spielen",
-	# disponi (designer)
-	"Salvo questa disposizione per il gioco?": "Diese Anordnung für das Spiel speichern?",
-	"Torna a disporre": "Weiter anordnen",
-	"Solo per questa partita": "Nur für diese Partie",
-	"Fine": "Fertig",
-	"Disponi": "Anordnen",
-	"Sposta e ridimensiona zone e componenti del tavolo (solo tu, il designer)": "Zonen und Spielmaterial auf dem Tisch verschieben und skalieren (nur du, der Spieleautor)",
-	"Annulla modifiche": "Änderungen verwerfen",
-	"Disposizione salvata nel gioco": "Anordnung im Spiel gespeichert",
-	"Non riesco a salvare: la dashboard è accesa?": "Speichern nicht möglich: Läuft das Dashboard?",
-	"Torna alla disposizione automatica": "Zurück zur automatischen Anordnung",
-	"Rimetti": "Zurücklegen",
-	"Rimetti in cima": "Wieder obenauf legen",
-	"In cima": "Oben",
-	"In fondo": "Unten",
-	"di %d": "von %d",
-	# regole e regolamento
-	"Come si gioca a %s": "So spielt man %s",
-	"Le regole non sono ancora scritte.": "Die Regeln sind noch nicht geschrieben.",
-	"Regolamento": "Regelheft",
-	"Originale": "Original",
-	"In breve": "Kurz gesagt",
-	"Capitoli": "Kapitel",
-	"Versione di Mintboard": "Mintboard-Version",
-	"Il prototipo gioca ancora le regole di prima del %s.": "Der Prototyp spielt noch die Regeln von vor dem %s.",
-	"Il prototipo ha regole che il regolamento non ha ancora.": "Der Prototyp hat Regeln, die noch nicht im Regelheft stehen.",
-	"Si apre fuori dal gioco, così com'è. Le regole che il prototipo gioca sono nella scheda Regolamento.": "Öffnet sich außerhalb des Spiels, so wie es ist. Die Regeln, die der Prototyp spielt, stehen im Tab Regelheft.",
-	"Apri l'originale": "Original öffnen",
-	# modifica la carta
-	"Modifica la carta": "Karte bearbeiten",
-	"Cambia tutte le %d copie": "Alle %d Exemplare ändern",
-	"Il nome non può essere vuoto": "Der Name darf nicht leer sein",
-	"Salvo…": "Speichert…",
-	"Carta salvata": "Karte gespeichert",
-	"Le modifiche a questa carta non sono salvate.": "Die Änderungen an dieser Karte sind nicht gespeichert.",
-	"Lasciare le modifiche?": "Änderungen verwerfen?",
-	"Continua a modificare": "Weiter bearbeiten",
-	"Lascia senza salvare": "Ohne Speichern verlassen",
-	# storia della partita
-	"I turni dopo si perdono.": "Die späteren Züge gehen verloren.",
-	"Riprendere dal turno %d?": "Ab Zug %d fortsetzen?",
-	"Al primo turno": "Zum ersten Zug",
-	"Turno prima (←)": "Vorheriger Zug (←)",
-	"Turno dopo (→)": "Nächster Zug (→)",
-	"Alla fine": "Zum Ende",
-	"Round %d · turno %d di %d": "Runde %d · Zug %d von %d",
-	"Turno %d di %d": "Zug %d von %d",
-	"Fine · %d turni": "Ende · %d Züge",
-	"Riprendi da qui": "Ab hier fortsetzen",
-	"Alla fine non c'è niente da riprendere": "Am Ende gibt es nichts fortzusetzen",
-	"Si gioca di nuovo dal turno %d": "Ab Zug %d wird neu gespielt",
-	"Stai guardando il turno %d ·": "Du siehst Zug %d ·",
-	"Risultati": "Ergebnisse",
-	"Torna alla fine": "Zurück zum Ende",
-	# online
-	"Non riesco a creare la stanza: il server della dashboard è acceso? (%s)": "Raum kann nicht erstellt werden: Läuft der Dashboard-Server? (%s)",
-	"Stanza «%s» non trovata o piena.": "Raum „%s“ nicht gefunden oder voll.",
-	"Dai questo codice agli altri giocatori. La partita parte quando tutti i posti sono presi.": "Gib diesen Code an die anderen Spieler. Die Partie startet, wenn alle Plätze besetzt sind.",
-	"Copia il link per gli altri": "Link für die anderen kopieren",
-	"Link copiato": "Link kopiert",
-	"Condividi": "Teilen",
-	"Esci": "Verlassen",
-	"Al tavolo: ": "Am Tisch: ",
-	"Gioco «%s» non trovato o regole con errori.": "Spiel „%s“ nicht gefunden oder Regeln fehlerhaft.",
-	# tavolo
-	"Plancia nascosta": "Verdecktes Tableau",
-	"Di turno": "Am Zug",
-	"Solo %s la vede": "Nur %s sieht es",
-	"%s punti": "%s Punkte",
-	"%s punto": "%s Punkt",
-	"Nessuna carta giocata": "Keine Karte gespielt",
-	"apri ›": "öffnen ›",
-	"Esc o clic fuori per chiudere": "Esc oder Klick daneben zum Schließen",
-	"Clicca per chiudere": "Zum Schließen klicken",
-	"Clic per chiudere": "Zum Schließen klicken",
-	"Tasto destro: dettaglio": "Rechtsklick: Details",
-	"tasto destro: guarda dentro": "Rechtsklick: hineinschauen",
-	"Nel sacchetto: %d pezzi": "Im Beutel: %d Teile",
-	"La tua plancia": "Dein Tableau",
-	"La tua mano": "Deine Hand",
-	"Mani degli avversari": "Hände der Gegner",
-	"La tua pila": "Dein Stapel",
-	"Pile degli avversari": "Stapel der Gegner",
-	"Mazzo": "Deck",
-	"Mano": "Hand",
-	"Scarti": "Ablage",
-	"Mercato": "Markt",
-	"Tabellone": "Spielplan",
-	"Plancia": "Tableau",
-	"%d in mano": "%d auf der Hand",
-}

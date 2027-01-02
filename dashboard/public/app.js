@@ -306,7 +306,7 @@ function wireComposer(root, onSend, onStop) {
   const stopMic = () => { rec?.stop(); };
   mic?.addEventListener('click', () => {
     if (rec) return stopMic();
-    rec = new Speech(); rec.lang = lingua() === 'de' ? 'de-DE' : 'it-IT'; rec.continuous = true; rec.interimResults = true;
+    rec = new Speech(); rec.lang = locale(); rec.continuous = true; rec.interimResults = true;
     const base = ta.value ? `${ta.value.replace(/\s*$/, '')} ` : '';
     let finale = '';
     rec.onresult = (e) => {
@@ -845,16 +845,17 @@ async function viewChat(page, g, modo = '', opz = {}) {
 }
 
 /* ---------- Digital version: il videogioco del gioco da tavolo, in stile Lovable ---------- */
+const dataWeb = (d) => (d.web_data ? `${t('x.app.versione_web_del_2', { data: `<span class="mono">${esc(new Date(d.web_data).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span>` })}${d.web_vecchia ? ` ${t('x.app.da_aggiornare')}` : ''}` : '');
+const notaWeb = dataWeb;   // nella versione da scaricare il gioco resta su questo computer
 const PROMPTS_DIGITAL = [
   t('x.app.dg_trasforma'),
   t('x.app.dg_domande'),
-  t('x.app.dg_online'),
 ];
 const statoDigitale = (d) => (!d.pronto ? [t('x.app.st_da_iniziare'), 'vuoto'] : d.web ? [t('x.app.st_online'), 'ok'] : d.ok ? [t('x.app.st_funziona'), 'ok'] : d.verifica ? [t('x.app.st_correggere'), 'err'] : [t('x.app.st_verificare'), 'vuoto']);
 
 /** Pagina Digital version: tutti i progetti con la loro versione digitale. */
 async function viewDigitali(page) {
-  const [tuttiR, modelli] = await Promise.all([api('/api/digital/tutti').catch(() => []), api('/api/digital/modelli').catch(() => [])]);
+  const [tuttiR, modelli] = await Promise.all([api('/api/digital/tutti').catch(() => []), api('/api/digital/modelli').then(loc).catch(() => [])]);
   const tutti = tuttiR.sort((a, b) => Number(b.pronto) - Number(a.pronto));
   page.innerHTML = `${head(t('nav.digital'), t('x.app.dg_desc'), `<button class="btn ink" data-nuovo>${icon('plus')}${t('x.app.dg_nuovo')}</button>`)}
     <div class="dig-grid">${tutti.map((d) => { const [st, cl] = statoDigitale(d); return `<div class="dig-card-w"><a class="dig-card" href="#/digital/${enc(d.slug)}">
@@ -874,6 +875,7 @@ async function viewDigitali(page) {
 
 /* ---------- Template di gioco "in stile" (template-giochi/: catalogo, guide, copertine) ---------- */
 const getJSON = (u, fb) => fetch(u).then((r) => (r.ok ? r.json() : fb)).catch(() => fb);
+const getCat = (u, fb) => getJSON(u, fb).then(loc);   // i cataloghi nella lingua di chi guarda
 const caricaTG = async () => (S.tg = S.tg || loc(await getJSON('/template-giochi/catalogo.json', { categorie: [], template: [] })));
 // copertina del template; finché manca (la genera il proprietario) si vede l'ambiente del suo tema
 const copertinaTG = (t, cls = '') => `<img class="tg-cop ${cls}" src="${mini(`/template-giochi/${enc(t.id)}/${enc(t.copertina || 'copertina.png')}`)}" alt="" loading="lazy" data-err="vuota" data-err-classe="dig-vuota tg-cop ${cls}" data-err-testo="${tr('x.app.copertina_arrivo')}" data-riserva="/temi/${enc(t.tema)}/ambiente.png">`;   // copertina → ambiente del tema → riquadro vuoto
@@ -916,7 +918,7 @@ async function usaTG(id) {
 /** I prompt d'esempio per gli asset: 5 per tema, uno per illustrazione delle carte, copertina e guida dei template. */
 async function esempiAsset() {
   if (S.esempi) return S.esempi;
-  const [temi, ill, tg] = await Promise.all([getJSON('/temi/temi.json', {}), getJSON('/componenti/illustrazioni/illustrazioni.json', {}), caricaTG()]);
+  const [temi, ill, tg] = await Promise.all([getCat('/temi/temi.json', {}), getCat('/componenti/illustrazioni/illustrazioni.json', {}), caricaTG()]);
   const out = [];
   const lista = (v) => (v || []).map((x) => `${x[0]} (${x[1]})`).join('; ');
   for (const t of temi.temi || []) {
@@ -949,7 +951,7 @@ async function viewDettaglioTG(page, id) {
   S.templates = S.templates || loc(await api('/api/template').catch(() => []));
   const guida = await fetch(`/template-giochi/${enc(t.id)}/${enc(t.guida || 'guida.md')}`).then((r) => (r.ok ? r.text() : '')).catch(() => '');
   const sez10 = (guida.split(/^## /m).find((s) => /^10\b/.test(s)) || '').replace(/^[^\n]*\n/, '').trim();   // §10: il frammento di prompt della guida
-  const temi = await getJSON('/temi/temi.json', {});
+  const temi = await getCat('/temi/temi.json', {});
   const tema = (temi.temi || []).find((x) => x.id === t.tema);
   const es = (await esempiAsset()).filter((e) => e.fonte === `template:${t.id}/copertina` || e.fonte.startsWith(`tema:${t.tema}/`));
   if (sez10) es.splice(1, 0, { fonte: `template:${t.id}/guida`, gruppo: tr('d.template_di_gioco'), nome: tr('d.frammento_della_guida_10'), tipo: 'carta', formato: '', stile: sez10, prompt: sez10 });
@@ -962,8 +964,8 @@ async function viewDettaglioTG(page, id) {
   const correlati = tg.template.filter((x) => x.categoria === t.categoria && x.id !== t.id).slice(0, 3);
   // il mazzo del template, se ne ha uno (campo mazzo = id in digital/componenti/mazzi/mazzi.json): si può ispezionare
   // il tabellone del template (campo tabellone = id in digital/componenti/tabelloni/tabelloni.json); fino a M8 l'anteprima è quella del tipo di base
-  const tabellone = t.tabellone ? ((await getJSON('/componenti/tabelloni/tabelloni.json', {})).tabelloni || []).find((x) => x.id === t.tabellone) : null;
-  const mazzo = t.mazzo ? ((await getJSON('/componenti/mazzi/mazzi.json', {})).mazzi || []).find((m) => m.id === t.mazzo) : null;
+  const tabellone = t.tabellone ? ((await getCat('/componenti/tabelloni/tabelloni.json', {})).tabelloni || []).find((x) => x.id === t.tabellone) : null;
+  const mazzo = t.mazzo ? ((await getCat('/componenti/mazzi/mazzi.json', {})).mazzi || []).find((m) => m.id === t.mazzo) : null;
   page.innerHTML = `<div class="tg-testata">${copertinaTG(t, 'grande')}<div>
       <h1>${esc(t.nome)}</h1><p class="tg-meta">${esc(t.formato)} · ${esc(t.genere)} · ${esc(t.categoria)}</p><p>${esc(t.descrizione)}</p>${metaTG(t)}
       ${(t.ispirato_a || []).length ? `<p class="muted small">${tr('tg.ispirato', { x: esc(t.ispirato_a.join(', ')) })}</p>` : ''}${bottoniTG(t, false)}${riquadroOriginale(t.gioco_originale)}</div></div>
@@ -997,8 +999,8 @@ async function viewDettaglioTG(page, id) {
 /** Il catalogo dei componenti della versione digital: pezzi 3D, stili di carte, tavoli e mappe (digital/componenti/). */
 async function viewComponenti(page) {
   const [c, tg] = await Promise.all([api('/api/componenti').then(loc).catch(() => ({ pezzi: [], carte: [], tavoli: [] })), caricaTG()]);
-  const temi = (await getJSON('/temi/temi.json', {})).temi || [];
-  const mazzi = (await getJSON('/componenti/mazzi/mazzi.json', {})).mazzi || [];   // i mazzi a tema per i giochi di prese (digital/componenti/mazzi/)
+  const temi = (await getCat('/temi/temi.json', {})).temi || [];
+  const mazzi = (await getCat('/componenti/mazzi/mazzi.json', {})).mazzi || [];   // i mazzi a tema per i giochi di prese (digital/componenti/mazzi/)
   const src = (ref) => `/componenti/${ref.replace('componente:', '')}.png`;
   // un tema senza ambiente.png (asset non ancora generati) mostra il riquadro vuoto del tavolo
   const q = (x) => `data-q="${esc([x.nome, x.come, x.per, x.uso, x.id].filter(Boolean).join(' ').toLowerCase())}"`;
@@ -1009,7 +1011,7 @@ async function viewComponenti(page) {
   sez('carte', tr('d.stili_delle_carte'), 'carte', c.carte, (x) => `<figure ${q(x)}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)}</span><code>${esc(x.id)}</code></figcaption></figure>`);
   const comp_mazzo = (x) => `${tr('x.app.mazzo_semi', { n: x.semi.length })}, ${(x.valori || []).join('-')}${x.speciali ? ` + ${x.speciali.nome} ${(x.speciali.valori || []).join('-')}` : ''}`;
   sez('mazzi', tr('d.mazzi'), 'carte', mazzi, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.semi.map((s) => s[0]).join(' '), id: x.id })}><div class="mazzo-fig"><img src="${mini(`/componenti/mazzi/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy"><img class="mazzo-dorso" src="${mini(`/componenti/mazzi/${enc(x.dorso || '')}`)}" alt="${tr('x.app.dorso')}" title="${tr('d.dorso_2')}" loading="lazy" data-err="togli"></div><figcaption><b>${esc(x.nome)}</b><span>${tr('x.app.come_lista', { lista: esc((x.ispirato_a || []).join(', ')) })} · ${esc(comp_mazzo(x))}</span><code>mazzo: ${esc(x.id)}</code><button class="btn small" type="button" data-ispeziona="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
-  const tabelloni = (await getJSON('/componenti/tabelloni/tabelloni.json', {})).tabelloni || [];
+  const tabelloni = (await getCat('/componenti/tabelloni/tabelloni.json', {})).tabelloni || [];
   sez('tabelloni', tr('d.tabelloni'), 'tavoli', tabelloni, (x) => `<figure ${q({ nome: x.nome, come: (x.ispirato_a || []).join(' '), per: x.tipo_base, id: x.id })}><img src="${mini(`/componenti/tabelloni/anteprime/${enc(x.id)}.png`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.asset')}"><figcaption><b>${esc(x.nome)}</b><span>${tr('x.app.come_lista', { lista: esc((x.ispirato_a || []).join(', ')) })} · ${esc(x.giocatori || '')}</span><code>tabellone: ${esc(x.id)}</code><button class="btn small" type="button" data-isp-tab="${esc(x.id)}">${tr('d.ispeziona')}</button></figcaption></figure>`);
   sez('plance', tr('d.stili_delle_plance'), 'tavoli', c.plance || [], (x) => `<figure ${q(x)}><img src="${mini(`${src(x.immagine)}`)}" alt="" loading="lazy"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.come)} · ${esc(x.per)}</span><code>${esc(x.id)}</code></figcaption></figure>`);
   sez('temi', tr('d.temi'), 'tavoli', temi, (x) => `<figure ${q({ nome: x.nome, come: x.ambientazione, per: (x.giochi || []).join(' '), uso: x.atmosfera, id: x.id })}><img src="${mini(`/temi/${enc(x.id)}/ambiente.png`)}" alt="" loading="lazy" data-err="vuota" data-err-testo="${tr('tg.asset')}"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.atmosfera)} · ${esc((x.giochi || []).join(', '))}</span><code>${esc(x.id)}</code></figcaption></figure>`);
@@ -1211,7 +1213,7 @@ async function viewDigital(page, g) {
     paint();
   };
   let ultimaAnteprima = null;   // quando l'anteprima cambia (dopo un cambio di componente) entra con una dissolvenza breve
-  const modelli = await api('/api/digital/modelli').catch(() => []);
+  const modelli = await api('/api/digital/modelli').then(loc).catch(() => []);
   const azione = async (url, msg) => { try { const r = await api(url, { method: 'POST' }); if (msg) toast(msg); return r; } catch (e) { toast(e.message, true); return null; } };
   const paint = async () => {
     const d = await api(`/api/digital?g=${enc(g.slug)}`).catch(() => ({ file: [], pronto: false }));
@@ -1238,7 +1240,7 @@ async function viewDigital(page, g) {
         : d.in_preparazione ? '<div class="lov-vuoto"></div>'
         : `<div class="lov-vuoto lov-modelli"><h2>${t('x.app.da_dove_parti')}</h2><p>${t('x.app.da_dove_parti_info')}</p>${grigliaModelli(modelli)}</div>`}</div>
       ${errori.length ? `<div class="lov-errori"><b>${icon('alert')}${t('x.app.da_correggere')}</b><ul>${errori.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><button class="btn small" data-correggi>${t('x.app.chiedi_correggere')}</button></div>` : ''}
-      <p class="lov-nota">${d.web && S.imp?.online ? `${t('x.app.link_pubblico_crea')}${d.web_vecchia ? ` ${t('x.app.web_da_aggiornare_frase')}` : ''}` : d.web ? `${t('x.app.link_da_mandare')} <code>${location.origin}/gioca/${esc(g.slug)}/</code>${d.web_data ? ` · ${t('x.app.versione_web_del_2', { data: `<span class="mono">${esc(new Date(d.web_data).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span>` })}${d.web_vecchia ? ` ${t('x.app.da_aggiornare')}` : ''}` : ''} · ${t('x.app.link_hosting', { cartella: '<code>digital/build/web</code>' })}`
+      <p class="lov-nota">${d.web ? notaWeb(d, g)
         : d.anteprima ? t('x.app.anteprima_info')
         : ''} ${d.modelli_web ? '' : t('x.app.servono_modelli')}</p>`;
     if (d.anteprima) ultimaAnteprima = d.anteprima_v;
@@ -1312,8 +1314,8 @@ const cataloghiVesti = async () => (await Promise.all([getJSON('/componenti/inte
 async function catalogoComp() {
   if (S.catComp) return S.catComp;
   const [vesti, mat] = await cataloghiVesti();
-  const [temi, cat, mazzi, tab, stili] = await Promise.all([getJSON('/temi/temi.json', {}), api('/api/componenti').then(loc).catch(() => ({})),
-    getJSON('/componenti/mazzi/mazzi.json', {}), getJSON('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
+  const [temi, cat, mazzi, tab, stili] = await Promise.all([getCat('/temi/temi.json', {}), api('/api/componenti').then(loc).catch(() => ({})),
+    getCat('/componenti/mazzi/mazzi.json', {}), getCat('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
   const come = (x) => tr('x.app.come_lista', { lista: (x.ispirato_a || []).join(', ') });
   return (S.catComp = {
     veste: [{ id: '', nome: 'Mintboard', come: tr('ve.nessuna_veste') }, ...vesti.map((x) => ({ ...x, come: '' }))].filter((_, i, l) => l.length > 1),
@@ -1714,10 +1716,10 @@ async function ispezionaMazzo(m) {
   if (!idx0 && !esempi) { toast(tr('x.app.mazzo_non_generato'), true); return; }
   const idx = idx0 || { carte: [], v: 0 };   // D11: un pacchetto di stile può avere solo le carte d'esempio
   const foglio = `/componenti/mazzi/anteprime/${enc(m.id)}-carte.png?v=${idx.v || 0}`;   // v cambia a ogni rigenerazione: niente foglio vecchio in cache
-  const nomeSeme = Object.fromEntries((m.semi || []).map((s) => [s[0], s[0]]));
+  const nomeSeme = Object.fromEntries((m.semi || []).map((s) => [s[0], s[0]])), semeIn = (s) => m.nomi_semi?.[s] || s;
   const semi = [...new Set(idx.carte.map((c) => c.seme))];
   const sc = idx.scala || 1;   // il foglio è a risoluzione doppia: si mostra a metà, la carta ingrandita resta nitida
-  const carta = (c, i) => `<button type="button" class="mazzo-carta" data-i="${i}" data-seme="${esc(c.seme)}" data-valore="${esc(String(c.valore))}" aria-label="${esc(`${c.seme} ${c.valore}`)}" title="${esc(`${c.seme} ${c.valore}`)}" style="--x:${c.x / sc}px;--y:${c.y / sc}px;--w:${c.w / sc}px;--h:${c.h / sc}px;--fw:${idx.foglio[0] / sc}px;--fh:${idx.foglio[1] / sc}px;background-image:url('${foglio}')"></button>`;
+  const carta = (c, i) => `<button type="button" class="mazzo-carta" data-i="${i}" data-seme="${esc(c.seme)}" data-valore="${esc(String(c.valore))}" aria-label="${esc(`${semeIn(c.seme)} ${c.valore}`)}" title="${esc(`${semeIn(c.seme)} ${c.valore}`)}" style="--x:${c.x / sc}px;--y:${c.y / sc}px;--w:${c.w / sc}px;--h:${c.h / sc}px;--fw:${idx.foglio[0] / sc}px;--fh:${idx.foglio[1] / sc}px;background-image:url('${foglio}')"></button>`;
   const d = document.createElement('dialog');
   d.className = 'mazzo-dialog';
   d.innerHTML = `<header class="mazzo-testa">
@@ -1725,9 +1727,9 @@ async function ispezionaMazzo(m) {
       <div><h2>${esc(m.nome)}</h2><p class="hint">${tr('x.app.come_lista', { lista: esc((m.ispirato_a || []).join(', ')) })} · ${idx.carte.length ? tr('x.app.mazzo_generate', { n: idx.carte.length }) : tr('x.app.mazzo_esempio')} · <code>mazzo: ${esc(m.id)}</code></p></div>
       <button class="btn ghost small" data-chiudi aria-label="${tr('x.app.chiudi')}">${tr('x.app.chiudi')}</button></header>
     ${riquadroOriginale(m.gioco_originale)}
-    <div class="row mazzo-filtri"${idx.carte.length ? '' : ' hidden'}><select class="pill" data-seme aria-label="${tr('x.app.seme')}"><option value="">${tr('x.app.tutti_semi')}</option>${semi.map((s) => `<option value="${esc(s)}">${esc(nomeSeme[s] ? s : tr('x.app.speciali_suffisso', { seme: s }))}</option>`).join('')}</select>
+    <div class="row mazzo-filtri"${idx.carte.length ? '' : ' hidden'}><select class="pill" data-seme aria-label="${tr('x.app.seme')}"><option value="">${tr('x.app.tutti_semi')}</option>${semi.map((s) => `<option value="${esc(s)}">${esc(nomeSeme[s] ? semeIn(s) : tr('x.app.speciali_suffisso', { seme: semeIn(s) }))}</option>`).join('')}</select>
       <label class="search">${icon('search')}<input type="search" placeholder="${tr('x.app.valore')}" aria-label="${tr('x.app.cerca_valore')}" data-valore></label></div>
-    <div class="mazzo-corpo">${esempi ? `<section class="mazzo-esempi-sez"><h3 class="nav-label">${tr('x.app.esempi_stile')}</h3><div class="mazzo-esempi">${esempi}</div></section>` : ''}${semi.map((s) => `<section data-sez="${esc(s)}"><h3 class="nav-label">${esc(nomeSeme[s] ? s : tr('x.app.speciali_prefisso', { seme: s }))}</h3><div class="mazzo-riga" style="--cw:${(idx.carte[0]?.w || 110) / sc}px">${idx.carte.map((c, i) => (c.seme === s ? carta(c, i) : '')).join('')}</div></section>`).join('')}</div>
+    <div class="mazzo-corpo">${esempi ? `<section class="mazzo-esempi-sez"><h3 class="nav-label">${tr('x.app.esempi_stile')}</h3><div class="mazzo-esempi">${esempi}</div></section>` : ''}${semi.map((s) => `<section data-sez="${esc(s)}"><h3 class="nav-label">${esc(nomeSeme[s] ? semeIn(s) : tr('x.app.speciali_prefisso', { seme: semeIn(s) }))}</h3><div class="mazzo-riga" style="--cw:${(idx.carte[0]?.w || 110) / sc}px">${idx.carte.map((c, i) => (c.seme === s ? carta(c, i) : '')).join('')}</div></section>`).join('')}</div>
     <footer class="row mazzo-piede"><select class="pill" data-gioco aria-label="${tr('x.app.gioco')}">${opzioniGiochi()}</select>
       <button class="btn ink" data-usa>${tr('x.app.usa_mazzo')}</button></footer>
     <div class="mazzo-grande" hidden></div>`;
@@ -2176,7 +2178,7 @@ async function viewSettings(page) {
       <section class="panel"><h2>${t('imp.aspetto')}</h2>
         <div class="set-row"><div><b>${t('imp.tema')}</b><p>${t('imp.tema.info')}</p></div>
           <div class="seg" role="group" aria-label="${t('imp.tema')}">${[['chiaro', t('imp.chiaro')], ['scuro', t('imp.scuro')], ['sistema', t('imp.sistema')]].map(([v, l]) => `<button data-tema="${v}" aria-pressed="${v === tema}">${l}</button>`).join('')}</div></div>
-        <div class="set-row"><div><b>${t('imp.lingua')}</b><p>${t('imp.lingua.info')}</p></div><select data-lingua aria-label="${t('imp.lingua')}">${LINGUE.map(([v, l]) => `<option value="${v}"${v === lingua() ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+        ${LINGUE.length > 1 ? `<div class="set-row"><div><b>${t('imp.lingua')}</b><p>${t('imp.lingua.info')}</p></div><select data-lingua aria-label="${t('imp.lingua')}">${LINGUE.map(([v, l]) => `<option value="${v}"${v === lingua() ? ' selected' : ''}>${l}</option>`).join('')}</select></div>` : ''}
       </section>
       <section class="panel" id="risparmio"><h2>${t('imp.risparmio')}</h2>
         <div class="set-row"><div><b>${t('imp.livello')}</b><p data-livinfo>${LIVELLI_INFO[S.imp.risparmio] || ''}</p></div>
@@ -2312,7 +2314,7 @@ async function viewTemplate(page, id) {
   $('[data-crea]', page).addEventListener('click', () => nuovaChat(id));
 }
 async function viewCategorie(page) {
-  const cat = await api('/api/categorie').catch(() => []);
+  const cat = loc(await api('/api/categorie').catch(() => []));
   const gruppi = [...new Set(cat.map((c) => c.gruppo))];
   page.innerHTML = `${head(t('x.app.categorie'), t('x.app.cat_desc'))}
     ${schedeTemplate('categorie')}
@@ -2788,7 +2790,7 @@ async function idrataRisorse() {
   for (const el of $$('.ris-card:not([data-pronta])')) {
     el.dataset.pronta = '1';
     const g = el.dataset.risCard;
-    const [st, cr, cc] = await Promise.all([api(`/api/digital/risorse-libreria?g=${enc(g)}`).catch(() => null), getJSON('/componenti/risorse/risorse.json', {}), getJSON('/componenti/costi/costi.json', {})]);
+    const [st, cr, cc] = await Promise.all([api(`/api/digital/risorse-libreria?g=${enc(g)}`).catch(() => null), getCat('/componenti/risorse/risorse.json', {}), getCat('/componenti/costi/costi.json', {})]);
     const righe = (st?.risorse || []).filter((r) => r.proposte.length);
     if (!righe.length) { el.remove(); continue; }
     // M47.2: tutta la libreria (D13 risorse, D12 costi) in ordine alfabetico, per la ricerca di ogni riga
@@ -2853,7 +2855,7 @@ const INIZIA_MAPPA = [
   ['territori', t('x.app.mp_territori'), t('x.app.mp_regioni'), '<path d="M5 10l8-5 9 2 5 8-3 9-9 3-8-4-3-7zM13 5l2 9-10 1M15 14l9 9M15 14l11-2"/>'],
 ];
 async function viewCreaMappa(page) {
-  const [lib, cat, stili] = await Promise.all([api('/api/libreria').catch(() => ({ voci: [] })), getJSON('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
+  const [lib, cat, stili] = await Promise.all([api('/api/libreria').catch(() => ({ voci: [] })), getCat('/componenti/tabelloni/tabelloni.json', {}), api('/api/stili/basi').catch(() => ({ basi: [] }))]);
   const tabelloni = [...(cat.tabelloni || []), ...stili.basi.map((b) => ({ id: b.id, nome: b.nome, tipo_base: t('x.app.base_di_stile') }))];   // D10
   let voci = await Promise.all(lib.voci.filter((v) => v.tipo === 'mappa').map(preparaAnteprima));
   let ordine = leggiLocale('reiner.mappe.ordine', 'recenti');
@@ -3139,7 +3141,7 @@ async function viewCreaAsset(page, dim = '2d', cartella = '') {
     if ($('[data-carte]', page)) cartellaCarte($('[data-carte]', page), { api, enc, raw, mini }, giochi.map((x) => ({ slug: x.slug, nome: nomeGioco(x) })));
     const dipingi = async (box) => {
       const k = box.dataset.cartella;
-      const lib = k === 'risorse' ? ((await getJSON('/componenti/risorse/risorse.json', {})).risorse || []).map((v) => ({ src: `/componenti/risorse/${v.file}`, nome: v.nome })) : [];
+      const lib = k === 'risorse' ? ((await getCat('/componenti/risorse/risorse.json', {})).risorse || []).map((v) => ({ src: `/componenti/risorse/${v.file}`, nome: v.nome })) : [];
       const editor = k === 'plance' ? ((await api(`/api/plance?g=${enc(g())}`).catch(() => ({}))).voci || []).map((v) => ({ src: `${raw(g(), v.anteprima)}&v=${enc(v.modificata)}`, nome: v.nome, href: `#/crea/2d/plancia/${enc(g())}/${enc(v.id)}` })) : [];
       const delGioco = [...editor, ...(await api('/api/asset-tutti').catch(() => [])).filter((a) => a.g === g() && DI_CARTELLA[k](a)).map((a) => ({ src: mini(raw(a.g, a.p)), nome: a.nome }))];
       const griglia = (voci) => `<div class="ce-griglia ca-griglia">${voci.map((v) => (v.href ? `<a class="ce-mini" href="${esc(v.href)}" title="${t('asset.apri_editor')}">` : '<figure class="ce-mini">') + `<div class="ce-mini-img"><img src="${esc(v.src)}" alt="" loading="lazy"></div><b>${esc(v.nome)}</b>` + (v.href ? '</a>' : '</figure>')).join('')}</div>`;
@@ -3679,7 +3681,7 @@ async function rapportoPartita(el, g, p) {
 
 /* ---------- M72.3: al tavolo vero (misure da tavolo_vero.gd, soglie da digital/tavolo-vero.json) ---------- */
 const ICONA_TV = { dado: 'dice', ripeti: 'refresh', attesa: 'clock', conteggio: 'note', manutenzione: 'history', memoria: 'book' };
-const lin = () => (lingua() === 'it' ? 0 : 1);   // coppie [it, en] dei dati: in tedesco si mostra l'inglese
+const lin = () => (lingua() === 'it' ? 0 : 1);   // coppie [it, en] dei dati: nelle altre lingue si mostra l'inglese
 const fraseTV = (r) => String(r.def.frase?.[lin()] || '').replace('{v}', formatoTV(r.valore, r.def.unita));
 /** Il testo che finisce nel campo della chat: l'avviso citato, il co-designer propone (poi Approva). */
 const citaTV = (r, rimedio) => `${tr('tv.cita')}: «${fraseTV(r)}» (${formatoTV(r.valore, r.def.unita)}, ${tr('tv.soglia_ind')} ${formatoTV(r.ok, r.def.unita)}).${rimedio ? `\n${tr('tv.prova_rimedio')}: ${rimedio}` : `\n${tr('tv.chiedi_rimedi')}`}`;

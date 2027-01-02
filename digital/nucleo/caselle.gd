@@ -40,8 +40,17 @@ func info() -> Dictionary:
 	var pa := _partita()
 	var regole_brevi := "Tiri il dado e avanzi lungo il percorso: la casella d'arrivo fa quello che c'è scritto. Vince chi arriva per primo in fondo." if _percorso() \
 		else "Al tuo turno metti un meeple su una casella con un posto libero: paghi quello che chiede e ricevi quello che dà. Finiti i meeple chiudi il round. Dopo %d round vince chi ha più punti %s." % [int(pa.get("round", 4)), {0: "(le risorse avanzate non contano)", 3: "(uno ogni tre risorse avanzate)"}.get(int(pa.get("avanzo", 3)), "(uno ogni %d risorse avanzate)" % int(pa.get("avanzo", 3)))]
-	return {"nome": str(pa.get("nome", "Gioco a caselle")), "giocatori": {"min": int(pa.giocatori[0]), "max": int(pa.giocatori[1])} if pa.has("giocatori") else {"min": 2, "max": 4, "ipotesi": true},   # M19.1: il regolamento non lo dice
+	var out := {"nome": str(pa.get("nome", "Gioco a caselle")), "giocatori": {"min": int(pa.giocatori[0]), "max": int(pa.giocatori[1])} if pa.has("giocatori") else {"min": 2, "max": 4, "ipotesi": true},   # M19.1: il regolamento non lo dice
 		"descrizione": str(pa.get("descrizione", "Un gioco costruito con le caselle.")), "regole_brevi": str(pa.get("regole_brevi", regole_brevi))}
+	# l'inglese: i campi _en di partita; le regole brevi generate hanno già il loro
+	for k in ["nome_en", "descrizione_en", "regole_brevi_en"]:
+		if str(pa.get(k, "")) != "":
+			out[k] = str(pa[k])
+	if not pa.has("regole_brevi") and (_percorso() or not _posa() and not _territori()):
+		var avanzo := int(pa.get("avanzo", 3))
+		out["regole_brevi_en"] = "Roll the die and move along the path: the space you land on does what it says. The first to reach the end wins." if _percorso() \
+			else "On your turn put a meeple on a space with a free spot: pay what it asks and get what it gives. When you run out of meeples, close the round. After %d rounds the most points wins %s." % [int(pa.get("round", 4)), {0: "(leftover resources do not count)", 3: "(one for every three leftover resources)"}.get(avanzo, "(one for every %d leftover resources)" % avanzo)]
+	return out
 
 ## Le caselle di un contenitore, copiate nello stato con i loro pezzi.
 func _caselle(contenitore: String) -> Array:

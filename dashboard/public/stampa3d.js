@@ -1,8 +1,8 @@
 // M73.2: «Esporta per la stampa 3D» (richiesta 43). Ricette OpenSCAD sul server, controllo di stampabilità, anteprima su canvas.
-import { t as tr, lingua } from './lingua.js';
+import { t as tr, lingua, locale } from './lingua.js';
 import { esc, slugify } from './lib.js';
 
-const lin = () => (lingua() === 'it' ? 0 : 1);   // nomi [it, en] delle ricette: in tedesco l'inglese
+const lin = () => (lingua() === 'it' ? 0 : 1);   // nomi [it, en] delle ricette: nelle altre lingue l'inglese
 const IC = {
   ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   avviso: '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
@@ -10,7 +10,8 @@ const IC = {
   non_controllato: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
 };
 const ic = (s) => `<svg class="s3-ic ${s}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[s]}</svg>`;
-const mm = (x) => String(Math.round(x * 10) / 10).replace('.', lin() ? '.' : ',');
+const virgola = () => !lin() || ['fr', 'es'].includes(lingua());   // separatore dei decimali
+const mm = (x) => String(Math.round(x * 10) / 10).replace('.', virgola() ? ',' : '.');
 
 /** M73.3/M73.4: quanto costa un pezzo e N copie, in casa, col servizio online e in legno. P = strumenti/stampa3d/prezzi.json. */
 export function stima(volCm3, P, tecnologia, copie) {
@@ -93,7 +94,7 @@ export async function dialogStampa3D(D) {
     return `${tAnnulla > Date.now() ? `<button type="button" class="btn small ghost" data-annulla>${tr('s3.annulla')}</button>` : ''}<span class="spacer"></span><button class="btn ghost" data-chiudi>${tr('s3.chiudi')}</button>
       <a class="btn ${grave ? '' : 'ink'}${esito ? '' : ' disabled'}" data-scarica href="${esito ? `/api/stampa3d/scarica?ricetta=${ric.id}&formato=${formato}&nome=${encodeURIComponent(nomeFile())}&v=${encodeURIComponent(JSON.stringify(valori))}` : '#'}" download>${grave ? tr('s3.scarica_lo_stesso') : tr('s3.scarica', { f: formato.toUpperCase() })}</a>`;
   };
-  const num = (x, cifre = 2) => new Intl.NumberFormat(lin() ? 'en-US' : 'it-IT', { minimumFractionDigits: cifre, maximumFractionDigits: cifre, useGrouping: 'always' }).format(x);
+  const num = (x, cifre = 2) => new Intl.NumberFormat(['fr', 'es'].includes(lingua()) ? locale() : lin() ? 'en-US' : 'it-IT', { minimumFractionDigits: cifre, maximumFractionDigits: cifre, useGrouping: 'always' }).format(x);
   const euro = (x) => `${num(x)} €`;
   const valore = (tot, n) => `${euro(tot)} · ${euro(tot / n)}/${tr('s3.c.pz')}`;
   const costi = () => {
@@ -109,7 +110,7 @@ export async function dialogStampa3D(D) {
       </tbody></table>
       ${perCopia > 1 ? `<p class="muted">${tr(ric.legno ? 's3.c.per_copia' : 's3.c.per_copia_casa', { n: perCopia, casa: percopia(s.casa), legno: percopia(s.legno) })}</p>` : ''}
       <p class="s3-consiglio">${s.meglio_legno && ric.legno ? tr('s3.c.meglio_legno', { n: num(n, 0) }) : n >= 100 ? tr('s3.c.meglio_servizio') : tr('s3.c.meglio_casa')}</p>
-      <details class="s3-ipotesi"><summary>${tr('s3.c.ipotesi_n', { n: ipotesi.length })}</summary><ul>${ipotesi.map(([, x]) => `<li><span>${esc(x.nome)}</span><span class="mono">${esc(String(x.valore).replace('.', lin() ? '.' : ','))} ${esc(x.unita)}</span><span class="s3-pillola ${x.stato === 'verificato' ? 'ok' : ''}">${tr(x.stato === 'verificato' ? 's3.c.verificato' : 's3.c.stima')}</span><small class="muted">${esc(x.nota || '')}</small></li>`).join('')}</ul></details>
+      <details class="s3-ipotesi"><summary>${tr('s3.c.ipotesi_n', { n: ipotesi.length })}</summary><ul>${ipotesi.map(([, x]) => `<li><span>${esc(x.nome)}</span><span class="mono">${esc(String(x.valore).replace('.', virgola() ? ',' : '.'))} ${esc(x.unita)}</span><span class="s3-pillola ${x.stato === 'verificato' ? 'ok' : ''}">${tr(x.stato === 'verificato' ? 's3.c.verificato' : 's3.c.stima')}</span><small class="muted">${esc(x.nota || '')}</small></li>`).join('')}</ul></details>
       <p class="hint">${tr('s3.c.preventivo')}</p>`;
   };
   /** Dopo un controllo cambiano solo lista, misure, anteprima e piede: i campi restano dove sono, col focus. */

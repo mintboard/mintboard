@@ -16,9 +16,9 @@ const SETTORI := [{"testo": "Posta 1", "posta": 1}, {"testo": "Posta 2", "posta"
 	{"testo": "Posta 1", "posta": 1}, {"testo": "Posta 3", "posta": 3}, {"testo": "Posta 2", "posta": 2}]
 
 func info() -> Dictionary:
-	return {"nome": "Poker con la ruota", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Poker a 5 carte con le fiches: la ruota della fortuna decide la posta di ogni mano.",
-		"regole_brevi": "Ognuno parte con 20 fiches. Si giocano 6 mani.\nA ogni mano il mazziere gira la ruota: decide quante fiches mette ognuno nel piatto (o aggiunge un bonus dal banco).\nCambio: clicchi fino a 3 carte da scartare, poi Cambia (o Servito per tenerle tutte).\nPuntate: passi o punti 2 fiches; dopo una puntata vedi (paghi anche tu) o lasci (perdi quello che hai messo).\nAl confronto vince la combinazione più alta: carta alta, coppia, doppia coppia, tris, scala, colore, full, poker, scala colore.\nVince chi ha più fiches dopo 6 mani."}
+	return {"nome_en": "Wheel Poker", "nome": "Poker con la ruota", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Five-card poker with chips: the wheel of fortune sets the stakes of every hand.", "descrizione": "Poker a 5 carte con le fiches: la ruota della fortuna decide la posta di ogni mano.",
+		"regole_brevi_en": "Everyone starts with 20 chips. You play 6 hands.\nEach hand the dealer spins the wheel: it decides how many chips everyone puts in the pot (or adds a bonus from the bank).\nDraw: click up to 3 cards to discard, then Change (or Stand pat to keep them all).\nBetting: check or bet 2 chips; after a bet you call (you pay too) or fold (you lose what you put in).\nAt the showdown the best hand wins: high card, pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.\nMost chips after 6 hands wins.", "regole_brevi": "Ognuno parte con 20 fiches. Si giocano 6 mani.\nA ogni mano il mazziere gira la ruota: decide quante fiches mette ognuno nel piatto (o aggiunge un bonus dal banco).\nCambio: clicchi fino a 3 carte da scartare, poi Cambia (o Servito per tenerle tutte).\nPuntate: passi o punti 2 fiches; dopo una puntata vedi (paghi anche tu) o lasci (perdi quello che hai messo).\nAl confronto vince la combinazione più alta: carta alta, coppia, doppia coppia, tris, scala, colore, full, poker, scala colore.\nVince chi ha più fiches dopo 6 mani."}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
 	var n := giocatori.size()
@@ -241,3 +241,55 @@ func determinizza(stato: Dictionary, g: int, rng: RandomNumberGenerator) -> Dict
 
 func riepilogo(stato: Dictionary, g: int) -> Array:
 	return [{"testo": "Mano", "valore": "%d di %d" % [mini(int(stato.mano_n), MANI), MANI]}, {"testo": "Mazziere", "valore": str(stato.giocatori[int(stato.mazziere)].nome)}]
+
+func inglese() -> Dictionary:
+	return {
+		"Cuori": "Hearts",
+		"Quadri": "Diamonds",
+		"Fiori": "Clubs",
+		"Picche": "Spades",
+		"Carta alta": "High card",
+		"Coppia": "Pair",
+		"Doppia coppia": "Two pair",
+		"Tris": "Three of a kind",
+		"Scala": "Straight",
+		"Colore": "Flush",
+		"Full": "Full house",
+		"Poker": "Four of a kind",
+		"Scala colore": "Straight flush",
+		"Posta 1": "Stake 1",
+		"Posta 2": "Stake 2",
+		"Bonus +4": "Bonus +4",
+		"Posta 3": "Stake 3",
+		"Poker con la ruota": "Wheel Poker",
+		"Mano 1: %s gira la ruota.": "Hand 1: the wheel goes to %s.",
+		"Gira la ruota": "Spin the wheel",
+		"Scarta %s di %s": "Discard the %s of %s",
+		"Servito": "Stand pat",
+		"Passa": "Check",
+		"Punta %d": "Bet %d",
+		"Vedi (%d)": "Call (%d)",
+		"Lascia": "Fold",
+		"La ruota dice %s: nel piatto %d fiches.": "The wheel says %s: %d chips in the pot.",
+		"è servito": "stands pat",
+		"cambia %d carte": "changes %d cards",
+		"%s passa.": "%s checks.",
+		"%s punta %d.": "%s bets %d.",
+		"%s vede.": "%s calls.",
+		"%s lascia.": "%s folds.",
+		"gli altri hanno lasciato": "the others folded",
+		"%s vince %d fiches (%s)": "%s wins %d chips (%s)",
+		"Fine della partita.": "End of the game.",
+		"Mano %d: %s gira la ruota.": "Hand %d: the wheel goes to %s.",
+		"Mano": "Hand",
+		"%d di %d": "%d of %d",
+		"Mazziere": "Dealer",
+		"Ruota della fortuna": "Wheel of fortune",
+		"Piatto": "Pot",
+		"Da cambiare": "To change",
+		"Fiches": "Chips",
+		"Cambia %d carta": "Change %d card",
+		"Cambia %d carte": "Change %d cards",
+		"%s è servito.": "%s stands pat.",
+		"%s cambia %d carte.": "%s changes %d cards.",
+	}

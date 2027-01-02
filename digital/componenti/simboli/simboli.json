@@ -1,14 +1,113 @@
-{"voci":[
-{"id":"pesca","nome":"Pesca","sinonimi":["pescare","draw"]},
-{"id":"scarta","nome":"Scarta","sinonimi":["scartare","discard"]},
-{"id":"gira","nome":"Gira","sinonimi":["girare","flip"]},
-{"id":"scambia","nome":"Scambia","sinonimi":["scambiare","swap"]},
-{"id":"ruota","nome":"Ruota","sinonimi":["ruotare","tap","esaurisci"]},
-{"id":"ripeti","nome":"Ripeti","sinonimi":["ripetere","di nuovo"]},
-{"id":"blocca","nome":"Blocca","sinonimi":["bloccare","lucchetto"]},
-{"id":"sblocca","nome":"Sblocca","sinonimi":["sbloccare"]},
-{"id":"guarda","nome":"Guarda","sinonimi":["guardare","rivela","occhio"]},
-{"id":"mescola","nome":"Mescola","sinonimi":["mescolare","shuffle"]},
-{"id":"aggiungi","nome":"Aggiungi","sinonimi":["più","+1"]},
-{"id":"rimuovi","nome":"Rimuovi","sinonimi":["meno","-1"]}
-]}
+{
+ "voci": [
+  {
+   "id": "pesca",
+   "nome": "Pesca",
+   "nome_en": "Draw",
+   "sinonimi": [
+    "pescare",
+    "draw"
+   ]
+  },
+  {
+   "id": "scarta",
+   "nome": "Scarta",
+   "nome_en": "Discard",
+   "sinonimi": [
+    "scartare",
+    "discard"
+   ]
+  },
+  {
+   "id": "gira",
+   "nome": "Gira",
+   "nome_en": "Flip",
+   "sinonimi": [
+    "girare",
+    "flip"
+   ]
+  },
+  {
+   "id": "scambia",
+   "nome": "Scambia",
+   "nome_en": "Swap",
+   "sinonimi": [
+    "scambiare",
+    "swap"
+   ]
+  },
+  {
+   "id": "ruota",
+   "nome": "Ruota",
+   "nome_en": "Rotate",
+   "sinonimi": [
+    "ruotare",
+    "tap",
+    "esaurisci"
+   ]
+  },
+  {
+   "id": "ripeti",
+   "nome": "Ripeti",
+   "nome_en": "Repeat",
+   "sinonimi": [
+    "ripetere",
+    "di nuovo"
+   ]
+  },
+  {
+   "id": "blocca",
+   "nome": "Blocca",
+   "nome_en": "Lock",
+   "sinonimi": [
+    "bloccare",
+    "lucchetto"
+   ]
+  },
+  {
+   "id": "sblocca",
+   "nome": "Sblocca",
+   "nome_en": "Unlock",
+   "sinonimi": [
+    "sbloccare"
+   ]
+  },
+  {
+   "id": "guarda",
+   "nome": "Guarda",
+   "nome_en": "Look",
+   "sinonimi": [
+    "guardare",
+    "rivela",
+    "occhio"
+   ]
+  },
+  {
+   "id": "mescola",
+   "nome": "Mescola",
+   "nome_en": "Shuffle",
+   "sinonimi": [
+    "mescolare",
+    "shuffle"
+   ]
+  },
+  {
+   "id": "aggiungi",
+   "nome": "Aggiungi",
+   "nome_en": "Add",
+   "sinonimi": [
+    "più",
+    "+1"
+   ]
+  },
+  {
+   "id": "rimuovi",
+   "nome": "Rimuovi",
+   "nome_en": "Remove",
+   "sinonimi": [
+    "meno",
+    "-1"
+   ]
+  }
+ ]
+}

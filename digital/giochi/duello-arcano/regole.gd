@@ -23,9 +23,9 @@ const MAX_TURNI := 40
 
 func info() -> Dictionary:
 	return {
-		"nome": "Duello arcano", "giocatori": {"min": 2, "max": 2},
-		"descrizione": "Terre, mana e creature: tappa al momento giusto e porta l'avversario a zero vite.",
-		"regole_brevi": "A inizio turno le tue carte si stappano e peschi.\nGioca una terra a turno; tappala per avere un mana del suo colore (il mana non speso si perde a fine turno).\nCol mana lanci creature. L'Arciere si tappa per 1 danno, il Piromante si tappa e spende un rosso per 2 danni.\nAttaccare tappa la creatura; la creatura stappata più forte dell'altro para.\nVince chi porta l'altro a 0 vite.",
+		"nome_en": "Arcane Duel", "nome": "Duello arcano", "giocatori": {"min": 2, "max": 2},
+		"descrizione_en": "Lands, mana and creatures: tap at the right moment and bring your opponent to zero life.", "descrizione": "Terre, mana e creature: tappa al momento giusto e porta l'avversario a zero vite.",
+		"regole_brevi_en": "At the start of your turn your cards untap and you draw.\nPlay one land per turn; tap it to get one mana of its colour (unspent mana is lost at the end of the turn).\nWith mana you cast creatures. The Archer taps for 1 damage, the Pyromancer taps and spends one red for 2 damage.\nAttacking taps the creature; the other player's strongest untapped creature blocks.\nBring the other player to 0 life to win.", "regole_brevi": "A inizio turno le tue carte si stappano e peschi.\nGioca una terra a turno; tappala per avere un mana del suo colore (il mana non speso si perde a fine turno).\nCol mana lanci creature. L'Arciere si tappa per 1 danno, il Piromante si tappa e spende un rosso per 2 danni.\nAttaccare tappa la creatura; la creatura stappata più forte dell'altro para.\nVince chi porta l'altro a 0 vite.",
 	}
 
 func _carta(nome: String) -> Dictionary:
@@ -201,3 +201,43 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 func riepilogo(s: Dictionary, g: int) -> Array:
 	var pool := riserva(s, g)
 	return [{"testo": "La tua riserva", "valore": " ".join(pool.keys().map(func(k): return "%s×%d" % [k, int(pool[k])])) if not pool.is_empty() else "vuota"}, {"testo": "Turno", "valore": str(int(s.turni) + 1)}]
+
+func inglese() -> Dictionary:
+	return {
+		"Tappa: 1 danno": "Tap: 1 damage",
+		"Tappa + R: 2 danni": "Tap + R: 2 damage",
+		"Duello arcano": "Arcane Duel",
+		"Il duello comincia: 20 vite a testa.": "The duel begins: 20 lives each.",
+		"Gioca %s": "Play %s",
+		"Lancia %s": "Cast %s",
+		"Tappa %s (+1 %s)": "Tap %s (+1 %s)",
+		"Attacca con %s": "Attack with %s",
+		"Fine turno": "End turn",
+		"%s gioca %s.": "%s plays %s.",
+		"%s lancia %s.": "%s casts %s.",
+		"%s tappa %s per un mana %s.": "%s taps %s for one %s mana.",
+		"%s attiva %s: %d danni.": "%s activates %s: %d damage.",
+		"%s attacca con %s: %d danni.": "%s attacks with %s: %d damage.",
+		"%s attacca con %s, para %s.": "%s attacks with %s, blocked by %s.",
+		"%s vince il duello.": "%s wins the duel.",
+		"Il duello finisce.": "The duel ends.",
+		"mana %s": "mana %s",
+		"mana ": "mana ",
+		"La tua riserva": "Your pool",
+		"Turno": "Turn",
+		"Foresta": "Forest",
+		"Montagna": "Mountain",
+		"Lupo": "Wolf",
+		"Orso": "Bear",
+		"Arciere": "Archer",
+		"Piromante": "Pyromancer",
+		"Goblin": "Goblin",
+		"In gioco, avversario": "In play, opponent",
+		"In gioco, tu": "In play, you",
+		"La tua mano": "Your hand",
+		"Vite": "Lives",
+		"vuota": "empty",
+		"rosso": "red",
+		"verde": "green",
+		"campo": "field",
+	}

@@ -19,9 +19,9 @@ const LUOGHI := [
 
 func info() -> Dictionary:
 	return {
-		"nome": "La dispensa", "giocatori": {"min": 1, "max": 4},
-		"descrizione": "Raccogli, trasforma e metti da parte: al raccolto la famiglia deve mangiare.",
-		"regole_brevi": "Ogni round mandi i tuoi familiari nei luoghi, uno alla volta (ogni luogo accoglie una sola persona).\nBosco, Campo, Pascolo e Lago accumulano risorse ogni round: più si aspetta, più ricchi sono.\nForno, Mercato, Recinto e Stanza trasformano le risorse. Una stanza in più ti dà un familiare in più dal round dopo.\nDopo i round 4, 6 e 8 ogni familiare mangia 2 cibo: per ogni cibo che manca perdi 2 punti. Le pecore oltre i recinti (2 per recinto, 1 senza) scappano.\nPunti finali: 3 per familiare, 1 per pecora, 1 ogni 2 grano, meno le penalità.",
+		"nome_en": "The Pantry", "nome": "La dispensa", "giocatori": {"min": 1, "max": 4},
+		"descrizione_en": "Gather, transform and put aside: at harvest the family has to eat.", "descrizione": "Raccogli, trasforma e metti da parte: al raccolto la famiglia deve mangiare.",
+		"regole_brevi_en": "Each round you send your family members to the places, one at a time (each place takes only one person).\nForest, Field, Pasture and Lake pile up resources every round: the longer you wait, the richer they get.\nOven, Market, Fence and Room transform resources. An extra room gives you one more family member from the next round.\nAfter rounds 4, 6 and 8 each family member eats 2 food: for each food missing you lose 2 points. Sheep beyond your pens (2 per pen, 1 without) run away.\nFinal points: 3 per family member, 1 per sheep, 1 for every 2 grain, minus penalties.", "regole_brevi": "Ogni round mandi i tuoi familiari nei luoghi, uno alla volta (ogni luogo accoglie una sola persona).\nBosco, Campo, Pascolo e Lago accumulano risorse ogni round: più si aspetta, più ricchi sono.\nForno, Mercato, Recinto e Stanza trasformano le risorse. Una stanza in più ti dà un familiare in più dal round dopo.\nDopo i round 4, 6 e 8 ogni familiare mangia 2 cibo: per ogni cibo che manca perdi 2 punti. Le pecore oltre i recinti (2 per recinto, 1 senza) scappano.\nPunti finali: 3 per familiare, 1 per pecora, 1 ogni 2 grano, meno le penalità.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -146,3 +146,37 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 	var prossimo := RACCOLTI.filter(func(x): return x >= int(s.round))
 	v["round_di"] = "%d di %d · raccolto al %s" % [int(s.round), ROUND, str(prossimo[0]) if prossimo.size() else "-"]
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"Bosco": "Forest",
+		"Campo": "Field",
+		"Pascolo": "Pasture",
+		"Lago": "Lake",
+		"Forno": "Oven",
+		"ogni grano → 2 cibo": "each grain → 2 food",
+		"Recinto": "Fence",
+		"2 legna → recinto (2 pecore in più)": "2 wood → pen (2 more sheep)",
+		"Stanza": "Room",
+		"5 legna → un familiare in più": "5 wood → one more family member",
+		"Mercato": "Market",
+		"1 pecora → 3 cibo": "1 sheep → 3 food",
+		"La dispensa": "The Pantry",
+		"Familiare a %s": "Family member to %s",
+		"Passa": "Pass",
+		"%s va a %s.": "%s goes to %s.",
+		"Raccolto: a %s mancano %d cibo (-%d punti).": "Harvest: %s, %d food missing (-%d points).",
+		"Raccolto del round %d.": "Harvest of round %d.",
+		"Fine dell'anno.": "End of the year.",
+		"famiglia %d · recinti %d · penalità %d": "family %d · pens %d · penalties %d",
+		"%d di %d · raccolto al %s": "%d of %d · harvest in round %s",
+		"Round": "Round",
+		"Legna": "Wood",
+		"Grano": "Grain",
+		"Pecore": "Sheep",
+		"Cibo": "Food",
+		"pecore": "sheep",
+		"cibo": "food",
+		"legna": "wood",
+		"grano": "grain",
+	}

@@ -12,9 +12,9 @@ const ROUND := 10
 
 func info() -> Dictionary:
 	return {
-		"nome": "Vetrate", "giocatori": {"min": 1, "max": 4},
-		"descrizione": "Prendi vetri colorati dal mercato e componi la tua vetrata senza mai accostare due colori uguali.",
-		"regole_brevi": "Al tuo turno prendi un vetro dal mercato e mettilo nella tua vetrata (trascinalo sulla casella).\nMai accanto, in orizzontale o in verticale, a un vetro dello stesso colore.\nIl primo vetro va sul bordo; gli altri devono toccare un vetro già messo, anche in diagonale.\nSe non puoi mettere nessun vetro passi. Quando nel mercato resta un vetro, il round finisce e il mercato si riempie dal sacchetto.\nPunti: 1 per vetro, 5 per ogni riga piena senza colori ripetuti, 4 per ogni colonna piena senza ripetuti. Dieci round.",
+		"nome_en": "Stained Glass", "nome": "Vetrate", "giocatori": {"min": 1, "max": 4},
+		"descrizione_en": "Take coloured glass from the market and build your window without ever putting two equal colours side by side.", "descrizione": "Prendi vetri colorati dal mercato e componi la tua vetrata senza mai accostare due colori uguali.",
+		"regole_brevi_en": "On your turn take a piece of glass from the market and put it in your window (drag it onto the space).\nNever next to glass of the same colour, horizontally or vertically.\nThe first piece goes on the edge; the others must touch a piece already placed, even diagonally.\nIf you cannot place any glass, you pass. When one piece is left in the market, the round ends and the market is refilled from the bag.\nPoints: 1 per piece, 5 for each full row with no repeated colours, 4 for each full column with no repeats. Ten rounds.", "regole_brevi": "Al tuo turno prendi un vetro dal mercato e mettilo nella tua vetrata (trascinalo sulla casella).\nMai accanto, in orizzontale o in verticale, a un vetro dello stesso colore.\nIl primo vetro va sul bordo; gli altri devono toccare un vetro già messo, anche in diagonale.\nSe non puoi mettere nessun vetro passi. Quando nel mercato resta un vetro, il round finisce e il mercato si riempie dal sacchetto.\nPunti: 1 per vetro, 5 per ogni riga piena senza colori ripetuti, 4 per ogni colonna piena senza ripetuti. Dieci round.",
 	}
 
 static func vetro(c: String) -> Dictionary:
@@ -143,3 +143,25 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 	var c := s.duplicate(true)
 	mescola(c.sacco, rng)
 	return c
+
+func inglese() -> Dictionary:
+	return {
+		"Vetrate": "Stained Glass",
+		"Vetro %s in %d,%d": "%s glass in %d,%d",
+		"Passa (nessun vetro si può mettere)": "Pass (no glass can be placed)",
+		"%s passa.": "%s passes.",
+		"%s mette un vetro %s.": "%s places a piece of glass: %s.",
+		"Fine: si contano le vetrate.": "The end: windows are counted.",
+		"Round %d.": "Round %d.",
+		"%d vetri": "%d pieces of glass",
+		"%d di %d": "%d of %d",
+		"Vetri": "Glass",
+		"Mercato: trascina un vetro nella tua vetrata": "Market: drag a piece of glass to your window",
+		"La tua vetrata": "Your window",
+		"Round": "Round",
+		"rosso": "red",
+		"blu": "blue",
+		"verde": "green",
+		"giallo": "yellow",
+		"viola": "purple",
+	}

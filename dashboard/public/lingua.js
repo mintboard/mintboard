@@ -1,10 +1,9 @@
-// M61.1: la lingua dell'interfaccia. Italiano di default, inglese o tedesco dal selettore nelle Impostazioni (localStorage reiner.lingua).
-// Le parole seguono contesto/glossario-en.md e contesto/glossario-de.md. Ogni voce di T è [italiano, inglese]; il tedesco sta in
-// lingua-de.js con le stesse chiavi: il self-check vuole tutte e tre, e se il tedesco manca si mostra l'inglese, mai l'italiano.
-import { DE } from './lingua-de.js';
-
-export const LINGUE = [['it', 'Italiano'], ['en', 'English'], ['de', 'Deutsch']];
-export const lingua = () => { const l = globalThis.localStorage?.getItem('reiner.lingua'); return l === 'en' || l === 'de' ? l : 'it'; };   // in Node (self-check) vale l'italiano
+// M61.1: la lingua dell'interfaccia. Italiano di default; le altre dal selettore nelle Impostazioni (localStorage reiner.lingua).
+// Le parole seguono contesto/glossario-{en,de,fr,es}.md. Ogni voce di T è [italiano, inglese]; tedesco, francese e spagnolo stanno in
+// lingua-{de,fr,es}.js con le stesse chiavi: il self-check le vuole tutte, e se una voce manca si mostra l'inglese, mai l'italiano.
+// La versione da scaricare è solo in inglese (proprietario, 2027-01-02): i blocchi solo-online non ci arrivano.
+export const LINGUE = [['en', 'English']], lingua = () => 'en', DIZ = {};
+export const carica = async () => {};
 
 export const T = {
   'impostazioni': ['Impostazioni', 'Settings'],
@@ -1319,7 +1318,7 @@ export const T = {
   // M59/M70 Crea link e I miei link (link.js): l'interfaccia; il messaggio per l'editore segue la lingua del link
   'lk.titolo': ['Link per un editore', 'Link for a publisher'],
   'lk.crea_per_editore': ['Crea link per un editore', 'Create link for a publisher'],
-  'lk.intro': ['Chi apre il link prova questa versione del gioco nel browser, senza installare nulla e senza account. Se poi modifichi il gioco, il link resta su questa versione.', 'Whoever opens the link plays this version of the game in the browser, with nothing to install and no account. If you change the game later, the link stays on this version.'],
+  'lk.intro': ['Chi apre il link prova il gioco nel browser, senza installare nulla e senza account.', 'Whoever opens the link plays the game in the browser, with nothing to install and no account.'],
   'lk.gioco': ['Gioco', 'Game'],
   'lk.per_chi': ['Per chi è', "Who it's for"],
   'lk.per_chi_ph': ['Nome o casa editrice', 'Name or publisher'],
@@ -1327,8 +1326,10 @@ export const T = {
   'lk.lingua_pagina': ['Lingua della pagina', 'Page language'],
   'lk.automatica': ['Automatica', 'Automatic'],
   'lk.proteggi': ['Proteggi con una password', 'Protect with a password'],
-  'lk.versione': ['Versione del {d}', 'Version of {d}'],
-  'lk.versione_min': ['versione del {d}', 'version of {d}'],
+  'lk.versione': ['Il link segue il gioco: quando lo cambi, chi lo apre trova la versione nuova.', 'The link follows your game: when you change it, whoever opens it gets the new version.'],
+  'lk.versione_min': ['segue il gioco', 'follows the game'],
+  'lk.fermo_pw': ['Fermo alla versione di prima: imposta di nuovo la password per aggiornarlo.', 'Stuck on an earlier version: set the password again to update it.'],
+  'lk.fermo': ['Non aggiornato: l’ultima preparazione del gioco non è riuscita. Chi lo apre trova la versione di prima.', 'Not updated: the last build of the game failed. Whoever opens it gets the earlier version.'],
   'di.inglese_cr': ['traduzione in inglese: {n}', 'English translation: {n}'],
   'dig.preparo_web': ['Preparo la versione che si gioca qui: compare da sola tra poco.', 'I am preparing the version you play here: it will appear by itself shortly.'],
   'imp.completa_corso': ['Puoi già giocare. Intanto faccio altre partite di controllo: se trovo errori ti avviso qui.', 'You can play now. Meanwhile I am running more test games: if I find errors, I will tell you here.'],
@@ -1402,6 +1403,7 @@ export const T = {
   'lk.partite': ['Partite', 'Games'],
   'lk.minuti': ['Minuti', 'Minutes'],
   'lk.dove_fermato': ['Dove si è fermato', 'Where they stopped'],
+  'lk.statistiche': ['Statistiche', 'Statistics'],
   'lk.stato': ['Stato', 'Status'],
   'lk.azioni': ['Azioni', 'Actions'],
   'lk.attivo': ['Attivo', 'Active'],
@@ -2900,7 +2902,7 @@ export const T = {
   "x.lib.punti": ["{s}{n} punti", "{s}{n} points"],
   "x.lib.del_percorso": ["{f} {n} del percorso", "{f} {n} on the path"],
   "x.lib.senza_nome": ["{f} senza nome", "unnamed {f}"],
-  "x.lib.senza_azione": ["«{x}» senza azione", "„{x}“ has no action"],
+  "x.lib.senza_azione": ["«{x}» senza azione", "“{x}” has no action"],
   "x.lib.tratta_capo": ["Una tratta ha un capo eliminato", "A route has a deleted end"],
   "x.lib.solo_percorso": ["«{x}»: {e} funziona solo in un percorso", "“{x}”: {e} only works on a path"],
   "x.lib.quantita_vuota": ["«{x}»: quantità vuota", "“{x}”: empty amount"],
@@ -3281,12 +3283,62 @@ export const T = {
   "x.index.navigazione": ["Navigazione", "Navigation"],
   "x.caselle.province_min": ["province", "provinces"],
   "x.caselle.zone_min": ["zone", "areas"],
+  // M82.3: pubblicare nel catalogo
+  'cat.pubblicazione': ["Pubblicazione", "Publishing"],
+  'cat.dati': ["Dati per il catalogo", "Catalogue details"],
+  'cat.nome': ["Nome del gioco", "Game name"],
+  'cat.autore': ["Autore mostrato", "Author shown"],
+  'cat.descrizione': ["Descrizione breve (da 20 a 300 caratteri)", "Short description (20 to 300 characters)"],
+  'cat.min': ["Giocatori, minimo", "Players, minimum"],
+  'cat.max': ["Giocatori, massimo", "Players, maximum"],
+  'cat.durata': ["Durata (minuti)", "Playing time (minutes)"],
+  'cat.eta': ["Età minima", "Minimum age"],
+  'cat.lingue': ["Lingue del gioco", "Languages of the game"],
+  'cat.lingua_it': ["Italiano", "Italian"],
+  'cat.lingua_en': ["Inglese", "English"],
+  'cat.lingua_de': ["Tedesco", "German"],
+  'cat.lingua_fr': ["Francese", "French"],
+  'cat.lingua_es': ["Spagnolo", "Spanish"],
+  'cat.lingua_ind': ["Senza testi", "No text"],
+  'cat.meccaniche': ["Meccaniche (al massimo 8)", "Mechanics (up to 8)"],
+  'cat.cerca': ["Cerca una meccanica", "Search mechanics"],
+  'cat.copertina': ["Cambia copertina", "Change cover"],
+  'cat.togli_schermata': ["Togli la schermata caricata {n}", "Remove uploaded screenshot {n}"],
+  'cat.conferma_togli': ["Cancellare questa schermata?", "Delete this screenshot?"],
+  'cat.salva': ["Salva i dati", "Save details"],
+  'cat.salvato': ["Dati salvati", "Details saved"],
+  'cat.pubblica': ["Pubblica", "Publish"],
+  'cat.aggiorna': ["Aggiorna", "Update"],
+  'cat.ritira': ["Ritira", "Withdraw"],
+  'cat.attendi': ["Attendi…", "Please wait…"],
+  'cat.preparo': ["Preparo il gioco e le immagini: può volerci un minuto.", "Preparing the game and images: it can take a minute."],
+  'cat.pubblicato': ["Il gioco è nel catalogo", "The game is in the catalogue"],
+  'cat.conto': ["{n} di {m} pubblicati", "{n} of {m} published"],
+  'cat.online': ["Nel catalogo", "In the catalogue"],
+  'cat.nascosto': ["Nascosto: il piano non ha più posto", "Hidden: your plan has no room for it"],
+  'cat.aggiornato': ["ultimo aggiornamento {data}", "last update {data}"],
+  'cat.apri': ["Apri la pagina pubblica", "Open the public page"],
+  'cat.in_arrivo': ["In arrivo: la pubblicazione nel catalogo non è ancora aperta al tuo account.", "Coming soon: publishing to the catalogue is not open to your account yet."],
+  'cat.scegli': ["Il tuo piano è sceso: prima scegli quali giochi togliere dal catalogo.", "Your plan went down: first choose which games to remove from the catalogue."],
+  'cat.senza_piano': ["Il tuo piano non include giochi nel catalogo.", "Your plan has no catalogue games."],
+  'cat.pieno': ["Hai usato tutti i posti: ritira un gioco per pubblicarne un altro.", "All places are used: withdraw a game to publish another."],
+  'cat.piani': ["Vedi i piani", "See plans"],
+  'cat.conferma_ritira': ["Togliere «{nome}» dal catalogo? Il gioco resta nel tuo studio.", "Remove “{nome}” from the catalogue? The game stays in your studio."],
+  'cat.gioca': ["Gioca", "Play"],
 };
+// nella versione da scaricare niente promesse di link o di gioco a distanza
+T['ia.sottotitolo'][1] = "Train the AIs of your games: you play, they learn.";
+T['ia.salvato_gioco'][1] = "Saved in the game: the Digital version already uses the new AIs.";
+T['x.app.dg_desc'][1] = "The video game of your board game: rules enforced by the computer, and games against the AI or with friends at the same screen. You build it by talking with the co-designer and watch it grow next to the chat.";
+T['x.app.servono_modelli'][1] = "To play it in here you need the Godot export templates (Editor → Manage Export Templates).";
+T['x.app.st_online'][1] = "Ready in the browser";
+T['imp.anthropic.info'][1] = "Not needed: on your computer the chat uses Claude Code.";
+T['imp.account.info'][1] = "No login needed: everything stays on this computer.";
 
 /** Il testo della chiave nella lingua scelta; {nome} si riempie da v. Una chiave senza voce torna com'è, così si vede. */
 export function t(k, v = {}) {
   const r = T[k];
-  const l = lingua(), s = r ? (l === 'de' && DE[k]) || (l !== 'it' && r[1]) || r[0] : k;
+  const l = lingua(), s = r ? DIZ[l]?.[k] || (l !== 'it' && r[1]) || r[0] : k;
   return s.replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
 }
 
@@ -3301,13 +3353,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   };
   document.documentElement.lang = lingua();
 }
-/** Numeri nel formato della lingua scelta (1.000 / 1,000 / 1.000). */
-export const locale = () => ({ en: 'en-US', de: 'de-DE' }[lingua()] || 'it-IT');
-/** M61.5: fuori dall'italiano x_en prende il posto di x (se c'è), in profondità; in tedesco prima x_de. Solo per dati che si mostrano, mai per dati che si salvano. */
+/** Numeri e date nel formato della lingua scelta. */
+export const locale = () => ({ en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' }[lingua()] || 'it-IT');
+/** M61.5: fuori dall'italiano x_en prende il posto di x (se c'è), in profondità; nelle altre lingue prima x_de, x_fr o x_es. Solo per dati che si mostrano, mai per dati che si salvano. */
 export const loc = (x) => {
   const l = lingua();
   if (l === 'it') return x;
   if (Array.isArray(x)) return x.map(loc);
   if (!x || typeof x !== 'object') return x;
-  return Object.fromEntries(Object.entries(x).filter(([k]) => !/_(en|de)$/.test(k)).map(([k, v]) => [k, (l === 'de' && x[`${k}_de`]) || x[`${k}_en`] || loc(v)]));
+  return Object.fromEntries(Object.entries(x).filter(([k]) => !/_(en|de|fr|es)$/.test(k)).map(([k, v]) => [k, x[`${k}_${l}`] || x[`${k}_en`] || loc(v)]));
 };
+
+await carica();   // chi importa questo file aspetta il dizionario della lingua scelta

@@ -9,9 +9,9 @@ const CASELLE := {"4": "+3", "9": "ritira", "13": "-4", "17": "+2", "21": "ritir
 
 func info() -> Dictionary:
 	return {
-		"nome": "Corsa delle bestie", "giocatori": {"min": 2, "max": 8},
-		"descrizione": "Tira, avanza, schiva le trappole: il primo che arriva alla 30 vince.",
-		"regole_brevi": "Al tuo turno tira il dado e avanza di tanti passi.\nSulle caselle segnate: +N avanzi ancora, -N torni indietro, ritira tiri ancora.\nHai due scatti: usane uno prima di tirare per aggiungere 2 al risultato.\nChi arriva per primo alla casella 30 vince.\nTasto destro sul dado: cambia il risultato (per provare le situazioni).",
+		"nome_en": "Beast Race", "nome": "Corsa delle bestie", "giocatori": {"min": 2, "max": 8},
+		"descrizione_en": "Roll, move, dodge the traps: the first to reach space 30 wins.", "descrizione": "Tira, avanza, schiva le trappole: il primo che arriva alla 30 vince.",
+		"regole_brevi_en": "On your turn roll the die and move that many steps.\nOn marked spaces: +N moves you further, -N sends you back, reroll lets you roll again.\nYou have two sprints: use one before rolling to add 2 to the result.\nThe first to reach space 30 wins.\nRight-click the die: change the result (to try out situations).", "regole_brevi": "Al tuo turno tira il dado e avanza di tanti passi.\nSulle caselle segnate: +N avanzi ancora, -N torni indietro, ritira tiri ancora.\nHai due scatti: usane uno prima di tirare per aggiungere 2 al risultato.\nChi arriva per primo alla casella 30 vince.\nTasto destro sul dado: cambia il risultato (per provare le situazioni).",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -73,3 +73,17 @@ func valuta(s: Dictionary, g: int) -> float:
 		if i != g:
 			meglio = maxi(meglio, int(s.posizioni[i]))
 	return float(int(s.posizioni[g]) - meglio) + 0.8 * float(s.plance[g].risorse.scatti)
+
+func inglese() -> Dictionary:
+	return {
+		"Corsa delle bestie": "Beast Race",
+		"Tira il dado": "Roll the die",
+		"Scatto e tira (+2)": "Sprint and roll (+2)",
+		"%s tira %d e va alla %d.": "%s rolls %d: to space %d.",
+		"Casella %d: %s tira ancora.": "Space %d: another roll for %s.",
+		"Casella segnata %s: %s finisce alla %d.": "Marked space %s: %s to space %d.",
+		"%s arriva al traguardo!": "%s reaches the finish!",
+		"Clicca il dado per tirare": "Click the die to roll",
+		"Scatti": "Sprints",
+		"ritira": "reroll",
+	}

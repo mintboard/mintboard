@@ -28,9 +28,9 @@ const LAVORATORI := 2
 
 func info() -> Dictionary:
 	return {
-		"nome": "Vendemmia", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Prima ti svegli, prima scegli l'azione: ma chi dorme di più prende un bonus migliore.",
-		"regole_brevi": "Risveglio: a turno metti il gallo su una riga libera. Più in basso è la riga, migliore il bonus, ma giochi più tardi.\nLavoro: nell'ordine delle righe metti un lavoratore alla volta su un'azione libera.\nDopo 5 anni vince chi ha più punti.",
+		"nome_en": "Grape Harvest", "nome": "Vendemmia", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "The earlier you wake up, the earlier you choose: but late sleepers get a better bonus.", "descrizione": "Prima ti svegli, prima scegli l'azione: ma chi dorme di più prende un bonus migliore.",
+		"regole_brevi_en": "Wake-up: in turn put your rooster on a free row. The lower the row, the better the bonus, but the later you play.\nWork: in row order put one worker at a time on a free action.\nAfter 5 years the most points wins.", "regole_brevi": "Risveglio: a turno metti il gallo su una riga libera. Più in basso è la riga, migliore il bonus, ma giochi più tardi.\nLavoro: nell'ordine delle righe metti un lavoratore alla volta su un'azione libera.\nDopo 5 anni vince chi ha più punti.",
 	}
 
 func setup(giocatori: Array, _rng: RandomNumberGenerator) -> Dictionary:
@@ -187,3 +187,48 @@ func vista(s: Dictionary, _g: int) -> Dictionary:
 	for g in s.giocatori.size():
 		v.plance.append({"risorse": {"uva": int(s.uva[g]), "vino": int(s.vino[g]), "lire": int(s.lire[g]), "lavoratori": int(s.lavoratori[g])}, "punti": int(s.punti[g])})
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"nessun bonus": "no bonus",
+		"+1 lira": "+1 lira",
+		"+1 uva": "+1 grape",
+		"+2 lire": "+2 lire",
+		"+1 punto": "+1 point",
+		"+1 uva e +1 lira": "+1 grape and +1 lira",
+		"Vendemmia": "Harvest",
+		"+2 uva": "+2 grapes",
+		"Pigiatura": "Pressing",
+		"2 uva → 1 vino": "2 grapes → 1 wine",
+		"Vendita": "Sale",
+		"1 vino → 3 punti": "1 wine → 3 points",
+		"Mercato": "Market",
+		"Ordine": "Order",
+		"3 lire → 2 punti": "3 lire → 2 points",
+		"Svegliati alla riga %d (%s)": "Wake up on row %d (%s)",
+		"Riposa (il lavoratore torna a casa)": "Rest (the worker goes home)",
+		"%s si sveglia alla riga %d (%s)": "%s wakes up on row %d (%s)",
+		"Si lavora in quest'ordine: %s": "Working order: %s",
+		"%s riposa": "%s rests",
+		"%s manda un lavoratore a %s (%s)": "%s sends a worker to %s (%s)",
+		"La vendemmia è finita: si contano i punti.": "The harvest is over: points are counted.",
+		"Anno %d: ci si sveglia": "Year %d: wake-up time",
+		"Vinificatore": "Winemaker",
+		"Mercante": "Merchant",
+		"Dormiglione": "Late sleeper",
+		"metti il gallo su una riga del risveglio: più in basso, più bonus, ma giochi dopo": "put your rooster on a wake-up row: the lower, the bigger the bonus, but you play later",
+		"manda un lavoratore su un'azione libera": "send a worker to a free action",
+		"Riga %d": "Row %d",
+		"Anno": "Year",
+		"Tracciato del risveglio": "Wake-up track",
+		"Azioni": "Actions",
+		"Uva": "Grapes",
+		"Vino": "Wine",
+		"Lire": "Lire",
+		"Lavoratori": "Workers",
+		"ordine": "Order",
+		"vendemmia": "Harvest",
+		"mercato": "Market",
+		"pigiatura": "Pressing",
+		"vendita": "Sale",
+	}

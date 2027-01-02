@@ -1,5 +1,5 @@
 ---
-nome: Costruttore di motori
+nome: Engine builder
 eta: 25-45
 esperienza: alta
 forza: 0.8
@@ -12,7 +12,7 @@ errori_regole: 0.02
 secondi_per_mossa: 80
 ---
 
-# Costruttore di motori
+# Engine builder
 
-- Stile: investe nei primi turni per un motore di risorse, fa punti tardi, ignora gli avversari.
-- Cosa segnala nel report: se il gioco finisce prima che il motore renda, se costruire conviene sempre.
+- Style: invests in the first turns in a resource engine, scores late, ignores opponents.
+- What they flag in the report: the game ending before the engine pays off, or building always being best.

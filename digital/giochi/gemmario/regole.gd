@@ -10,9 +10,9 @@ const TETTO := 10
 
 func info() -> Dictionary:
 	return {
-		"nome": "Gemmario", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Raccogli gemme, compra carte che ti fanno risparmiare, arriva per primo a 12 punti.",
-		"regole_brevi": "Al tuo turno fai una cosa: prendi 3 gemme di colori diversi, o 2 dello stesso colore se in banca ce ne sono almeno 4, o compra una carta del mercato.\nOgni carta comprata ti dà uno sconto permanente di una gemma del suo colore, e alcune danno punti.\nNon puoi tenere più di 10 gemme.\nQuando qualcuno arriva a 12 punti si finisce il giro: vince chi ha più punti (in parità chi ha meno carte).",
+		"nome_en": "Gem Trove", "nome": "Gemmario", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Collect gems, buy cards that save you gems, be the first to reach 12 points.", "descrizione": "Raccogli gemme, compra carte che ti fanno risparmiare, arriva per primo a 12 punti.",
+		"regole_brevi_en": "On your turn do one thing: take 3 gems of different colours, or 2 of the same colour if the bank has at least 4 of them, or buy a card from the market.\nEach card you buy gives you a permanent discount of one gem of its colour, and some give points.\nYou cannot hold more than 10 gems.\nWhen someone reaches 12 points the round is completed: most points wins (on a tie, fewest cards).", "regole_brevi": "Al tuo turno fai una cosa: prendi 3 gemme di colori diversi, o 2 dello stesso colore se in banca ce ne sono almeno 4, o compra una carta del mercato.\nOgni carta comprata ti dà uno sconto permanente di una gemma del suo colore, e alcune danno punti.\nNon puoi tenere più di 10 gemme.\nQuando qualcuno arriva a 12 punti si finisce il giro: vince chi ha più punti (in parità chi ha meno carte).",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -141,3 +141,33 @@ func valuta(s: Dictionary, g: int) -> float:
 		if i != g:
 			meglio = maxf(meglio, float(p[i]))
 	return float(p[g]) - meglio + 0.4 * float(s.plance[g].carte.size()) + 0.1 * float(s.plance[g].risorse.values().reduce(func(a, b): return a + b, 0))
+
+func inglese() -> Dictionary:
+	return {
+		"Gemmario": "Gem Trove",
+		"Compra %s (%d punti)": "Buy %s (%d points)",
+		"Prendi ": "Take ",
+		"Prendi 2 %s": "Take 2 %s",
+		"Passa": "Pass",
+		"%s prende %s.": "%s takes %s.",
+		"%s compra %s.": "%s buys %s.",
+		"Fine del giro: si contano i punti.": "End of the round: points are counted.",
+		"sconti: ": "discounts: ",
+		"Mercato": "Market",
+		"Banca": "Bank",
+		"Carte": "Cards",
+		"Rubino": "Ruby",
+		"Zaffiro": "Sapphire",
+		"Smeraldo": "Emerald",
+		"Ambra": "Amber",
+		"sconti: %s": "discounts: %s",
+		"rubino": "ruby",
+		"zaffiro": "sapphire",
+		"smeraldo": "emerald",
+		"ambra": "amber",
+		"rubino %d": "ruby %d",
+		"zaffiro %d": "sapphire %d",
+		"smeraldo %d": "emerald %d",
+		"ambra %d": "amber %d",
+		"nessuno": "none",
+	}

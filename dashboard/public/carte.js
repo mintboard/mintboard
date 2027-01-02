@@ -270,7 +270,16 @@ export function stratoSvg(testo, el, pal, pre) {
   return `<svg x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" viewBox="${vb}" preserveAspectRatio="none" overflow="visible">${corpo}</svg>`;
 }
 /** il nome dello strato con i campi della carta: «emblema-{fazione}» → «emblema-mare» */
-export const nomeStrato = (src, d) => String(src || '').replace(/\{(\w+)\}/g, (x, k) => slugify(String(d?.[k] ?? '')));
+export const nomeStrato = (src, d) => String(src || '').replace(/\{(\w+)\}/g, (x, k) => { const v = slugify(String(d?.[k] ?? '')); return (k === 'tipo' && iconeTipo[v]) || v; });
+/** I testi d'esempio dei template fuori dall'italiano (digital/componenti/modelli-en.json). Le fazioni restano: sono le chiavi delle palette. */
+export const traduciEsempi = (x, EN) => typeof x === 'string' ? EN[x] ?? (/ \d+$/.test(x) && EN[x.replace(/ \d+$/, '')] ? EN[x.replace(/ \d+$/, '')] + x.match(/ \d+$/)[0] : x)
+  : Array.isArray(x) ? x.map((v) => traduciEsempi(v, EN))
+  : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'fazione' || k === 'valori' ? v : traduciEsempi(v, EN)])) : x;
+const iconeTipo = {};   // slug inglese del tipo → slug italiano, che è il nome del file dell'icona
+/** Le icone dei tipi si chiamano in italiano: dal nome inglese si torna al file. */
+export const slugTipi = (valori, EN) => Object.fromEntries((valori || []).map((v) => [slugify(EN[v] || EN[v.charAt(0).toUpperCase() + v.slice(1)] || v), slugify(v)]));
+let _en = null;
+const esempiEn = () => (_en ||= lingua() === 'it' ? Promise.resolve({}) : fetch('/componenti/modelli-en.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({})));
 let _modelli = null;
 /** M53.11: i file dei modelli della Collezione (slot, palette, strati e simboli), letti una volta per pagina. */
 /** M58.12: la dettatura del browser (Chrome, Edge); senza, il microfono non compare */
@@ -281,15 +290,17 @@ export function caricaModelli() {
     // M54.7: i 12 della Collezione, poi i modelli dei pacchetti (un modello della Collezione in un pacchetto tiene i suoi esempi)
     const [pk, file] = await Promise.all(['/api/pacchetti', '/api/pacchetti/file'].map((u) => fetch(u).then((x) => (x.ok ? x.json() : null)).catch(() => null)));
     const leggi = (p, json) => { try { return file?.[p] ? (json ? JSON.parse(file[p]) : file[p]) : null; } catch { return null; } };
-    const lista = new Map(COLLEZIONE.map((m) => [m.id, m]));
-    for (const m of (pk?.pacchetti || []).flatMap(modelliPacchetto)) lista.set(m.id, lista.has(m.id) ? { ...m, ...lista.get(m.id) } : m);
+    const EN = await esempiEn(), pacchetti = traduciEsempi(pk?.pacchetti || [], EN);
+    const lista = new Map(traduciEsempi(COLLEZIONE, EN).map((m) => [m.id, m]));
+    for (const m of traduciEsempi(pacchetti.flatMap(modelliPacchetto), EN)) lista.set(m.id, lista.has(m.id) ? { ...m, ...lista.get(m.id) } : m);
     for (const m of lista.values()) {
-      const slot = leggi(`${m.id}/slot.json`, true), palette = leggi(`${m.id}/palette.json`, true);
+      const slot = traduciEsempi(leggi(`${m.id}/slot.json`, true), EN), palette = leggi(`${m.id}/palette.json`, true);
       if (!slot) continue;
+      Object.assign(iconeTipo, slugTipi(slot.icona_tipo?.valori, EN));
       modelli[m.id] = { m, slot, palette };
       for (const n of stratiModello(m, slot, palette)) { const t = leggi(`${n}.svg`); if (t) strati[n] = t; }
     }
-    return { modelli, strati, pacchetti: pk?.pacchetti || [], esistenti: pk?.simboli ? new Set(pk.simboli) : null };
+    return { modelli, strati, pacchetti, EN, esistenti: pk?.simboli ? new Set(pk.simboli) : null };
   })());
 }
 export function misuraTesto(el, t) {
@@ -573,10 +584,10 @@ const scarica = (href, nome) => { const a = Object.assign(document.createElement
 
 /* ---------- librerie D12/D13 ---------- */
 export async function librerie() {
-  const [c, r] = await Promise.all([fetch('/componenti/costi/costi.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({})), fetch('/componenti/risorse/risorse.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
+  const [c, r] = await Promise.all([fetch('/componenti/costi/costi.json').then((x) => (x.ok ? x.json() : {})).then(loc).catch(() => ({})), fetch('/componenti/risorse/risorse.json').then((x) => (x.ok ? x.json() : {})).then(loc).catch(() => ({}))]);
   // M47.2: in ordine alfabetico (a pari nome prima la base, poi gli stili)
   const ordina = (a) => [...a].sort((x, y) => String(x.nome).localeCompare(String(y.nome), 'it') || !!x.stile - !!y.stile || String(x.stile || '').localeCompare(String(y.stile || '')));
-  const s = await fetch('/componenti/simboli/simboli.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
+  const s = await fetch('/componenti/simboli/simboli.json').then((x) => (x.ok ? x.json() : {})).then(loc).catch(() => ({}));
   const corpo = (id) => fetch(`/componenti/simboli/${id}.svg`).then((x) => (x.ok ? x.text() : '')).then((t) => t.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '')).catch(() => '');
   const simboli = Object.fromEntries(await Promise.all((s.voci || []).map(async (v) => [v.id, { ...v, corpo: await corpo(v.id) }])));
   // icone a tema (stesso id, «stile» diverso): l'id resta la generica, la variante è «<id>--<stile>»; senza generica l'id prende la prima variante
@@ -586,10 +597,10 @@ export async function librerie() {
   return { costi, risorse: ordina(r.risorse || []), materiali: (loc(mat).materiali || []).filter((v) => !v.bozza), simboli, ...(({ strati, esistenti }) => ({ strati, esistenti }))(await caricaModelli()) };
 }
 async function tuttiTemplate(api) {
-  const [mazzi, salvati, basi, cornici] = await Promise.all([fetch('/componenti/mazzi/mazzi.json').then((x) => x.json()).catch(() => ({})), api('/api/carte-editor/template').catch(() => ({ template: [] })), api('/api/stili/basi').catch(() => ({ basi: [] })), fetch('/componenti/carte/cornici/cornici.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
+  const [mazzi, salvati, basi, cornici] = await Promise.all([fetch('/componenti/mazzi/mazzi.json').then((x) => x.json()).then(loc).catch(() => ({})), api('/api/carte-editor/template').catch(() => ({ template: [] })), api('/api/stili/basi').catch(() => ({ basi: [] })), fetch('/componenti/carte/cornici/cornici.json').then((x) => (x.ok ? x.json() : {})).then(loc).catch(() => ({}))]);
   const stili = new Set(basi.basi.map((b) => b.id));
   const { modelli } = await caricaModelli();
-  const out = { ...copia(ARCHETIPI), ...Object.fromEntries(Object.values(modelli).map(({ m, slot, palette }) => [`coll-${m.id}`, modelloTemplate(m, slot, palette)])), ...copia(TPL) };
+  const out = { ...traduciEsempi(copia(ARCHETIPI), await esempiEn()), ...Object.fromEntries(Object.values(modelli).map(({ m, slot, palette }) => [`coll-${m.id}`, modelloTemplate(m, slot, palette)])), ...copia(TPL) };
   for (const m of mazzi.mazzi || []) if (stili.has(m.id) && m.base) out[`stile-${m.id}`] = tplStile(m);
   // M47.6: le cornici di carta del catalogo (Magic, Minimale, …), misurate dal motore (strumenti/cornici.gd); un'illustrazione a tutta carta
   // coprirebbe la cornice: lì il riquadro dell'illustrazione non c'è, lo aggiunge il designer
@@ -663,7 +674,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   localStorage.setItem('reiner.asset.progetto', g);   // M51.4: "← Carte" torna nel progetto di questa carta
   const [base, lib, tpl, gj] = await Promise.all([api(`/api/carte-editor?g=${enc(g)}`), librerie(), tuttiTemplate(api), fetch(raw(g, 'gioco.json')).then((r) => r.json()).catch(() => ({}))]);
   lib.tema = typeof gj.tema === 'string' ? gj.tema : '';   // le icone a tema del gioco (iconaCosto)
-  const pkRaw = (await caricaModelli()).pacchetti;   // M54.4: già letti da tuttiTemplate
+  const { pacchetti: pkRaw, EN } = await caricaModelli();   // M54.4: già letti da tuttiTemplate
   const mazzo = { ordine: [], gruppi: [], palette: {}, campi: [], ...base.mazzo };
   lib.campi = mazzo.campi;   // M53.1: i campi personalizzati del mazzo, per disegnare e per {campo}
   const esistente = base.carte.find((c) => c.id === idCarta);
@@ -702,7 +713,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   let modo = sessionStorage.getItem('reiner.carte.modo') || 'design', nuovoCampo = false;   // M57.5: si parte in Design, l'Anteprima è il bottone in alto
   // M57.7: la collezione attiva (le schede in fondo); '' = «Tutte le carte», le carte senza collezione
   const KC = `reiner.carte.coll.${g}`, collDi = (id) => (mazzo.collezioni || []).find((c) => c.id === id);
-  const NOMI_PLUR = lingua() === 'de' ? { carte: ['Karte', 'Karten'], plancia: ['Tableau', 'Tableaus'], tappetino: ['Spielmatte', 'Spielmatten'], segnapunti: ['Punkteleiste', 'Punkteleisten'] } : lingua() === 'en' ? { carte: ['card', 'cards'], plancia: ['player board', 'player boards'], tappetino: ['playmat', 'playmats'], segnapunti: ['score track', 'score tracks'] } : { plancia: ['plancia', 'plance'], tappetino: ['tappetino', 'tappetini'], segnapunti: ['segnapunti', 'segnapunti'] };   // M57.8b: i nomi nella stampa
+  const NOMI_PLUR = lingua() === 'fr' ? { carte: ['carte', 'cartes'], plancia: ['plateau individuel', 'plateaux individuels'], tappetino: ['tapis de jeu', 'tapis de jeu'], segnapunti: ['piste de score', 'pistes de score'] } : lingua() === 'es' ? { carte: ['carta', 'cartas'], plancia: ['tablero individual', 'tableros individuales'], tappetino: ['tapete', 'tapetes'], segnapunti: ['marcador de puntuación', 'marcadores de puntuación'] } : lingua() === 'de' ? { carte: ['Karte', 'Karten'], plancia: ['Tableau', 'Tableaus'], tappetino: ['Spielmatte', 'Spielmatten'], segnapunti: ['Punkteleiste', 'Punkteleisten'] } : lingua() === 'en' ? { carte: ['card', 'cards'], plancia: ['player board', 'player boards'], tappetino: ['playmat', 'playmats'], segnapunti: ['score track', 'score tracks'] } : { plancia: ['plancia', 'plance'], tappetino: ['tappetino', 'tappetini'], segnapunti: ['segnapunti', 'segnapunti'] };   // M57.8b: i nomi nella stampa
   const parola = (n = 1) => (NOMI_PLUR[compDi(collAttiva)] || NOMI_PLUR.carte || ['carta', 'carte'])[n === 1 ? 0 : 1];   // richiesta asset: negli oggetti «carta» diventa il nome del componente
   const compDi = (id) => collDi(id)?.componente || 'carte', oggetto = () => compDi(collAttiva) !== 'carte';   // M57.8b
   const formatoCarte = () => (mazzo.collezioni || []).find((c) => (c.componente || 'carte') === 'carte')?.formato || mazzo.design?.fronti?.find((y) => !y.regola && !y.collezione)?.formato || 'poker';
@@ -782,7 +793,6 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
         <button type="button" class="btn ghost small icon" data-annulla title="${tr('d.annulla_ctrl_z')}" aria-label="${tr('d.annulla')}">${IC('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}</button><button type="button" class="btn ghost small icon" data-ripeti title="${tr('d.ripeti_ctrl_maiusc_z')}" aria-label="${tr('d.ripeti')}">${IC('<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>')}</button></div>
       <span class="spacer"></span>
       <button type="button" class="ce-salvato mono" data-stato-salva data-stato="salvato" data-salvataggi="0" disabled>${tr('d.salvato')}</button>
-      <button type="button" class="btn ghost small" data-condividi aria-haspopup="dialog">${tr('d.condividi')}</button>
       <button type="button" class="btn ink small" data-solo="mazzo" data-menu-top="stampa" aria-haspopup="menu">${tr('d.stampa_ed_esporta')}</button>
       <button type="button" class="btn ink small" data-solo="carta" data-anteprima-top>${tr('d.anteprima')}</button></div>
     <div class="ce-corpo" data-corpo></div>
@@ -852,10 +862,6 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   // M57.5 (richiesta 32 §4): un solo comando per l'Anteprima, questo
   const impostaModo = (m) => { modo = m; sel = null; piu = new Set(); testa(); if (vista === 'carta' && corpo.querySelector('[data-tela]')) { destraPaint(); disegnaTela(); } };
   page.querySelector('[data-anteprima-top]').addEventListener('click', () => impostaModo(modo === 'anteprima' ? 'design' : 'anteprima'));
-  page.querySelector('[data-condividi]').addEventListener('click', (ev) => {
-    const p = menuPop(ev.currentTarget, `<div class="fg-condividi"><b>${tr('x.carte.condividi_di', { g: esc(g) })}</b><p class="hint">${tr('d.chi_ha_il_link_e_fa_parte_del_team_vede_')}</p><div class="row"><input readonly class="mono" value="${esc(location.href)}" aria-label="${tr('d.link')}" data-link><button type="button" class="btn small" data-copia>${tr('d.copia_link')}</button></div><a class="btn ghost small" href="#/team">${tr('d.invita_il_team')}</a></div>`, 340);
-    p.querySelector('[data-copia]').addEventListener('click', () => { navigator.clipboard?.writeText(location.href).then(() => toast(tr('d.link_copiato')), () => p.querySelector('[data-link]').select()); });
-  });
   /* --- M57.7: collezioni (richiesta 30 §1): + Nuova collezione con componente e formato; doppio clic rinomina; tasto destro Rinomina, Duplica, Elimina --- */
   const COMPONENTI = [['carte', tr('d.carte')], ['plancia', tr('d.plance')], ['tappetino', tr('d.tappetini')], ['segnapunti', tr('d.segnapunti')], ['', tr('d.segnalini')], ['', tr('d.dadi')], ['', 'Meeple'], ['', tr('d.schermi')], ['', tr('d.scatole')]];
   const IC_COMP = { plancia: '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10h3v4H7zM14 10h3"/>', tappetino: '<rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 10v4M10 10v4"/>', segnapunti: '<rect x="2" y="9" width="20" height="6" rx="1"/><path d="M7 9v6M12 9v6M17 9v6"/>' };
@@ -1090,7 +1096,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   };
   /* --- M54.4: la barra Template come ShuffleKit: ricerca, Di base, i pacchetti con la loro striscia (dorso per ultimo), Sfoglia tutti, finestra del pacchetto --- */
   const pacchetti = [
-    ...pkRaw.map((p) => ({ id: p.id, nome: String(p.nome || p.id), design: (p.design || []).filter((x) => tpl[`coll-${x.modello}`]).map((x) => ({ tpl: `coll-${x.modello}`, nome: String(x.nome || ''), dati: esempioPacchetto(x.esempio, x.variante), dorso: Boolean(x.dorso) })) })),
+    ...pkRaw.map((p) => ({ id: p.id, nome: String(p.nome || p.id), design: (p.design || []).filter((x) => tpl[`coll-${x.modello}`]).map((x) => ({ tpl: `coll-${x.modello}`, nome: String(x.nome || ''), dati: traduciEsempi(esempioPacchetto(x.esempio, x.variante), EN), dorso: Boolean(x.dorso) })) })),
     // i modelli della Collezione senza file di pacchetto: un pacchetto ciascuno, con le carte d'esempio come design
     ...Object.entries(tpl).filter(([k, t]) => k.startsWith('coll-') && !t.pacchetto).map(([k, t]) => ({ id: k.slice(5), nome: t.nome, design: t.esempi.map((x) => ({ tpl: k, nome: x.nome, dati: x, dorso: false })) })),
   ].filter((p) => p.design.length).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
@@ -1625,7 +1631,6 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
     { re: /immagin|librer|caric|foto|image|librar|upload|photo/, testo: tr('luogo.immagini'), vista: 'carta', sx: 'caricati', seg: 'immagini', punta: '[data-sx="caricati"]' },
     { re: /livell|layer/, testo: tr('luogo.livelli'), vista: 'carta', sx: 'livelli', punta: '[data-sx="livelli"]' },
     { re: /stamp|pdf|espor|print|export/, testo: tr('luogo.stampa'), vista: 'mazzo', punta: '[data-menu-top="stampa"]' },
-    { re: /condivid|link|share/, testo: tr('luogo.condividi'), punta: '[data-condividi]' },
     { re: /anteprim|preview/, testo: tr('luogo.anteprima'), vista: 'carta', punta: '[data-anteprima-top]' },
     { re: /version|cronolog|history/, testo: tr('luogo.versioni'), vista: 'carta', punta: '[data-versioni]' },
     { re: /dati|tabell|tutte le carte|altre carte|elenco|\bdata\b|table|all (the )?cards|\blist/, testo: tr('luogo.dati'), vista: 'mazzo', punta: '[data-vista="mazzo"]', bottone: tr('luogo.apri_dati') },
@@ -2080,7 +2085,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
       const rec = new DETTA(), base = campo.value ? `${campo.value.replace(/\s+$/, '')} ` : '';
       let silenzio = null;
       const zitto = () => { clearTimeout(silenzio); silenzio = setTimeout(ferma, 2000); };
-      Object.assign(rec, { lang: lingua() === 'de' ? 'de-DE' : 'it-IT', interimResults: true, continuous: true });
+      Object.assign(rec, { lang: locale(), interimResults: true, continuous: true });
       rec.onresult = (e) => {
         let chiuso = '', aperto = '';
         for (const x of e.results) (x.isFinal ? (chiuso += x[0].transcript) : (aperto += x[0].transcript));
@@ -3067,7 +3072,7 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   };
   const hexRgb = (h) => { const n = parseInt(String(h).replace('#', '').slice(0, 6), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   const leggiDorsi = async () => {
-    [dorsiTema, dorsiAltri] = await Promise.all([fetch('/componenti/mazzi/mazzi.json').then((r) => r.json()).then((m) => m.mazzi || []).catch(() => []), api(`/api/carte-editor/dorsi-altri?g=${enc(g)}`).then((r) => r.dorsi || []).catch(() => [])]);
+    [dorsiTema, dorsiAltri] = await Promise.all([fetch('/componenti/mazzi/mazzi.json').then((r) => r.json()).then(loc).then((m) => m.mazzi || []).catch(() => []), api(`/api/carte-editor/dorsi-altri?g=${enc(g)}`).then((r) => r.dorsi || []).catch(() => [])]);
     if (caricati === null) caricati = (await api('/api/caricati').catch(() => ({ voci: [] }))).voci;
     if ((schedaSx === 'caricati' && libSeg === 'dorsi') || schedaSx === 'design') sinistraPaint();
   };
@@ -3860,22 +3865,29 @@ export async function viewEditorCarte(page, g, idCarta, vistaMazzo, D) {
   pianificaImm();
   addEventListener('hashchange', function via() { if (location.hash.startsWith(`#/crea/2d/carte/${enc(g)}/`)) return; removeEventListener('hashchange', via); clearTimeout(tImm); rifaiImmagini().catch(() => {}); });
   let salvandoRighe = null, tRighe = 0;
+  const nonSalvate = new Set();   // righe che il server non ha preso: «Riprova», la modifica dopo o l'uscita le rimandano
+  const riprendi = () => { for (const id of nonSalvate) inAttesa.add(id); nonSalvate.clear(); };
   const salvaRighe = async () => {
     if (salvandoRighe) return salvandoRighe;
     salvandoRighe = (async () => {
       await null;   // M62.26: senza, con niente da salvare il finally azzerava prima dell'assegnazione e salvandoRighe restava una promessa risolta: il ciclo dell'AI editor girava per sempre
       statoSalva('salvo');
       try {
-        while (inAttesa.size) { const [id] = inAttesa; inAttesa.delete(id); if (base.carte.some((c) => c.id === id)) await salvaRiga(id); }
+        let guasto = null;   // una riga che non si salva non ferma le altre
+        while (inAttesa.size) {
+          const [id] = inAttesa; inAttesa.delete(id);
+          if (base.carte.some((c) => c.id === id)) try { await salvaRiga(id); nonSalvate.delete(id); } catch (e) { nonSalvate.add(id); guasto ||= e; }
+        }
+        if (guasto) throw guasto;
         statoSalva('salvato');
         if (fg && vista === 'mazzo') fg.paint();
-      } catch (e) { statoSalva('errore', e.message.replace(/^.*?: /, ''), () => salvaRighe()); }
+      } catch (e) { statoSalva('errore', e.message.replace(/^.*?: /, ''), () => { riprendi(); salvaRighe(); }); }
       finally { salvandoRighe = null; }
     })();
     return salvandoRighe;
   };
-  const cambiata = (id) => { inAttesa.add(id); statoSalva('salvo'); clearTimeout(tRighe); tRighe = setTimeout(salvaRighe, 800); if (immDaFare.size) pianificaImm(); };
-  const flushRighe = async () => { clearTimeout(tRighe); if (inAttesa.size || salvandoRighe) await salvaRighe(); };
+  const cambiata = (id) => { inAttesa.add(id); riprendi(); statoSalva('salvo'); clearTimeout(tRighe); tRighe = setTimeout(salvaRighe, 800); if (immDaFare.size) pianificaImm(); };
+  const flushRighe = async () => { clearTimeout(tRighe); riprendi(); if (inAttesa.size || salvandoRighe) await salvaRighe(); };
   /** Mostra sulla carta: collega la colonna k a uno strato del design, o ne aggiunge uno adatto; il design cambia per tutte le sue carte. */
   const compatibile = (c, e) => (['icone', 'icona', 'costo'].includes(c.tipo) ? e.tipo === 'costo' : c.tipo === 'immagine' ? e.tipo === 'immagine' && !IMMAGINE_FISSA(e) : c.tipo === 'numero' ? ['testo', 'ripeti', 'stat'].includes(e.tipo) : e.tipo === 'testo');
   const prop = (e) => ({ testo: tr('x.carte.prop_contenuto'), immagine: tr('x.carte.tipo_immagine'), costo: tr('x.carte.prop_icone'), ripeti: tr('x.carte.prop_quantita'), stat: tr('x.carte.valore_min') }[e.tipo] || tr('x.carte.valore_min'));

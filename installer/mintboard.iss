@@ -1,6 +1,6 @@
 ; Installer di Mintboard per Windows (Inno Setup 6). Compila: ISCC.exe installer\mintboard.iss
 ; Scarica al momento dell'installazione Node, il codice di Mintboard (tag v{#Versione}) e, se scelto, Godot.
-#define Versione "0.1.3"
+#define Versione "0.1.4"
 #define NodeVer "24.24.0"
 #define NodeSha "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 #define GodotUrl "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"
@@ -32,19 +32,13 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 
 [Languages]
-Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
-it.Godot=Scarica anche Godot 4.7.2 (circa 60 MB), serve per la versione digitale del gioco
 en.Godot=Also download Godot 4.7.2 (about 60 MB), needed for the digital version of the game
-it.Apri=Apri Mintboard
 en.Apri=Open Mintboard
-it.Claude=Apri la pagina di Claude Code (serve per le funzioni AI)
 en.Claude=Open the Claude Code page (needed for the AI features)
-it.Estraggo=Estraggo i file di Mintboard (qualche minuto)...
 en.Estraggo=Extracting the Mintboard files (a few minutes)...
-it.Errore=Estrazione non riuscita: %1. Riprova l'installazione.
 en.Errore=Extraction failed: %1. Please run the installer again.
 
 [Tasks]
@@ -77,7 +71,14 @@ Type: filesandordirs; Name: "{app}\marchio"
 Type: filesandordirs; Name: "{app}\meccaniche"
 Type: filesandordirs; Name: "{app}\strumenti"
 Type: filesandordirs; Name: "{app}\template-giochi"
+Type: filesandordirs; Name: "{app}\motore-web"
 Type: filesandordirs; Name: "{app}\dashboard\public"
+Type: filesandordirs; Name: "{app}\dashboard\guide"
+Type: filesandordirs; Name: "{app}\dashboard\strumenti"
+Type: files; Name: "{app}\dashboard\*.mjs"
+Type: files; Name: "{app}\dashboard\*.py"
+Type: files; Name: "{app}\dashboard\*.md"
+Type: files; Name: "{app}\dashboard\avvia.cmd"
 Type: files; Name: "{app}\*.md"
 
 [Code]

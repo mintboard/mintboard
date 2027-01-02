@@ -24,9 +24,9 @@ const BIGLIETTI := [[0, 7, 11], [0, 11, 13], [8, 3, 13], [1, 10, 7], [4, 7, 9], 
 
 func info() -> Dictionary:
 	return {
-		"nome": "Binari", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Raccogli carte vagone, conquista le tratte tra le città e collega le destinazioni dei tuoi biglietti segreti.",
-		"regole_brevi": "Al tuo turno fai una cosa: pesca 2 carte dal mazzo, o prendi una carta scoperta (più una dal mazzo; una locomotiva scoperta vale tutto il turno), o conquista una tratta.\nPer conquistare una tratta paghi tante carte del suo colore quanto è lunga; le tratte grigie accettano un colore qualsiasi; le locomotive sono jolly.\nTratte da 1, 2, 3, 4 vagoni valgono 1, 2, 4, 7 punti.\nHai 2 biglietti segreti: a fine partita ogni biglietto con le due città collegate dalle tue tratte dà i suoi punti, altrimenti li toglie.\nQuando qualcuno resta con 2 vagoni o meno, ognuno fa un ultimo turno.",
+		"nome_en": "Rails", "nome": "Binari", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Collect wagon cards, claim the routes between cities and connect the destinations on your secret tickets.", "descrizione": "Raccogli carte vagone, conquista le tratte tra le città e collega le destinazioni dei tuoi biglietti segreti.",
+		"regole_brevi_en": "On your turn do one thing: draw 2 cards from the deck, or take a face-up card (plus one from the deck; a face-up locomotive takes the whole turn), or claim a route.\nTo claim a route you pay as many cards of its colour as it is long; grey routes accept any one colour; locomotives are wild.\nRoutes of 1, 2, 3, 4 wagons are worth 1, 2, 4, 7 points.\nYou have 2 secret tickets: at the end of the game each ticket whose two cities are connected by your routes gives its points, otherwise it takes them away.\nWhen someone is left with 2 wagons or fewer, everyone takes one last turn.", "regole_brevi": "Al tuo turno fai una cosa: pesca 2 carte dal mazzo, o prendi una carta scoperta (più una dal mazzo; una locomotiva scoperta vale tutto il turno), o conquista una tratta.\nPer conquistare una tratta paghi tante carte del suo colore quanto è lunga; le tratte grigie accettano un colore qualsiasi; le locomotive sono jolly.\nTratte da 1, 2, 3, 4 vagoni valgono 1, 2, 4, 7 punti.\nHai 2 biglietti segreti: a fine partita ogni biglietto con le due città collegate dalle tue tratte dà i suoi punti, altrimenti li toglie.\nQuando qualcuno resta con 2 vagoni o meno, ognuno fa un ultimo turno.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -236,3 +236,53 @@ func valuta(s: Dictionary, g: int) -> float:
 		if i != g:
 			altri = maxf(altri, float(punti_tratte(s, i)))
 	return mio - altri + 0.3 * float(s.mani[g].size())
+
+func inglese() -> Dictionary:
+	return {
+		"Portalba": "Portalba",
+		"Ferrara Alta": "Upper Ferrara",
+		"Valdirupe": "Valdirupe",
+		"Capo Nebbia": "Cape Mist",
+		"Lagoscuro": "Lagoscuro",
+		"Crocevia": "Crossroads",
+		"Torre Grigia": "Grey Tower",
+		"Marinella": "Marinella",
+		"Sabbiadoro": "Sabbiadoro",
+		"Ponte Vecchio": "Old Bridge",
+		"Rocca Bruna": "Brown Rock",
+		"Faro Est": "East Lighthouse",
+		"Binari": "Rails",
+		"Ognuno ha 4 carte, 2 biglietti segreti e %d vagoni.": "Everyone has 4 cards, 2 secret tickets and %d wagons.",
+		"Locomotiva": "Locomotive",
+		"Conquista %s (%d) con il %s": "Claim %s (%d) with %s",
+		"Conquista %s (%d) con le locomotive": "Claim %s (%d) with locomotives",
+		"Prendi la carta scoperta: %s": "Take the face-up card: %s",
+		"Pesca 2 carte dal mazzo": "Draw 2 cards from the deck",
+		"Passa": "Pass",
+		"%s conquista %s – %s (%d punti).": "%s claims %s – %s (%d points).",
+		"%s prende %s scoperta.": "%s takes %s, face up.",
+		"%s pesca dal mazzo.": "%s draws from the deck.",
+		"%s passa.": "%s passes.",
+		"%s ha quasi finito i vagoni: ognuno fa un ultimo turno.": "%s has almost no wagons left: one last turn each.",
+		"non collegate": "not connected",
+		"La mappa": "The map",
+		"Mazzo": "Deck",
+		"Scoperte": "Face up",
+		"I tuoi biglietti": "Your tickets",
+		"Vagoni": "Wagons",
+		"Carte in mano": "Cards in hand",
+		"%s – %s non collegate.": "%s – %s not connected.",
+		"%s – %s collegate.": "%s – %s connected.",
+		"collegate": "connected",
+		"%s – %s": "%s – %s",
+		"Rosso": "Red",
+		"Blu": "Blue",
+		"Giallo": "Yellow",
+		"Verde": "Green",
+		"jolly": "wild",
+		"locomotiva": "locomotive",
+		"rosso": "red",
+		"blu": "blue",
+		"giallo": "yellow",
+		"verde": "green",
+	}

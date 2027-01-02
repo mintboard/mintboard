@@ -22,10 +22,10 @@ const EDIFICI := [
 
 func info() -> Dictionary:
 	return {
-		"nome": "Raccolto della valle",
+		"nome_en": "Valley Harvest", "nome": "Raccolto della valle",
 		"giocatori": {"min": 2, "max": 4},
-		"descrizione": "Manda i tuoi lavoratori nella valle, raccogli risorse e costruisci il villaggio più ricco in quattro stagioni.",
-		"regole_brevi": "Al tuo turno fai una cosa: metti un lavoratore in un luogo libero e prendi quello che dà, oppure costruisci un edificio dal prato pagando il suo costo.\nAl Fiume tiri due dadi: ogni 5 o 6 vale una pietra, gli altri numeri un legno.\nQuando hai messo tutti i lavoratori, chiudi la stagione. Quando tutti l'hanno chiusa, i lavoratori tornano e inizia la stagione dopo (dalla terza hai un lavoratore in più).\nDopo quattro stagioni vince chi ha più punti: quelli degli edifici più uno ogni tre risorse avanzate.",
+		"descrizione_en": "Send your workers into the valley, gather resources and build the richest village in four seasons.", "descrizione": "Manda i tuoi lavoratori nella valle, raccogli risorse e costruisci il villaggio più ricco in quattro stagioni.",
+		"regole_brevi_en": "On your turn do one thing: put a worker on a free place and take what it gives, or build a building from the meadow by paying its cost.\nAt the River you roll two dice: each 5 or 6 is a stone, other numbers are wood.\nWhen you have placed all your workers, close the season. When everyone has closed it, workers come back and the next season starts (from the third you have one more worker).\nAfter four seasons the most points wins: those of your buildings plus one for every three resources left.", "regole_brevi": "Al tuo turno fai una cosa: metti un lavoratore in un luogo libero e prendi quello che dà, oppure costruisci un edificio dal prato pagando il suo costo.\nAl Fiume tiri due dadi: ogni 5 o 6 vale una pietra, gli altri numeri un legno.\nQuando hai messo tutti i lavoratori, chiudi la stagione. Quando tutti l'hanno chiusa, i lavoratori tornano e inizia la stagione dopo (dalla terza hai un lavoratore in più).\nDopo quattro stagioni vince chi ha più punti: quelli degli edifici più uno ogni tre risorse avanzate.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -202,3 +202,54 @@ func tutorial() -> Array:
 		{"testo": "Prova: clicca un luogo illuminato per mandarci un lavoratore.", "zona": "luoghi", "attendi": "mossa"},
 		{"testo": "Visto? Il lavoratore è andato e le risorse sono arrivate sulla plancia. Clicca il riquadro dell'avversario a destra per vedere il suo villaggio."},
 	]
+
+func inglese() -> Dictionary:
+	return {
+		"Capanna": "Hut",
+		"Orto": "Garden",
+		"Granaio": "Granary",
+		"Forno": "Bakery",
+		"Mulino": "Mill",
+		"Faro": "Lighthouse",
+		"Torre": "Tower",
+		"Ponte": "Bridge",
+		"Locanda": "Inn",
+		"Castello": "Castle",
+		"Raccolto della valle": "Valley Harvest",
+		"Bosco": "Forest",
+		"Boschetto": "Grove",
+		"Cava": "Quarry",
+		"Cespugli": "Bushes",
+		"Mercato": "Market",
+		"Fiume": "River",
+		"Tira 2 dadi: 5-6 pietra, altrimenti legno": "Roll 2 dice: 5-6 stone, otherwise wood",
+		"Stagione 1: la valle si sveglia.": "Season 1: the valley wakes up.",
+		"Lavoratore a %s": "Worker to %s",
+		"Costruisci %s (%s)": "Build %s (%s)",
+		"Chiudi la stagione": "Close the season",
+		"%s chiude la stagione.": "%s closes the season.",
+		"%s tira i dadi al Fiume: %d e %d (+%d legno, +%d pietra).": "%s rolls the dice at the River: %d and %d (+%d wood, +%d stone).",
+		"%s va a %s: +%s.": "%s goes to %s: +%s.",
+		"%s costruisce %s (%d punti).": "%s builds %s (%d points).",
+		"Fine dell'anno nella valle.": "End of the year in the valley.",
+		"Stagione %d: i lavoratori tornano a casa.": "Season %d: the workers go back home.",
+		"Questa è la valle: ogni luogo dà risorse a chi ci manda un lavoratore. I cerchi vuoti sono i posti liberi.": "This is the valley: each place gives resources to whoever sends a worker there. The empty circles are the free spots.",
+		"Questa è la tua plancia: le tue risorse, i lavoratori ancora a casa e il villaggio che costruirai.": "This is your board: your resources, the workers still at home and the village you will build.",
+		"Nel prato ci sono gli edifici. In basso a sinistra c'è il costo, nel cerchio d'oro i punti.": "The buildings are in the meadow. The cost is at the bottom left, the points in the gold circle.",
+		"Al Fiume si tirano i dadi: ogni 5 o 6 vale una pietra, gli altri un legno.": "At the River you roll the dice: each 5 or 6 is a stone, the others are wood.",
+		"Prova: clicca un luogo illuminato per mandarci un lavoratore.": "Try it: click a lit-up place to send a worker there.",
+		"Visto? Il lavoratore è andato e le risorse sono arrivate sulla plancia. Clicca il riquadro dell'avversario a destra per vedere il suo villaggio.": "See? The worker went and the resources arrived on your board. Click your opponent's box on the right to see their village.",
+		"Il prato: edifici da costruire": "The meadow: buildings to build",
+		"Stagione": "Season",
+		"Dadi del Fiume": "River dice",
+		"Edifici": "Buildings",
+		"Legno": "Wood",
+		"Pietra": "Stone",
+		"Bacche": "Berries",
+		"bacche": "berries",
+		"%d legno": "%d wood",
+		"%d pietra": "%d stone",
+		"%d bacche": "%d berries",
+		"legno": "wood",
+		"pietra": "stone",
+	}

@@ -179,8 +179,9 @@ export function scriviPdf(pagine, pw, ph, immagini) {
   let n = 0;
   const add = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; pezzi.push(b); n += b.length; };
   const obj = (i, testa, flusso) => { offs[i] = n; add(`${i} 0 obj\n${testa}\n`); if (flusso) { add('stream\n'); add(flusso); add('\nendstream\n'); } add('endobj\n'); };
-  // testo: Helvetica standard in WinAnsi (le lettere accentate in ottale)
-  const testo = (t) => [...t].map((c) => { const k = c.charCodeAt(0); return c === '(' || c === ')' || c === '\\' ? `\\${c}` : k > 126 ? `\\${(k & 255).toString(8).padStart(3, '0')}` : c; }).join('');
+  // testo: Helvetica standard in WinAnsi (le lettere accentate in ottale). Apostrofi, virgolette, trattini e œ stanno altrove che in Unicode
+  const WIN = { '€': 128, '„': 132, '…': 133, 'Œ': 140, '‘': 145, '’': 146, '“': 147, '”': 148, '–': 150, '—': 151, 'œ': 156, '\u202F': 160 };
+  const testo = (t) => [...t].map((c) => { const k = WIN[c] ?? c.charCodeAt(0); return c === '(' || c === ')' || c === '\\' ? `\\${c}` : k > 126 ? `\\${(k & 255).toString(8).padStart(3, '0')}` : c; }).join('');
   const I0 = 4, P0 = I0 + immagini.length;
   add('%PDF-1.4\n%\xC0\xC1\n');
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');

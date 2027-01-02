@@ -21,9 +21,9 @@ const TURNI := 20
 
 func info() -> Dictionary:
 	return {
-		"nome": "Bottega", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Costruisci il tuo mazzo mentre giochi: compra carte migliori, poi trasforma le monete in terre.",
-		"regole_brevi": "Ogni turno hai 5 carte in mano. Puoi giocare un'azione (le carte colorate con un effetto), poi le tue monete (contano da sole) comprano una carta dal mercato.\nLe carte comprate vanno negli scarti: quando il mazzo finisce, gli scarti si mescolano e diventano il nuovo mazzo.\nPodere, Villa e Tenuta valgono punti ma in mano non fanno niente.\nLa partita finisce quando finiscono le Tenute o tre pile del mercato, o dopo 20 turni a testa: vince chi ha più punti.",
+		"nome_en": "Workshop", "nome": "Bottega", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Build your deck as you play: buy better cards, then turn your coins into land.", "descrizione": "Costruisci il tuo mazzo mentre giochi: compra carte migliori, poi trasforma le monete in terre.",
+		"regole_brevi_en": "Each turn you have 5 cards in hand. You may play one action (the coloured cards with an effect), then your coins (they count by themselves) buy one card from the market.\nCards you buy go to your discard pile: when the deck runs out, the discards are shuffled and become the new deck.\nCottage, Villa and Estate are worth points but do nothing in your hand.\nThe game ends when the Estates or three market piles run out, or after 20 turns each: most points wins.", "regole_brevi": "Ogni turno hai 5 carte in mano. Puoi giocare un'azione (le carte colorate con un effetto), poi le tue monete (contano da sole) comprano una carta dal mercato.\nLe carte comprate vanno negli scarti: quando il mazzo finisce, gli scarti si mescolano e diventano il nuovo mazzo.\nPodere, Villa e Tenuta valgono punti ma in mano non fanno niente.\nLa partita finisce quando finiscono le Tenute o tre pile del mercato, o dopo 20 turni a testa: vince chi ha più punti.",
 	}
 
 static func carta(nome: String) -> Dictionary:
@@ -171,3 +171,42 @@ func valuta(s: Dictionary, g: int) -> float:
 		if i != g:
 			meglio_altri = maxf(meglio_altri, float(p[i]))
 	return float(p[g]) - meglio_altri + 3.0 * monete / maxf(1, n)
+
+func inglese() -> Dictionary:
+	return {
+		"+1 moneta": "+1 coin",
+		"+2 monete": "+2 coins",
+		"+3 monete": "+3 coins",
+		"1 punto": "1 point",
+		"3 punti": "3 points",
+		"6 punti": "6 points",
+		"+1 carta +1 azione +1 moneta": "+1 card +1 action +1 coin",
+		"+3 carte": "+3 cards",
+		"+1 azione +1 acquisto +2 monete": "+1 action +1 buy +2 coins",
+		"Rame": "Copper",
+		"Argento": "Silver",
+		"Oro": "Gold",
+		"Podere": "Cottage",
+		"Villa": "Villa",
+		"Tenuta": "Estate",
+		"Carretto": "Cart",
+		"Mercante": "Merchant",
+		"Biblioteca": "Library",
+		"Fiera": "Fair",
+		"Bottega": "Workshop",
+		"Gioca %s": "Play %s",
+		"Compra %s (%d)": "Buy %s (%d)",
+		"Fine turno": "End turn",
+		"La partita finisce.": "The game ends.",
+		"%s gioca %s.": "%s plays %s.",
+		"%s compra %s.": "%s buys %s.",
+		"%s\nne restano %d": "%s\n%d left",
+		"Mercato": "Market",
+		"Il tuo mazzo": "Your deck",
+		"Giocate in questo turno": "Played this turn",
+		"Monete": "Coins",
+		"Acquisti": "Buys",
+		"Scarti": "Discards",
+		"Azioni": "Actions",
+		"monete": "coins",
+	}

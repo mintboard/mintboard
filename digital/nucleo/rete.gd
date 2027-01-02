@@ -13,9 +13,14 @@ signal errore(testo: String)
 var base := "http://127.0.0.1:4747"
 var stanza := ""
 var posto := -1
+var versione := ""   # M82.2: del pacchetto di questo gioco; in una stanza tutti con la stessa
+var codice_errore := ""   # il «codice» dell'ultimo errore del server
 var _gettone := ""   # la prova che il posto è nostro (stanze.mjs)
 var ricevute := 0
 var _http: HTTPRequest
+var _stato := 0             # il codice HTTP dell'ultima risposta, 0 se il server non ha risposto
+var _da_inviare: Array = [] # le mie mosse che il server non ha ancora, in ordine
+var _invio := false
 var _timer: Timer
 var _occupato := false
 var attesa_massima := 5.0   # secondi: il ritardo più lungo con cui si vede la mossa di un altro
@@ -24,12 +29,15 @@ var _seduti := 0
 
 func _ready() -> void:
 	if OS.has_feature("web"):
-		base = str(JavaScriptBridge.eval("window.location.origin"))   # sul web: lo stesso server che serve la pagina
+		# sul web: lo stesso server che serve la pagina. M82.1: sotto /s/<codice>/ (link pubblici) il codice resta nel percorso
+		base = str(JavaScriptBridge.eval("location.origin + (location.pathname.match(/^\\/s\\/[A-Za-z0-9_-]+/) || [''])[0]", true))
 		# M59.6: ?stanze=<origine> se il server delle stanze vive altrove (dashboard/stanze.mjs avviato da solo)
 		var altrove := str(JavaScriptBridge.eval("(s => s && /^https?:\\/\\/[^/?#]+$/.test(s) ? s : '')(new URLSearchParams(location.search).get('stanze'))", true))
 		if altrove != "":
 			base = altrove
 	_http = HTTPRequest.new()
+	_http.accept_gzip = not OS.has_feature("web")   # il browser ha già aperto il gzip del proxy: riaprirlo svuota la risposta
+	_http.timeout = 10.0   # una rete caduta a metà richiesta non blocca il tavolo per sempre
 	add_child(_http)
 	_timer = Timer.new()
 	_timer.wait_time = 1.0
@@ -40,6 +48,7 @@ func _richiesta(metodo: int, percorso: String, corpo = null) -> Dictionary:
 	while _occupato:
 		await get_tree().process_frame
 	_occupato = true
+	_stato = 0
 	var err := _http.request(base + percorso, ["Content-Type: application/json"], metodo, JSON.stringify(corpo) if corpo != null else "")
 	if err != OK:
 		_occupato = false
@@ -47,7 +56,9 @@ func _richiesta(metodo: int, percorso: String, corpo = null) -> Dictionary:
 		return {}
 	var r: Array = await _http.request_completed
 	_occupato = false
+	_stato = int(r[1])
 	var d = JSON.parse_string((r[3] as PackedByteArray).get_string_from_utf8())
+	codice_errore = str(d.get("codice", "")) if int(r[1]) >= 400 and d is Dictionary else ""
 	if int(r[1]) >= 400 or not d is Dictionary:
 		errore.emit(str(d.get("errore", "Errore %d" % r[1])) if d is Dictionary else "Errore %d" % r[1])
 		return {}
@@ -62,7 +73,7 @@ func crea(gioco: String, posti: int, nome: String, seme: int) -> String:
 	return stanza if await entra(stanza, nome) else ""
 
 func entra(codice: String, nome: String) -> bool:
-	var d := await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/entra", {"id": codice, "nome": nome})
+	var d := await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/entra", {"id": codice, "nome": nome, "versione": versione})
 	if d.is_empty():
 		return false
 	stanza = codice
@@ -81,9 +92,26 @@ func _svegliati() -> void:
 	_ultima = Time.get_ticks_msec()
 	_timer.start(attesa(0))
 
+## Manda la mia mossa. Qui è già giocata: se la rete cade si riprova finché arriva, o il tavolo resta fermo per tutti.
+## Il server accetta due volte la stessa mossa (la risposta può essersi persa); una mossa rifiutata invece non si ripete.
 func invia(mossa: Dictionary, n: int) -> void:
 	_svegliati()
-	await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/mossa", {"id": stanza, "posto": posto, "gettone": _gettone, "n": n, "mossa": mossa})
+	_da_inviare.append({"id": stanza, "posto": posto, "gettone": _gettone, "n": n, "mossa": mossa})
+	if _invio:
+		return
+	_invio = true
+	var pausa := 1.0
+	while not _da_inviare.is_empty():
+		var corpo: Dictionary = _da_inviare[0]
+		if corpo.id == stanza:   # di un'altra stanza: non serve più
+			var d := await _richiesta(HTTPClient.METHOD_POST, "/api/stanze/mossa", corpo)
+			if d.is_empty() and (_stato == 0 or _stato == 429 or _stato >= 500):
+				await get_tree().create_timer(pausa).timeout
+				pausa = minf(pausa * 2.0, 5.0)
+				continue
+		pausa = 1.0
+		_da_inviare.pop_front()
+	_invio = false
 
 func _chiedi_mosse() -> void:
 	if stanza == "" or _occupato:

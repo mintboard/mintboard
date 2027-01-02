@@ -96,7 +96,7 @@ var _tuo_testo := ""                 # M31: il testo di "Tocca a te" mostrato; s
 # M33.2: la disposizione del tavolo, solo per il designer (finestra aperta dalla dashboard o anteprima con ?designer=1)
 var _designer := false
 var _partite := ""   # M66.1: la cartella dove archiviare le partite finite (--partite, solo dalla dashboard)
-var _g_link := ""   # M70.2: il gioco come lo dice l'indirizzo del link (slug, o id opaco se protetto): va in /api/traccia
+var _versione := ""   # M82.2: la versione del gioco nel pacchetto, per le stanze online
 var _protetto := false   # M70.3: il gioco è arrivato da un link protetto da password (pacchetto decifrato dalla pagina)
 var _registra := false   # M68 (richiesta 39 §4): partita avviata da «Registra una partita» di AI Playtest (--registra, ?registra)
 var _bot_disponi: Button
@@ -112,8 +112,9 @@ var _bip: AudioStreamPlayer
 var _ultima := {}            # per "Ricomincia": modo e posti dell'ultima partita
 var _foglietti := 0
 var _programmate := {}       # tempo reale: giocatore AI → {mossa, quando, n}
-var _link := ""       # M59.7: l'id del link (?link=…); vuoto = nessun tracciamento (dashboard, sviluppo)
-var _sessione := ""   # M59.7: casuale a ogni apertura, non identifica l'editore
+var _misura := false   # M82.10: la partita si misura (link per gli editori o catalogo; le prove la accendono)
+var misure: Array = []   # le ultime chiamate a misura.mjs, [funzione, argomenti]: le leggono le prove
+var _misurate := 0       # mosse già passate alla misura
 var _fine_tracciata := false
 var _inizio_ms := 0   # M59.7: inizio della partita (il cronometro _tm conta solo col timer visibile)
 const ORIGINI_PACCHETTI := []   # M59.2: l'archivio online (es. "https://…"), oltre all'origine della pagina
@@ -158,6 +159,7 @@ func _ready() -> void:
 	_leggi_scelte(args)
 	rete = Rete.new()
 	add_child(rete)
+	rete.versione = _versione
 	for i in args.size():
 		if args[i] == "--server" and i + 1 < args.size():
 			rete.base = args[i + 1]
@@ -177,8 +179,6 @@ func _ready() -> void:
 		if not _livello_scelto and "--livello" not in args:
 			livello = "difficile"
 		_nuova_partita("ai")   # M59.5: «Gioca contro l'AI» dalla pagina di arrivo
-	elif _stanza_dal_link() != "":
-		_entra_online(_stanza_dal_link(), "")   # M59.6: il link porta la stanza, niente codice da scrivere
 	else:
 		_menu()
 	if schermata != "":
@@ -384,6 +384,7 @@ func _scarica_pacchetto() -> String:
 		_fase("errore", int(r[1]))   # M59.5: la pagina di arrivo mostra l'errore (410 = link disattivato)
 		return ""
 	var slug := str(p.get("gioco", "gioco")).validate_filename()
+	_versione = str(p.get("versione", ""))
 	var dir := "user://giochi/".path_join(slug)
 	var fatti := 0
 	for rel in p.file:
@@ -401,23 +402,56 @@ func _scarica_pacchetto() -> String:
 	_fase("pronto", 100)
 	return slug
 
-## M59.6: la stanza scritta nel link (?stanza=ABCD), "" senza.
-func _stanza_dal_link() -> String:
-	if not OS.has_feature("web"):
-		return ""
-	var s := str(JavaScriptBridge.eval("new URLSearchParams(location.search).get('stanza') || ''", true)).to_upper()
-	return s if s.length() == 4 and s.is_valid_identifier() else ""
-
-## M59.7: un evento del link per la dashboard (aperto, partita, fine, uscita). Solo con l'id del link; niente cookie, niente IP
-## (il server non lo salva), niente nomi: i giocatori restano posti. sendBeacon: parte anche se la pagina si chiude.
-func _traccia(evento: String, dati := {}) -> void:
-	if _link == "":
+## M82.10: una chiamata a misura.mjs (stessi nomi e argomenti della pagina leggera). Senza link né catalogo non fa niente.
+func _misura_chiama(f: String, args: Array = []) -> void:
+	if not _misura:
 		return
 
-## M59.7: lo stato che l'evento "uscita" porta con sé (dove si è fermato).
-func _stato_traccia() -> void:
-	if _link == "" or partita == null:
+## Il nome di una mossa per «azioni e carte mai usate», come nomeMossa di misura.mjs.
+func _nome_mossa(s: Dictionary, g: int, m: Dictionary) -> String:
+	var zona := str(m.get("zona", ""))
+	var i := int(m.get("indice", -1))
+	var lista = null
+	if zona == "mano" and s.get("mani") is Array and g >= 0 and g < (s.mani as Array).size():
+		lista = s.mani[g]
+	elif zona in ["fila", "mercato", "caselle"]:
+		lista = s.get(zona)
+	elif zona == "caselle_plancia" and s.get("plance") is Array and g >= 0 and g < (s.plance as Array).size():
+		lista = s.plance[g].get("caselle")
+	var nome := ""
+	if lista is Array and i >= 0 and i < (lista as Array).size() and lista[i] is Dictionary:
+		nome = str((lista[i] as Dictionary).get("titolo", ""))
+		if nome == "":
+			nome = str((lista[i] as Dictionary).get("nome", ""))
+	if nome == "":
+		nome = str(m.get("azione", "tira" if m.get("tira") else ("passa" if m.get("passa") else "")))
+	return nome.left(40)
+
+func _intero(v) -> int:
+	return maxi(0, int(v)) if (v is int or v is float) else 0
+
+## Le mosse nuove (lo stato di prima sta nelle istantanee per annullare) e poi lo stato di adesso.
+func _misura_stato() -> void:
+	if not _misura or partita == null:
 		return
+	var n: int = partita.mosse_fatte.size()
+	while _misurate < n:
+		if _misurate < partita._istantanee.size():
+			var m: Dictionary = partita.mosse_fatte[_misurate]
+			var prima: Dictionary = partita._istantanee[_misurate].stato
+			var g := int(m.get("_g", prima.get("turno", 0)))
+			_misura_chiama("mossa", [_nome_mossa(prima, g, m), g >= 0 and g < umani.size() and bool(umani[g]) and (modo != "online" or g == chi_guarda)])
+		_misurate += 1
+	_misurate = n
+	var mio := false
+	var possibili: Array = []
+	if not partita.finita():
+		var di: int = partita.di_turno()
+		mio = di >= 0 and di < umani.size() and bool(umani[di]) and (modo != "online" or di == chi_guarda)
+		if mio:
+			for m in partita.mosse(di):
+				possibili.append(_nome_mossa(partita.stato, di, m))
+	_misura_chiama("stato", [{"round": _intero(partita.stato.get("round", 0)), "fase": _intero(partita.stato.get("fase", 0)), "mosse": n, "mio": mio, "possibili": possibili}])
 
 ## M59.7: minuti dall'inizio della partita.
 func _minuti() -> float:
@@ -438,7 +472,7 @@ func _carica_gioco() -> bool:
 	regole = s.new()
 	info = regole.info()
 	# M61.7: in inglese i testi del gioco da inglese(), e nome, descrizione e regole brevi dai loro campi _en se ci sono
-	Lingua.imposta_gioco(regole.inglese() if regole.has_method("inglese") else {})
+	Lingua.imposta_gioco(regole.inglese() if regole.has_method("inglese") else {}, info)
 	if Lingua.straniera():
 		for k in ["nome", "descrizione", "regole_brevi"]:
 			if str(info.get(k + "_en", "")) != "":
@@ -448,15 +482,15 @@ func _carica_gioco() -> bool:
 	if aspetto == null:
 		aspetto = {}
 	Suoni.acceso = aspetto.get("audio") is bool and aspetto.audio
+	var a_dati: bool = aspetto.get("caselle") is Array or (aspetto.get("partita") is Dictionary and str(aspetto.partita.get("tipo", "")) == "carte")
+	if a_dati and not aspetto.has("zone") and regole.has_method("zone_caselle"):   # M13, M81.4: un gioco fatto solo di caselle o di carte a dati
+		aspetto["zone"] = regole.zone_caselle(aspetto)
 	if Lingua.straniera():   # M61.7: i nomi delle zone dal dizionario inglese del gioco (i gruppi fatti a mano no: Disponi li salva interi)
 		for z in aspetto.get("zone", []):
 			if z is Dictionary and not z.has("origine"):
 				for k in ["etichetta", "titolo"]:
 					if z.get(k) is String:
 						z[k] = Lingua.g(z[k])
-	var a_dati: bool = aspetto.get("caselle") is Array or (aspetto.get("partita") is Dictionary and str(aspetto.partita.get("tipo", "")) == "carte")
-	if a_dati and not aspetto.has("zone") and regole.has_method("zone_caselle"):   # M13, M81.4: un gioco fatto solo di caselle o di carte a dati
-		aspetto["zone"] = regole.zone_caselle(aspetto)
 	Stile.risorse = aspetto.get("risorse", {})
 	# "carte": {"mazzo": "<id>"} prende il mazzo dal catalogo (componenti/mazzi/mazzi.json); i campi scritti a mano vincono
 	var carte_cfg: Dictionary = regole.carte_complete(aspetto.get("carte", {})) if aspetto.get("carte") is Dictionary else {}
@@ -882,6 +916,10 @@ func _scala_schermata() -> void:
 static func _tocca(nome: String) -> String:
 	if Lingua.de():
 		return "Du bist am Zug" if nome == "Du" else "%s ist am Zug" % nome
+	if Lingua.fr():
+		return "À toi de jouer" if nome == "Toi" else "Au tour de %s" % nome
+	if Lingua.es():
+		return "Es tu turno" if nome == "Tú" else "Turno de %s" % nome
 	if Lingua.en():   # M61.5: «AI 1's turn», «Your turn»
 		return "Your turn" if nome == "You" else "%s's turn" % nome
 	return ("Tocca ad %s" if nome.substr(0, 1).to_lower() in ["a", "e", "i", "o", "u"] else "Tocca a %s") % nome
@@ -1011,53 +1049,6 @@ func _menu() -> void:
 	if tel:
 		loc.text = "Partita in locale"
 	loc.tooltip_text = "Scegli quanti siete e chi siede a ogni posto: persone, AI o personas"
-	gruppo.add_child(HSeparator.new())
-	var on := VBoxContainer.new()
-	on.add_theme_constant_override("separation", 10)
-	if tel:   # «Gioca online ›» apre e chiude il blocco, chiuso all'avvio
-		var apri := Stile.bottone(v, "Gioca online", func(): pass, "Ghost")
-		apri.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		apri.custom_minimum_size.y = 44
-		# la stessa › del chiuso, ruotata di 90° quando è aperto (150 ms; ferma con il movimento ridotto)
-		var freccia := Label.new()
-		freccia.text = "›"
-		freccia.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		apri.add_child(freccia)
-		freccia.add_theme_color_override("font_color", apri.get_theme_color("font_color"))
-		freccia.add_theme_font_size_override("font_size", apri.get_theme_font_size("font_size"))
-		var metti := func():
-			var fs := apri.get_theme_font_size("font_size")
-			var w := apri.get_theme_font("font").get_string_size(apri.tr(apri.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x   # il testo tradotto, non quello italiano
-			freccia.reset_size()
-			freccia.position = Vector2(apri.get_theme_stylebox("normal").content_margin_left + w + 6, (apri.size.y - freccia.size.y) / 2)
-			freccia.pivot_offset = freccia.size / 2
-		apri.resized.connect(metti)
-		apri.pressed.connect(func():
-			on.visible = not on.visible
-			create_tween().tween_property(freccia, "rotation", PI / 2 if on.visible else 0.0, 0.0 if _movimento_ridotto() else 0.15))
-		on.visible = false
-	v.add_child(on)
-	if not tel:
-		Stile.etichetta(on, "ONLINE", 12, null, "Etichetta")
-	var r1 := HBoxContainer.new()
-	r1.add_theme_constant_override("separation", 10)
-	on.add_child(r1)
-	var nome := LineEdit.new()
-	nome.placeholder_text = "Il tuo nome"
-	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nome.custom_minimum_size.y = 44 if tel else 40
-	r1.add_child(nome)
-	Stile.bottone(r1, "Crea partita", func(): _crea_online(nome.text if nome.text.strip_edges() != "" else "Giocatore")).custom_minimum_size.y = 44 if tel else 40
-	var r2 := HBoxContainer.new()
-	r2.add_theme_constant_override("separation", 10)
-	on.add_child(r2)
-	var codice := LineEdit.new()
-	codice.placeholder_text = "Codice"
-	codice.theme_type_variation = "Codice"
-	codice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	codice.custom_minimum_size.y = 44 if tel else 40
-	r2.add_child(codice)
-	Stile.bottone(r2, "Entra", func(): _entra_online(codice.text.strip_edges().to_upper(), nome.text if nome.text.strip_edges() != "" else "Giocatore")).custom_minimum_size.y = 44 if tel else 40
 	var altri: Container = HFlowContainer.new() if tel else HBoxContainer.new()   # telefono: affiancati, il terzo va a capo
 	altri.add_theme_constant_override("separation", 4)
 	altri.add_theme_constant_override("h_separation", 4)
@@ -1133,7 +1124,7 @@ func _imposta_disponi(on: bool) -> void:
 		stato_label.text = "Disponi"
 		stato_label.add_theme_color_override("font_color", Stile.ui.on_accent)   # M65: sul menta scuro il testo è inchiostro
 		# niente mosse evidenziate mentre si dispone: si spostano solo le zone
-		tavolo.aggiorna(regole.vista(partita.stato, chi_guarda), [], chi_guarda, false)
+		tavolo.aggiorna(Lingua.vista(regole.vista(partita.stato, chi_guarda)), [], chi_guarda, false)
 		_annuncio_per("", 86400.0)   # M37 (Design): solo la pillola; il suggerimento sul tavolo dice già cosa fare
 	else:
 		pill.remove_theme_stylebox_override("panel")
@@ -1210,6 +1201,7 @@ func _manda_disposizione(metodo: String, dati: Dictionary) -> void:
 	if OS.has_feature("web"):
 		base = str(JavaScriptBridge.eval("location.origin"))
 	var h := HTTPRequest.new()
+	h.accept_gzip = not OS.has_feature("web")   # come in rete.gd
 	add_child(h)
 	h.request_completed.connect(func(esito, codice, _t, _b):
 		_annuncio_per("Disposizione salvata nel gioco" if esito == OK and codice == 200 else "Non riesco a salvare: la dashboard è accesa?", 3.0)
@@ -1495,6 +1487,7 @@ func _invia_insegna(salta := false) -> void:
 	if OS.has_feature("web"):
 		base = str(JavaScriptBridge.eval("location.origin", true))
 	var h := HTTPRequest.new()
+	h.accept_gzip = not OS.has_feature("web")   # come in rete.gd
 	add_child(h)
 	h.request_completed.connect(func(esito, codice, _t, corpo):
 		h.queue_free()
@@ -1570,7 +1563,7 @@ func _ridisegna_timer() -> void:
 		return
 	# shortcut: "poco spazio" = finestra sotto i 1100 px; misurare la barra se serve più precisione
 	var stretto := get_viewport_rect().size.x < 1100
-	var testo := _durata(_tm.partita) + ("" if stretto else " · turno " + _durata(_tm.turno))
+	var testo := _durata(_tm.partita) + ("" if stretto else tr(" · turno %s") % _durata(_tm.turno))
 	var chiave := testo + str(_tm.pausa)
 	if chiave == _timer_mostrato:
 		return
@@ -1645,7 +1638,7 @@ func _aggiorna_pannello_timer() -> void:
 		return
 	var nomi := _nomi()
 	_valori_timer.partita.text = _durata(_tm.partita)
-	_valori_timer.turno.text = _durata(_tm.turno) + ((" di " + str(nomi[int(_tm.di)])) if int(_tm.di) >= 0 and int(_tm.di) < nomi.size() else "")
+	_valori_timer.turno.text = _durata(_tm.turno) + ((tr(" di %s") % str(nomi[int(_tm.di)])) if int(_tm.di) >= 0 and int(_tm.di) < nomi.size() else "")
 	var m := _medie_timer()
 	_valori_timer.media.text = _durata(m.tutti) if int(m.n) > 0 else "–"
 	for g in nomi.size():
@@ -1829,7 +1822,7 @@ func _prepara() -> void:
 				elif k <= 3:
 					posti[i] = {"tipo": "ai", "nome": posti[i].nome, "livello": ["facile", "normale", "difficile"][k - 1], "persona": {}}
 				else:
-					posti[i] = {"tipo": "ai", "nome": str(personas[k - 4].get("nome", posti[i].nome)), "livello": "normale", "persona": personas[k - 4]}
+					posti[i] = {"tipo": "ai", "nome": tr(str(personas[k - 4].get("nome", posti[i].nome))), "livello": "normale", "persona": personas[k - 4]}
 					nome.text = posti[i].nome)
 			h.add_child(tipo)
 	ridisegna.call()
@@ -1934,7 +1927,8 @@ func _nuova_partita(m: String, seme := -1, nomi_dati: Array = [], mio_posto := 0
 	partita = Partita.new(regole, _giocatori(posti.size(), nomi_dati), seme if seme >= 0 else randi())
 	_fine_tracciata = false
 	_inizio_ms = Time.get_ticks_msec()
-	_traccia("partita", {"modo": m, "giocatori": posti.size()})
+	_misurate = 0
+	_misura_chiama("partita", [{"modo": modo, "giocatori": posti.size()}])
 	_programmate = {}
 	_era_mio = false
 	_tut = regole.tutorial() if _tut_attivo else []
@@ -2071,11 +2065,12 @@ func _schermo_partita() -> void:
 		r.seed = partita.rng.seed
 		r.state = partita.rng.state
 		regole.applica(s, m, r)
-		return regole.vista(s, tavolo.io)
+		return Lingua.vista(regole.vista(s, tavolo.io))
 	tavolo.movimento_ridotto = _movimento_ridotto()
 	tavolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tavolo.resized.connect(_nascondi_pillole)   # al primo disegno il tavolo non ha ancora una misura
 	tavolo.mossa_scelta.connect(_mossa_umana)
+	tavolo.rifiutata.connect(func(): _misura_chiama("rifiutata"))
 	tavolo.piu_mosse.connect(_scegli_tra)
 	tavolo.puo_modificare = _designer   # M38
 	tavolo.modifica_carta.connect(_apri_modifica)
@@ -2378,7 +2373,7 @@ func _aggiorna() -> void:
 	tavolo.punteggi = _punti_ora()   # M6: la cornice dei punti
 	tavolo.intenzioni = regole.intenzioni(partita.stato, chi_guarda)
 	_aggiorna_riepilogo()
-	tavolo.aggiorna(regole.vista(partita.stato, chi_guarda), partita.mosse(turno) if mio else [], chi_guarda, mio)
+	tavolo.aggiorna(Lingua.vista(regole.vista(partita.stato, chi_guarda)), partita.mosse(turno) if mio else [], chi_guarda, mio)
 	if not _avviso_regole and str(breve.get("stato", "")) == "prototipo_indietro":
 		_avviso_regole = true
 		var testo_avv := tr("Questa partita usa le regole di prima del %s") % _data_breve()
@@ -2394,13 +2389,18 @@ func _aggiorna() -> void:
 	if not _storia.is_empty():
 		_barra_storia()
 		return
-	_stato_traccia()
+	_misura_stato()
 	if partita.finita() and not _fine_tracciata:
 		_fine_tracciata = true
 		Archivio.salva(_partite, {"posti": posti}, partita, regole.punteggi(partita.stato))
 		var vince: int = regole.vincitore(partita.stato)
-		_traccia("fine", {"modo": modo, "mosse": partita.mosse_fatte.size(), "minuti": _minuti(),
-			"esito": "pareggio" if vince < 0 else (("vinta" if umani[vince] else "persa") if modo == "ai" else "posto %d" % (vince + 1))})
+		var punti: Array = regole.punteggi(partita.stato)
+		var secondo = null
+		for i in punti.size():
+			if i != vince and (secondo == null or punti[i] > secondo):
+				secondo = punti[i]
+		_misura_chiama("fine", [{"esito": "pareggio" if vince < 0 else (("vinta" if umani[vince] else "persa") if modo == "ai" else "posto %d" % (vince + 1)),
+			"posto": vince, "distacco": 0 if vince < 0 or secondo == null else int(punti[vince]) - int(secondo)}])
 	if partita.finita():
 		annuncio_label.text = ""
 		tavolo.togli_scelta()
@@ -2445,7 +2445,7 @@ func _aggiorna() -> void:
 		if _barra_fin and not fin_l is Dictionary:
 			_barra_fin.visible = false
 		stato_label.text = ("Il primo che clicca vince" if bool(fin_l.get("primo", false)) else "Puoi rispondere") if fin_l is Dictionary else (("Gioca quando vuoi" if _tempo_reale() else "Tocca a te") if modo != "locale" else _tocca(_nomi()[turno]))
-		_annuncio(("%sentro %d s" % [(str(fin_l.get("motivo", "")) + ", ") if str(fin_l.get("motivo", "")) != "" else "", int(fin_l.get("secondi", 6))]) if fin_l is Dictionary else "")
+		_annuncio((tr("%sentro %d s") % [(Lingua.g(str(fin_l.get("motivo", ""))) + ", ") if str(fin_l.get("motivo", "")) != "" else "", int(fin_l.get("secondi", 6))]) if fin_l is Dictionary else "")
 		var senza_zona: Array = partita.mosse(turno).filter(func(m): return not m.has("zona") and not m.has("da"))
 		# M36.5: le mosse che differiscono solo per la posizione nel mazzo diventano un controllo solo
 		var di_posizione: Array = senza_zona.filter(func(m): return m.has("posizione"))
@@ -2602,14 +2602,14 @@ func _aggiorna_riepilogo() -> void:
 		riepilogo_box.remove_child(c)
 		c.queue_free()
 	var voci: Array = regole.riepilogo(partita.stato, chi_guarda).filter(func(r): return r is Dictionary)
-	tavolo.in_barra = voci.map(func(r): return str(r.get("testo", "")).to_lower())
+	tavolo.in_barra = voci.map(func(r): return Lingua.g(str(r.get("testo", ""))).to_lower())
 	for k in voci.size():
 		var testo := Lingua.g(str(voci[k].get("testo", "")))
 		if k > 0:
 			Stile.etichetta(riepilogo_box, "·", 13, null, "Tenue").size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		# una parola sola: "Mazzo 30"; una frase: "In mano ad AI 2: 3"
 		Stile.etichetta(riepilogo_box, testo + (":" if " " in testo else ""), 13, null, "Attenuato").size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var n := Stile.etichetta(riepilogo_box, str(voci[k].get("valore", "")), 13, null, "Attenuato")
+		var n := Stile.etichetta(riepilogo_box, Lingua.g(str(voci[k].get("valore", ""))), 13, null, "Attenuato")
 		n.add_theme_font_override("font", Stile.font_mono(400))
 		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var eff: Array = regole.effetti(partita.stato, chi_guarda)
@@ -2652,7 +2652,7 @@ func _aggiorna_punti() -> void:
 		if i < posti.size() and str(posti[i].get("tipo", "")) == "ai":   # M36.4: clic per rinominarlo
 			p.mouse_filter = Control.MOUSE_FILTER_STOP
 			p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			p.tooltip_text = "%s: clic per cambiare il nome" % nomi[i]
+			p.tooltip_text = tr("%s: clic per cambiare il nome") % nomi[i]
 			p.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT: _rinomina(i))
 		if int(partita.stato.get("primo_giocatore", -1)) == i:   # M32: chi tiene il segnalino del primo giocatore
 			# Design: lo stesso segnalino in piccolo, un disco avorio con "1" scuro, tra il nome e i punti
@@ -2730,7 +2730,9 @@ func _mossa_umana(m: Dictionary, confermata := false) -> void:
 		rete.invia(mr, n)
 		return
 	tavolo.ultimo_attore = chi_guarda if tr else partita.di_turno()
-	if partita.gioca(m, [], chi_guarda if tr else -1):
+	if not partita.gioca(m, [], chi_guarda if tr else -1):
+		_misura_chiama("rifiutata")
+	else:
 		if modo == "online":
 			rete.invia(m.duplicate(), n)
 		if not _tut.is_empty() and _tut_i < _tut.size() and str(_tut[_tut_i].get("attendi", "")) == "mossa":
@@ -2821,7 +2823,7 @@ func _ciclo_tempo_reale() -> void:
 			prima = float(_programmate[g].quando)
 			prossimo = g
 	if prossimo >= 0 and stato_label:
-		stato_label.text = "%s sta per giocare…" % _nomi()[prossimo] if prima - ora < 1.0 else "Gioca quando vuoi"
+		stato_label.text = tr("%s sta per giocare…") % _nomi()[prossimo] if prima - ora < 1.0 else "Gioca quando vuoi"
 
 func _mossa_programmata(g: int, n: int) -> void:
 	if partita == null or partita.finita() or partita.mosse_fatte.size() != n or not _programmate.has(g):
@@ -2904,15 +2906,19 @@ func _cosa_fare(turno: int) -> String:
 	if verbi.is_empty():
 		return "scegli sul tavolo"
 	verbi = verbi.slice(0, 4)
-	return verbi[0] if verbi.size() == 1 else ", ".join(verbi.slice(0, verbi.size() - 1)) + " o " + verbi[-1]
+	return verbi[0] if verbi.size() == 1 else ", ".join(verbi.slice(0, verbi.size() - 1)) + " %s " % tr("o") + verbi[-1]
 
 func _annulla() -> void:
 	if partita == null or modo == "online" or not _storia.is_empty():
 		return
 	# annulla fino all'ultima mossa di un umano (quelle dell'AI si rifanno)
+	var prima_n: int = partita.mosse_fatte.size()
 	while partita.annulla():
 		if umani[partita.di_turno()]:
 			break
+	if partita.mosse_fatte.size() < prima_n:
+		_misurate = partita.mosse_fatte.size()
+		_misura_chiama("annullo")
 	_aggiorna()
 
 ## M38: Esc annulla e Ctrl+S salva, anche con il fuoco in un campo (prima che il campo prenda il tasto).
@@ -2937,6 +2943,7 @@ var _mod := {}   # {pannello, bozza, originale, salva, errore, err_nome, cambiat
 const NON_MODIFICABILI := ["n", "indice", "copie"]
 
 func _apri_modifica(carta: Dictionary) -> void:
+	carta = Lingua.vera(carta)   # si modifica la carta delle regole, non la sua traduzione
 	var bozza := carta.duplicate(true)
 	tavolo.in_modifica = true
 	tavolo._dettaglio = bozza
@@ -3144,6 +3151,7 @@ func _salva_carta() -> void:
 	if OS.has_feature("web"):
 		base = str(JavaScriptBridge.eval("location.origin", true))
 	var h := HTTPRequest.new()
+	h.accept_gzip = not OS.has_feature("web")   # come in rete.gd
 	add_child(h)
 	var id := _chiave_carta(_mod.originale)
 	h.request_completed.connect(func(esito, codice, _t, _b):
@@ -3250,6 +3258,7 @@ func _tempo_scaduto(_zona: String) -> void:
 			return
 
 func _mostra_regole(scheda := -1) -> void:
+	_misura_chiama("regole")
 	Suoni.suona("foglio-gira")
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
@@ -3288,12 +3297,12 @@ func _breve_in(padre: Control) -> void:
 		var t := Stile.etichetta(padre, str(info.get("regole_brevi", "Le regole non sono ancora scritte.")), 15, null, "Attenuato")
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
-	var info_r := " · ".join([("%s giocatori" % breve.giocatori) if str(breve.get("giocatori", "")) != "" else "", str(breve.get("durata", ""))].filter(func(x): return x != ""))
+	var info_r := " · ".join([(tr("%s giocatori") % breve.giocatori) if str(breve.get("giocatori", "")) != "" else "", str(breve.get("durata", ""))].filter(func(x): return x != ""))
 	if info_r != "":
 		Stile.etichetta(padre, info_r, 13, null, "Tenue").add_theme_font_override("font", Stile.font_mono(400))
 	var cambiato: Array = breve.get("cambiato", []) if breve.get("cambiato") is Array else []
 	if not cambiato.is_empty():
-		var c := Stile.etichetta(padre, "cambiato: " + " · ".join(cambiato), 14, null, "Attenuato")
+		var c := Stile.etichetta(padre, tr("cambiato:") + " " + " · ".join(cambiato), 14, null, "Attenuato")
 		c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var g := GridContainer.new()
 	g.columns = 2
@@ -3334,7 +3343,7 @@ func _originale_in(padre: Control) -> void:
 	_fascia(padre, "Originale", "il file che hai caricato, così com'è", false)
 	var nome := str(originale.get("file", "")).get_file()
 	var pag := int(originale.get("pagine", 0)) if str(originale.get("tipo", "")) == "pdf" else 0
-	Stile.etichetta(padre, nome + (" · %d pag." % pag if pag > 0 else ""), 13, null, "Tenue").add_theme_font_override("font", Stile.font_mono(400))
+	Stile.etichetta(padre, nome + (tr(" · %d pag.") % pag if pag > 0 else ""), 13, null, "Tenue").add_theme_font_override("font", Stile.font_mono(400))
 	var t := Stile.etichetta(padre, "Si apre fuori dal gioco, così com'è. Le regole che il prototipo gioca sono nella scheda Regolamento.", 14, null, "Attenuato")
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size.x = 400
@@ -3420,7 +3429,7 @@ func _regolamento_in(padre: Control) -> void:
 
 func _data_breve() -> String:
 	var d := str(breve.get("dal", ""))
-	return "%s/%s" % [d.substr(8, 2), d.substr(5, 2)] if d.length() >= 10 else "l'ultimo cambio"
+	return "%s/%s" % [d.substr(8, 2), d.substr(5, 2)] if d.length() >= 10 else tr("l'ultimo cambio")
 
 ## M63 (Design, richiesta 37): accanto alla pillola «· Onora un animale…», iniziale maiuscola; il testo del gioco resta com'è.
 static func _in_barra(t: String) -> String:
@@ -3728,82 +3737,6 @@ class IconaStoria extends Control:
 
 # ---------- online ----------
 
-func _crea_online(nome: String) -> void:
-	_chiedi_permesso_notifiche()
-	var n := _min_max().x
-	var codice: String = await rete.crea(gioco, n, nome, randi() % 1000000)
-	if codice == "":
-		_errore(tr("Non riesco a creare la stanza: il server della dashboard è acceso? (%s)") % rete.base)
-		return
-	_attendi_online(codice)
-
-func _entra_online(codice: String, nome: String) -> void:
-	_chiedi_permesso_notifiche()
-	if codice == "" or not await rete.entra(codice, nome):
-		_errore(tr("Stanza «%s» non trovata o piena.") % codice)
-		return
-	_attendi_online(codice)
-
-func _attendi_online(codice: String) -> void:
-	var v := _centro()
-	Stile.etichetta(v, "STANZA", 12, null, "Etichetta")
-	Stile.etichetta(v, codice, 48, null, "Mono")   # richiesta 34 §6: il codice grande, in mono
-	Stile.etichetta(v, "Dai questo codice agli altri giocatori. La partita parte quando tutti i posti sono presi.", 16, null, "Attenuato").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if OS.has_feature("web"):   # M59.6: oppure il link, che entra da solo
-		# M59.5: dalla pagina di arrivo il link d'invito è il suo (?invito=), non quello del motore
-		var invito := str(JavaScriptBridge.eval("(p => { const u = new URL(p.get('invito') || location.href, location.href); if (u.origin !== location.origin) return ''; u.searchParams.set('stanza', '%s'); return u.href; })(new URLSearchParams(location.search))" % codice, true))
-		var campo := LineEdit.new()
-		campo.text = invito
-		campo.editable = false
-		campo.add_theme_color_override("font_uneditable_color", Stile.ui.text)   # leggibile: il link va controllato a occhio
-		campo.custom_minimum_size = Vector2(0, 44)
-		v.add_child(campo)
-		# §6: fondo superficie e bordo deciso, mai incassato; il tema si legge solo con il campo già nell'albero
-		campo.add_theme_stylebox_override("read_only", campo.get_theme_stylebox("normal"))
-		var riga := HBoxContainer.new()
-		riga.add_theme_constant_override("separation", 8)
-		v.add_child(riga)
-		var copia := Stile.bottone(riga, "Copia il link per gli altri", func(): DisplayServer.clipboard_set(invito), true)
-		copia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		copia.custom_minimum_size.y = 44
-		copia.pressed.connect(func(): copia.text = "Link copiato")
-		# §6: sul telefono, accanto, Condividi (Web Share); solo dove il browser lo offre
-		if bool(JavaScriptBridge.eval("!!navigator.share && matchMedia('(pointer: coarse)').matches", true)):
-			var cond := Stile.bottone(riga, "Condividi", func(): JavaScriptBridge.eval("navigator.share({url: %s}).catch(() => {})" % JSON.stringify(invito), true))
-			cond.custom_minimum_size.y = 44
-		if _protetto:   # richiesta 41 §3: chi entra dall'invito vedrà la richiesta della password
-			Stile.etichetta(v, "Ti serve la password del prototipo: chiedila a chi ti ha invitato.", 14, null, "Attenuato").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var chi := Stile.etichetta(v, "", 16)
-	chi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	Stile.bottone(v, "Esci", _menu, "Ghost").custom_minimum_size.y = 44
-	var avviata := [false]
-	var rif: WeakRef = weakref(chi)   # chi sparisce con la sala d'attesa; la lambda resta connessa
-	rete.stanza_pronta.connect(func(d):
-		var chi_: Label = rif.get_ref()
-		if avviata[0] or chi_ == null:
-			return   # la sala d'attesa non c'è più: la partita è già partita
-		var posti_s: Array = d.get("posti", [])
-		chi_.text = tr("Al tavolo: ") + ", ".join(posti_s.filter(func(p): return p != null))
-		if not avviata[0] and posti_s.size() and posti_s.all(func(p): return p != null):
-			avviata[0] = true
-			_nuova_partita("online", int(d.seme), posti_s, rete.posto)
-			# senza turni, o con finestre di risposta di pochi secondi, vedere tardi una mossa la fa perdere: si resta a un secondo.
-			# Senza il sorgente (build intera) non si sa: un secondo anche lì
-			var src: String = (partita.regole.get_script() as GDScript).source_code if partita else ""
-			rete.attesa_massima = 1.0 if _tempo_reale() or src == "" or src.contains("apri_finestra(") else 5.0)
-	rete.mossa_ricevuta.connect(_mossa_remota)
-
-func _mossa_remota(r: Dictionary) -> void:
-	if partita == null or modo != "online":
-		return
-	if int(r.get("n", -1)) != partita.mosse_fatte.size():
-		return   # già applicata (la mia) o fuori ordine
-	var mossa: Dictionary = (r.mossa as Dictionary).duplicate()
-	var da := int(mossa.get("__da", -1))
-	mossa.erase("__da")
-	tavolo.ultimo_attore = da if da >= 0 else partita.di_turno()
-	partita.gioca(mossa, [], da)
-	_aggiorna()
 
 # ---------- pezzi della cornice (richiesta 22) ----------
 

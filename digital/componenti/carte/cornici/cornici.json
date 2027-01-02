@@ -40,7 +40,8 @@
           "y": 507
         }
       },
-      "nome": "Azione d’avventura"
+      "nome": "Azione d’avventura",
+      "nome_en": "Adventure action"
     },
     "biglietto": {
       "file": "biglietto.png",
@@ -54,7 +55,8 @@
           "allinea": "centro"
         }
       },
-      "nome": "Biglietto di destinazione"
+      "nome": "Biglietto di destinazione",
+      "nome_en": "Destination ticket"
     },
     "bordi": {
       "file": "bordi.png",
@@ -68,7 +70,8 @@
           "y": 57
         }
       },
-      "nome": "Icone ai bordi"
+      "nome": "Icone ai bordi",
+      "nome_en": "Icons on the edges"
     },
     "centrale": {
       "file": "centrale.png",
@@ -80,7 +83,8 @@
           "y": 176
         }
       },
-      "nome": "Carta quadrata a numero"
+      "nome": "Carta quadrata a numero",
+      "nome_en": "Square number card"
     },
     "classica": {
       "file": "classica.png",
@@ -121,7 +125,8 @@
           "y": 523
         }
       },
-      "nome": "Classica"
+      "nome": "Classica",
+      "nome_en": "Classic"
     },
     "dominion": {
       "file": "dominion.png",
@@ -163,7 +168,8 @@
           "y": 787
         }
       },
-      "nome": "Pergamena (come Dominion)"
+      "nome": "Pergamena (come Dominion)",
+      "nome_en": "Parchment (like Dominion)"
     },
     "due_meta": {
       "file": "due_meta.png",
@@ -183,7 +189,8 @@
           "y": 24
         }
       },
-      "nome": "Carta a due azioni"
+      "nome": "Carta a due azioni",
+      "nome_en": "Two-action card"
     },
     "duello": {
       "file": "duello.png",
@@ -216,7 +223,8 @@
           "y": 66
         }
       },
-      "nome": "Duello a fasce"
+      "nome": "Duello a fasce",
+      "nome_en": "Banded duel"
     },
     "fazioni": {
       "file": "fazioni.png",
@@ -250,7 +258,8 @@
           "y": 490
         }
       },
-      "nome": "Fazioni e abilità"
+      "nome": "Fazioni e abilità",
+      "nome_en": "Factions and abilities"
     },
     "hearthstone": {
       "file": "hearthstone.png",
@@ -283,7 +292,8 @@
           "y": 606
         }
       },
-      "nome": "Pietra (come Hearthstone)"
+      "nome": "Pietra (come Hearthstone)",
+      "nome_en": "Stone (like Hearthstone)"
     },
     "illustrata": {
       "file": "illustrata.png",
@@ -303,7 +313,8 @@
           "y": 784
         }
       },
-      "nome": "Tutta illustrazione"
+      "nome": "Tutta illustrazione",
+      "nome_en": "Full illustration"
     },
     "luogo": {
       "file": "luogo.png",
@@ -339,7 +350,8 @@
           "y": 794
         }
       },
-      "nome": "Carta luogo (come Brass)"
+      "nome": "Carta luogo (come Brass)",
+      "nome_en": "Location card (like Brass)"
     },
     "magic": {
       "file": "magic.png",
@@ -378,7 +390,8 @@
           "y": 524
         }
       },
-      "nome": "Cornice (come Magic)"
+      "nome": "Cornice (come Magic)",
+      "nome_en": "Frame (like Magic)"
     },
     "minimale": {
       "file": "minimale.png",
@@ -411,7 +424,8 @@
           "y": 610
         }
       },
-      "nome": "Minimale"
+      "nome": "Minimale",
+      "nome_en": "Minimal"
     },
     "numerata": {
       "file": "numerata.png",
@@ -431,7 +445,8 @@
           "allinea": "centro"
         }
       },
-      "nome": "Numerata"
+      "nome": "Numerata",
+      "nome_en": "Numbered"
     },
     "potenziato": {
       "file": "potenziato.png",
@@ -459,7 +474,8 @@
           "y": 438
         }
       },
-      "nome": "Effetto base e potenziato"
+      "nome": "Effetto base e potenziato",
+      "nome_en": "Base and boosted effect"
     },
     "progetto": {
       "file": "progetto.png",
@@ -498,7 +514,8 @@
           "y": 796
         }
       },
-      "nome": "Progetto da tableau"
+      "nome": "Progetto da tableau",
+      "nome_en": "Tableau project"
     },
     "scheda": {
       "file": "scheda.png",
@@ -530,7 +547,8 @@
           "y": 640
         }
       },
-      "nome": "Scheda con colonna"
+      "nome": "Scheda con colonna",
+      "nome_en": "Sheet with column"
     },
     "schizzo": {
       "file": "schizzo.png",
@@ -563,7 +581,8 @@
           "colore": "#202020"
         }
       },
-      "nome": "Disegnata a mano"
+      "nome": "Disegnata a mano",
+      "nome_en": "Hand-drawn"
     }
   }
 }

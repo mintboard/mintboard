@@ -14,9 +14,9 @@ const DIREZIONI := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0,
 
 func info() -> Dictionary:
 	return {
-		"nome": "Regni", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Prenota la tessera giusta, posala accanto al terreno uguale: le corone moltiplicano le aree.",
-		"regole_brevi": "A ogni giro ci sono 4 tessere in ordine di numero. Chi ha prenotato la tessera più in alto gioca per primo.\nAl tuo turno posa la tessera prenotata nel tuo regno di 5 × 5, accanto al castello o a un terreno uguale (se non si può, si scarta), poi prenota con il tuo re una tessera del giro dopo.\nTessere col numero alto: più corone, ma giochi più tardi.\nOgni area di un terreno vale caselle × corone.",
+		"nome_en": "Realms", "nome": "Regni", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Book the right tile, lay it next to matching terrain: crowns multiply the areas.", "descrizione": "Prenota la tessera giusta, posala accanto al terreno uguale: le corone moltiplicano le aree.",
+		"regole_brevi_en": "Each round there are 4 tiles in number order. Whoever booked the topmost tile plays first.\nOn your turn lay the tile you booked in your 5 × 5 realm, next to the castle or to matching terrain (if it does not fit, discard it), then book a tile of the next round with your king.\nTiles with a high number: more crowns, but you play later.\nEach area of one terrain is worth spaces × crowns.", "regole_brevi": "A ogni giro ci sono 4 tessere in ordine di numero. Chi ha prenotato la tessera più in alto gioca per primo.\nAl tuo turno posa la tessera prenotata nel tuo regno di 5 × 5, accanto al castello o a un terreno uguale (se non si può, si scarta), poi prenota con il tuo re una tessera del giro dopo.\nTessere col numero alto: più corone, ma giochi più tardi.\nOgni area di un terreno vale caselle × corone.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -193,3 +193,35 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Tessere nel mazzo", "valore": str(s.mazzo.size())}, {"testo": "Ora", "valore": "posa" if s.fase == "posa" else "prenota"}]
+
+func inglese() -> Dictionary:
+	return {
+		"Regni": "Realms",
+		"Prenotate le prime tessere.": "Book the first tiles.",
+		"a destra": "to the right",
+		"in basso": "below",
+		"a sinistra": "to the left",
+		"in alto": "above",
+		"Posa %s qui, %s %s": "Lay %s here, %s %s",
+		"Scarta la tessera (non entra)": "Discard the tile (it does not fit)",
+		"Prenota la tessera %d": "Book tile %d",
+		"%s non può posare e scarta la tessera.": "%s has no room: tile discarded.",
+		"%s posa la tessera %d.": "%s lays tile %d.",
+		"%s prenota la tessera %d.": "%s books tile %d.",
+		"Le tessere sono finite: si contano le aree.": "The tiles have run out: areas are counted.",
+		"Tessere nel mazzo": "Tiles in the deck",
+		"Ora": "Now",
+		"Questo giro": "This round",
+		"Prossimo giro": "Next round",
+		"Il tuo regno": "Your realm",
+		"Caselle": "Spaces",
+		"prato": "meadow",
+		"posa": "lay",
+		"prenota": "book",
+		"campo": "field",
+		"bosco": "forest",
+		"lago": "lake",
+		"palude": "swamp",
+		"miniera": "mine",
+		"castello": "castle",
+	}

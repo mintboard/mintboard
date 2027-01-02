@@ -40,9 +40,9 @@ static func peso(n: int) -> int:
 
 func info() -> Dictionary:
 	return {
-		"nome": "Isola dei Raccolti", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Villaggi sugli incroci, strade sui lati, raccolti a ogni tiro di dadi: arriva per primo a 8 punti.",
-		"regole_brevi": "All'inizio del turno tira i due dadi: gli esagoni con quel numero producono la loro risorsa per chi ha un villaggio (1) o una città (2) su un loro angolo.\nCon il 7 nessuno produce e chi ha più di 7 carte ne scarta metà.\nPoi costruisci quanto vuoi: strada (legna + mattoni) accanto alla tua rete; villaggio (legna, mattoni, grano, lana) su un incrocio toccato da una tua strada, mai accanto a un altro villaggio; città (2 grano + 3 pietra) al posto di un tuo villaggio.\nPuoi scambiare 4 risorse uguali con la banca per 1 a scelta.\nVillaggio 1 punto, città 2: vince chi arriva per primo a 8.",
+		"nome_en": "Harvest Island", "nome": "Isola dei Raccolti", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Villages on the crossings, roads on the edges, harvests at every roll: be the first to 8 points.", "descrizione": "Villaggi sugli incroci, strade sui lati, raccolti a ogni tiro di dadi: arriva per primo a 8 punti.",
+		"regole_brevi_en": "At the start of your turn roll both dice: hexes with that number produce their resource for whoever has a village (1) or a city (2) on one of their corners.\nOn a 7 nobody produces and whoever has more than 7 cards discards half.\nThen build as much as you like: road (wood + bricks) next to your network; village (wood, bricks, grain, wool) on a crossing touched by one of your roads, never next to another village; city (2 grain + 3 stone) in place of one of your villages.\nYou can trade 4 equal resources with the bank for 1 of your choice.\nVillage 1 point, city 2: the first to reach 8 wins.", "regole_brevi": "All'inizio del turno tira i due dadi: gli esagoni con quel numero producono la loro risorsa per chi ha un villaggio (1) o una città (2) su un loro angolo.\nCon il 7 nessuno produce e chi ha più di 7 carte ne scarta metà.\nPoi costruisci quanto vuoi: strada (legna + mattoni) accanto alla tua rete; villaggio (legna, mattoni, grano, lana) su un incrocio toccato da una tua strada, mai accanto a un altro villaggio; città (2 grano + 3 pietra) al posto di un tuo villaggio.\nPuoi scambiare 4 risorse uguali con la banca per 1 a scelta.\nVillaggio 1 punto, città 2: vince chi arriva per primo a 8.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -267,3 +267,37 @@ func valuta(s: Dictionary, g: int) -> float:
 			altri = maxf(altri, float(punti(s, i)))
 	var carte: int = s.plance[g].risorse.values().reduce(func(a, b): return a + b, 0)
 	return 10.0 * (float(punti(s, g)) - altri) + 0.4 * prod + 0.3 * float(mini(carte, 7))
+
+func inglese() -> Dictionary:
+	return {
+		"Isola dei Raccolti": "Harvest Island",
+		"Ognuno parte con 2 villaggi e 2 strade.": "Everyone starts with 2 villages and 2 roads.",
+		"Tira i dadi": "Roll the dice",
+		"Città al posto del villaggio": "City in place of the village",
+		"Villaggio qui": "Village here",
+		"Strada qui": "Road here",
+		"Scambia 4 %s per 1 %s": "Trade 4 %s for 1 %s",
+		"Fine turno": "End turn",
+		"%s tira 7: nessun raccolto.": "%s rolls 7: no harvest.",
+		"%s tira %d.": "%s rolls %d.",
+		"%s scambia 4 %s per 1 %s.": "%s trades 4 %s for 1 %s.",
+		"%s costruisce: %s.": "%s builds: %s.",
+		"una strada": "a road",
+		"un villaggio": "a village",
+		"una città": "a city",
+		"%s arriva a %d punti e vince.": "%s reaches %d points: victory.",
+		"L'isola": "The island",
+		"Dadi": "Dice",
+		"Legna": "Wood",
+		"Mattoni": "Bricks",
+		"Grano": "Grain",
+		"Lana": "Wool",
+		"Pietra": "Stone",
+		"mattoni": "bricks",
+		"lana": "wool",
+		"bosco": "forest",
+		"legna": "wood",
+		"grano": "grain",
+		"pietra": "stone",
+		"deserto": "desert",
+	}

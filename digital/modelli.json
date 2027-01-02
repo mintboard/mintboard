@@ -2,181 +2,242 @@
  {
   "id": "briscola",
   "nome": "Briscola",
+  "nome_en": "Briscola",
   "genere": "Prese (trick taking)",
+  "genere_en": "Trick-taking",
   "come": "Briscola, The Crew",
   "giocatori": "2",
   "guida": "generi/prese.md",
-  "descrizione": "Carte in mano, una presa a giro, il seme di briscola vince. Informazione nascosta e carte che entrano in tavola."
+  "descrizione": "Carte in mano, una presa a giro, il seme di briscola vince. Informazione nascosta e carte che entrano in tavola.",
+  "descrizione_en": "Cards in hand, one trick per round, and the trump suit wins. Hidden information and cards coming to the table."
  },
  {
   "id": "bottega",
   "nome": "Bottega",
+  "nome_en": "Workshop",
   "genere": "Deck building",
+  "genere_en": "Deck building",
   "come": "Dominion",
   "giocatori": "2-4",
   "guida": "generi/deck-building.md",
-  "descrizione": "Ognuno costruisce il proprio mazzo comprando carte dal mercato: azioni, monete e terre che valgono punti."
+  "descrizione": "Ognuno costruisce il proprio mazzo comprando carte dal mercato: azioni, monete e terre che valgono punti.",
+  "descrizione_en": "Everyone builds their own deck by buying cards from the market: actions, coins and lands worth points."
  },
  {
   "id": "galleria",
   "nome": "Galleria",
+  "nome_en": "Gallery",
   "genere": "Aste",
+  "genere_en": "Auction",
   "come": "Modern Art",
   "giocatori": "3-5",
   "guida": "generi/aste.md",
-  "descrizione": "Quadri messi all'asta a giro unico; il valore dei pittori lo decide il mercato, stagione dopo stagione."
+  "descrizione": "Quadri messi all'asta a giro unico; il valore dei pittori lo decide il mercato, stagione dopo stagione.",
+  "descrizione_en": "Paintings sold in once-around auctions; the market decides what each painter is worth, season after season."
  },
  {
   "id": "raccolto",
   "nome": "Raccolto della valle",
+  "nome_en": "Valley Harvest",
   "genere": "Piazzamento lavoratori",
+  "genere_en": "Worker placement",
   "come": "Everdell, Raiders of the North Sea",
   "giocatori": "2-4",
   "guida": "generi/piazzamento-lavoratori.md",
-  "descrizione": "Lavoratori nei luoghi della valle, risorse, edifici da costruire, plance personali e dadi al fiume."
+  "descrizione": "Lavoratori nei luoghi della valle, risorse, edifici da costruire, plance personali e dadi al fiume.",
+  "descrizione_en": "Workers in the valley's locations, resources, buildings to build, player boards and dice at the river."
  },
  {
   "id": "sacco",
   "nome": "Sacco del mercante",
+  "nome_en": "Merchant's Bag",
   "genere": "Bag building",
+  "genere_en": "Bag building",
   "come": "Orléans",
   "giocatori": "1-4",
   "guida": "generi/bag-building.md",
-  "descrizione": "Peschi seguaci dal tuo sacchetto, li usi nei luoghi e ne recluti di nuovi che entrano nel sacchetto."
+  "descrizione": "Peschi seguaci dal tuo sacchetto, li usi nei luoghi e ne recluti di nuovi che entrano nel sacchetto.",
+  "descrizione_en": "Draw followers from your bag, use them in the locations and recruit new ones that go into the bag."
  },
  {
   "id": "corsa",
   "nome": "Corsa delle bestie",
+  "nome_en": "Beast Race",
   "genere": "Roll & move",
+  "genere_en": "Roll & move",
   "come": "Magical Athlete, Monopoly",
   "giocatori": "2-8",
   "guida": "generi/roll-and-move.md",
-  "descrizione": "Tira il dado e avanza su un percorso con caselle speciali; scatti da usare al momento giusto."
+  "descrizione": "Tira il dado e avanza su un percorso con caselle speciali; scatti da usare al momento giusto.",
+  "descrizione_en": "Roll the die and move along a track with special spaces; sprints to use at the right moment."
  },
  {
   "id": "taccuino",
   "nome": "Taccuino dei numeri",
+  "nome_en": "Number Notebook",
   "genere": "Roll & write",
+  "genere_en": "Roll & write",
   "come": "Railroad Ink",
   "giocatori": "1-20",
   "guida": "generi/roll-and-write.md",
-  "descrizione": "Due dadi per tutti, un foglio a testa: scegli dove scrivere ogni numero. Fino a 20 giocatori."
+  "descrizione": "Due dadi per tutti, un foglio a testa: scegli dove scrivere ogni numero. Fino a 20 giocatori.",
+  "descrizione_en": "Two dice for everyone, one sheet each: choose where to write every number. Up to 20 players."
  },
  {
   "id": "vetrate",
   "nome": "Vetrate",
+  "nome_en": "Stained Glass",
   "genere": "Astratto",
+  "genere_en": "Abstract",
   "come": "Sagrada, Azul",
   "giocatori": "1-4",
   "guida": "generi/astratti.md",
-  "descrizione": "Prendi vetri colorati dal mercato e componi la vetrata senza accostare colori uguali."
+  "descrizione": "Prendi vetri colorati dal mercato e componi la vetrata senza accostare colori uguali.",
+  "descrizione_en": "Take colored glass from the market and compose your window without putting matching colors side by side."
  },
  {
   "id": "corsa-esagoni",
   "nome": "Corsa agli esagoni",
+  "nome_en": "Hex Race",
   "genere": "Astratto di movimento",
+  "genere_en": "Abstract movement",
   "come": "giochi di pedine su esagoni",
+  "come_en": "hex pawn games",
   "giocatori": "2",
   "guida": "generi/astratti.md",
-  "descrizione": "Tabellone a esagoni, pedine che si muovono e catturano, mosse in due clic o trascinando."
+  "descrizione": "Tabellone a esagoni, pedine che si muovono e catturano, mosse in due clic o trascinando.",
+  "descrizione_en": "Hex board, pieces that move and capture, moves in two clicks or by dragging."
  },
  {
   "id": "trono",
   "nome": "Il trono vacante",
+  "nome_en": "The Vacant Throne",
   "genere": "Controllo del territorio",
+  "genere_en": "Area control",
   "come": "The King is Dead",
   "giocatori": "2-4",
   "guida": "generi/controllo-territorio.md",
-  "descrizione": "Seguaci nelle regioni, maggioranze che danno punti, la mossa per scacciare gli avversari."
+  "descrizione": "Seguaci nelle regioni, maggioranze che danno punti, la mossa per scacciare gli avversari.",
+  "descrizione_en": "Followers in the regions, majorities that score, and a move to drive opponents away."
  },
  {
   "id": "sorte",
   "nome": "Spingi la sorte",
+  "nome_en": "Push Your Luck",
   "genere": "Push your luck",
+  "genere_en": "Push your luck",
   "come": "Can't Stop, Flip 7",
   "giocatori": "2-10",
   "guida": "generi/push-your-luck.md",
-  "descrizione": "Tira ancora o fermati? Dadi, un banco da proteggere e la moneta per raddoppiare o perdere tutto."
+  "descrizione": "Tira ancora o fermati? Dadi, un banco da proteggere e la moneta per raddoppiare o perdere tutto.",
+  "descrizione_en": "Roll again or stop? Dice, a bank to protect and a coin flip to double up or lose it all."
  },
  {
   "id": "carovane",
   "nome": "Carovane",
+  "nome_en": "Caravans",
   "genere": "Draft",
+  "genere_en": "Draft",
   "come": "7 Wonders, 7 Wonders Duel",
   "giocatori": "2-7",
   "guida": "generi/draft.md",
-  "descrizione": "Tieni una carta e passa le altre: set di merci, maggioranze, mani nascoste."
+  "descrizione": "Tieni una carta e passa le altre: set di merci, maggioranze, mani nascoste.",
+  "descrizione_en": "Keep a card and pass the rest: sets of goods, majorities, hidden hands."
  },
  {
   "id": "dispensa",
   "nome": "La dispensa",
+  "nome_en": "The Pantry",
   "genere": "Gestione risorse",
+  "genere_en": "Resource management",
   "come": "Agricola",
   "giocatori": "1-4",
   "guida": "generi/gestione-risorse.md",
-  "descrizione": "Luoghi che accumulano risorse, trasformazioni, la famiglia da sfamare al raccolto."
+  "descrizione": "Luoghi che accumulano risorse, trasformazioni, la famiglia da sfamare al raccolto.",
+  "descrizione_en": "Locations that build up resources, conversions, and a family to feed at harvest."
  },
  {
   "id": "gemmario",
   "nome": "Gemmario",
+  "nome_en": "Gem Trove",
   "genere": "Collezione (set collection)",
+  "genere_en": "Set collection",
   "come": "Splendor",
   "giocatori": "2-4",
   "guida": "generi/collezione.md",
-  "descrizione": "Gemme dalla banca, carte che danno sconti permanenti, la corsa a 12 punti."
+  "descrizione": "Gemme dalla banca, carte che danno sconti permanenti, la corsa a 12 punti.",
+  "descrizione_en": "Gems from the bank, cards that give permanent discounts, the race to 12 points."
  },
  {
   "id": "sintonia",
   "nome": "Sintonia",
+  "nome_en": "In Tune",
   "genere": "Cooperativo in tempo reale",
+  "genere_en": "Real-time cooperative",
   "come": "The Mind",
   "giocatori": "2-4",
   "guida": "generi/tempo-reale.md",
-  "descrizione": "Niente turni: carte in ordine crescente senza parlarsi, vite, livelli e una stella da usare tutti d'accordo."
+  "descrizione": "Niente turni: carte in ordine crescente senza parlarsi, vite, livelli e una stella da usare tutti d'accordo.",
+  "descrizione_en": "No turns: cards in ascending order without talking, lives, levels and a star you all agree to use."
  },
  {
   "id": "domino",
   "nome": "Domino",
+  "nome_en": "Dominoes",
   "genere": "Tessere del domino",
+  "genere_en": "Domino tiles",
   "come": "Domino, Mexican Train, Dominosa",
   "giocatori": "2-4",
   "guida": "generi/astratti.md",
-  "descrizione": "Tessere doppio-sei da attaccare alla fila con lo stesso numero, mucchio da cui pescare, punti dai puntini degli altri."
+  "descrizione": "Tessere doppio-sei da attaccare alla fila con lo stesso numero, mucchio da cui pescare, punti dai puntini degli altri.",
+  "descrizione_en": "Double-six tiles to match by number along the line, a boneyard to draw from, points from the others' pips."
  },
  {
   "id": "poker",
   "nome": "Poker con la ruota",
+  "nome_en": "Wheel Poker",
   "genere": "Carte francesi e fiches",
+  "genere_en": "Playing cards and chips",
   "come": "Poker, Blackjack, Scala 40",
   "giocatori": "2-4",
   "guida": "generi/push-your-luck.md",
-  "descrizione": "Mazzo francese da 52 carte, fiches da puntare e una ruota della fortuna che decide la posta di ogni mano."
+  "descrizione": "Mazzo francese da 52 carte, fiches da puntare e una ruota della fortuna che decide la posta di ogni mano.",
+  "descrizione_en": "A 52-card deck, chips to bet and a wheel of fortune that sets the stakes of each hand."
  },
  {
   "id": "binari",
   "nome": "Binari",
+  "nome_en": "Rails",
   "genere": "Rete di città (collegamento di tratte)",
+  "genere_en": "City network (route building)",
   "come": "Ticket to Ride",
   "giocatori": "2-4",
   "guida": "generi/rete-citta.md",
-  "descrizione": "Carte vagone a colori, tratte da conquistare tra 12 città, due biglietti segreti da collegare."
+  "descrizione": "Carte vagone a colori, tratte da conquistare tra 12 città, due biglietti segreti da collegare.",
+  "descrizione_en": "Colored train cards, routes to claim between 12 cities, two secret tickets to connect."
  },
  {
   "id": "isola-raccolti",
   "nome": "Isola dei Raccolti",
+  "nome_en": "Harvest Island",
   "genere": "Costruzione e commercio su esagoni",
+  "genere_en": "Hex building and trading",
   "come": "Catan",
   "giocatori": "2-4",
   "guida": "generi/gestione-risorse.md",
-  "descrizione": "Esagoni che producono a ogni tiro, villaggi sugli incroci e strade sui lati, scambi con la banca: la corsa a 8 punti."
+  "descrizione": "Esagoni che producono a ogni tiro, villaggi sugli incroci e strade sui lati, scambi con la banca: la corsa a 8 punti.",
+  "descrizione_en": "Hexes that produce on every roll, villages on the corners and roads on the edges, trades with the bank: the race to 8 points."
  },
  {
   "id": "allerta",
   "nome": "Allerta",
+  "nome_en": "Outbreak",
   "genere": "Cooperativo contro il gioco",
+  "genere_en": "Cooperative against the game",
   "come": "Pandemic",
   "giocatori": "2-4",
   "guida": "generi/gestione-risorse.md",
-  "descrizione": "Tutti insieme contro tre contagi su 12 città: spostarsi, curare, scambiarsi carte e scoprire i tre antidoti prima dei focolai."
+  "descrizione": "Tutti insieme contro tre contagi su 12 città: spostarsi, curare, scambiarsi carte e scoprire i tre antidoti prima dei focolai.",
+  "descrizione_en": "Everyone together against three diseases in 12 cities: move, treat, trade cards and find the three cures before the outbreaks."
  }
 ]

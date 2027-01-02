@@ -23,9 +23,9 @@ const PESCA := 4
 
 func info() -> Dictionary:
 	return {
-		"nome": "Sacco del mercante", "giocatori": {"min": 1, "max": 4},
-		"descrizione": "Riempi il tuo sacchetto dei seguaci giusti: ogni turno peschi, attivi i luoghi, reclute nuovi aiutanti.",
-		"regole_brevi": "A inizio turno peschi 4 seguaci dal tuo sacchetto.\nOgni luogo chiede certi seguaci: cliccalo per usarli e prendere il premio. Puoi attivare più luoghi nello stesso turno.\nCon le monete recluti seguaci nuovi (contadino 2, artigiano 3, studioso 4, cavaliere 5): entrano nel sacchetto.\nA fine turno tutti i seguaci tornano nel sacchetto. Dopo 8 turni a testa vince chi ha più punti (ogni merce vale 2).\nTasto destro sul sacchetto: guarda cosa contiene.",
+		"nome_en": "Merchant's Bag", "nome": "Sacco del mercante", "giocatori": {"min": 1, "max": 4},
+		"descrizione_en": "Fill your bag with the right followers: every turn you draw, activate places and recruit new helpers.", "descrizione": "Riempi il tuo sacchetto dei seguaci giusti: ogni turno peschi, attivi i luoghi, reclute nuovi aiutanti.",
+		"regole_brevi_en": "At the start of your turn draw 4 followers from your bag.\nEach place asks for certain followers: click it to use them and take the reward. You can activate several places in the same turn.\nWith coins you recruit new followers (farmer 2, craftsman 3, scholar 4, knight 5): they go into the bag.\nAt the end of the turn all followers go back into the bag. After 8 turns each the most points wins (each good is worth 2).\nRight-click the bag: see what it contains.", "regole_brevi": "A inizio turno peschi 4 seguaci dal tuo sacchetto.\nOgni luogo chiede certi seguaci: cliccalo per usarli e prendere il premio. Puoi attivare più luoghi nello stesso turno.\nCon le monete recluti seguaci nuovi (contadino 2, artigiano 3, studioso 4, cavaliere 5): entrano nel sacchetto.\nA fine turno tutti i seguaci tornano nel sacchetto. Dopo 8 turni a testa vince chi ha più punti (ogni merce vale 2).\nTasto destro sul sacchetto: guarda cosa contiene.",
 	}
 
 static func seguace(tipo: String) -> Dictionary:
@@ -147,3 +147,36 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 	for sacco in c.sacchi:
 		mescola(sacco, rng)
 	return c
+
+func inglese() -> Dictionary:
+	return {
+		"Campo": "Field",
+		"contadino: +2 monete": "farmer: +2 coins",
+		"Laboratorio": "Workshop",
+		"artigiano + contadino: +1 merce (2 punti)": "craftsman + farmer: +1 good (2 points)",
+		"Scriptorium": "Scriptorium",
+		"studioso: +2 punti": "scholar: +2 points",
+		"Torneo": "Tournament",
+		"cavaliere + studioso: +5 punti": "knight + scholar: +5 points",
+		"Mercato": "Market",
+		"artigiano: vendi 1 merce per 4 monete": "craftsman: sell 1 good for 4 coins",
+		"Sacco del mercante": "Merchant's Bag",
+		"Attiva %s": "Activate %s",
+		"Recluta %s (%d)": "Recruit %s (%d)",
+		"Fine turno": "End turn",
+		"Fine della partita.": "End of the game.",
+		"%s recluta un %s.": "%s recruits: %s.",
+		"%s attiva %s.": "%s activates %s.",
+		"%d nel sacchetto": "%d in the bag",
+		"%d di %d": "%d of %d",
+		"Il tuo sacchetto": "Your bag",
+		"Seguaci pescati": "Followers drawn",
+		"Turno": "Turn",
+		"Monete": "Coins",
+		"Merci": "Goods",
+		"contadino": "farmer",
+		"artigiano": "craftsman",
+		"studioso": "scholar",
+		"cavaliere": "knight",
+		"monete": "coins",
+	}

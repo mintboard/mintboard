@@ -1,5 +1,5 @@
 ---
-nome: Principiante assoluto
+nome: Complete beginner
 eta: 20-60
 esperienza: nessuna
 forza: 0.15
@@ -11,7 +11,7 @@ errori_regole: 0.25
 secondi_per_mossa: 60
 ---
 
-# Principiante assoluto
+# Complete beginner
 
-- Stile: non ha mai giocato a giochi da tavolo moderni, chiede spesso cosa può fare, imita gli altri.
-- Cosa segnala nel report: termini non spiegati, primo turno senza una mossa ovvia.
+- Style: has never played modern board games, often asks what they can do, copies the others.
+- What they flag in the report: terms not explained, a first turn without an obvious move.

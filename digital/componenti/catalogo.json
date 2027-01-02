@@ -2,12 +2,16 @@
  "pezzi": [
   {
    "categoria": "Meeple e personaggi",
+   "categoria_en": "Meeples and characters",
    "voci": [
     {
      "id": "meeple_classico",
      "nome": "Meeple classico",
+     "nome_en": "Classic meeple",
      "uso": "il segnaposto universale: lavoratori, seguaci, esploratori (Carcassonne, Agricola, Stone Age)",
+     "uso_en": "the all-purpose marker: workers, followers, explorers (Carcassonne, Agricola, Stone Age)",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_classico",
      "digitale": {
       "modello": "meeple_classico"
@@ -16,8 +20,11 @@
     {
      "id": "meeple_lavoratore",
      "nome": "Lavoratore",
+     "nome_en": "Worker",
      "uso": "piazzamento lavoratori, operai, contadini",
+     "uso_en": "worker placement, laborers, farmers",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_lavoratore",
      "digitale": {
       "modello": "meeple_lavoratore"
@@ -26,8 +33,11 @@
     {
      "id": "meeple_uomo",
      "nome": "Uomo",
+     "nome_en": "Man",
      "uso": "membri della famiglia, cittadini, personaggi (Agricola, Viticulture)",
+     "uso_en": "family members, citizens, characters (Agricola, Viticulture)",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_uomo",
      "digitale": {
       "modello": "meeple_uomo"
@@ -36,8 +46,11 @@
     {
      "id": "meeple_donna",
      "nome": "Donna",
+     "nome_en": "Woman",
      "uso": "membri della famiglia, personaggi",
+     "uso_en": "family members, characters",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_donna",
      "digitale": {
       "modello": "meeple_donna"
@@ -46,8 +59,11 @@
     {
      "id": "meeple_cappello",
      "nome": "Con cappello",
+     "nome_en": "With hat",
      "uso": "mercanti, viaggiatori, maghi, personaggi speciali",
+     "uso_en": "merchants, travelers, wizards, special characters",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_cappello",
      "digitale": {
       "modello": "meeple_cappello"
@@ -56,8 +72,11 @@
     {
      "id": "meeple_abate",
      "nome": "Abate",
+     "nome_en": "Abbot",
      "uso": "monaci, religiosi, personaggi con potere speciale (l'abate di Carcassonne)",
+     "uso_en": "monks, clergy, characters with a special power (the Carcassonne abbot)",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_abate",
      "digitale": {
       "modello": "meeple_abate"
@@ -66,8 +85,11 @@
     {
      "id": "meeple_re",
      "nome": "Re",
+     "nome_en": "King",
      "uso": "il leader, il pezzo grande, il segnalino del primo giocatore (The King is Dead)",
+     "uso_en": "the leader, the big piece, the first player marker (The King is Dead)",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_re",
      "digitale": {
       "modello": "meeple_re"
@@ -76,8 +98,11 @@
     {
      "id": "meeple_grande",
      "nome": "Meeple grande",
+     "nome_en": "Large meeple",
      "uso": "il meeple che vale doppio (Carcassonne), il capo della fazione",
+     "uso_en": "the meeple that counts double (Carcassonne), the head of a faction",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_grande",
      "digitale": {
       "modello": "meeple_grande"
@@ -86,8 +111,11 @@
     {
      "id": "meeple_costruttore",
      "nome": "Costruttore",
+     "nome_en": "Builder",
      "uso": "alto e snello: il costruttore di Carcassonne, chi fa un turno in più",
+     "uso_en": "tall and slim: the Carcassonne builder, whoever takes an extra turn",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_costruttore",
      "digitale": {
       "modello": "meeple_costruttore"
@@ -96,8 +124,11 @@
     {
      "id": "meeple_sindaco",
      "nome": "Sindaco",
+     "nome_en": "Mayor",
      "uso": "tozzo e largo: il sindaco di Carcassonne, chi vale secondo quanto è grande la città",
+     "uso_en": "short and wide: the Carcassonne mayor, worth as much as the city is large",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_sindaco",
      "digitale": {
       "modello": "meeple_sindaco"
@@ -106,8 +137,11 @@
     {
      "id": "meeple_messaggero",
      "nome": "Messaggera",
+     "nome_en": "Messenger",
      "uso": "con la gonna: la messaggera di Carcassonne, personaggi femminili",
+     "uso_en": "with a skirt: the Carcassonne messenger, female characters",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_messaggero",
      "digitale": {
       "modello": "meeple_messaggero"
@@ -116,8 +150,11 @@
     {
      "id": "meeple_brigante",
      "nome": "Brigante",
+     "nome_en": "Robber",
      "uso": "cappello a tesa larga: il brigante di Carcassonne, ladri e fuorilegge",
+     "uso_en": "wide-brimmed hat: the Carcassonne robber, thieves and outlaws",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_brigante",
      "digitale": {
       "modello": "meeple_brigante"
@@ -126,8 +163,11 @@
     {
      "id": "meeple_domatore",
      "nome": "Domatore",
+     "nome_en": "Ringmaster",
      "uso": "cilindro: il domatore del circo di Carcassonne, presentatori, nobili",
+     "uso_en": "top hat: the Carcassonne circus ringmaster, presenters, nobles",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_domatore",
      "digitale": {
       "modello": "meeple_domatore"
@@ -136,8 +176,11 @@
     {
      "id": "meeple_mago",
      "nome": "Mago",
+     "nome_en": "Wizard",
      "uso": "cappello a punta: maghi, stregoni, incantatori",
+     "uso_en": "pointed hat: wizards, sorcerers, enchanters",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_mago",
      "digitale": {
       "modello": "meeple_mago"
@@ -146,8 +189,11 @@
     {
      "id": "meeple_principessa",
      "nome": "Principessa",
+     "nome_en": "Princess",
      "uso": "abito lungo e corona: principesse, regine, nobili",
+     "uso_en": "long dress and crown: princesses, queens, nobles",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_principessa",
      "digitale": {
       "modello": "meeple_principessa"
@@ -156,8 +202,11 @@
     {
      "id": "meeple_cavaliere",
      "nome": "Cavaliere",
+     "nome_en": "Knight",
      "uso": "elmo con cresta: cavalieri, soldati, guardie",
+     "uso_en": "crested helmet: knights, soldiers, guards",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_cavaliere",
      "digitale": {
       "modello": "meeple_cavaliere"
@@ -166,8 +215,11 @@
     {
      "id": "meeple_elfo",
      "nome": "Elfo",
+     "nome_en": "Elf",
      "uso": "snello con le orecchie a punta: elfi, cacciatori, esploratori",
+     "uso_en": "slim with pointed ears: elves, hunters, explorers",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_elfo",
      "digitale": {
       "modello": "meeple_elfo"
@@ -176,8 +228,11 @@
     {
      "id": "meeple_nano",
      "nome": "Nano",
+     "nome_en": "Dwarf",
      "uso": "basso e largo con le corna: nani, minatori, guerrieri",
+     "uso_en": "short and wide with horns: dwarves, miners, warriors",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_nano",
      "digitale": {
       "modello": "meeple_nano"
@@ -186,8 +241,11 @@
     {
      "id": "meeple_goblin",
      "nome": "Goblin",
+     "nome_en": "Goblin",
      "uso": "piccolo con orecchie grandi: goblin, servitori, nemici deboli",
+     "uso_en": "small with big ears: goblins, servants, weak enemies",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_goblin",
      "digitale": {
       "modello": "meeple_goblin"
@@ -196,8 +254,11 @@
     {
      "id": "meeple_barbaro",
      "nome": "Barbaro",
+     "nome_en": "Barbarian",
      "uso": "spalle larghe ed elmo a corna: barbari, vichinghi, guerrieri",
+     "uso_en": "broad shoulders and horned helmet: barbarians, Vikings, warriors",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_barbaro",
      "digitale": {
       "modello": "meeple_barbaro"
@@ -206,8 +267,11 @@
     {
      "id": "meeple_ladro",
      "nome": "Ladro",
+     "nome_en": "Thief",
      "uso": "cappuccio a punta: ladri, assassini, spie",
+     "uso_en": "pointed hood: thieves, assassins, spies",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_ladro",
      "digitale": {
       "modello": "meeple_ladro"
@@ -216,8 +280,11 @@
     {
      "id": "meeple_chierico",
      "nome": "Chierico",
+     "nome_en": "Cleric",
      "uso": "mitra: chierici, sacerdoti, guaritori",
+     "uso_en": "miter: clerics, priests, healers",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_chierico",
      "digitale": {
       "modello": "meeple_chierico"
@@ -226,8 +293,11 @@
     {
      "id": "meeple_signore_oscuro",
      "nome": "Signore oscuro",
+     "nome_en": "Dark lord",
      "uso": "mantello e corona a punte: il cattivo finale, re malvagi",
+     "uso_en": "cloak and spiked crown: the final villain, evil kings",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_signore_oscuro",
      "digitale": {
       "modello": "meeple_signore_oscuro"
@@ -236,8 +306,11 @@
     {
      "id": "meeple_demone",
      "nome": "Demone",
+     "nome_en": "Demon",
      "uso": "ali e corna: demoni, mostri, nemici speciali",
+     "uso_en": "wings and horns: demons, monsters, special enemies",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_demone",
      "digitale": {
       "modello": "meeple_demone"
@@ -246,8 +319,11 @@
     {
      "id": "meeple_titano",
      "nome": "Titano",
+     "nome_en": "Titan",
      "uso": "enorme con la testa piccola: giganti, titani, boss",
+     "uso_en": "huge with a small head: giants, titans, bosses",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_titano",
      "digitale": {
       "modello": "meeple_titano"
@@ -256,8 +332,11 @@
     {
      "id": "meeple_drago",
      "nome": "Drago",
+     "nome_en": "Dragon",
      "uso": "ali aperte: draghi, il mostro da battere",
+     "uso_en": "spread wings: dragons, the monster to beat",
      "categoria": "Meeple e personaggi",
+     "categoria_en": "Meeples and characters",
      "immagine": "componente:pezzi/meeple_drago",
      "digitale": {
       "modello": "meeple_drago"
@@ -267,12 +346,16 @@
   },
   {
    "categoria": "Animali (animeeple)",
+   "categoria_en": "Animals (animeeples)",
    "voci": [
     {
      "id": "animale_pecora",
      "nome": "Pecora",
+     "nome_en": "Sheep",
      "uso": "allevamento, risorse vive (Agricola)",
+     "uso_en": "livestock, living resources (Agricola)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_pecora",
      "digitale": {
       "modello": "animale_pecora"
@@ -281,8 +364,11 @@
     {
      "id": "animale_mucca",
      "nome": "Mucca",
+     "nome_en": "Cow",
      "uso": "allevamento",
+     "uso_en": "livestock",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_mucca",
      "digitale": {
       "modello": "animale_mucca"
@@ -291,8 +377,11 @@
     {
      "id": "animale_maiale",
      "nome": "Maiale",
+     "nome_en": "Pig",
      "uso": "allevamento",
+     "uso_en": "livestock",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_maiale",
      "digitale": {
       "modello": "animale_maiale"
@@ -301,8 +390,11 @@
     {
      "id": "animale_gallo",
      "nome": "Gallo",
+     "nome_en": "Rooster",
      "uso": "fattoria",
+     "uso_en": "farm",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_gallo",
      "digitale": {
       "modello": "animale_gallo"
@@ -311,8 +403,11 @@
     {
      "id": "animale_anatra",
      "nome": "Anatra",
+     "nome_en": "Duck",
      "uso": "fattoria, stagni",
+     "uso_en": "farm, ponds",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_anatra",
      "digitale": {
       "modello": "animale_anatra"
@@ -321,8 +416,11 @@
     {
      "id": "animale_coniglio",
      "nome": "Coniglio",
+     "nome_en": "Rabbit",
      "uso": "bosco, creature (Everdell)",
+     "uso_en": "forest, critters (Everdell)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_coniglio",
      "digitale": {
       "modello": "animale_coniglio"
@@ -331,8 +429,11 @@
     {
      "id": "animale_volpe",
      "nome": "Volpe",
+     "nome_en": "Fox",
      "uso": "creature del bosco, fazioni (Root)",
+     "uso_en": "forest creatures, factions (Root)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_volpe",
      "digitale": {
       "modello": "animale_volpe"
@@ -341,8 +442,11 @@
     {
      "id": "animale_scoiattolo",
      "nome": "Scoiattolo",
+     "nome_en": "Squirrel",
      "uso": "creature del bosco (Everdell)",
+     "uso_en": "forest creatures (Everdell)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_scoiattolo",
      "digitale": {
       "modello": "animale_scoiattolo"
@@ -351,8 +455,11 @@
     {
      "id": "animale_riccio",
      "nome": "Riccio",
+     "nome_en": "Hedgehog",
      "uso": "creature del bosco",
+     "uso_en": "forest creatures",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_riccio",
      "digitale": {
       "modello": "animale_riccio"
@@ -361,8 +468,11 @@
     {
      "id": "animale_gufo",
      "nome": "Gufo",
+     "nome_en": "Owl",
      "uso": "saggi, notte, uccelli (Wingspan)",
+     "uso_en": "sages, night, birds (Wingspan)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_gufo",
      "digitale": {
       "modello": "animale_gufo"
@@ -371,8 +481,11 @@
     {
      "id": "animale_orso",
      "nome": "Orso",
+     "nome_en": "Bear",
      "uso": "natura selvaggia (Cascadia)",
+     "uso_en": "wild nature (Cascadia)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_orso",
      "digitale": {
       "modello": "animale_orso"
@@ -381,8 +494,11 @@
     {
      "id": "animale_cervo",
      "nome": "Cervo",
+     "nome_en": "Deer",
      "uso": "natura, caccia",
+     "uso_en": "nature, hunting",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_cervo",
      "digitale": {
       "modello": "animale_cervo"
@@ -391,8 +507,11 @@
     {
      "id": "animale_cane",
      "nome": "Cane",
+     "nome_en": "Dog",
      "uso": "compagni, guardiani",
+     "uso_en": "companions, guardians",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_cane",
      "digitale": {
       "modello": "animale_cane"
@@ -401,8 +520,11 @@
     {
      "id": "animale_gatto",
      "nome": "Gatto",
+     "nome_en": "Cat",
      "uso": "compagni, giochi leggeri",
+     "uso_en": "companions, light games",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_gatto",
      "digitale": {
       "modello": "animale_gatto"
@@ -411,8 +533,11 @@
     {
      "id": "animale_rana",
      "nome": "Rana",
+     "nome_en": "Frog",
      "uso": "stagni, corse",
+     "uso_en": "ponds, races",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_rana",
      "digitale": {
       "modello": "animale_rana"
@@ -421,8 +546,11 @@
     {
      "id": "animale_elefante",
      "nome": "Elefante",
+     "nome_en": "Elephant",
      "uso": "savana, pezzi grandi",
+     "uso_en": "savanna, large pieces",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_elefante",
      "digitale": {
       "modello": "animale_elefante"
@@ -431,8 +559,11 @@
     {
      "id": "animale_balena",
      "nome": "Balena",
+     "nome_en": "Whale",
      "uso": "mare",
+     "uso_en": "sea",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_balena",
      "digitale": {
       "modello": "animale_balena"
@@ -441,8 +572,11 @@
     {
      "id": "animale_delfino",
      "nome": "Delfino",
+     "nome_en": "Dolphin",
      "uso": "mare",
+     "uso_en": "sea",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_delfino",
      "digitale": {
       "modello": "animale_delfino"
@@ -451,8 +585,11 @@
     {
      "id": "animale_polpo",
      "nome": "Polpo",
+     "nome_en": "Octopus",
      "uso": "mare, mostri",
+     "uso_en": "sea, monsters",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_polpo",
      "digitale": {
       "modello": "animale_polpo"
@@ -461,8 +598,11 @@
     {
      "id": "animale_granchio",
      "nome": "Granchio",
+     "nome_en": "Crab",
      "uso": "spiaggia, mare",
+     "uso_en": "beach, sea",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_granchio",
      "digitale": {
       "modello": "animale_granchio"
@@ -471,8 +611,11 @@
     {
      "id": "animale_leone",
      "nome": "Leone",
+     "nome_en": "Lion",
      "uso": "savana, regalità, fazioni",
+     "uso_en": "savanna, royalty, factions",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_leone",
      "digitale": {
       "modello": "animale_leone"
@@ -481,8 +624,11 @@
     {
      "id": "animale_tartaruga",
      "nome": "Tartaruga",
+     "nome_en": "Turtle",
      "uso": "lentezza, corse, mare",
+     "uso_en": "slowness, races, sea",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_tartaruga",
      "digitale": {
       "modello": "animale_tartaruga"
@@ -491,8 +637,11 @@
     {
      "id": "legno_topo",
      "nome": "Topo",
+     "nome_en": "Mouse",
      "uso": "roditori (il cibo-roditore di Wingspan), animali piccoli",
+     "uso_en": "rodents (the Wingspan rodent food), small animals",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/legno_topo",
      "digitale": {
       "modello": "legno_topo"
@@ -501,8 +650,11 @@
     {
      "id": "animale_ape",
      "nome": "Ape",
+     "nome_en": "Bee",
      "uso": "api, miele, impollinazione",
+     "uso_en": "bees, honey, pollination",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_ape",
      "digitale": {
       "modello": "animale_ape"
@@ -511,8 +663,11 @@
     {
      "id": "animale_medusa",
      "nome": "Medusa",
+     "nome_en": "Jellyfish",
      "uso": "mare, creature",
+     "uso_en": "sea, creatures",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_medusa",
      "digitale": {
       "modello": "animale_medusa"
@@ -521,8 +676,11 @@
     {
      "id": "animale_cavalluccio",
      "nome": "Cavalluccio marino",
+     "nome_en": "Seahorse",
      "uso": "mare",
+     "uso_en": "sea",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_cavalluccio",
      "digitale": {
       "modello": "animale_cavalluccio"
@@ -531,8 +689,11 @@
     {
      "id": "animale_paperella",
      "nome": "Paperella",
+     "nome_en": "Rubber duck",
      "uso": "la paperella di gomma (pedina di Monopoly), bagno, giochi leggeri",
+     "uso_en": "the rubber duck (Monopoly token), bath, light games",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_paperella",
      "digitale": {
       "modello": "animale_paperella"
@@ -541,8 +702,11 @@
     {
      "id": "animale_tirannosauro",
      "nome": "Tirannosauro",
+     "nome_en": "Tyrannosaurus",
      "uso": "dinosauri (pedina di Monopoly)",
+     "uso_en": "dinosaurs (Monopoly token)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_tirannosauro",
      "digitale": {
       "modello": "animale_tirannosauro"
@@ -551,8 +715,11 @@
     {
      "id": "animale_pinguino",
      "nome": "Pinguino",
+     "nome_en": "Penguin",
      "uso": "ghiaccio, polo (pedina di Monopoly)",
+     "uso_en": "ice, the pole (Monopoly token)",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_pinguino",
      "digitale": {
       "modello": "animale_pinguino"
@@ -561,8 +728,11 @@
     {
      "id": "animale_cane_seduto",
      "nome": "Cane seduto",
+     "nome_en": "Sitting dog",
      "uso": "il cagnolino di Monopoly, compagni",
+     "uso_en": "the Monopoly dog, companions",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_cane_seduto",
      "digitale": {
       "modello": "animale_cane_seduto"
@@ -571,8 +741,11 @@
     {
      "id": "animale_verme",
      "nome": "Verme",
+     "nome_en": "Worm",
      "uso": "il cibo-invertebrato di Wingspan, esche, terra",
+     "uso_en": "the Wingspan invertebrate food, bait, soil",
      "categoria": "Animali (animeeple)",
+     "categoria_en": "Animals (animeeples)",
      "immagine": "componente:pezzi/animale_verme",
      "digitale": {
       "modello": "animale_verme"
@@ -582,12 +755,16 @@
   },
   {
    "categoria": "Pedine e segnalini",
+   "categoria_en": "Pawns and markers",
    "voci": [
     {
      "id": "pedone",
      "nome": "Pedone",
+     "nome_en": "Pawn",
      "uso": "percorsi, corse, roll & move (il gioco dell'oca, Monopoly)",
+     "uso_en": "tracks, races, roll & move (Game of the Goose, Monopoly)",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/pedone",
      "digitale": {
       "modello": "pedone"
@@ -596,8 +773,11 @@
     {
      "id": "cilindro",
      "nome": "Cilindro",
+     "nome_en": "Cylinder",
      "uso": "segnapunti, marcatori di controllo",
+     "uso_en": "score markers, control markers",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/cilindro",
      "digitale": {
       "modello": "cilindro"
@@ -606,8 +786,11 @@
     {
      "id": "disco",
      "nome": "Disco",
+     "nome_en": "Disc",
      "uso": "segnalini, marcatori sui tracciati",
+     "uso_en": "markers, track markers",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/disco",
      "digitale": {
       "modello": "disco"
@@ -616,8 +799,11 @@
     {
      "id": "cubo",
      "nome": "Cubetto",
+     "nome_en": "Cube",
      "uso": "unità, risorse, influenza (El Grande, i \"cubetti\" degli euro)",
+     "uso_en": "units, resources, influence (El Grande, euro game cubes)",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/cubo",
      "digitale": {
       "modello": "cubo"
@@ -626,8 +812,11 @@
     {
      "id": "sfera",
      "nome": "Sfera",
+     "nome_en": "Sphere",
      "uso": "biglie, energia",
+     "uso_en": "marbles, energy",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/sfera",
      "digitale": {
       "modello": "sfera"
@@ -636,8 +825,11 @@
     {
      "id": "stella",
      "nome": "Stella",
+     "nome_en": "Star",
      "uso": "punti, bonus, fama",
+     "uso_en": "points, bonuses, fame",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/stella",
      "digitale": {
       "modello": "stella"
@@ -646,8 +838,11 @@
     {
      "id": "legno_piolo",
      "nome": "Piolo",
+     "nome_en": "Peg",
      "uso": "segnalini da infilare, tracciati",
+     "uso_en": "markers to plug in, tracks",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_piolo",
      "digitale": {
       "modello": "legno_piolo"
@@ -656,8 +851,11 @@
     {
      "id": "legno_cono",
      "nome": "Cono",
+     "nome_en": "Cone",
      "uso": "segnalini, torri piccole",
+     "uso_en": "markers, small towers",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_cono",
      "digitale": {
       "modello": "legno_cono"
@@ -666,8 +864,11 @@
     {
      "id": "legno_piramide",
      "nome": "Piramide",
+     "nome_en": "Pyramid",
      "uso": "segnalini, monumenti",
+     "uso_en": "markers, monuments",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_piramide",
      "digitale": {
       "modello": "legno_piramide"
@@ -676,8 +877,11 @@
     {
      "id": "legno_ottagono",
      "nome": "Ottagono",
+     "nome_en": "Octagon",
      "uso": "gettoni speciali",
+     "uso_en": "special tokens",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_ottagono",
      "digitale": {
       "modello": "legno_ottagono"
@@ -686,8 +890,11 @@
     {
      "id": "legno_cuboide",
      "nome": "Mattoncino",
+     "nome_en": "Brick block",
      "uso": "segnalini lunghi, barre",
+     "uso_en": "long markers, bars",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_cuboide",
      "digitale": {
       "modello": "legno_cuboide"
@@ -696,8 +903,11 @@
     {
      "id": "legno_carrarmatino",
      "nome": "Carrarmatino",
+     "nome_en": "Tank",
      "uso": "le armate di Risiko, unità militari",
+     "uso_en": "Risk armies, military units",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_carrarmatino",
      "digitale": {
       "modello": "legno_carrarmatino"
@@ -706,8 +916,11 @@
     {
      "id": "legno_bandierina",
      "nome": "Bandierina",
+     "nome_en": "Flag",
      "uso": "le bandierine di Risiko (10 armate), conquiste, obiettivi",
+     "uso_en": "Risk flags (10 armies), conquests, objectives",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_bandierina",
      "digitale": {
       "modello": "legno_bandierina"
@@ -716,8 +929,11 @@
     {
      "id": "legno_tappo",
      "nome": "Tappo impilabile",
+     "nome_en": "Stackable cap",
      "uso": "segnalini da impilare (dama, giochi di pile e di altezze)",
+     "uso_en": "markers to stack (checkers, games with piles and heights)",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_tappo",
      "digitale": {
       "modello": "legno_tappo"
@@ -726,8 +942,11 @@
     {
      "id": "legno_cappello_cilindro",
      "nome": "Cilindro (cappello)",
+     "nome_en": "Top hat",
      "uso": "pedina classica di Monopoly",
+     "uso_en": "classic Monopoly token",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_cappello_cilindro",
      "digitale": {
       "modello": "legno_cappello_cilindro"
@@ -736,8 +955,11 @@
     {
      "id": "legno_ditale",
      "nome": "Ditale",
+     "nome_en": "Thimble",
      "uso": "pedina classica di Monopoly",
+     "uso_en": "classic Monopoly token",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_ditale",
      "digitale": {
       "modello": "legno_ditale"
@@ -746,8 +968,11 @@
     {
      "id": "legno_ferro_da_stiro",
      "nome": "Ferro da stiro",
+     "nome_en": "Iron",
      "uso": "pedina classica di Monopoly",
+     "uso_en": "classic Monopoly token",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_ferro_da_stiro",
      "digitale": {
       "modello": "legno_ferro_da_stiro"
@@ -756,8 +981,11 @@
     {
      "id": "legno_scarpone",
      "nome": "Scarpone",
+     "nome_en": "Boot",
      "uso": "pedina classica di Monopoly; gli stivali di Elfenland",
+     "uso_en": "classic Monopoly token; the Elfenland boots",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_scarpone",
      "digitale": {
       "modello": "legno_scarpone"
@@ -766,8 +994,11 @@
     {
      "id": "legno_sacco_monete",
      "nome": "Sacco di monete",
+     "nome_en": "Money bag",
      "uso": "pedina di Monopoly, tesori, bottino",
+     "uso_en": "Monopoly token, treasure, loot",
      "categoria": "Pedine e segnalini",
+     "categoria_en": "Pawns and markers",
      "immagine": "componente:pezzi/legno_sacco_monete",
      "digitale": {
       "modello": "legno_sacco_monete"
@@ -777,12 +1008,16 @@
   },
   {
    "categoria": "Risorse",
+   "categoria_en": "Resources",
    "voci": [
     {
      "id": "tronco",
      "nome": "Tronco",
+     "nome_en": "Log",
      "uso": "legno",
+     "uso_en": "wood",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/tronco",
      "digitale": {
       "modello": "tronco"
@@ -791,8 +1026,11 @@
     {
      "id": "rametto",
      "nome": "Rametto",
+     "nome_en": "Twig",
      "uso": "legna minuta (Everdell)",
+     "uso_en": "small wood (Everdell)",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/rametto",
      "digitale": {
       "modello": "rametto"
@@ -801,8 +1039,11 @@
     {
      "id": "mattone",
      "nome": "Mattone",
+     "nome_en": "Brick",
      "uso": "argilla, costruzioni (Catan)",
+     "uso_en": "clay, construction (Catan)",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/mattone",
      "digitale": {
       "modello": "mattone"
@@ -811,8 +1052,11 @@
     {
      "id": "ciottolo",
      "nome": "Ciottolo",
+     "nome_en": "Pebble",
      "uso": "pietra",
+     "uso_en": "stone",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/ciottolo",
      "digitale": {
       "modello": "ciottolo"
@@ -821,8 +1065,11 @@
     {
      "id": "gemma",
      "nome": "Gemma",
+     "nome_en": "Gem",
      "uso": "pietre preziose (Splendor)",
+     "uso_en": "precious stones (Splendor)",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/gemma",
      "digitale": {
       "modello": "gemma"
@@ -831,8 +1078,11 @@
     {
      "id": "lingotto",
      "nome": "Lingotto",
+     "nome_en": "Ingot",
      "uso": "oro, metalli",
+     "uso_en": "gold, metals",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/lingotto",
      "digitale": {
       "modello": "lingotto"
@@ -841,8 +1091,11 @@
     {
      "id": "goccia",
      "nome": "Goccia",
+     "nome_en": "Drop",
      "uso": "acqua, resina, pozioni",
+     "uso_en": "water, resin, potions",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/goccia",
      "digitale": {
       "modello": "goccia"
@@ -851,8 +1104,11 @@
     {
      "id": "legno_grano",
      "nome": "Covone",
+     "nome_en": "Sheaf",
      "uso": "grano, cibo",
+     "uso_en": "wheat, food",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_grano",
      "digitale": {
       "modello": "legno_grano"
@@ -861,8 +1117,11 @@
     {
      "id": "legno_pane",
      "nome": "Pane",
+     "nome_en": "Bread",
      "uso": "cibo",
+     "uso_en": "food",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_pane",
      "digitale": {
       "modello": "legno_pane"
@@ -871,8 +1130,11 @@
     {
      "id": "legno_mela",
      "nome": "Mela",
+     "nome_en": "Apple",
      "uso": "frutta, cibo",
+     "uso_en": "fruit, food",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_mela",
      "digitale": {
       "modello": "legno_mela"
@@ -881,8 +1143,11 @@
     {
      "id": "legno_uva",
      "nome": "Uva",
+     "nome_en": "Grapes",
      "uso": "vino, frutta (Viticulture)",
+     "uso_en": "wine, fruit (Viticulture)",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_uva",
      "digitale": {
       "modello": "legno_uva"
@@ -891,8 +1156,11 @@
     {
      "id": "legno_zucca",
      "nome": "Zucca",
+     "nome_en": "Pumpkin",
      "uso": "raccolto",
+     "uso_en": "harvest",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_zucca",
      "digitale": {
       "modello": "legno_zucca"
@@ -901,8 +1169,11 @@
     {
      "id": "legno_pesce",
      "nome": "Pesce",
+     "nome_en": "Fish",
      "uso": "pesca, cibo",
+     "uso_en": "fishing, food",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_pesce",
      "digitale": {
       "modello": "legno_pesce"
@@ -911,8 +1182,11 @@
     {
      "id": "legno_fungo",
      "nome": "Fungo",
+     "nome_en": "Mushroom",
      "uso": "bosco, ingredienti",
+     "uso_en": "forest, ingredients",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_fungo",
      "digitale": {
       "modello": "legno_fungo"
@@ -921,8 +1195,11 @@
     {
      "id": "legno_foglia",
      "nome": "Foglia",
+     "nome_en": "Leaf",
      "uso": "natura",
+     "uso_en": "nature",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_foglia",
      "digitale": {
       "modello": "legno_foglia"
@@ -931,8 +1208,11 @@
     {
      "id": "legno_anfora",
      "nome": "Anfora",
+     "nome_en": "Amphora",
      "uso": "olio, commercio antico",
+     "uso_en": "oil, ancient trade",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_anfora",
      "digitale": {
       "modello": "legno_anfora"
@@ -941,8 +1221,11 @@
     {
      "id": "legno_barile",
      "nome": "Barile",
+     "nome_en": "Barrel",
      "uso": "merci, birra",
+     "uso_en": "goods, beer",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_barile",
      "digitale": {
       "modello": "legno_barile"
@@ -951,8 +1234,11 @@
     {
      "id": "legno_bottiglia",
      "nome": "Bottiglia",
+     "nome_en": "Bottle",
      "uso": "pozioni, vino",
+     "uso_en": "potions, wine",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_bottiglia",
      "digitale": {
       "modello": "legno_bottiglia"
@@ -961,8 +1247,11 @@
     {
      "id": "legno_osso",
      "nome": "Osso",
+     "nome_en": "Bone",
      "uso": "preistoria, trofei",
+     "uso_en": "prehistory, trophies",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_osso",
      "digitale": {
       "modello": "legno_osso"
@@ -971,8 +1260,11 @@
     {
      "id": "legno_uovo",
      "nome": "Uovo",
+     "nome_en": "Egg",
      "uso": "le uova di Wingspan, nidi, nascite",
+     "uso_en": "Wingspan eggs, nests, births",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_uovo",
      "digitale": {
       "modello": "legno_uovo"
@@ -981,8 +1273,11 @@
     {
      "id": "legno_bacca",
      "nome": "Bacca",
+     "nome_en": "Berry",
      "uso": "il cibo-frutto di Wingspan, raccolta",
+     "uso_en": "the Wingspan fruit food, gathering",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_bacca",
      "digitale": {
       "modello": "legno_bacca"
@@ -991,8 +1286,11 @@
     {
      "id": "legno_ghianda",
      "nome": "Ghianda",
+     "nome_en": "Acorn",
      "uso": "semi, scorte del bosco (Everdell)",
+     "uso_en": "seeds, forest supplies (Everdell)",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_ghianda",
      "digitale": {
       "modello": "legno_ghianda"
@@ -1001,8 +1299,11 @@
     {
      "id": "legno_fiore",
      "nome": "Fiore",
+     "nome_en": "Flower",
      "uso": "il nettare di Wingspan, fiori e giardini",
+     "uso_en": "Wingspan nectar, flowers and gardens",
      "categoria": "Risorse",
+     "categoria_en": "Resources",
      "immagine": "componente:pezzi/legno_fiore",
      "digitale": {
       "modello": "legno_fiore"
@@ -1012,12 +1313,16 @@
   },
   {
    "categoria": "Edifici e costruzioni",
+   "categoria_en": "Buildings and structures",
    "voci": [
     {
      "id": "legno_casa",
      "nome": "Casa",
+     "nome_en": "House",
      "uso": "insediamenti (Catan), abitazioni",
+     "uso_en": "settlements (Catan), homes",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_casa",
      "digitale": {
       "modello": "legno_casa"
@@ -1026,8 +1331,11 @@
     {
      "id": "legno_citta",
      "nome": "Città",
+     "nome_en": "City",
      "uso": "città grandi (Catan)",
+     "uso_en": "large cities (Catan)",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_citta",
      "digitale": {
       "modello": "legno_citta"
@@ -1036,8 +1344,11 @@
     {
      "id": "legno_castello",
      "nome": "Castello",
+     "nome_en": "Castle",
      "uso": "castelli, roccaforti",
+     "uso_en": "castles, strongholds",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_castello",
      "digitale": {
       "modello": "legno_castello"
@@ -1046,8 +1357,11 @@
     {
      "id": "legno_cattedrale",
      "nome": "Cattedrale",
+     "nome_en": "Cathedral",
      "uso": "edifici speciali",
+     "uso_en": "special buildings",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_cattedrale",
      "digitale": {
       "modello": "legno_cattedrale"
@@ -1056,8 +1370,11 @@
     {
      "id": "legno_torre",
      "nome": "Torre",
+     "nome_en": "Tower",
      "uso": "torri, difese",
+     "uso_en": "towers, defenses",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_torre",
      "digitale": {
       "modello": "legno_torre"
@@ -1066,8 +1383,11 @@
     {
      "id": "legno_tenda",
      "nome": "Tenda",
+     "nome_en": "Tent",
      "uso": "accampamenti, nomadi",
+     "uso_en": "camps, nomads",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_tenda",
      "digitale": {
       "modello": "legno_tenda"
@@ -1076,8 +1396,11 @@
     {
      "id": "legno_ponte",
      "nome": "Ponte",
+     "nome_en": "Bridge",
      "uso": "collegamenti, strade",
+     "uso_en": "connections, roads",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_ponte",
      "digitale": {
       "modello": "legno_ponte"
@@ -1086,8 +1409,11 @@
     {
      "id": "legno_colonna",
      "nome": "Colonna",
+     "nome_en": "Column",
      "uso": "templi, antichità",
+     "uso_en": "temples, antiquity",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_colonna",
      "digitale": {
       "modello": "legno_colonna"
@@ -1096,8 +1422,11 @@
     {
      "id": "legno_obelisco",
      "nome": "Obelisco",
+     "nome_en": "Obelisk",
      "uso": "monumenti",
+     "uso_en": "monuments",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_obelisco",
      "digitale": {
       "modello": "legno_obelisco"
@@ -1106,8 +1435,11 @@
     {
      "id": "legno_lapide",
      "nome": "Lapide",
+     "nome_en": "Tombstone",
      "uso": "temi gotici, cimiteri",
+     "uso_en": "gothic themes, graveyards",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_lapide",
      "digitale": {
       "modello": "legno_lapide"
@@ -1116,8 +1448,11 @@
     {
      "id": "muro",
      "nome": "Muro",
+     "nome_en": "Wall",
      "uso": "mura, confini",
+     "uso_en": "walls, borders",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/muro",
      "digitale": {
       "modello": "muro"
@@ -1126,8 +1461,11 @@
     {
      "id": "strada",
      "nome": "Strada",
+     "nome_en": "Road",
      "uso": "strade sui lati (Catan)",
+     "uso_en": "roads on the edges (Catan)",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/strada",
      "digitale": {
       "modello": "strada"
@@ -1136,8 +1474,11 @@
     {
      "id": "legno_fienile",
      "nome": "Fienile",
+     "nome_en": "Barn",
      "uso": "il fienile di Carcassonne, fattorie",
+     "uso_en": "the Carcassonne barn, farms",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_fienile",
      "digitale": {
       "modello": "legno_fienile"
@@ -1146,8 +1487,11 @@
     {
      "id": "legno_mulino",
      "nome": "Mulino",
+     "nome_en": "Mill",
      "uso": "campagna, grano, trasformazioni",
+     "uso_en": "countryside, wheat, processing",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_mulino",
      "digitale": {
       "modello": "legno_mulino"
@@ -1156,8 +1500,11 @@
     {
      "id": "legno_chiesa",
      "nome": "Chiesa",
+     "nome_en": "Church",
      "uso": "villaggi, monasteri",
+     "uso_en": "villages, monasteries",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_chiesa",
      "digitale": {
       "modello": "legno_chiesa"
@@ -1166,8 +1513,11 @@
     {
      "id": "legno_tempio",
      "nome": "Tempio",
+     "nome_en": "Temple",
      "uso": "templi greci (Pantheon), monumenti",
+     "uso_en": "Greek temples (Pantheon), monuments",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_tempio",
      "digitale": {
       "modello": "legno_tempio"
@@ -1176,8 +1526,11 @@
     {
      "id": "legno_faro",
      "nome": "Faro",
+     "nome_en": "Lighthouse",
      "uso": "coste, porti, rotte di mare",
+     "uso_en": "coasts, harbors, sea routes",
      "categoria": "Edifici e costruzioni",
+     "categoria_en": "Buildings and structures",
      "immagine": "componente:pezzi/legno_faro",
      "digitale": {
       "modello": "legno_faro"
@@ -1187,12 +1540,16 @@
   },
   {
    "categoria": "Veicoli",
+   "categoria_en": "Vehicles",
    "voci": [
     {
      "id": "vagone",
      "nome": "Vagone",
+     "nome_en": "Train car",
      "uso": "treni sulle tratte (Ticket to Ride)",
+     "uso_en": "trains on the routes (Ticket to Ride)",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/vagone",
      "digitale": {
       "modello": "vagone"
@@ -1201,8 +1558,11 @@
     {
      "id": "legno_locomotiva",
      "nome": "Locomotiva",
+     "nome_en": "Locomotive",
      "uso": "giochi di treni",
+     "uso_en": "train games",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_locomotiva",
      "digitale": {
       "modello": "legno_locomotiva"
@@ -1211,8 +1571,11 @@
     {
      "id": "legno_nave",
      "nome": "Nave",
+     "nome_en": "Ship",
      "uso": "commercio marittimo, esplorazione",
+     "uso_en": "sea trade, exploration",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_nave",
      "digitale": {
       "modello": "legno_nave"
@@ -1221,8 +1584,11 @@
     {
      "id": "legno_barca",
      "nome": "Barca a vela",
+     "nome_en": "Sailboat",
      "uso": "mari, fiumi",
+     "uso_en": "seas, rivers",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_barca",
      "digitale": {
       "modello": "legno_barca"
@@ -1231,8 +1597,11 @@
     {
      "id": "legno_auto",
      "nome": "Automobile",
+     "nome_en": "Car",
      "uso": "corse, città moderne",
+     "uso_en": "races, modern cities",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_auto",
      "digitale": {
       "modello": "legno_auto"
@@ -1241,8 +1610,11 @@
     {
      "id": "legno_camion",
      "nome": "Camion",
+     "nome_en": "Truck",
      "uso": "consegne, logistica",
+     "uso_en": "deliveries, logistics",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_camion",
      "digitale": {
       "modello": "legno_camion"
@@ -1251,8 +1623,11 @@
     {
      "id": "legno_razzo",
      "nome": "Razzo",
+     "nome_en": "Rocket",
      "uso": "spazio, fantascienza",
+     "uso_en": "space, science fiction",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_razzo",
      "digitale": {
       "modello": "legno_razzo"
@@ -1261,8 +1636,11 @@
     {
      "id": "legno_carro",
      "nome": "Carro",
+     "nome_en": "Wagon",
      "uso": "il carro di Carcassonne, trasporti, commercio",
+     "uso_en": "the Carcassonne wagon, transport, trade",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_carro",
      "digitale": {
       "modello": "legno_carro"
@@ -1271,8 +1649,11 @@
     {
      "id": "legno_carriola",
      "nome": "Carriola",
+     "nome_en": "Wheelbarrow",
      "uso": "pedina classica di Monopoly, lavori",
+     "uso_en": "classic Monopoly token, work",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_carriola",
      "digitale": {
       "modello": "legno_carriola"
@@ -1281,8 +1662,11 @@
     {
      "id": "legno_corazzata",
      "nome": "Corazzata",
+     "nome_en": "Battleship",
      "uso": "pedina classica di Monopoly, battaglie navali",
+     "uso_en": "classic Monopoly token, naval battles",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_corazzata",
      "digitale": {
       "modello": "legno_corazzata"
@@ -1291,8 +1675,11 @@
     {
      "id": "legno_cannone",
      "nome": "Cannone",
+     "nome_en": "Cannon",
      "uso": "pedina vintage di Monopoly, l'artiglieria di Risiko classico",
+     "uso_en": "vintage Monopoly token, classic Risk artillery",
      "categoria": "Veicoli",
+     "categoria_en": "Vehicles",
      "immagine": "componente:pezzi/legno_cannone",
      "digitale": {
       "modello": "legno_cannone"
@@ -1302,12 +1689,16 @@
   },
   {
    "categoria": "Simboli e oggetti",
+   "categoria_en": "Symbols and objects",
    "voci": [
     {
      "id": "legno_corona",
      "nome": "Corona",
+     "nome_en": "Crown",
      "uso": "regalità, primo giocatore",
+     "uso_en": "royalty, first player",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_corona",
      "digitale": {
       "modello": "legno_corona"
@@ -1316,8 +1707,11 @@
     {
      "id": "legno_scudo",
      "nome": "Scudo",
+     "nome_en": "Shield",
      "uso": "difesa",
+     "uso_en": "defense",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_scudo",
      "digitale": {
       "modello": "legno_scudo"
@@ -1326,8 +1720,11 @@
     {
      "id": "legno_spada",
      "nome": "Spada",
+     "nome_en": "Sword",
      "uso": "attacco, combattimento",
+     "uso_en": "attack, combat",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_spada",
      "digitale": {
       "modello": "legno_spada"
@@ -1336,8 +1733,11 @@
     {
      "id": "legno_cuore",
      "nome": "Cuore",
+     "nome_en": "Heart",
      "uso": "vita, salute",
+     "uso_en": "life, health",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_cuore",
      "digitale": {
       "modello": "legno_cuore"
@@ -1346,8 +1746,11 @@
     {
      "id": "legno_teschio",
      "nome": "Teschio",
+     "nome_en": "Skull",
      "uso": "pericolo, ferite, pirati",
+     "uso_en": "danger, wounds, pirates",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_teschio",
      "digitale": {
       "modello": "legno_teschio"
@@ -1356,8 +1759,11 @@
     {
      "id": "legno_fiamma",
      "nome": "Fiamma",
+     "nome_en": "Flame",
      "uso": "fuoco, energia",
+     "uso_en": "fire, energy",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_fiamma",
      "digitale": {
       "modello": "legno_fiamma"
@@ -1366,8 +1772,11 @@
     {
      "id": "legno_fulmine",
      "nome": "Fulmine",
+     "nome_en": "Lightning",
      "uso": "energia, azioni rapide",
+     "uso_en": "energy, quick actions",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_fulmine",
      "digitale": {
       "modello": "legno_fulmine"
@@ -1376,8 +1785,11 @@
     {
      "id": "legno_chiave",
      "nome": "Chiave",
+     "nome_en": "Key",
      "uso": "sblocchi, segreti",
+     "uso_en": "unlocks, secrets",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_chiave",
      "digitale": {
       "modello": "legno_chiave"
@@ -1386,8 +1798,11 @@
     {
      "id": "legno_forziere",
      "nome": "Forziere",
+     "nome_en": "Chest",
      "uso": "tesori",
+     "uso_en": "treasure",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_forziere",
      "digitale": {
       "modello": "legno_forziere"
@@ -1396,8 +1811,11 @@
     {
      "id": "legno_libro",
      "nome": "Libro",
+     "nome_en": "Book",
      "uso": "conoscenza, magia",
+     "uso_en": "knowledge, magic",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_libro",
      "digitale": {
       "modello": "legno_libro"
@@ -1406,8 +1824,11 @@
     {
      "id": "legno_ingranaggio",
      "nome": "Ingranaggio",
+     "nome_en": "Gear",
      "uso": "industria, tecnologia",
+     "uso_en": "industry, technology",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_ingranaggio",
      "digitale": {
       "modello": "legno_ingranaggio"
@@ -1416,8 +1837,11 @@
     {
      "id": "legno_freccia",
      "nome": "Freccia",
+     "nome_en": "Arrow",
      "uso": "direzione, turno",
+     "uso_en": "direction, turn",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_freccia",
      "digitale": {
       "modello": "legno_freccia"
@@ -1426,8 +1850,11 @@
     {
      "id": "legno_croce",
      "nome": "Croce",
+     "nome_en": "Cross",
      "uso": "cura, ospedali",
+     "uso_en": "healing, hospitals",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_croce",
      "digitale": {
       "modello": "legno_croce"
@@ -1436,8 +1863,11 @@
     {
      "id": "legno_stella",
      "nome": "Stella piatta",
+     "nome_en": "Flat star",
      "uso": "punti, bonus",
+     "uso_en": "points, bonuses",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_stella",
      "digitale": {
       "modello": "legno_stella"
@@ -1446,8 +1876,11 @@
     {
      "id": "legno_goccia_piatta",
      "nome": "Goccia piatta",
+     "nome_en": "Flat drop",
      "uso": "acqua, gettoni",
+     "uso_en": "water, tokens",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_goccia_piatta",
      "digitale": {
       "modello": "legno_goccia_piatta"
@@ -1456,8 +1889,11 @@
     {
      "id": "legno_abete",
      "nome": "Abete",
+     "nome_en": "Fir tree",
      "uso": "foreste",
+     "uso_en": "forests",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_abete",
      "digitale": {
       "modello": "legno_abete"
@@ -1466,8 +1902,11 @@
     {
      "id": "legno_albero",
      "nome": "Albero",
+     "nome_en": "Tree",
      "uso": "alberi, parchi",
+     "uso_en": "trees, parks",
      "categoria": "Simboli e oggetti",
+     "categoria_en": "Symbols and objects",
      "immagine": "componente:pezzi/legno_albero",
      "digitale": {
       "modello": "legno_albero"
@@ -1477,12 +1916,16 @@
   },
   {
    "categoria": "Scacchi",
+   "categoria_en": "Chess",
    "voci": [
     {
      "id": "scacchi_pedone",
      "nome": "Pedone degli scacchi",
+     "nome_en": "Chess pawn",
      "uso": "astratti, unità semplici",
+     "uso_en": "abstracts, simple units",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_pedone",
      "digitale": {
       "modello": "scacchi_pedone"
@@ -1491,8 +1934,11 @@
     {
      "id": "scacchi_cavallo",
      "nome": "Cavallo",
+     "nome_en": "Knight (chess)",
      "uso": "cavalieri, movimento a L",
+     "uso_en": "riders, L-shaped movement",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_cavallo",
      "digitale": {
       "modello": "scacchi_cavallo"
@@ -1501,8 +1947,11 @@
     {
      "id": "scacchi_alfiere",
      "nome": "Alfiere",
+     "nome_en": "Bishop",
      "uso": "astratti",
+     "uso_en": "abstracts",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_alfiere",
      "digitale": {
       "modello": "scacchi_alfiere"
@@ -1511,8 +1960,11 @@
     {
      "id": "scacchi_torre",
      "nome": "Torre degli scacchi",
+     "nome_en": "Rook",
      "uso": "astratti, roccaforti",
+     "uso_en": "abstracts, strongholds",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_torre",
      "digitale": {
       "modello": "scacchi_torre"
@@ -1521,8 +1973,11 @@
     {
      "id": "scacchi_regina",
      "nome": "Regina",
+     "nome_en": "Queen",
      "uso": "pezzi forti",
+     "uso_en": "strong pieces",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_regina",
      "digitale": {
       "modello": "scacchi_regina"
@@ -1531,8 +1986,11 @@
     {
      "id": "scacchi_re",
      "nome": "Re degli scacchi",
+     "nome_en": "Chess king",
      "uso": "il pezzo da proteggere",
+     "uso_en": "the piece to protect",
      "categoria": "Scacchi",
+     "categoria_en": "Chess",
      "immagine": "componente:pezzi/scacchi_re",
      "digitale": {
       "modello": "scacchi_re"
@@ -1747,490 +2205,630 @@
   {
    "id": "griglia",
    "nome": "Griglia o scacchiera",
+   "nome_en": "Grid or checkerboard",
    "come": "caselle quadrate; tessere da piazzare (Carcassonne), scacchi, fogli dei roll & write",
+   "come_en": "square spaces; tiles to place (Carcassonne), chess, roll & write sheets",
    "zona": "griglia",
    "immagine": "componente:tavoli/griglia"
   },
   {
    "id": "esagoni",
    "nome": "Esagoni",
+   "nome_en": "Hexes",
    "come": "tabellone a esagoni con terreni colorati: esplorazione, guerra, astratti (Cascadia, Hive)",
+   "come_en": "hex board with colored terrain: exploration, war, abstracts (Cascadia, Hive)",
    "zona": "esagoni",
    "immagine": "componente:tavoli/esagoni"
   },
   {
    "id": "esagoni_catan",
    "nome": "Esagoni con incroci e lati",
+   "nome_en": "Hexes with corners and edges",
    "come": "case e città sugli incroci, strade sui lati (Catan)",
+   "come_en": "houses and cities on the corners, roads on the edges (Catan)",
    "zona": "esagoni + incroci/lati",
    "immagine": "componente:tavoli/esagoni_catan"
   },
   {
    "id": "percorso",
    "nome": "Percorso",
+   "nome_en": "Track",
    "come": "caselle numerate in fila o a serpentina con caselle speciali: corse e roll & move (gioco dell'oca, Magical Athlete, Monopoly)",
+   "come_en": "numbered spaces in a row or winding, with special spaces: races and roll & move (Game of the Goose, Magical Athlete, Monopoly)",
    "zona": "tracciato",
    "immagine": "componente:tavoli/percorso"
   },
   {
    "id": "rete_citta",
    "nome": "Rete di città",
+   "nome_en": "City network",
    "come": "città collegate da tratte da conquistare con i vagoni (Ticket to Ride)",
+   "come_en": "cities joined by routes to claim with train cars (Ticket to Ride)",
    "zona": "mappa",
    "immagine": "componente:tavoli/rete_citta"
   },
   {
    "id": "territori",
    "nome": "Territori collegati",
+   "nome_en": "Connected territories",
    "come": "regioni o radure collegate da confini o sentieri, con le unità dentro: mappa del mondo (Risiko), radure nel bosco (Root). Con un'immagine di sfondo diventa la mappa disegnata",
+   "come_en": "regions or clearings joined by borders or paths, with units inside: world map (Risk), forest clearings (Root). With a background image it becomes the illustrated map",
    "zona": "mappa con sfondo",
    "immagine": "componente:tavoli/territori"
   },
   {
    "id": "luoghi",
    "nome": "Luoghi d'azione",
+   "nome_en": "Action locations",
    "come": "tessere-luogo con costo, premio e posti liberi: piazzamento lavoratori (Everdell, Raiders of the North Sea, Agricola)",
+   "come_en": "location tiles with cost, reward and open spots: worker placement (Everdell, Raiders of the North Sea, Agricola)",
    "zona": "luoghi",
    "immagine": "componente:tavoli/luoghi"
   },
   {
    "id": "mondo",
    "nome": "Mappa del mondo",
+   "nome_en": "World map",
    "come": "oceano, continenti e meridiani; città colorate per regione collegate da rotte, con segnalini sopra (Pandemic)",
+   "come_en": "ocean, continents and meridians; cities colored by region and joined by routes, with markers on top (Pandemic)",
    "zona": "mappa stile mondo",
    "immagine": "componente:tavoli/mondo"
   },
   {
    "id": "antica",
    "nome": "Mappa antica",
+   "nome_en": "Antique map",
    "come": "pergamena con macchie, cornice e rosa dei venti; città collegate da strade di terra e rotte di mare tratteggiate (Concordia)",
+   "come_en": "parchment with stains, frame and compass rose; cities joined by land roads and dashed sea routes (Concordia)",
    "zona": "mappa stile antica",
    "immagine": "componente:tavoli/antica"
   },
   {
    "id": "bosco",
    "nome": "Radure nel bosco",
+   "nome_en": "Forest clearings",
    "come": "radure nel bosco collegate da sentieri e fiumi, con i posti per costruire e il seme della radura (Root)",
+   "come_en": "forest clearings joined by paths and rivers, with building slots and the clearing's suit (Root)",
    "zona": "mappa stile bosco",
    "immagine": "componente:tavoli/bosco"
   },
   {
    "id": "percorsi",
    "nome": "Mappa a piani generata",
+   "nome_en": "Generated floor map",
    "come": "una mappa diversa a ogni partita: percorsi che salgono verso il boss senza incrociarsi, stanze di battaglia, elite, riposo, negozio, tesoro, evento (Slay the Spire)",
+   "come_en": "a different map every game: paths that climb to the boss without crossing, rooms for battle, elite, rest, shop, treasure, event (Slay the Spire)",
    "zona": "mappa stile percorsi + genera_mappa_a_piani",
    "immagine": "componente:tavoli/percorsi"
   },
   {
    "id": "corsa",
    "nome": "Gioco di corsa",
+   "nome_en": "Racing game",
    "come": "una strada che serpeggia con le caselle in fila, caselle speciali e traguardo a scacchi (Magical Athlete, il gioco dell’oca)",
+   "come_en": "a winding road with spaces in a row, special spaces and a checkered finish (Magical Athlete, Game of the Goose)",
    "zona": "tracciato forma curva",
    "immagine": "componente:tavoli/corsa"
   },
   {
    "id": "circuito",
    "nome": "Circuito di corse",
+   "nome_en": "Race circuit",
    "come": "pista chiusa con corsie, traguardo e cartelli del limite nelle curve; le auto si affiancano (Heat)",
+   "come_en": "closed track with lanes, finish line and speed limit signs in the corners; cars side by side (Heat)",
    "zona": "tracciato forma circuito",
    "immagine": "componente:tavoli/circuito"
   },
   {
    "id": "anello",
    "nome": "Giro del tabellone",
+   "nome_en": "Loop around the board",
    "come": "caselle lungo il bordo di un tabellone quadrato, angoli speciali, proprietà con la fascia colorata, titolo al centro (Monopoly)",
+   "come_en": "spaces along the edge of a square board, special corners, properties with a colored band, title in the center (Monopoly)",
    "zona": "tracciato forma anello",
    "immagine": "componente:tavoli/anello"
   },
   {
    "id": "dungeon",
    "nome": "Dungeon",
+   "nome_en": "Dungeon",
    "come": "pavimento di pietra a caselle, stanze colorate, muri e porte; eroi, mostri e tesori (HeroQuest)",
+   "come_en": "stone floor with spaces, colored rooms, walls and doors; heroes, monsters and treasure (HeroQuest)",
    "zona": "griglia stile dungeon + muri e porte",
    "immagine": "componente:tavoli/dungeon"
   },
   {
    "id": "citta_zombi",
    "nome": "Città a isolati",
+   "nome_en": "City blocks",
    "come": "strade e palazzi a caselle con muri e porte, sopravvissuti e orde (Zombicide)",
+   "come_en": "streets and buildings in spaces with walls and doors, survivors and hordes (Zombicide)",
    "zona": "griglia stile citta + muri e porte",
    "immagine": "componente:tavoli/citta_zombi"
   },
   {
    "id": "pianeta",
    "nome": "Pianeta a esagoni",
+   "nome_en": "Hex planet",
    "come": "esagoni sul disco di un pianeta, oceani e aree verdi, con il termometro accanto (Terraforming Mars)",
+   "come_en": "hexes on a planet's disc, oceans and green areas, with the thermometer beside it (Terraforming Mars)",
    "zona": "esagoni stile pianeta + tracciato",
    "immagine": "componente:tavoli/pianeta"
   },
   {
    "id": "villaggio",
    "nome": "Villaggio e razzie",
+   "nome_en": "Village and raids",
    "come": "in alto i luoghi del villaggio dove mandare i lavoratori, in basso la mappa delle razzie con le navi (Raiders of the North Sea)",
+   "come_en": "at the top the village locations for your workers, at the bottom the raid map with the ships (Raiders of the North Sea)",
    "zona": "luoghi + mappa antica",
    "immagine": "componente:tavoli/villaggio"
   },
   {
    "id": "stagioni",
    "nome": "Luoghi per stagione",
+   "nome_en": "Locations by season",
    "come": "i luoghi d’azione divisi in colonne per stagione e l’ordine di sveglia sotto (Viticulture)",
+   "come_en": "action locations split into columns by season, with the wake-up order below (Viticulture)",
    "zona": "luoghi + tracciato",
    "immagine": "componente:tavoli/stagioni"
   },
   {
    "id": "isola",
    "nome": "Isola a regioni generata",
+   "nome_en": "Generated island with regions",
    "come": "un’isola diversa a ogni partita, divisa in regioni di terreni diversi bilanciati (8 per tavola, ogni terreno lo stesso numero di volte, regioni costiere sul bordo), con i pezzi di partenza (Spirit Island)",
+   "come_en": "a different island every game, split into balanced regions of different terrains (8 per board, each terrain the same number of times, coastal regions on the edge), with starting pieces (Spirit Island)",
    "zona": "regioni + genera_isola",
    "immagine": "componente:tavoli/isola"
   },
   {
    "id": "regioni_storiche",
    "nome": "Regioni con confini",
+   "nome_en": "Regions with borders",
    "come": "regioni disegnate dai loro capoluoghi con i pezzi dentro e strade o eserciti sui confini (Pax Pamir)",
+   "come_en": "regions drawn from their capitals with pieces inside and roads or armies on the borders (Pax Pamir)",
    "zona": "regioni forma rettangolo + confini",
    "immagine": "componente:tavoli/regioni_storiche"
   },
   {
    "id": "galassia",
    "nome": "Galassia",
+   "nome_en": "Galaxy",
    "come": "cielo stellato, sistemi come pianeti (con anelli), regioni della galassia come aloni colorati, rotte iperspaziali (Star Wars Rebellion)",
+   "come_en": "starry sky, systems as planets (with rings), regions of the galaxy as colored halos, hyperspace routes (Star Wars Rebellion)",
    "zona": "mappa stile galassia",
    "immagine": "componente:tavoli/galassia"
   },
   {
    "id": "spazio",
    "nome": "Spazio a esagoni",
+   "nome_en": "Hex space",
    "come": "esagoni scuri nello spazio con pianeti di colori diversi e le astronavi (Gaia Project)",
+   "come_en": "dark hexes in space with planets of different colors and the starships (Gaia Project)",
    "zona": "esagoni stile spazio + forma pianeta",
    "immagine": "componente:tavoli/spazio"
   },
   {
    "id": "nebbia",
    "nome": "Esplorazione nella nebbia",
+   "nome_en": "Exploration in the fog",
    "come": "esagoni coperti dalla nebbia che si scoprono esplorando (Revive)",
+   "come_en": "hexes covered by fog that are revealed by exploring (Revive)",
    "zona": "esagoni + scoperte",
    "immagine": "componente:tavoli/nebbia"
   },
   {
    "id": "piramide",
    "nome": "Piramide di luoghi",
+   "nome_en": "Pyramid of locations",
    "come": "luoghi o comitati in livelli che salgono fino al vertice, con i seggi (Quo Vadis, Zoo Vadis, i piani di The White Castle)",
+   "come_en": "locations or committees in levels rising to the top, with seats (Quo Vadis, Zoo Vadis, the floors of The White Castle)",
    "zona": "mappa stile piramide + genera_piramide",
    "immagine": "componente:tavoli/piramide"
   },
   {
    "id": "labirinto",
    "nome": "Labirinto scorrevole",
+   "nome_en": "Sliding maze",
    "come": "tessere-corridoio con le siepi, alcune fisse, una in mano da far entrare spingendo una fila (Labirinto magico)",
+   "come_en": "corridor tiles with hedges, some fixed, one in hand to push in and slide a row (Labyrinth)",
    "zona": "griglia di tessere con vie + genera_labirinto, scorri_labirinto",
    "immagine": "componente:tavoli/labirinto"
   },
   {
    "id": "sentiero",
    "nome": "Pista con biforcazioni",
+   "nome_en": "Trail with forks",
    "come": "una pista con tappe, posti per costruire, rischi e bivi che si ricongiungono fino alla città (Great Western Trail)",
+   "come_en": "a trail with stops, building slots, hazards and forks that rejoin on the way to the city (Great Western Trail)",
    "zona": "mappa stile sentiero + genera_pista",
    "immagine": "componente:tavoli/sentiero"
   },
   {
    "id": "valli",
    "nome": "Valli e fiumi",
+   "nome_en": "Valleys and rivers",
    "come": "montagne, colline e pianura a fasce; fiumi che scendono, dighe e bacini (Barrage)",
+   "come_en": "mountains, hills and plains in bands; rivers flowing down, dams and basins (Barrage)",
    "zona": "mappa stile valli",
    "immagine": "componente:tavoli/valli"
   },
   {
    "id": "ingranaggi",
    "nome": "Ingranaggi che girano",
+   "nome_en": "Turning gears",
    "come": "ruote dentate con le azioni sui posti, che avanzano a ogni giro portando i lavoratori (Tzolk’in)",
+   "come_en": "gear wheels with actions on the slots, moving forward each round and carrying the workers (Tzolk'in)",
    "zona": "ingranaggi",
    "immagine": "componente:tavoli/ingranaggi"
   },
   {
    "id": "spirale",
    "nome": "Spirale",
+   "nome_en": "Spiral",
    "come": "caselle a spirale dentro un calderone, con valori e caselle speciali (il calderone di Quacks)",
+   "come_en": "spiral spaces inside a cauldron, with values and special spaces (the Quacks cauldron)",
    "zona": "tracciato forma spirale",
    "immagine": "componente:tavoli/spirale"
   },
   {
    "id": "viaggio",
    "nome": "Viaggio a tappe",
+   "nome_en": "Journey with stops",
    "come": "una strada di tappe di tipi diversi (locande, botteghe, terme, panorami) da percorrere scegliendo dove fermarsi (Tokaido, Parks)",
+   "come_en": "a road with different kinds of stops (inns, shops, baths, views) where you choose where to stop (Tokaido, Parks)",
    "zona": "tracciato forma curva + info",
    "immagine": "componente:tavoli/viaggio"
   },
   {
    "id": "fiumi",
    "nome": "Città lungo i fiumi",
+   "nome_en": "Cities along the rivers",
    "come": "mappa antica di città collegate da strade e da un fiume navigabile (Orléans)",
+   "come_en": "antique map of cities joined by roads and a navigable river (Orléans)",
    "zona": "mappa stile antica + tratte fiume",
    "immagine": "componente:tavoli/fiumi"
   },
   {
    "id": "lotti",
    "nome": "Città a lotti",
+   "nome_en": "City of lots",
    "come": "isolati di lotti colorati tra le strade, con edifici e rovine (Lisboa)",
+   "come_en": "blocks of colored lots between the streets, with buildings and ruins (Lisboa)",
    "zona": "griglia stile citta + colori",
    "immagine": "componente:tavoli/lotti"
   },
   {
    "id": "recinti",
    "nome": "Staccionate e recinti",
+   "nome_en": "Fences and pens",
    "come": "griglia con pezzi sui lati tra le caselle: le staccionate chiudono i pascoli (regole.gd: lati_cella, recinti)",
+   "come_en": "grid with pieces on the edges between spaces: fences enclose the pastures (regole.gd: lati_cella, recinti)",
    "zona": "griglia + lati",
    "immagine": "componente:tavoli/recinti"
   },
   {
    "id": "confini_esagoni",
    "nome": "Esagoni con fiumi, muri e porte",
+   "nome_en": "Hexes with rivers, walls and doors",
    "come": "lati degli esagoni con un tipo: fiume, muro, porta chiusa o aperta, tunnel (Scythe, Gloomhaven)",
+   "come_en": "hex edges with a type: river, wall, closed or open door, tunnel (Scythe, Gloomhaven)",
    "zona": "esagoni + lati con tipo",
    "immagine": "componente:tavoli/confini_esagoni"
   },
   {
    "id": "mano_indizi",
    "nome": "Mano rivolta agli altri",
+   "nome_en": "Hand facing the others",
    "come": "le proprie carte coperte con gli indizi ricevuti (colore, numero, “non è…”), le carte degli altri scoperte",
+   "come_en": "your own cards face down with the clues received (color, number, “it is not…”), the others' cards face up",
    "zona": "mano con carte coperte + indizi",
    "immagine": "componente:tavoli/mano_indizi"
   },
   {
    "id": "poliomini",
    "nome": "Tessere a forme",
+   "nome_en": "Shaped tiles",
    "come": "tessere a forma (poliomini) da ruotare e specchiare, griglia con valori stampati; scelta la tessera, la sua ombra compare dove andrebbe (Patchwork, A Feast for Odin, Cartographers)",
+   "come_en": "shaped tiles (polyominoes) to rotate and flip, grid with printed values; once you pick a tile, its shadow shows where it would go (Patchwork, A Feast for Odin, Cartographers)",
    "zona": "pezzo poliomino + griglia con valori",
    "immagine": "componente:tavoli/poliomini"
   },
   {
    "id": "mappa_crescente",
    "nome": "Mappa che cresce",
+   "nome_en": "Growing map",
    "come": "tessere posate e posti liberi attorno; la vista si allarga da sola (Carcassonne, Mage Knight, Dorfromantik)",
+   "come_en": "placed tiles with open spots around them; the view widens by itself (Carcassonne, Mage Knight, Dorfromantik)",
    "zona": "griglia o esagoni crescente",
    "immagine": "componente:tavoli/mappa_crescente"
   },
   {
    "id": "dadi",
    "nome": "Dadi",
+   "nome_en": "Dice",
    "come": "d2, d3, d4, d6 (puntini o numeri), d8, d10, d100 percentuale, d12, d20, d30 di qualunque colore; dadi a simboli personalizzati (Fudge + −, spade, scudi, stelle); dado tenuto da parte (non rotola)",
+   "come_en": "d2, d3, d4, d6 (pips or numbers), d8, d10, d100 percentile, d12, d20, d30 in any color; custom symbol dice (Fudge + −, swords, shields, stars); a die set aside (not rolled)",
    "zona": "dadi: facce, valore, colore, simboli, tenuto",
    "immagine": "componente:tavoli/dadi"
   },
   {
    "id": "mercati",
    "nome": "Mercati a prezzi e a due righe",
+   "nome_en": "Priced and two-row markets",
    "come": "risorse in caselle dal prezzo crescente, si compra la più economica (Power Grid, Brass); fila di carte attuali e future; monete lasciate sulle offerte saltate (Small World)",
+   "come_en": "resources in spaces with rising prices, you buy the cheapest (Power Grid, Brass); a row of current cards and one of future cards; coins left on skipped offers (Small World)",
    "zona": "mercato + fila con attuali e monete",
    "immagine": "componente:tavoli/mercati"
   },
   {
    "id": "espositori",
    "nome": "Espositori in cerchio",
+   "nome_en": "Displays in a circle",
    "come": "dischi in cerchio con i pezzi e un’area centrale dove finisce il resto (Azul)",
+   "come_en": "discs in a circle with the pieces and a central area where the rest ends up (Azul)",
    "zona": "espositori",
    "immagine": "componente:tavoli/espositori"
   },
   {
    "id": "rete_costi",
    "nome": "Reti con costi e posti",
+   "nome_en": "Networks with costs and slots",
    "come": "tratte con il costo stampato e città con posti a prezzo (Power Grid); collegamenti canale e ferrovia e città con spazi industria tipizzati (Brass)",
+   "come_en": "routes with printed cost and cities with priced slots (Power Grid); canal and rail links and cities with typed industry spaces (Brass)",
    "zona": "mappa: costo, tipo canale/ferrovia, posti_citta, spazi",
    "immagine": "componente:tavoli/rete_costi"
   },
   {
    "id": "griglie_vincoli",
    "nome": "Griglie con vincoli",
+   "nome_en": "Grids with constraints",
    "come": "righe a scala e muro con un colore per casella (Azul), righe di lunghezza diversa (Welcome To), esagoni con colore e numero (The Castles of Burgundy), livelli impilati (Santorini), diagonale di rendita e bonus da circondare (A Feast for Odin)",
+   "come_en": "stepped rows and a wall with one color per space (Azul), rows of different length (Welcome To), hexes with color and number (The Castles of Burgundy), stacked levels (Santorini), income diagonal and bonuses to surround (A Feast for Odin)",
    "zona": "griglia: lunghezze, allinea, valori, diagonale, bonus; esagoni: valori; livelli",
    "immagine": "componente:tavoli/griglie_vincoli"
   },
   {
    "id": "luoghi_sezioni",
    "nome": "Luoghi a più lavoratori e plancia a sezioni",
+   "nome_en": "Multi-worker locations and sectioned player board",
    "come": "luoghi che chiedono da 1 a 4 lavoratori (A Feast for Odin); plancia a sezioni con un’azione sopra e una sotto (Scythe)",
+   "come_en": "locations that need 1 to 4 workers (A Feast for Odin); player board in sections with one action above and one below (Scythe)",
    "zona": "luoghi: richiede; plancia: sezioni",
    "immagine": "componente:tavoli/luoghi_sezioni"
   },
   {
    "id": "carte_mappe",
    "nome": "Luoghi-carta, soglie, ventagli",
+   "nome_en": "Location cards, thresholds, fans",
    "come": "luoghi come carte da scoprire collegati da simboli, atto e piano che avanzano a soglia (Arkham Horror LCG); carte quadrate a numero (Power Grid); pile a ventaglio con le icone visibili contate (Innovation)",
+   "come_en": "locations as cards to reveal, joined by symbols, act and agenda that advance at a threshold (Arkham Horror LCG); square numbered cards (Power Grid); splayed piles with visible icons counted (Innovation)",
    "zona": "mappa stile carte; fila: soglie; ventaglio",
    "immagine": "componente:tavoli/carte_mappe"
   },
   {
    "id": "giochi_unici",
    "nome": "Tavoli per giochi particolari",
+   "nome_en": "Tables for unusual games",
    "come": "paesi con stabilità e due influenze e tiro alla fune dei punti (Twilight Struggle), quadrante con bersaglio e lancetta (Wavelength), tabella degli elementi (Gloomhaven), sistemi di pianeti con warp e cono (Cosmic Encounter)",
+   "come_en": "countries with stability and two influences and a tug-of-war for points (Twilight Struggle), dial with target and needle (Wavelength), element table (Gloomhaven), planet systems with warp and cone (Cosmic Encounter)",
    "zona": "mappa stile paesi; tracciato fune; quadrante; elementi; sistemi",
    "immagine": "componente:tavoli/giochi_unici"
   },
   {
    "id": "plancia",
    "nome": "Plancia personale",
+   "nome_en": "Player board",
    "come": "la board di ogni giocatore: risorse, lavoratori a casa, carte giocate (il villaggio di Everdell)",
+   "come_en": "each player's board: resources, workers at home, cards played (the Everdell village)",
    "zona": "plancia",
    "immagine": "componente:tavoli/plancia"
   },
   {
    "id": "plancia_tracciati",
    "nome": "Plancia con file di pezzi",
+   "nome_en": "Player board with rows of pieces",
    "come": "file di pezzi sulla plancia: quando ne togli uno si scopre la rendita o i punti sotto (le board di fazione di Root, Terra Mystica); la plancia può avere il colore della fazione",
+   "come_en": "rows of pieces on the board: when you remove one you reveal the income or points below (Root faction boards, Terra Mystica); the board can take the faction color",
    "zona": "plancia + tracciati",
    "immagine": "componente:tavoli/plancia_tracciati"
   },
   {
    "id": "plancia_azioni",
    "nome": "Plancia con fila di azioni",
+   "nome_en": "Player board with action row",
    "come": "la fila delle carte azione con la forza 1-5 sotto, più una griglia di spazi da riempire (Ark Nova)",
+   "come_en": "the row of action cards with strength 1-5 below, plus a grid of spaces to fill (Ark Nova)",
    "zona": "plancia + azioni + griglia",
    "immagine": "componente:tavoli/plancia_azioni"
   },
   {
    "id": "plancia_griglia",
    "nome": "Plancia con spazi",
+   "nome_en": "Player board with spaces",
    "come": "una griglia di spazi (la cantina di Viticulture, lo zoo di Ark Nova) accanto alle carte giocate",
+   "come_en": "a grid of spaces (the Viticulture cellar, the Ark Nova zoo) next to the cards played",
    "zona": "plancia + griglia",
    "immagine": "componente:tavoli/plancia_griglia"
   },
   {
    "id": "prese",
    "nome": "Tavolo delle prese",
+   "nome_en": "Trick-taking table",
    "come": "al centro la presa, una carta per giocatore dal suo lato; davanti a ognuno le missioni e la carta di comunicazione con il gettone alta, bassa o unica (The Crew)",
+   "come_en": "the trick in the center, one card per player on their side; in front of each player the missions and the communication card with the high, low or only token (The Crew)",
    "zona": "presa (dati: carta o null per giocatore; missioni; comunicazione)",
    "immagine": "componente:tavoli/prese"
   },
   {
    "id": "colonne",
    "nome": "Carte giocate in colonne",
+   "nome_en": "Cards played in columns",
    "come": "le carte giocate raggruppate per colore in colonne sovrapposte, di ognuna si vede il nome (7 Wonders)",
+   "come_en": "cards played grouped by color in overlapping columns, with each name visible (7 Wonders)",
    "zona": "colonne",
    "immagine": "componente:tavoli/colonne"
   },
   {
    "id": "cornice_bosco",
    "nome": "Cornice dei punti",
+   "nome_en": "Score frame",
    "come": "il tracciato dei punti tutto attorno a un tabellone, una fila di caselle appena fuori da ogni lato (Root)",
+   "come_en": "the score track all around a board, a row of spaces just outside each side (Root)",
    "zona": "tracciato con attorno: <zona>",
    "immagine": "componente:tavoli/cornice_bosco"
   },
   {
    "id": "pianeta_parametri",
    "nome": "Pianeta con i parametri globali",
+   "nome_en": "Planet with global parameters",
    "come": "il pianeta a esagoni con la cornice dei punti e le barre di temperatura, ossigeno e oceani (Terraforming Mars)",
+   "come_en": "the hex planet with the score frame and the bars for temperature, oxygen and oceans (Terraforming Mars)",
    "zona": "esagoni + tracciato attorno + parametri",
    "immagine": "componente:tavoli/pianeta_parametri"
   },
   {
    "id": "tracciati_speciali",
    "nome": "Tracciati speciali",
+   "nome_en": "Special tracks",
    "come": "due segnalini per giocatore e fasce con premio; verso contrario con i giri; ordine di turno a righe con il premio",
+   "come_en": "two markers per player and bands with a reward; reverse direction with laps; turn order in rows with the reward",
    "zona": "tracciato (fasce, verso, giri, forma ordine)",
    "immagine": "componente:tavoli/tracciati_speciali"
   },
   {
    "id": "mercati_speciali",
    "nome": "Mercati speciali",
+   "nome_en": "Special markets",
    "come": "fila con il costo in più per posizione (Concordia), due mercati divisi da un segnale (Arnak), coppie carta e gettone (Cascadia), mercato del lavoro a righe con eventi (Great Western Trail)",
+   "come_en": "a row with an extra cost by position (Concordia), two markets split by a marker (Arnak), card and token pairs (Cascadia), job market in rows with events (Great Western Trail)",
    "zona": "fila (costi, divisore, coppie) · mercato_righe",
    "immagine": "componente:tavoli/mercati_speciali"
   },
   {
    "id": "tessere_dadi",
    "nome": "Tessere, dadi tenuti e ghiera",
+   "nome_en": "Tiles, kept dice and dial",
    "come": "tessere con città, strade e prati che devono combaciare e il seguace (Carcassonne); dadi tenuti tra un lancio e l'altro; ghiera della vita (King of Tokyo)",
+   "come_en": "tiles with cities, roads and fields that must match, and the follower (Carcassonne); dice kept between rolls; life dial (King of Tokyo)",
    "zona": "griglia crescente con tessere lati · dadi · tracciato forma ghiera",
    "immagine": "componente:tavoli/tessere_dadi"
   },
   {
    "id": "gruppi_rotte",
    "nome": "Gruppi, numeri e rotte",
+   "nome_en": "Groups, numbers and routes",
    "come": "gruppi di caselle con contorno, premio e corona della maggioranza (Concordia, Rebirth); gettoni numero di Catan con i puntini; pezzi sulle tratte, tratte che escono dal bordo (Pandemic) e porti",
+   "come_en": "groups of spaces with an outline, a reward and a majority crown (Concordia, Rebirth); Catan number tokens with pips; pieces on routes, routes that leave the edge (Pandemic) and harbors",
    "zona": "griglia gruppi · esagoni numero_dado · mappa tratte pezzi, attraverso_bordo, nodi porto",
    "immagine": "componente:tavoli/gruppi_rotte"
   },
   {
    "id": "sentiero_battaglia",
    "nome": "Sentiero e zona di battaglia",
+   "nome_en": "Trail and battle zone",
    "come": "sentiero che cresce di una tappa a stagione con i gettoni sulle tappe (Parks); zona di battaglia con truppe, tracciato della forza e premi 1°/2°/3° (Dune: Imperium)",
+   "come_en": "a trail that grows by one stop each season with tokens on the stops (Parks); battle zone with troops, strength track and 1st/2nd/3rd rewards (Dune: Imperium)",
    "zona": "tracciato tappe · battaglia",
    "immagine": "componente:tavoli/sentiero_battaglia"
   },
   {
    "id": "carte",
    "nome": "Tavolo delle carte",
+   "nome_en": "Card table",
    "come": "mazzo, scarti e una fila davanti a ogni giocatore (con la somma); colore attivo e verso del giro (Uno), nemico al centro (Regicide), fiche con le stelle (The Gang)",
+   "come_en": "deck, discard pile and a row in front of each player (with the total); active color and direction of play (Uno), enemy in the center (Regicide), chips with stars (The Gang)",
    "zona": "mazzo + carta + davanti + nemico + fiche",
    "immagine": "componente:tavoli/carte"
   },
   {
    "id": "cerchio",
    "nome": "Giocatori in cerchio",
+   "nome_en": "Players in a circle",
    "come": "posti attorno al centro con la distanza da chi guarda e \"a tiro\", vita, carte in gioco e ruolo coperto (Bang!)",
+   "come_en": "seats around the center with the distance from the viewer and \"in range\", life, cards in play and hidden role (Bang!)",
    "zona": "cerchio",
    "immagine": "componente:tavoli/cerchio"
   },
   {
    "id": "piramide_carte",
    "nome": "Piramide di carte",
+   "nome_en": "Card pyramid",
    "come": "carte a righe sovrapposte coperte e scoperte, le libere con l'alone (7 Wonders Duel, Duel for Middle-earth); tracciato a inseguimento con la distanza tra le due pedine",
+   "come_en": "cards in overlapping rows, face down and face up, the free ones with a halo (7 Wonders Duel, Duel for Middle-earth); chase track with the distance between the two pawns",
    "zona": "piramide_carte + inseguimento",
    "immagine": "componente:tavoli/piramide_carte"
   },
   {
    "id": "tessere_corone",
    "nome": "Tessere a due caselle e pile",
+   "nome_en": "Two-space tiles and stacks",
    "come": "tessere domino con terreno e 0-3 corone, il re su quella prenotata (Kingdomino); tessere impilate con i bordi sfalsati (Hive)",
+   "come_en": "domino tiles with terrain and 0-3 crowns, the king on the reserved one (Kingdomino); stacked tiles with offset edges (Hive)",
    "zona": "tessere_fila + pezzo con pila",
    "immagine": "componente:tavoli/tessere_corone"
   },
   {
    "id": "campo_settori",
    "nome": "Campo esagonale con settori",
+   "nome_en": "Hex field with sectors",
    "come": "campo rettangolare di esagoni (13×9) diviso in settori da linee tratteggiate, il settore attivo acceso (Memoir '44)",
+   "come_en": "rectangular hex field (13×9) split into sectors by dashed lines, the active sector lit (Memoir '44)",
    "zona": "esagoni con colonne, righe, settori, attivo",
    "immagine": "componente:tavoli/campo_settori"
   },
   {
    "id": "mari_ordini",
    "nome": "Mari, coste e ordini",
+   "nome_en": "Seas, coasts and orders",
    "come": "mari come regioni, coste doppie con la loro targhetta, frecce degli ordini dopo la risoluzione: muovi, sostieni, tieni, fallito (Diplomacy)",
+   "come_en": "seas as regions, double coasts with their own label, order arrows after resolution: move, support, hold, failed (Diplomacy)",
    "zona": "regioni con mare, coste, ordini",
    "immagine": "componente:tavoli/mari_ordini"
   },
   {
    "id": "borsa",
    "nome": "Borsa e tabella dei prezzi",
+   "nome_en": "Stock market and price table",
    "come": "griglia dei prezzi con un segnalino per compagnia (1830); tabella dei prezzi per taglia con la casella accesa (Acquire)",
+   "come_en": "price grid with one marker per company (1830); price table by size with the active space lit (Acquire)",
    "zona": "borsa + tabella",
    "immagine": "componente:tavoli/borsa"
   },
   {
    "id": "anello_tessere",
    "nome": "Anello di tessere",
+   "nome_en": "Ring of tiles",
    "come": "tessere a forma in anello con la pedina neutra e le 3 sceglibili evidenziate (Patchwork)",
+   "come_en": "shaped tiles in a ring with the neutral pawn and the 3 you can choose highlighted (Patchwork)",
    "zona": "anello_tessere",
    "immagine": "componente:tavoli/anello_tessere"
   },
   {
    "id": "combattimento",
    "nome": "Righe di combattimento",
+   "nome_en": "Combat rows",
    "come": "una fila per giocatore con l'eroe e i nemici di fronte, intenti nella targhetta, il boss su tutte le righe (Slay the Spire)",
+   "come_en": "one row per player with the hero and the enemies facing them, intents on the label, the boss across all rows (Slay the Spire)",
    "zona": "combattimento",
    "immagine": "componente:tavoli/combattimento"
   },
   {
    "id": "voto_ruoli",
    "nome": "Squadra, voto e ruoli",
+   "nome_en": "Team, vote and roles",
    "come": "giocatori in cerchio con la squadra scelta (alone), il voto coperto o scoperto per tutti, carte missione coperte (Avalon, Bang!)",
+   "come_en": "players in a circle with the chosen team (halo), the vote hidden or revealed for everyone, face-down mission cards (Avalon, Bang!)",
    "zona": "cerchio con squadra, voti + fila coperta",
    "immagine": "componente:tavoli/voto_ruoli"
   },
   {
    "id": "schermo_taccuino",
    "nome": "Schermo e taccuino",
+   "nome_en": "Screen and notebook",
    "come": "soldi degli altri dietro un paravento nel loro colore (Modern Art, Zoo Vadis); taccuino di deduzione con le spunte (Cluedo)",
+   "come_en": "the others' money behind a screen in their color (Modern Art, Zoo Vadis); deduction notebook with checkmarks (Clue)",
    "zona": "plancia con schermo + taccuino",
    "immagine": "componente:tavoli/schermo_taccuino"
   }
@@ -2239,111 +2837,154 @@
   {
    "id": "scura",
    "nome": "Scura (di base)",
+   "nome_en": "Dark (default)",
    "come": "pannello scuro con la striscia del colore del giocatore",
+   "come_en": "dark panel with a strip in the player's color",
    "per": "qualsiasi gioco",
+   "per_en": "any game",
    "immagine": "componente:tavoli/plancia"
   },
   {
    "id": "fazione",
    "nome": "Board di fazione",
+   "nome_en": "Faction board",
    "come": "cartoncino del colore della fazione con la testata e il nome; file di pezzi che scoprono i valori",
+   "come_en": "cardboard in the faction's color with header and name; rows of pieces that reveal values",
    "per": "giochi asimmetrici a fazioni (Root)",
+   "per_en": "asymmetric faction games (Root)",
    "immagine": "componente:plance/fazione"
   },
   {
    "id": "pergamena",
    "nome": "Pergamena",
+   "nome_en": "Parchment",
    "come": "carta antica con macchie e bordo bruno; edifici in file che liberano rendite",
+   "come_en": "old paper with stains and a brown edge; buildings in rows that free up income",
    "per": "euro classici (Terra Mystica, Concordia)",
+   "per_en": "classic euros (Terra Mystica, Concordia)",
    "immagine": "componente:plance/pergamena"
   },
   {
    "id": "vigna",
    "nome": "Tenuta",
+   "nome_en": "Estate",
    "come": "crema con testata color vino e bordo verde; spazi della cantina e carte dei campi",
+   "come_en": "cream with a wine-colored header and green edge; cellar spaces and field cards",
    "per": "giochi agricoli e di produzione (Viticulture)",
+   "per_en": "farming and production games (Viticulture)",
    "immagine": "componente:plance/vigna"
   },
   {
    "id": "colonia",
    "nome": "Colonia spaziale",
+   "nome_en": "Space colony",
    "come": "pannelli di metallo scuri con rivetti e luci azzurre",
+   "come_en": "dark metal panels with rivets and blue lights",
    "per": "fantascienza (Moon Colony Bloodbath, Terraforming Mars)",
+   "per_en": "science fiction (Moon Colony Bloodbath, Terraforming Mars)",
    "immagine": "componente:plance/colonia"
   },
   {
    "id": "zoo",
    "nome": "Parco",
+   "nome_en": "Park",
    "come": "verde chiaro con testata verde scuro; fila di azioni e griglia di recinti",
+   "come_en": "light green with a dark green header; action row and a grid of enclosures",
    "per": "gestione e costruzione (Ark Nova)",
+   "per_en": "management and building (Ark Nova)",
    "immagine": "componente:plance/zoo"
   },
   {
    "id": "citta",
    "nome": "Città",
+   "nome_en": "City",
    "come": "cartoncino del bosco con una griglia di posti per le carte (5 × 3 = 15), la città che cresce",
+   "come_en": "forest cardboard with a grid of card slots (5 × 3 = 15), the growing city",
    "per": "costruzione del motore con un tableau a posti fissi (Everdell)",
+   "per_en": "engine building with a fixed-slot tableau (Everdell)",
    "immagine": "componente:plance/citta"
   },
   {
    "id": "habitat",
    "nome": "Habitat",
+   "nome_en": "Habitat",
    "come": "tre file, una per habitat: l'azione colorata a sinistra e i posti per le carte a destra",
+   "come_en": "three rows, one per habitat: the colored action on the left and the card slots on the right",
    "per": "motori a file che si attivano da sinistra (Wingspan)",
+   "per_en": "row engines that activate from the left (Wingspan)",
    "immagine": "componente:plance/habitat"
   },
   {
    "id": "azul",
    "nome": "Muro di piastrelle",
+   "nome_en": "Tile wall",
    "come": "righe a scala da 1 a 5, il muro 5 × 5 con il colore stampato in ogni casella, la fila delle penalità",
+   "come_en": "stepped rows from 1 to 5, the 5 × 5 wall with the color printed in each space, the penalty row",
    "per": "draft e posa di tessere (Azul)",
+   "per_en": "drafting and tile laying (Azul)",
    "immagine": "componente:plance/azul"
   },
   {
    "id": "cruscotto",
    "nome": "Cruscotto",
+   "nome_en": "Dashboard",
    "come": "metallo scuro: leva delle marce, motore con le carte calore, tachimetro",
+   "come_en": "dark metal: gear lever, engine with the heat cards, speedometer",
    "per": "corse con gestione della mano (Heat)",
+   "per_en": "races with hand management (Heat)",
    "immagine": "componente:plance/cruscotto"
   },
   {
    "id": "azioni_doppie",
    "nome": "Azioni doppie",
+   "nome_en": "Double actions",
    "come": "sezioni affiancate con un'azione sopra (premio) e una sotto (costo e premio), del colore della fazione",
+   "come_en": "side-by-side sections with one action above (reward) and one below (cost and reward), in the faction's color",
    "per": "azioni sopra/sotto (Scythe)",
+   "per_en": "top/bottom actions (Scythe)",
    "immagine": "componente:plance/azioni_doppie"
   },
   {
    "id": "spirito",
    "nome": "Spirito",
+   "nome_en": "Spirit",
    "come": "tracciati della presenza che scoprono energia e carte, poteri innati con le soglie di elementi",
+   "come_en": "presence tracks that reveal energy and cards, innate powers with element thresholds",
    "per": "cooperativi con poteri asimmetrici (Spirit Island)",
+   "per_en": "cooperatives with asymmetric powers (Spirit Island)",
    "immagine": "componente:plance/spirito"
   },
   {
    "id": "meraviglia",
    "nome": "Meraviglia",
+   "nome_en": "Wonder",
    "come": "pietra: la risorsa prodotta in alto, gli stadi da costruire in fila in basso con costo e premio, la carta infilata sotto",
+   "come_en": "stone: the resource produced at the top, the stages to build in a row at the bottom with cost and reward, the card tucked underneath",
    "per": "costruzione a stadi (7 Wonders)",
+   "per_en": "stage building (7 Wonders)",
    "immagine": "componente:plance/meraviglia"
   }
  ],
  "dadi": [
   {
    "facce": 2,
-   "nome": "d2 (moneta a numeri)"
+   "nome": "d2 (moneta a numeri)",
+   "nome_en": "d2 (numbered coin)"
   },
   {
    "facce": 3,
-   "nome": "d3 (cubo con 1-3 due volte)"
+   "nome": "d3 (cubo con 1-3 due volte)",
+   "nome_en": "d3 (cube with 1-3 twice)"
   },
   {
    "facce": 4,
-   "nome": "d4 (piramide)"
+   "nome": "d4 (piramide)",
+   "nome_en": "d4 (pyramid)"
   },
   {
    "facce": 6,
-   "nome": "d6 (puntini o numeri, anche con simboli: Fudge + − vuoto, scacchi, ancora e corona)"
+   "nome": "d6 (puntini o numeri, anche con simboli: Fudge + − vuoto, scacchi, ancora e corona)",
+   "nome_en": "d6 (pips or numbers, also with symbols: Fudge + − blank, chess, anchor and crown)"
   },
   {
    "facce": 8,
@@ -2355,7 +2996,8 @@
   },
   {
    "facce": 100,
-   "nome": "d100 percentuale (00-90, si tira con un d10)"
+   "nome": "d100 percentuale (00-90, si tira con un d10)",
+   "nome_en": "d100 percentile (00-90, rolled with a d10)"
   },
   {
    "facce": 12,
@@ -2367,7 +3009,8 @@
   },
   {
    "facce": 30,
-   "nome": "d30 e altri dadi grandi (tondi)"
+   "nome": "d30 e altri dadi grandi (tondi)",
+   "nome_en": "d30 and other large (round) dice"
   }
  ]
 }

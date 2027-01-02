@@ -2,7 +2,7 @@
 // Scala: Haiku; se il controllo rifiuta, Haiku con i soli errori; poi Sonnet. «NON BASTA: …» o tutto rifiutato = il percorso di prima, con regole.gd.
 import { controllaCarte, controllaCaselle, creaRegole, sistemaCarte, sistemaCaselle } from '../motore-web/motore.mjs';
 import { guidePer } from '../motore-web/guide.mjs';
-import { racconta } from '../motore-web/racconto.mjs';
+import { racconta, registra, ripiega } from '../motore-web/racconto.mjs';
 import { azioneTesto } from '../motore-web/caselle.mjs';
 import { Caso } from '../motore-web/caso.mjs';
 import { scegli } from '../motore-web/ia.mjs';
@@ -116,24 +116,13 @@ const L = {
     posti: (n) => (n === null ? 'unlimited places' : `${n} ${n === 1 ? 'place' : 'places'}`), primo: 'the first one blocks it', unaVolta: 'once each per round', round: (n) => `After ${n} ${n === 1 ? 'round' : 'rounds'}`, segnati: 'Those written on the spaces', avanzo: (n) => `1 for every ${n === 1 ? 'leftover resource' : `${n} leftover resources`}`,
     tira: (n, f) => `Roll ${n} ${n === 1 ? 'die' : 'dice'}${f === 6 ? '' : ` with ${f} sides`}, move forward and do what the space says`, lunghezza: (n) => `A track of ${n} spaces`, casella: 'Space', traguardo: 'When someone reaches the end: they win', arrivo: { rimbalza: 'You need the exact number to finish: overshoot and you bounce back', fermo: 'You need the exact number to finish: overshoot and you stay put' }, niente: 'no effect',
   },
-  de: {
-    titoli: { mazzo: 'Das Deck', preparazione: 'Vorbereitung', famiglia: 'So wird gespielt', turno: 'In deinem Zug', caselle: 'Die Felder', poteri: 'Kartenfähigkeiten', fine: 'Spielende', punti: 'Punkte, für die Karten vor dir', pareggio: 'Bei Gleichstand' },
-    costi: 'Ressourcen und Kosten', puntiDi: { prese: 'Punkte, für die gewonnenen Karten', mazzetto: 'Punkte, für alle Karten in deinem Deck', caselle: 'Punkte' },
-    semi: (s, v, c) => `${s.join(', ')}: Werte ${v.join(', ')}, ${c === 1 ? 'je ein Exemplar' : `je ${c} Exemplare`} pro Karte`, tot: (n) => `${n} Karten insgesamt`,
-    speciale: (c) => `${c.nome}: ${[c.seme || 'ohne Farbe', c.valore ? `Wert ${c.valore}` : 'ohne Wert', `${c.copie ?? 1} ${(c.copie ?? 1) === 1 ? 'Exemplar' : 'Exemplare'}`].join(', ')}`,
-    giocatori: ([a, b]) => `Spieler: ${a === b ? a : `${a} bis ${b}`}`, mano: (n) => (n ? `${n} ${n === 1 ? 'Handkarte' : 'Handkarten'} pro Person` : 'Start ohne Handkarten'), fila: (n) => `${n} ${n === 1 ? 'offene Karte' : 'offene Karten'} in der Mitte`,
-    valore: 'Jede Karte mit Wert', schede: 'Wenn alle Wertungsblätter voll sind', mani: 'Nach der letzten Hand',
-    pari: { meno_mano: 'es gewinnt, wer weniger Handkarten hat', piu_davanti: 'es gewinnt, wer mehr Karten vor sich hat' }, pariNo: 'bleibt es unentschieden',
-    lavoratori: (n) => `${n} Arbeiter pro Person`, risorse: (r) => `Du startest mit ${r}`, piazza: 'Setz einen Arbeiter auf ein freies Feld: Du zahlst und erhältst, was dort steht', casa: 'Sind alle Arbeiter eingesetzt, kehren sie zurück und eine neue Runde beginnt',
-    posti: (n) => (n === null ? 'unbegrenzt viele Plätze' : `${n} ${n === 1 ? 'Platz' : 'Plätze'}`), primo: 'wer zuerst kommt, blockiert es', unaVolta: 'einmal pro Person und Runde', round: (n) => `Nach ${n} ${n === 1 ? 'Runde' : 'Runden'}`, segnati: 'Die auf den Feldern angegebenen', avanzo: (n) => `1 je ${n === 1 ? 'übrige Ressource' : `${n} übrige Ressourcen`}`,
-    tira: (n, f) => `Würfle ${n} ${n === 1 ? 'Würfel' : 'Würfel'}${f === 6 ? '' : ` mit ${f} Seiten`}, zieh vor und tu, was das Feld sagt`, lunghezza: (n) => `Eine Strecke aus ${n} Feldern`, casella: 'Feld', traguardo: 'Wer zuerst das Ziel erreicht, gewinnt', arrivo: { rimbalza: 'Ins Ziel braucht es die genaue Zahl: Wer darüber hinauskommt, zieht zurück', fermo: 'Ins Ziel braucht es die genaue Zahl: Wer darüber hinauskäme, bleibt stehen' }, niente: 'kein Effekt',
-  },
 };
+// francese e spagnolo: le voci mancanti in inglese
 const grande = (s) => s[0].toUpperCase() + s.slice(1), somma = (l) => (l || []).reduce((a, c) => a + (c.copie ?? 1), 0);
 const voci = (o) => Object.entries(o || {}).map(([k, v]) => `${v} ${k}`).join(', ');
 export const quanteCarte = (p) => Object.keys(p.mazzo?.semi || {}).length * (p.mazzo?.valori?.length || 0) * (p.mazzo?.copie ?? 1) + somma(p.mazzo?.carte);
 
-// azioneTesto di caselle.mjs è in italiano (sono le scritte sul tavolo): qui le stesse voci in inglese e tedesco
+// azioneTesto di caselle.mjs è in italiano (sono le scritte sul tavolo): qui le stesse voci nelle altre lingue
 const AZIONI = { en: { paga: 'pay', prendi: 'gain', punti: 'points', avanti: 'forward', indietro: 'back', fermo: (n) => `miss ${n} ${n === 1 ? 'turn' : 'turns'}`, ancora: 'roll again' },
   de: { paga: 'zahle', prendi: 'erhalte', punti: 'Punkte', avanti: 'vor', indietro: 'zurück', fermo: (n) => (n === 1 ? '1-mal aussetzen' : `${n}-mal aussetzen`), ancora: 'noch einmal würfeln' } };
 const azioneIn = (a = {}, lingua) => { const t = AZIONI[lingua]; return !t ? azioneTesto(a) : [voci(a.paga) && `${t.paga} ${voci(a.paga)}`, voci(a.prendi) && `${t.prendi} ${voci(a.prendi)}`, a.punti !== undefined && `${a.punti < 0 ? '' : '+'}${a.punti} ${t.punti}`,
@@ -161,7 +150,7 @@ function righeCarte(p, t, lingua) {
 }
 /** [{ id, titolo, righe }]: ogni numero capito, da confrontare col regolamento prima di giocare. caselle: solo per lavoratori e percorso. */
 export function riassuntoCarte(p, lingua = 'it', caselle = null) {
-  const t = L[lingua], tipo = caselle ? 'caselle' : ['prese', 'draft', 'mazzetto', 'dadi'].find((k) => p[k]);
+  const t = L[lingua] || L.en, tipo = caselle ? 'caselle' : ['prese', 'draft', 'mazzetto', 'dadi'].find((k) => p[k]);
   const titolo = (id) => (id === 'famiglia' && !tipo ? t.costi : (id === 'punti' && t.puntiDi[tipo]) || t.titoli[id]);
   return Object.entries(caselle ? righeCaselle(p, caselle, t, lingua) : righeCarte(p, t, lingua)).filter(([, r]) => r.length).map(([id, righe]) => ({ id, titolo: titolo(id), righe }));
 }

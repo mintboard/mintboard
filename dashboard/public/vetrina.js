@@ -29,6 +29,7 @@ export function schedaCatalogo(v) {
 
 export async function viewVetrina(page, g, { api, head, toast, raw, upload }) {
   let v = await api(`/api/vetrina?g=${enc(g)}`);
+  let catalogo = null;
   let controllando = false;
   const disegna = () => {
     const c = v.controllo;
@@ -49,12 +50,12 @@ export async function viewVetrina(page, g, { api, head, toast, raw, upload }) {
         <aside class="vt-lato">
           <div class="panel vt-blocco"><h3>${tr('x.vetrina.nel_catalogo')}</h3>${schedaCatalogo(v)}</div>
           <div class="panel vt-blocco">
-            <h3>${tr('x.vetrina.visibilita')}</h3>
+            <div class="vt-blocco" data-visibilita><h3>${tr('x.vetrina.visibilita')}</h3>
             <div class="seg" role="group" aria-label="${tr('x.vetrina.visibilita')}">
               <button type="button" aria-pressed="${v.vetrina.visibilita === 'privato'}" data-vis="privato">${tr('x.vetrina.privato')}</button>
               <button type="button" aria-pressed="${v.vetrina.visibilita === 'catalogo'}" data-vis="catalogo"${c?.ok ? '' : ` disabled title="${tr('x.vetrina.prima_controllo')}"`}>${tr('x.vetrina.nel_catalogo')}</button>
             </div>
-            <p class="vt-nota">${v.vetrina.visibilita === 'catalogo' ? tr('x.vetrina.vis_catalogo') : tr('x.vetrina.vis_privato')}</p>
+            <p class="vt-nota">${v.vetrina.visibilita === 'catalogo' ? tr('x.vetrina.vis_catalogo') : tr('x.vetrina.vis_privato')}</p></div>
             <label class="field"><span>${tr('x.vetrina.genere')}</span><select data-genere><option value="">${tr('x.vetrina.scegli')}</option>${v.generi.map(([k, n]) => `<option value="${k}"${k === v.vetrina.genere ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
             <div class="field"><span>${tr('x.vetrina.stato_catalogo')}</span><div class="seg" role="group" aria-label="${tr('x.vetrina.stato_catalogo')}">${Object.entries(STATI).map(([k, n]) => `<button type="button" aria-pressed="${v.vetrina.stato === k}" data-stato="${k}">${n}</button>`).join('')}</div></div>
           </div>
@@ -67,6 +68,7 @@ export async function viewVetrina(page, g, { api, head, toast, raw, upload }) {
           </div>
         </aside>
       </div>`;
+    catalogo?.();
     const salva = async (dati) => { try { v = await api(`/api/vetrina?g=${enc(g)}`, { method: 'POST', body: JSON.stringify(dati) }); disegna(); } catch (e) { toast(e.message, true); } };
     page.querySelectorAll('[data-vis]').forEach((b) => b.addEventListener('click', async () => {
       try { if (b.dataset.vis === 'catalogo' && v.vetrina.visibilita !== 'catalogo' && !(await chiediSuoni(g, api))) return; } catch (e) { toast(e.message, true); return; }

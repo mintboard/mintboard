@@ -9,9 +9,9 @@ const AZIONI := {"Mescola": "rimescola il mazzo", "Sbircia": "guarda le prime tr
 
 func info() -> Dictionary:
 	return {
-		"nome": "Miccia", "giocatori": {"min": 2, "max": 5},
-		"descrizione": "Pesca senza far scoppiare la miccia; se la disinneschi, decidi tu dove rimetterla.",
-		"regole_brevi": "Al tuo turno puoi giocare Mescola, Sbircia o Salta, poi peschi una carta.\nSe peschi una miccia e hai un disinnesco, rimetti la miccia nel mazzo dove vuoi; senza disinnesco sei fuori.\nVince l'ultimo rimasto.",
+		"nome_en": "Fuse", "nome": "Miccia", "giocatori": {"min": 2, "max": 5},
+		"descrizione_en": "Draw without blowing the fuse; if you defuse it, you decide where to put it back.", "descrizione": "Pesca senza far scoppiare la miccia; se la disinneschi, decidi tu dove rimetterla.",
+		"regole_brevi_en": "On your turn you may play Shuffle, Peek or Skip, then you draw a card.\nIf you draw a fuse and have a defuser, put the fuse back in the deck wherever you want; without a defuser you are out.\nThe last one left wins.", "regole_brevi": "Al tuo turno puoi giocare Mescola, Sbircia o Salta, poi peschi una carta.\nSe peschi una miccia e hai un disinnesco, rimetti la miccia nel mazzo dove vuoi; senza disinnesco sei fuori.\nVince l'ultimo rimasto.",
 	}
 
 func _carta(nome: String) -> Dictionary:
@@ -141,3 +141,40 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 	for h in s.giocatori.size():
 		v.plance.append({"risorse": {"carte": s.mani[h].size()}, "testo": "in gioco" if bool(s.vivi[h]) else "fuori", "punti": 1 if bool(s.vivi[h]) else 0})
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"rimescola il mazzo": "shuffle the deck",
+		"guarda le prime tre carte": "look at the top three cards",
+		"chiudi il turno senza pescare": "end your turn without drawing",
+		"Miccia": "Fuse",
+		"non fa niente": "does nothing",
+		"Sassolino": "Pebble",
+		"Disinnesco": "Defuser",
+		"Nel mazzo c'è una miccia.": "There is one fuse in the deck.",
+		"Nel mazzo ci sono %d micce.": "There are %d fuses in the deck.",
+		"Rimetti la miccia": "Put the fuse back",
+		"Gioca %s (%s)": "Play %s (%s)",
+		"Pesca": "Draw",
+		"%s rimette la miccia nel mazzo, in un punto segreto": "%s puts the fuse back in the deck, in a secret spot",
+		"%s mescola il mazzo": "%s shuffles the deck",
+		"%s sbircia le prime tre carte": "%s peeks at the top three cards",
+		"%s salta il turno senza pescare": "%s skips the draw",
+		"%s pesca una carta": "%s draws a card",
+		"%s pesca la miccia e la disinnesca": "%s draws the fuse: defused",
+		"%s pesca la miccia: è fuori": "%s draws the fuse: out of the game",
+		"rimetti la miccia nel mazzo": "put the fuse back in the deck",
+		"gioca una carta azione o pesca": "play an action card or draw",
+		"in gioco": "still in",
+		"Mescola": "Shuffle",
+		"Sbircia": "Peek",
+		"Salta": "Skip",
+		"Mazzo": "Deck",
+		"Le prime tre (Sbircia)": "The top three (Peek)",
+		"La tua mano": "Your hand",
+		"Carte in mano": "Cards in hand",
+		"Rimetti la miccia in cima": "Put the fuse back on top",
+		"Rimetti la miccia in fondo": "Put the fuse back at the bottom",
+		"Rimetti la miccia %d° dalla cima": "Put the fuse back at number %d from the top",
+		"fuori": "out",
+	}

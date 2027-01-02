@@ -1,5 +1,5 @@
 ---
-nome: Bambino 5-7 anni
+nome: Child aged 5-7
 eta: 5-7
 esperienza: nessuna
 forza: 0.1
@@ -11,7 +11,7 @@ errori_regole: 0.25
 secondi_per_mossa: 20
 ---
 
-# Bambino 5-7 anni
+# Child aged 5-7
 
-- Stile: gioca a colori e figure, non legge testo lungo, vuole agire subito, perde interesse dopo 15-20 minuti.
-- Cosa segnala nel report: testo da leggere, attese tra un turno e l'altro, simboli non intuitivi.
+- Style: plays by colors and pictures, does not read long text, wants to act right away, loses interest after 15-20 minutes.
+- What they flag in the report: text to read, waits between turns, symbols that are not intuitive.

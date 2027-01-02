@@ -3,6 +3,8 @@ extends RefCounted
 ## Una carta è un Dictionary: {seme, valore} per i mazzi classici, {titolo, testo, colore, costo} per le carte del gioco,
 ## {coperta: true} per una carta di cui si vede solo il dorso (con "dorso": immagine, il suo; altrimenti quello del mazzo).
 
+const Lingua = preload("res://interfaccia/lingua.gd")
+
 # ---------- la cornice (richiesta 22): gli stessi colori dello studio (dashboard/public/style.css), chiaro e scuro ----------
 const CHIARO := {"bg": Color("#FFFFFF"), "surface": Color("#FFFFFF"), "sunk": Color("#F4F4F5"), "hover": Color("#F0F0F1"), "active": Color("#EBEBEC"),
 	"border": Color("#E7E7E9"), "border_strong": Color("#D4D4D8"), "text": Color("#0B0B0C"), "muted": Color("#636369"), "faint": Color("#8E8E94"),
@@ -422,7 +424,8 @@ static var trasf := Transform2D.IDENTITY
 static var girate := {}
 const GIRO_MS := 200.0
 static func chiave_carta(c: Dictionary) -> String:
-	return "%s#%s" % [c.get("id", c.get("titolo", c.get("nome", ""))), c.get("n", "")]
+	var v: Dictionary = c.get("_it", c)
+	return "%s#%s" % [v.get("id", v.get("titolo", v.get("nome", ""))), v.get("n", "")]
 static func gira_in_vista(c: Dictionary) -> bool:
 	if not c.get("retro") is Dictionary:
 		return false
@@ -689,7 +692,7 @@ static func terreno(v) -> Texture2D:
 ## La figura di ripiego di una carta senza illustrazione, dal suo tipo e dal titolo.
 static var _ripiego := ""
 static func _simbolo_ripiego(c: Dictionary) -> String:
-	var t := ("%s %s" % [str(c.get("tipo", "")), str(c.get("titolo", ""))]).to_lower()
+	var t := ("%s %s" % [str(c.get("tipo", "")), str(c.get("_it", c).get("titolo", ""))]).to_lower()
 	for regola in [["edific|costru|casa|ponte|mulino|locanda|faro|capanna|forno|torre|fabbrica", "torre"], ["creatura|animal|drago|bestia|uccell", "zampa"],
 			["potere|magia|incantes|spirito", "stella"], ["luogo|città|citta|regione|terra", "montagna"], ["evento|stagion", "luna"],
 			["attacc|arma|guerra|battaglia", "scudo"], ["nave|mare|porto", "barca"], ["oro|tesoro|moneta|mercante", "forziere"]]:
@@ -1308,7 +1311,7 @@ static func _carta_stile(ci: CanvasItem, r: Rect2, c: Dictionary, stile: String,
 	var p := r.position
 	var titolo := str(c.get("titolo", ""))
 	var testo := str(c.get("testo", ""))
-	var tipo := str(c.get("tipo", ""))
+	var tipo := Lingua.g(str(c.get("tipo", "")))   # si scrive tradotto, si riconosce com'è nelle regole
 	var dim_t := int(w * 0.1)
 	var dim_x := int(w * 0.085)
 	# i caratteri della famiglia dello stile (A1); gli stili non ancora ridisegnati usano il carattere del testo per tutto
@@ -1470,7 +1473,7 @@ static func _carta_stile(ci: CanvasItem, r: Rect2, c: Dictionary, stile: String,
 			var ca := p + Vector2(w * 0.5, h * 0.3)
 			var rx := w * 0.32
 			var ry := h * 0.235
-			var t_low := tipo.to_lower()
+			var t_low := str(c.get("tipo", "")).to_lower()
 			if t_low.contains("magia") or t_low.contains("incantesimo"):
 				# le carte magia: ritratto rettangolare con i bordi di pergamena
 				var rit := Rect2(ca - Vector2(rx, ry * 0.9), Vector2(rx, ry * 0.9) * 2)
@@ -1656,7 +1659,7 @@ static func _carta_stile(ci: CanvasItem, r: Rect2, c: Dictionary, stile: String,
 			_materia(ci, corpo, cr, "pietra", alfa)
 			_bordo(ci, cr, Color(1, 1, 1, 0.15 * alfa), w * 0.04)
 			var fin := Rect2(p + Vector2(w * 0.13, h * 0.17), Vector2(w * 0.74, h * 0.4))
-			var t_low := tipo.to_lower()
+			var t_low := str(c.get("tipo", "")).to_lower()
 			var forma := PackedVector2Array()
 			if t_low.contains("attacc"):
 				for i in 13:   # arco a punta: due archi che si incontrano in cima
@@ -1895,7 +1898,7 @@ static func _carta_stile(ci: CanvasItem, r: Rect2, c: Dictionary, stile: String,
 			if str(c.get("di_lato", "")) != "":
 				var striscia := Rect2(p + Vector2(w * 0.2, h * 0.895), Vector2(w * 0.6, h * 0.045))
 				_rett(ci, striscia, Color(0, 0, 0, 0.45 * alfa), h * 0.0225)
-				_testo_c(ci, f, "di lato: %s" % str(c.di_lato), striscia.get_center(), _adatta(f, "di lato: %s" % str(c.di_lato), striscia.size.x * 0.9, int(w * 0.045)), Color(PIANO_TESTO, alfa))
+				_testo_c(ci, f, Lingua.t("di lato: %s") % str(c.di_lato), striscia.get_center(), _adatta(f, Lingua.t("di lato: %s") % str(c.di_lato), striscia.size.x * 0.9, int(w * 0.045)), Color(PIANO_TESTO, alfa))
 		"centrale":
 			# Power Grid: carta quadrata, numero enorme in un riquadro in alto a sinistra, consumo e resa come icone grandi
 			# con i numeri, fondo del colore della risorsa con la sfumatura
@@ -2813,7 +2816,7 @@ static func _sovrapposizioni(ci: CanvasItem, r: Rect2, c: Dictionary, alfa: floa
 	if alt != "":
 		var st := Rect2(Vector2(r.position.x + w * 0.2, r.end.y - w * 0.1), Vector2(w * 0.6, w * 0.085))
 		_rett(ci, st, Color(CARTA_SCURA, 0.85 * alfa), st.size.y / 2)
-		_testo_c(ci, fn, "oppure %s" % alt, st.get_center(), _adatta(fn, "oppure %s" % alt, st.size.x * 0.9, int(w * 0.055)), Color(PIANO_TESTO, alfa))
+		_testo_c(ci, fn, Lingua.t("oppure %s") % alt, st.get_center(), _adatta(fn, Lingua.t("oppure %s") % alt, st.size.x * 0.9, int(w * 0.055)), Color(PIANO_TESTO, alfa))
 	if c.get("mezza_icona") is Dictionary:
 		var mi: Dictionary = c.mezza_icona
 		var destra := str(mi.get("lato", "destra")) == "destra"

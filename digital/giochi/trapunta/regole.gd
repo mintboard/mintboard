@@ -20,9 +20,9 @@ const RENDITE := [5, 10, 15, 20, 25]
 
 func info() -> Dictionary:
 	return {
-		"nome": "Trapunta", "giocatori": {"min": 2, "max": 2},
-		"descrizione": "Compra toppe di forme diverse e cucile sulla coperta: il tempo è la vera moneta.",
-		"regole_brevi": "Gioca chi è più indietro sul tempo.\nCompra una delle 3 toppe subito dopo la pedina: paghi i bottoni, vai avanti del suo tempo e la cuci sulla tua coperta, girata o specchiata come vuoi.\nOppure avanza fino a superare l'altro: un bottone per ogni casella.\nOgni 5 caselle di tempo le toppe con bottoni rendono.\nAlla fine: bottoni meno 2 per ogni casella vuota.",
+		"nome_en": "Quilt", "nome": "Trapunta", "giocatori": {"min": 2, "max": 2},
+		"descrizione_en": "Buy patches of different shapes and sew them on your blanket: time is the real currency.", "descrizione": "Compra toppe di forme diverse e cucile sulla coperta: il tempo è la vera moneta.",
+		"regole_brevi_en": "Whoever is further behind on time plays.\nBuy one of the 3 patches right after the pawn: pay its buttons, move forward by its time and sew it on your blanket, turned or flipped as you like.\nOr move forward until you pass the other player: one button per space.\nEvery 5 spaces of time, patches with buttons pay out.\nAt the end: buttons minus 2 for each empty space.", "regole_brevi": "Gioca chi è più indietro sul tempo.\nCompra una delle 3 toppe subito dopo la pedina: paghi i bottoni, vai avanti del suo tempo e la cuci sulla tua coperta, girata o specchiata come vuoi.\nOppure avanza fino a superare l'altro: un bottone per ogni casella.\nOgni 5 caselle di tempo le toppe con bottoni rendono.\nAlla fine: bottoni meno 2 per ogni casella vuota.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -147,3 +147,23 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Il tuo tempo", "valore": "%d / %d" % [int(s.tempo[g]), FINE]}, {"testo": "Rendita delle toppe", "valore": str(s.rendita[g])}]
+
+func inglese() -> Dictionary:
+	return {
+		"Trapunta": "Quilt",
+		"Le toppe sono in cerchio: comincia %s.": "The patches are in a circle: first to play, %s.",
+		"Cuci qui": "Sew here",
+		"Compra la toppa (%d bottoni, %d tempo)": "Buy the patch (%d buttons, %d time)",
+		"Avanza di %d (+%d bottoni)": "Move %d forward (+%d buttons)",
+		"%s avanza di %d e prende %d %s.": "%s moves %d forward: +%d %s.",
+		"%s compra una toppa di %d caselle.": "%s buys a patch of %d spaces.",
+		"%s riscuote %d bottoni dalle toppe.": "%s collects %d buttons from the patches.",
+		"Le coperte sono finite.": "The blankets are finished.",
+		"Il tuo tempo": "Your time",
+		"Rendita delle toppe": "Income from patches",
+		"La tua coperta": "Your blanket",
+		"Bottoni": "Buttons",
+		"Tempo": "Time",
+		"bottone": "button",
+		"bottoni": "buttons",
+	}

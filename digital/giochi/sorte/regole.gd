@@ -9,9 +9,9 @@ const META := 100
 
 func info() -> Dictionary:
 	return {
-		"nome": "Spingi la sorte", "giocatori": {"min": 2, "max": 10},
-		"descrizione": "Tira ancora o fermati? Ogni lancio può farti volare o farti perdere tutto.",
-		"regole_brevi": "Al tuo turno tira i due dadi quante volte vuoi: la somma va in ballo.\nSe esce un 1 perdi quello che hai in ballo e passi; con due 1 perdi anche metà dei punti in banco.\nFermati per mettere in banco quello che hai in ballo.\nCon almeno 10 in ballo puoi lanciare la moneta: testa raddoppia e metti in banco, croce perdi tutto il ballo.\nVince il primo che arriva a 100 punti in banco.",
+		"nome_en": "Push Your Luck", "nome": "Spingi la sorte", "giocatori": {"min": 2, "max": 10},
+		"descrizione_en": "Roll again or stop? Every roll can send you flying or make you lose it all.", "descrizione": "Tira ancora o fermati? Ogni lancio può farti volare o farti perdere tutto.",
+		"regole_brevi_en": "On your turn roll the two dice as many times as you like: the total is at stake.\nIf a 1 comes up you lose what is at stake and pass; with two 1s you also lose half the points in your bank.\nStop to bank what is at stake.\nWith at least 10 at stake you can flip the coin: heads doubles it and banks it, tails loses it all.\nThe first to reach 100 banked points wins.", "regole_brevi": "Al tuo turno tira i due dadi quante volte vuoi: la somma va in ballo.\nSe esce un 1 perdi quello che hai in ballo e passi; con due 1 perdi anche metà dei punti in banco.\nFermati per mettere in banco quello che hai in ballo.\nCon almeno 10 in ballo puoi lanciare la moneta: testa raddoppia e metti in banco, croce perdi tutto il ballo.\nVince il primo che arriva a 100 punti in banco.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -97,3 +97,24 @@ func valuta(s: Dictionary, g: int) -> float:
 			meglio = maxi(meglio, int(s.banco[i]))
 	var mio := int(s.banco[g]) + (int(s.ballo) if di_turno(s) == g else 0) * 0.6
 	return float(mio - meglio)
+
+func inglese() -> Dictionary:
+	return {
+		"Spingi la sorte": "Push Your Luck",
+		"Tira i dadi": "Roll the dice",
+		"Fermati (+%d in banco)": "Stop (+%d in the bank)",
+		"Testa o croce: raddoppia o perdi": "Heads or tails: double or lose",
+		"%s si ferma: +%d (banco %d).": "%s stops: +%d (bank %d).",
+		"%s lancia la moneta: testa! +%d in banco.": "%s flips the coin: heads! +%d in the bank.",
+		"%s lancia la moneta: croce, perde %d.": "%s flips the coin: tails, %d lost.",
+		"%s tira due 1: perde il ballo e metà del banco.": "%s rolls two 1s: the stake and half the bank are lost.",
+		"%s tira %d e %d: c'è un 1, perde %d.": "%s rolls %d and %d: there is a 1, %d lost.",
+		"%s tira %d e %d: in ballo %d.": "%s rolls %d and %d: %d at stake.",
+		"%s arriva a %d e vince!": "%s reaches %d: victory!",
+		"Banco ÷ 5 (20 = 100 punti, vittoria)": "Bank ÷ 5 (20 = 100 points, victory)",
+		"Clicca i dadi per tirare": "Click the dice to roll",
+		"Moneta": "Coin",
+		"In ballo": "At stake",
+		"testa": "heads",
+		"croce": "tails",
+	}

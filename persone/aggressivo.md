@@ -1,5 +1,5 @@
 ---
-nome: Giocatore aggressivo
+nome: Aggressive player
 eta: 18-40
 esperienza: media
 forza: 0.6
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 35
 ---
 
-# Giocatore aggressivo
+# Aggressive player
 
-- Stile: cerca lo scontro diretto, blocca e danneggia gli avversari anche a costo di perdere punti.
-- Cosa segnala nel report: se l'attacco è troppo forte o inutile, giocatori eliminati o bloccati per molti turni.
+- Style: looks for direct conflict, blocks and hurts opponents even at the cost of points.
+- What they flag in the report: attacks that are too strong or useless, players eliminated or stuck for many turns.

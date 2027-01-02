@@ -12,11 +12,11 @@ import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomBytes } from 'node:crypto';
 import { estraiTesto, pulisci, leggiZip, htmlDocx } from './estrai.mjs';
-import { rotteStanze } from './stanze.mjs';
 import * as S3D from './stampa3d.mjs';
 import { lanciaOnline, immagineOnline } from './ai-online.mjs';
 import { TABELLONE, descriviCarte, durataDa, esempioPer, fileDaCarte, guideDi, riassuntoCarte, simulaCarte, testoEsempio } from './carte-dati.mjs';
 import { controllaCarte, controllaCaselle, scegliMotore } from '../motore-web/motore.mjs';
+import { STILI as STILI_WEB, CARATTERI as CARATTERI_CARTE } from '../motore-web/veste.mjs';
 import { conInglese, daTradurre, segnaposto, siTraduce, vociInglese } from './testi-regole.mjs';
 import { TIPI as TIPI_TEMA, FORMATI as FORMATI_TEMA, promptTema, controllaVoce } from '../digital/temi/prompt.mjs';
 import { findTable, frontmatter, slugify, oggi, bozzaVuota, controllaBozza, bozzaInAspetto, aspettoInBozza, consiglioModo, controllaBreve, statoBreve, CAMPI_BREVE } from './public/lib.js';
@@ -38,7 +38,7 @@ const MODI_CHAT = { '': 'chat', digital: 'chat-digital' }; // ogni modo ha la su
 const PUB = path.join(ROOT, 'dashboard', 'public');
 const PORT = Number(process.env.PORT) || 4747;
 // Versione online (app.mintboard.co, uno spazio per utente): AI e finestra Godot del PC spente, con un messaggio chiaro
-const ONLINE = process.env.MINTBOARD_ONLINE === '1';
+const ONLINE = false;
 // Online le AI passano dalla porta a crediti (ai-online.mjs); resta solo per il PC la finestra di Godot
 const SOLO_PC = { 'POST /api/digital/apri': 'Online il prototipo si apre nel browser: usa «Apri sul web»' };
 const SLUG = /^[a-z0-9][a-z0-9-]*$/; // esclude _TEMPLATE: il template non si modifica dalla dashboard
@@ -77,6 +77,11 @@ export async function scrivi(p, testo) {
     await fs.writeFile(tmp, testo);
     await rinomina(tmp, p);
   } catch (e) { await fs.rm(tmp, { force: true }).catch(() => {}); throw e; }
+}
+/** Il nome del file da Content-Disposition; un «%» scritto così com'è («Sconto 50%») non è una codifica e resta. */
+export function nomeScaricato(intestazione) {
+  const n = String(intestazione || '').match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i)?.[1] || '';
+  try { return decodeURIComponent(n); } catch { return n; }
 }
 async function rinomina(da, a) {
   for (let i = 0; ; i++) {
@@ -351,7 +356,7 @@ const routes = {
     while (existsSync(path.join(GIOCHI, slug))) slug = `${g}-copia-${n++}`;
     const dir = path.join(GIOCHI, slug);
     // la copia ha la sua sessione AI e i suoi link: quelli dell'originale restano suoi
-    const suoi = /^(chat[^/]*\/sessione\.txt|digital\/(link\.json|tracciamento\.json|build\/link))$/;
+    const suoi = /^(chat[^/]*\/sessione\.txt|digital\/(link\.json|link-chiavi\.json|tracciamento\.json|build\/link))$/;
     await fs.cp(da, dir, { recursive: true, filter: (p) => !suoi.test(path.relative(da, p).replaceAll('\\', '/')) });
     const nome = `${gj.nome || g} (copia)`;
     await scrivi(path.join(dir, 'gioco.json'), JSON.stringify({ ...gj, nome, slug, creato: oggi(), aggiornato: oggi() }, null, 2) + '\n');
@@ -423,6 +428,7 @@ const routes = {
 
   'GET /api/file': async (req, q) => {
     const p = inside(baseOf(q.get('g')), q.get('p'));
+    if (CHIAVI_LINK.test(p)) throw fail(404, 'File non trovato');
     try { return { text: await fs.readFile(p, 'utf8') }; } catch { if (q.get('facoltativo')) return { text: '' }; throw fail(404, 'File non trovato'); }   // M55.1: un file che può mancare (richieste.json) non è un errore in console
   },
 
@@ -431,7 +437,7 @@ const routes = {
     const { text } = JSON.parse((await body(req, 5 * 1024 * 1024)).toString());
     if (typeof text !== 'string') throw fail(400, 'Contenuto mancante');
     await fs.mkdir(path.dirname(p), { recursive: true });
-    await fs.writeFile(p, text);
+    await scrivi(p, text);   // tutto o niente: chi legge intanto non trova mezzo file
     return { ok: true };
   },
 
@@ -624,7 +630,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!r || !r.ok || tipo.includes('html')) throw fail(403, 'Non riesco ad aprirlo: rendilo leggibile a chiunque abbia il link');
     const dir = path.join(baseOf(q.get('g')), 'fonti');
     await fs.mkdir(dir, { recursive: true });
-    const titolo = decodeURIComponent((r.headers.get('content-disposition') || '').match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i)?.[1] || (foglio ? 'google-sheet' : 'google-doc'));
+    const titolo = nomeScaricato(r.headers.get('content-disposition')) || (foglio ? 'google-sheet' : 'google-doc');
     const name = await freeName(dir, path.basename(titolo).replace(/\.(csv|txt)$/i, '').replace(/[^\w.\- ]+/g, '_').slice(0, 80) + (foglio ? '.csv' : '.txt'));
     await fs.writeFile(path.join(dir, name), Buffer.from(await r.arrayBuffer()));
     return { file: `fonti/${name}` };
@@ -792,9 +798,10 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const g = q.get('g'), tipo = q.get('tipo');
     if (!TIPI_TEMA.includes(tipo)) throw fail(400, 'Tipo di immagine del tema non valido');
     const est = /^jpe?g$/i.test(q.get('est') || '') ? 'jpg' : 'png';
+    const dati = await body(req, 30 * 1024 * 1024);   // prima si riceve: un caricamento interrotto lascia l'immagine di prima
     await fs.mkdir(temaDir(g), { recursive: true });
     await togliFileTema(g, tipo);
-    await fs.writeFile(path.join(temaDir(g), `${tipo}.${est}`), await body(req, 30 * 1024 * 1024));
+    await fs.writeFile(path.join(temaDir(g), `${tipo}.${est}`), dati);
     return approvaTema(g, tipo);
   },
   // Genera con Gemini: una immagine alla volta (il bridge e la regola del proprietario). modifica = correzione di una riga
@@ -1319,11 +1326,12 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const g = q.get('g'), uso = q.get('uso');
     if (!['tavolo', 'dorso'].includes(uso)) throw fail(400, 'Uso non valido');
     const est = /^jpe?g$/i.test(q.get('est') || '') ? 'jpg' : 'png';
+    const dati = await body(req, 30 * 1024 * 1024);   // prima si riceve: un caricamento interrotto lascia l'immagine di prima
     const dir = path.join(baseOf(g), 'digital', 'immagini');
     await fs.mkdir(dir, { recursive: true });
     for (const e of await listDir(dir)) if (e.isFile() && e.name.startsWith(`${uso}-`)) await fs.rm(path.join(dir, e.name), { force: true });
     const nome = `${uso}-${Date.now()}.${est}`;
-    await fs.writeFile(path.join(dir, nome), await body(req, 30 * 1024 * 1024));
+    await fs.writeFile(path.join(dir, nome), dati);
     const file = path.join(baseOf(g), 'digital', 'aspetto.json');
     const a = await readJSON(file, {});
     const scelta = uso === 'tavolo' ? { tavolo: { immagine: `immagini/${nome}` } } : { carte: { dorso: { ...(typeof a.carte?.dorso === 'object' ? a.carte.dorso : {}), immagine: `immagini/${nome}` } } };
@@ -1391,7 +1399,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     const testo = JSON.stringify(d, null, 2) + '\n';
     await scrivi(file, testo);
     const copia = path.join(DIGITAL, 'giochi', g);
-    if (existsSync(copia)) await fs.writeFile(path.join(copia, 'carte.json'), testo);   // la prossima partita la usa già
+    if (existsSync(copia)) await scrivi(path.join(copia, 'carte.json'), testo);   // la prossima partita la usa già
     return { ok: true, trovate };
   },
   'DELETE /api/digital/disposizione': async (req, q) => {
@@ -1601,7 +1609,7 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
     if (!r || !r.ok || !tipo.includes('pdf')) throw fail(403, 'Non riesco ad aprirlo: rendilo leggibile con il link, oppure scaricalo come PDF');
     const dir = path.join(baseOf(g), 'fonti');
     await fs.mkdir(dir, { recursive: true });
-    const titolo = decodeURIComponent((r.headers.get('content-disposition') || '').match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i)?.[1] || 'google-doc.pdf');
+    const titolo = nomeScaricato(r.headers.get('content-disposition')) || 'google-doc.pdf';
     const name = await freeName(dir, path.basename(titolo).replace(/[^\w.\- ]+/g, '_').replace(/(\.pdf)?$/i, '.pdf'));
     await fs.writeFile(path.join(dir, name), Buffer.from(await r.arrayBuffer()));
     const gj = await readJSON(path.join(baseOf(g), 'gioco.json'), {});
@@ -1720,8 +1728,6 @@ Per trasformarla in una regola per l'AI servono: quando vale, cosa preferire, co
   // M60.6: il controllo prima del catalogo; l'AI gioca fino alla fine (~1-3 minuti)
   'POST /api/vetrina/controllo': async (req, q) => controlloCatalogo(q.get('g')),
 
-  // Stanze per l'online a turni (M59.6: in stanze.mjs, che si avvia anche da solo)
-  ...rotteStanze(body),
 
 
   'GET /api/versioni': async (req, q) => {
@@ -2003,7 +2009,9 @@ async function controllaCodice(g) {
 // Una alla volta per gioco, e mai una cartella vuota o a metà: una verifica o un pacchetto in corso la stanno leggendo. Si scrivono solo i file
 // cambiati, ognuno in un colpo, e si tolgono quelli che non servono più. Non serve fermare tutto per i minuti di una verifica.
 // Quello che la dashboard tiene accanto al gioco e che il gioco non legge: mai nella copia, nei pacchetti e nei link (dentro c'è chi li ha ricevuti)
-export const PRIVATI_DIGITAL = /^(?:(?:link|tracciamento|controllo|allenamenti|verifica|domande|tavolo-vero|tavolo-chiusi|da-applicare.*)\.json|anteprima\.png)$/i;
+// M82.2: le chiavi derivate dalle password dei link: non si leggono da nessuna rotta (maiuscole comprese: su Windows è lo stesso file)
+const CHIAVI_LINK = /(^|[\\/])link-chiavi\.json[^\\/]*$/i;
+export const PRIVATI_DIGITAL = /^(?:(?:link|link-chiavi|tracciamento|controllo|allenamenti|verifica|domande|tavolo-vero|tavolo-chiusi|da-applicare.*)\.json|anteprima\.png)$/i;
 const copiaDigital = (g) => inCoda(`copia:${g}`, () => copiaDigitalOra(g));
 async function copiaDigitalOra(g) {
   const da = path.join(baseOf(g), 'digital');
@@ -2060,6 +2068,10 @@ const esegui = (exe, args, ms) => new Promise((resolve) => {
 
 /** Verifica delle regole: il simulatore di Godot gioca molte partite e controlla che il gioco parta, abbia mosse e finisca. */
 async function verificaDigital(g, rapida = false) {
+  const esito = await verificaDigitalOra(g, rapida);
+  return esito;
+}
+async function verificaDigitalOra(g, rapida) {
   const dati = await partitaDati(g), sbagli = dati?.partita.tipo === 'carte' ? controllaCarte(dati.partita, true) : [];
   if (sbagli.length) {   // un gioco a dati con una voce sbagliata: lo dice il controllo, senza far partire Godot
     const esito = { data: new Date().toISOString(), ok: false, risultato: null, errori_script: sbagli.slice(0, 20).map((e) => `aspetto.json, ${e}`), ...(rapida ? { rapida: true } : {}) };
@@ -2457,8 +2469,13 @@ async function catalogoUsato(g) {
     for (const n of stringhe((cat[cart] || []).find((m) => m.id === id) || {})) if (IMG.test(n) && existsSync(path.join(DIGITAL, 'componenti', cart, n))) out.add(`componenti/${cart}/${n}`);
   }
   for (const f of await pezziVeste(asp)) out.add(f);
+  // M82.5: i caratteri di Godot per la pagina leggera, che non ha quelli dentro il motore
+  if (CARATTERI_CARTE[asp.carte?.stile]) out.add(`fonts/${CARATTERI_CARTE[asp.carte.stile]}.woff2`);
+  if (asp.tema || asp.interfaccia) for (const p of [400, 600]) out.add(`fonts/schibsted-grotesk-latin-${p}-normal.woff2`);
+  for (const [scelta, catalogo] of [[asp.interfaccia, 'interfacce'], [asp.materiale, 'materiali']]) if (scelta && existsSync(path.join(DIGITAL, 'componenti', 'interfacce', `${catalogo}.json`))) out.add(`componenti/interfacce/${catalogo}.json`);
   // M77: i suoni, solo se il designer li ha accesi
-  if (asp.audio === true) for (const n of stringhe((await readJSON(path.join(DIGITAL, 'componenti', 'suoni', 'suoni.json'), {})).suoni || {})) if (/^[\w-]+\.ogg$/i.test(n) && existsSync(path.join(DIGITAL, 'componenti', 'suoni', n))) out.add(`componenti/suoni/${n}`);
+  // M82.5: la pagina leggera legge il catalogo dal pacchetto, e l'm4a dove Safari non legge l'ogg
+  if (asp.audio === true) for (const n of stringhe((await readJSON(path.join(DIGITAL, 'componenti', 'suoni', 'suoni.json'), {})).suoni || {})) if (/^[\w-]+\.ogg$/i.test(n) && existsSync(path.join(DIGITAL, 'componenti', 'suoni', n))) for (const f of [n, n.replace(/ogg$/i, 'm4a'), 'suoni.json']) if (existsSync(path.join(DIGITAL, 'componenti', 'suoni', f))) out.add(`componenti/suoni/${f}`);
   // ogni altro "res://componenti/…" o "res://temi/…" scritto a mano nelle regole o nell'aspetto
   const testo = (await Promise.all(['regole.gd', 'aspetto.json'].map((x) => fs.readFile(path.join(baseOf(g), 'digital', x), 'utf8').catch(() => '')))).join('\n');
   // M59.1b: pezzi (miniature 2D) e modelli 3D per nome: ogni parola tra virgolette nelle regole e nell'aspetto (e nel
@@ -2480,7 +2497,8 @@ export const misuraWeb = (rel) => (/^res\/componenti\/interfacce\//.test(rel) ? 
 /** Il pacchetto del gioco per il motore web: {gioco, file: {percorso: base64}}, con i file di digital/giochi/<g>/ e le
  *  immagini del catalogo in res/<percorso>. Le immagini diventano webp a misura di schermo (misuraWeb), se pesano meno (stesso nome:
  *  Stile.texture riconosce il formato dai byte). */
-const pacchettoDigital = (g) => inCoda(`copia:${g}`, () => pacchettoDigitalOra(g));   // nella coda della copia: la legge mentre nessuno la cambia
+const conPacchetto = (g, poi) => inCoda(`copia:${g}`, async () => poi(await pacchettoDigitalOra(g)));   // nella coda della copia: la legge mentre nessuno la cambia
+export const pacchettoDigital = (g) => conPacchetto(g, (p) => p);
 async function pacchettoDigitalOra(g) {
   if (g !== 'briscola') await copiaDigitalOra(g);
   const voci = [];   // [percorso nel pacchetto, file sul disco]
@@ -2511,11 +2529,14 @@ async function pacchettoDigitalOra(g) {
     file[rel] = (await fs.readFile(sw && sw.mtimeMs >= st.mtimeMs && sw.size < st.size ? w : src)).toString('base64');
   }
   const out = path.join(baseOf(g), 'digital', 'build', 'pacchetto.json');
-  const testo = JSON.stringify({ gioco: g, file });
+  // M82.2: la versione del gioco nel pacchetto: due giocatori di una stanza online devono avere la stessa (stanze.mjs)
+  const versione = createHash('sha1').update(JSON.stringify(Object.keys(file).sort().map((k) => [k, file[k]]))).digest('hex').slice(0, 12);
+  const testo = JSON.stringify({ gioco: g, versione, file });
   await fs.mkdir(path.dirname(out), { recursive: true });   // il primo link di un gioco mai aperto sul web
   await scrivi(out, testo);
   await segnaFattaQui(g, 'pacchetto.json');
-  return { byte: Buffer.byteLength(testo), file: voci.length };
+  const fatto = { byte: Buffer.byteLength(testo), file: voci.length };
+  return fatto;
 }
 
 /** La copertina della pagina di arrivo: quella del gioco, poi l'ambiente del tema; null se non c'è. */
@@ -2544,8 +2565,16 @@ const VETRINA_VUOTA = { visibilita: 'privato', genere: '', stato: 'proto' };
 /** Le immagini della vetrina, relative al gioco: l'anteprima di una partita (anteprimaDigital) e quelle caricate in vetrina/. */
 async function schermateVetrina(g) {
   const dir = baseOf(g);
-  const caricate = (await listDir(path.join(dir, 'vetrina'))).filter((e) => e.isFile() && IMG.test(e.name)).map((e) => `vetrina/${e.name}`).sort();
+  const scelta = (await readJSON(path.join(dir, 'gioco.json'), {})).vetrina?.copertina;
+  const caricate = (await listDir(path.join(dir, 'vetrina'))).filter((e) => e.isFile() && IMG.test(e.name)).map((e) => `vetrina/${e.name}`).filter((x) => x !== scelta).sort();
   return [...(existsSync(path.join(dir, 'digital', 'anteprima.png')) ? ['digital/anteprima.png'] : []), ...caricate].slice(0, 6);
+}
+
+/** La copertina scelta in vetrina (un'immagine in vetrina/), se no quella della pagina di arrivo. */
+const COPERTINA_SCELTA = /^vetrina\/[^/\\]+\.(png|jpe?g|webp)$/i;
+async function copertinaVetrina(g) {
+  const scelta = (await readJSON(path.join(baseOf(g), 'gioco.json'), {})).vetrina?.copertina;
+  return COPERTINA_SCELTA.test(scelta || '') && existsSync(path.join(baseOf(g), scelta)) ? path.join(baseOf(g), scelta) : copertinaArrivo(g);
 }
 
 async function vetrina(g) {
@@ -2553,7 +2582,7 @@ async function vetrina(g) {
   if (!s) throw fail(404, 'Scheda del gioco non trovata');
   return { gioco: g, nome: s.nome || g, pitch: s.pitch || '', tipo: s.tipo || '', giocatori: s.giocatori || null, durata_minuti: Number(s.durata_minuti) || 0,
     eta_minima: Number(s.eta_minima) || 0, meccaniche: Array.isArray(s.meccaniche) ? s.meccaniche.map(String) : [], stato_gioco: s.stato || 'idea',
-    vetrina: { ...VETRINA_VUOTA, ...(s.vetrina || {}) }, generi: GENERI, copertina: Boolean(await copertinaArrivo(g)), schermate: await schermateVetrina(g),
+    vetrina: { ...VETRINA_VUOTA, ...(s.vetrina || {}) }, generi: GENERI, copertina: Boolean(await copertinaVetrina(g)), schermate: await schermateVetrina(g),
     controllo: await readJSON(path.join(dir, 'digital', 'controllo.json'), null) };
 }
 
@@ -2578,9 +2607,11 @@ async function faiControllo(g) {
     { id: 'schermate', testo: 'Almeno una schermata', ok: v.schermate.length > 0 },
   ];
   const partita = { id: 'partita', testo: "L'AI gioca una partita fino alla fine", ok: false };
+  let versione = '';
   if (!existsSync(path.join(baseOf(g), 'digital', 'regole.gd'))) partita.nota = 'Il gioco non ha ancora la versione digitale';
   else {
     await copiaDigital(g);
+    versione = await improntaCopia(g);
     const exe = await godotBin();
     if (!exe) throw fail(404, 'Godot non trovato');
     const consolle = exe.replace(/\.exe$/i, '_console.exe'), bin = existsSync(consolle) ? consolle : exe;
@@ -2594,11 +2625,21 @@ async function faiControllo(g) {
       : `Finita in ${ris.mosse_medie} mosse in media`;
   }
   voci.push(partita);
-  const esito = { data: new Date().toISOString(), ok: voci.every((x) => x.ok), voci };
+  const esito = { data: new Date().toISOString(), ok: voci.every((x) => x.ok), voci, versione };
   await fs.mkdir(path.join(baseOf(g), 'digital'), { recursive: true });
   await scrivi(path.join(baseOf(g), 'digital', 'controllo.json'), JSON.stringify(esito, null, 2) + '\n');
   return esito;
 }
+
+/** L'impronta della copia del gioco (digital/giochi/<g>/): dice se il gioco è cambiato dall'ultimo controllo. */
+async function improntaCopia(g) {
+  const dir = path.join(DIGITAL, 'giochi', g), h = createHash('sha256');
+  const file = (await fs.readdir(dir, { recursive: true, withFileTypes: true }).catch(() => [])).filter((e) => e.isFile() && !/\.(import|uid)$|^personas\.json$/i.test(e.name))
+    .map((e) => path.join(e.parentPath, e.name)).sort();
+  for (const f of file) h.update(path.relative(dir, f).replaceAll('\\', '/') + '\0').update(await fs.readFile(f)).update('\0');
+  return h.digest('hex').slice(0, 32);
+}
+
 
 
 /** La versione web è vecchia se è più vecchia del gioco (regole, aspetto, asset) o del codice del motore (nucleo, interfaccia, font, tema del gioco). */
@@ -3062,23 +3103,34 @@ async function promptLibreria() {
 
 // M61.2: l'AI risponde nella lingua del messaggio; se non è chiara, in quella dell'interfaccia (header dal client, public/lingua.js)
 // Una condizione («rispondi nella lingua del messaggio») Haiku la ignora sotto istruzioni in italiano: il server decide e lo dice chiaro.
-const PAROLE_EN = new Set('the and to of is are with for this that these card cards please add make change what where how do does not yet some my your can you it be from'.split(' '));
-const PAROLE_DE = new Set('der das und ist ich nicht mit ein eine einen einer für auf zu dem karte karten bitte wie mach mache ändere füge hinzu wo noch auch du mein meine meinen dein soll kannst größer kleiner spiel spieler zug regel regeln'.split(' '));
-const PAROLE_IT = new Set('il lo la le gli di che per una un con non carta carte del della dei delle aggiungi fai cambia dove come questo questa sono mi ti puoi vorrei anche al alla'.split(' '));
+// Una parola che due lingue hanno in comune sta in tutti e due gli elenchi: così si annulla e decidono le altre.
+const PAROLE = Object.entries({
+  en: 'the and to of is are with for this that these card cards please add make change what where how do does not yet some my your can you it be from',
+  it: 'il lo la le gli di che per una un con non carta carte del della dei delle aggiungi fai cambia dove come questo questa sono mi ti puoi vorrei anche al alla tu me ho è più perché metti togli gioco giocatori mazzo regole dorso',
+  de: 'der das und ist ich nicht mit ein eine einen einer für auf zu dem karte karten bitte wie mach mache ändere füge hinzu wo noch auch du mein meine meinen dein soll kannst größer kleiner spiel spieler zug regel regeln des es',
+  fr: "le la les un une des du de et est sont je tu il elle pas ne plus avec pour sur dans qui que quoi où comment pourquoi mon ma mes ton ta tes ce cette ces carte cartes ajoute ajouter change changer modifie mets fais faire peux veux voudrais jeu joueur joueurs tour règle règles pioche dos coût au aux y il non me on moi toi très trop aussi moins en c'est j'ai qu'est",
+  es: 'el la los las un una unos unas de del al y es son yo tú tu no con por para en que qué dónde cómo cuándo mi mis su este esta estos estas carta cartas añade añadir agrega agregar cambia cambiar modifica pon haz hacer puedes quiero quisiera juego jugador jugadores turno regla reglas mazo dorso coste más muy también menos pero hay me le te lo se',
+}).map(([l, p]) => [l, new Set(p.split(' '))]);
 export function linguaTesto(testo) {
-  const p = String(testo || '').toLowerCase().match(/[a-zà-ÿ']+/g) || [];
-  const conta = (set) => p.filter((x) => set.has(x)).length;
-  const punti = [['en', conta(PAROLE_EN)], ['it', conta(PAROLE_IT)], ['de', conta(PAROLE_DE)]].sort((a, b) => b[1] - a[1]);
+  const t = String(testo || '').toLowerCase().replace(/’/g, "'");
+  const p = t.match(/[a-zà-ÿœ']+/g) || [];
+  const punti = PAROLE.map(([l, set]) => [l, p.filter((x) => set.has(x)).length]);
+  const segno = (l, re) => { if (re.test(t)) punti.find(([x]) => x === l)[1] += 2; };   // segni che ha solo quella lingua
+  segno('es', /[¿¡ñ]/);
+  segno('fr', /[çœ]|\b(?:j|qu|n)'/);
+  punti.sort((a, b) => b[1] - a[1]);
   return punti[0][1] > punti[1][1] ? punti[0][0] : null;
 }
 const NOTE_LINGUA = {
   en: '\n\nLANGUAGE: the designer writes in English. Write everything the designer reads in English: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names and column keys stay unchanged.',
   de: '\n\nLANGUAGE: the designer writes in German. Write everything the designer reads in German, addressing them as „du“: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names, column keys, block names, JSON keys and the keywords the instructions ask you to write stay unchanged. Antworte auf Deutsch.',
+  fr: '\n\nLANGUAGE: the designer writes in French. Write everything the designer reads in French, addressing them as „tu“: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names, column keys, block names, JSON keys and the keywords the instructions ask you to write stay unchanged. Réponds en français.',
+  es: '\n\nLANGUAGE: the designer writes in Spanish. Write everything the designer reads in neutral Spanish (understood in Spain and Latin America), addressing them as „tú“: messages, questions, options, proposals, card names and texts you invent. Translate Italian materials (anatomies, templates, rulebooks) on the fly. Ids, file names, column keys, block names, JSON keys and the keywords the instructions ask you to write stay unchanged. Responde en español.',
   it: '\n\nLingua: il designer scrive in italiano; tutto quello che legge (messaggi, domande, opzioni, proposte) è in italiano.',
 };
 export const notaLingua = (req, testo) => {
   const h = req?.headers?.['x-reiner-lingua'];
-  return NOTE_LINGUA[linguaTesto(testo) || (h === 'en' || h === 'de' ? h : 'it')];
+  return NOTE_LINGUA[linguaTesto(testo) || 'en'];   // l'interfaccia è in inglese; a chi scrive in un'altra lingua l'AI risponde nella sua
 };
 
 export function promptAggiuntivo(imp) {
@@ -3166,7 +3218,7 @@ async function importaCarteDati(g, testo, fermo, uso) {
   if (!scheda.durata_minuti && minuti) scheda.durata_minuti = minuti;
   if (!scheda.pitch && r.partita.descrizione) scheda.pitch = r.partita.descrizione;
   await scrivi(fs_, JSON.stringify(scheda, null, 2) + '\n');
-  return { ...r, riassunto: { it: riassuntoCarte(p, 'it', r.caselle), en: riassuntoCarte(p, 'en', r.caselle), de: riassuntoCarte(p, 'de', r.caselle) } };
+  return { ...r, riassunto: { it: riassuntoCarte(p, 'it', r.caselle), en: riassuntoCarte(p, 'en', r.caselle), de: riassuntoCarte(p, 'de', r.caselle), fr: riassuntoCarte(p, 'fr', r.caselle), es: riassuntoCarte(p, 'es', r.caselle) } };
 }
 
 /** daGioco: la Digital version di un gioco nato in chat, dai suoi file (regolamento.md, carte, immagini): il flusso è quello
@@ -3400,6 +3452,7 @@ function chiediHaiku(prompt, cwd, funzione, ms = 120000, conUso = null, modello 
   return new Promise((ok) => {
     const p = lanciaClaude(['-p', '--model', modello, '--output-format', conUso ? 'json' : 'text', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', ...altri], { cwd, windowsHide: true, funzione, usaEGetta: true });
     let o = '';
+    p.stdout.setEncoding?.('utf8');   // un accento a cavallo di due pezzi non si rompe
     const t = setTimeout(() => p.kill(), ms);
     p.stdout.on('data', (d) => { o += d; });
     p.on('error', () => ok(''));
@@ -3461,6 +3514,7 @@ function chiediOperazioni(prompt, modello, cwd, socket, fisse) {
     const stop = (perche) => { if (finito || fermato) return; fermato = perche === 'tempo' ? 'tempo' : 'fermato'; uccidi(); setTimeout(chiudi, 1500); };
     socket?.once('close', stop);
     const t = setTimeout(() => stop('tempo'), 60000);
+    p.stdout.setEncoding?.('utf8');
     p.stdout.on('data', (d) => { o += d; });
     p.stderr.on('data', (d) => { err = (err + d).slice(-1000); });
     p.on('error', (e) => { if (!finito) { finito = true; clearTimeout(t); no(fail(500, `Claude non parte: ${e.message}`)); } });
@@ -3874,7 +3928,7 @@ function chat(req, res, g, testo, modo = '') {
     if (imp.effort) args.push('--effort', imp.effort);
     if (UUID.test(sess)) args.push('--resume', sess);
     const funzione = res.funzione || (g === '@persone' ? 'persone' : modo || 'chat');
-    const proc = lanciaClaude(args, { cwd: dir, windowsHide: true, funzione });
+    const proc = lanciaClaude(args, { cwd: dir, windowsHide: true, funzione, cacheLunga: !res.interna });   // M82.6: la chat si rilegge dopo una pausa, i lavori del server no
     processi.set(chiave, proc);
     proc.on('close', () => processi.delete(chiave));
     let scaduto = false, concluso = false;   // concluso: è arrivato il risultato; senza, la risposta è tagliata a metà
@@ -3884,6 +3938,7 @@ function chat(req, res, g, testo, modo = '') {
     const file = new Set();
     proc.stdin.end(`<note-di-mintboard>\nIstruzioni per questo turno, da seguire; non le ha scritte il designer: non citarle.\n\n${note}\n</note-di-mintboard>\n\n${testo}`);
     proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-2000); });
+    proc.stdout.setEncoding?.('utf8');   // un accento a cavallo di due pezzi non si rompe
     proc.stdout.on('data', (d) => {
       buf += d;
       let i;
@@ -4045,6 +4100,7 @@ async function soloScriptNostri() {
 /** br (M79.1): se accanto c'è <file>.br, non più vecchio dell'originale, va quello a chi lo accetta. */
 export async function serveFile(req, res, url, p, utente = false, br = false) {
   try {
+    if (CHIAVI_LINK.test(p)) throw 0;   // M82.2: le chiavi dei link non escono mai dal server
     let st = await fs.stat(p);
     if (!st.isFile()) throw 0;
     let file = p, tipo = TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream';
@@ -4078,10 +4134,8 @@ const code = new Map();
 /** f parte quando è finito tutto quello messo prima nella stessa coda (anche se è fallito). */
 const inCoda = (k, f) => { const p = (code.get(k) || Promise.resolve()).then(() => f()); code.set(k, p.catch(() => {})); return p; };
 // Sul PC la dashboard risponde solo a sé stessa: un altro sito aperto nel browser non la comanda (CSRF, DNS rebinding);
-// dalla rete locale (HOST=0.0.0.0) si gioca e basta. Online decide la porta, davanti.
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const NOME_LOCALE = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
-const PER_LA_RETE = /^\/(gioca|motore|motore-web|temi|fonts|componenti)\/|^\/api\/stanze(\/|$)/;
 export function ammessa(req, url) {
   if (ONLINE) return true;
   const host = String(req.headers.host || '').toLowerCase(), origine = req.headers.origin;
@@ -4091,7 +4145,7 @@ export function ammessa(req, url) {
     if (!o || (o.host !== host && !(NOME_LOCALE.test(o.host) && NOME_LOCALE.test(host) && porta(o.host) === porta(host)))) return false;
   }
   if (LOOPBACK.has(req.socket.remoteAddress)) return NOME_LOCALE.test(host);
-  return PER_LA_RETE.test(url.pathname);
+  return false;   // dagli altri computer niente
 }
 const server = http.createServer(async (req, res) => {
   try {
@@ -4140,13 +4194,16 @@ const server = http.createServer(async (req, res) => {
       await fs.rm(dir, { recursive: true, force: true });
       res.writeHead(200, { 'Content-Type': formato === 'stl' ? 'model/stl' : 'model/3mf', 'Content-Disposition': `attachment; filename="${nome}"`, 'Content-Length': dati.length }).end(dati);
     } else if (req.method === 'GET' && url.pathname === '/api/vetrina/copertina') {   // M60.1: la stessa copertina, per la dashboard
-      const p = await copertinaArrivo(url.searchParams.get('g'));
+      const p = await copertinaVetrina(url.searchParams.get('g'));
       if (!p) throw fail(404, 'Nessuna copertina');
       await serveFile(req, res, url, p, true);
     } else if (req.method === 'GET' && url.pathname.startsWith('/generi/')) {   // M62.24: l'anatomia delle carte per la guida
       await serveFile(req, res, url, inside(path.join(DIGITAL, 'generi'), decodeURIComponent(url.pathname.slice('/generi/'.length))));
     } else if (req.method === 'GET' && url.pathname.startsWith('/componenti/')) {
-      await serveFile(req, res, url, inside(path.join(DIGITAL, 'componenti'), decodeURIComponent(url.pathname.slice('/componenti/'.length))));
+      const p = inside(path.join(DIGITAL, 'componenti'), decodeURIComponent(url.pathname.slice('/componenti/'.length)));
+      // M76.4: nel repo pubblico questi due cataloghi non ci sono: vuoti, non un errore in console a ogni apertura dell'editor
+      if (/^\/componenti\/interfacce\/(interfacce|materiali)\.json$/.test(url.pathname) && !existsSync(p)) return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }).end('{}');
+      await serveFile(req, res, url, p);
     } else if (req.method === 'GET' && url.pathname.startsWith('/caricati/')) {
       await serveFile(req, res, url, inside(path.join(LIBRERIA, 'caricati'), decodeURIComponent(url.pathname.slice('/caricati/'.length))), true);
     } else if (req.method === 'GET' && url.pathname.startsWith('/meccaniche-img/')) {
@@ -4176,8 +4233,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  // HOST=0.0.0.0 per giocare online con altri computer della stessa rete
-  server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Mintboard Dashboard: http://localhost:${PORT}`));
+  const HOST = '127.0.0.1';   // solo questo computer
+  server.listen(PORT, HOST, () => console.log(`Mintboard Dashboard: http://localhost:${PORT}`));
   if (ONLINE) pulisciSessioni(SESSIONI_AI, ROOT).catch((e) => console.error('sessioni AI', e));
   // M78.5: le risposte rimaste in attesa prima di uno spegnimento. Sul PC no: un gioco ricevuto potrebbe far partire da solo un turno a spese di chi lo apre
   if (ONLINE) for (const e of await listDir(GIOCHI)) if (e.isDirectory() && SLUG.test(e.name) && existsSync(fileRisposte(e.name))) applicaRisposte(e.name).catch((x) => console.error('risposta import', x));

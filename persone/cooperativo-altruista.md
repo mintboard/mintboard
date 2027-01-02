@@ -1,5 +1,5 @@
 ---
-nome: Giocatore cooperativo
+nome: Cooperative player
 eta: 20-50
 esperienza: media
 forza: 0.55
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 50
 ---
 
-# Giocatore cooperativo
+# Cooperative player
 
-- Stile: nei cooperativi pensa al gruppo, propone piani, accetta di sacrificarsi.
-- Cosa segnala nel report: giocatore alfa che decide per tutti, ruoli inutili.
+- Style: in cooperative games thinks of the group, proposes plans, accepts sacrifices.
+- What they flag in the report: an alpha player deciding for everyone, useless roles.

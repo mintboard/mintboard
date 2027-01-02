@@ -1,5 +1,5 @@
 ---
-nome: Bambino 8-12 anni
+nome: Child aged 8-12
 eta: 8-12
 esperienza: bassa
 forza: 0.3
@@ -11,7 +11,7 @@ errori_regole: 0.15
 secondi_per_mossa: 25
 ---
 
-# Bambino 8-12 anni
+# Child aged 8-12
 
-- Stile: segue l'obiettivo immediato, ignora le combo a lungo termine, si stanca con turni lunghi e testo denso.
-- Cosa segnala nel report: dove si confonde o si annoia, regole con troppe eccezioni.
+- Style: follows the immediate goal, ignores long-term combos, gets tired with long turns and dense text.
+- What they flag in the report: where they get confused or bored, rules with too many exceptions.

@@ -1,5 +1,5 @@
 ---
-nome: Esperto ottimizzatore
+nome: Expert optimizer
 eta: 25-45
 esperienza: alta
 forza: 0.95
@@ -11,7 +11,7 @@ errori_regole: 0.01
 secondi_per_mossa: 90
 ---
 
-# Esperto ottimizzatore
+# Expert optimizer
 
-- Stile: calcola, cerca la strategia dominante e i buchi del regolamento, gioca per vincere.
-- Cosa segnala nel report: strategie dominanti, azioni inutili, vantaggio del primo giocatore.
+- Style: calculates, looks for the dominant strategy and loopholes in the rules, plays to win.
+- What they flag in the report: dominant strategies, useless actions, first player advantage.

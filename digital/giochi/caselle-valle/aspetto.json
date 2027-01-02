@@ -2,7 +2,7 @@
   "versione": 1,
   "tavolo": { "colore": "#35502A" },
   "mostra_punti": true,
-  "partita": { "tipo": "lavoratori", "nome": "Valle delle caselle", "descrizione": "Un worker placement fatto solo di caselle disegnate: meeple sulla casella, risorse in plancia.", "lavoratori": 2, "round": 4, "risorse": { "legna": 0, "pietra": 0, "oro": 1 } },
+  "partita": { "tipo": "lavoratori", "nome": "Valle delle caselle", "descrizione": "Un worker placement fatto solo di caselle disegnate: meeple sulla casella, risorse in plancia.", "nome_en": "Valley of Spaces", "descrizione_en": "A worker placement made only of drawn spaces: meeple on the space, resources on your board.", "lavoratori": 2, "round": 4, "risorse": { "legna": 0, "pietra": 0, "oro": 1 } },
   "risorse": {
     "legna": { "colore": "#A0652E", "forma": "tronco", "etichetta": "Legna" },
     "pietra": { "colore": "#A7AFB5", "forma": "gemma", "etichetta": "Pietra" },

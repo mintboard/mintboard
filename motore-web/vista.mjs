@@ -4,32 +4,13 @@ import { creaRegole } from './motore.mjs';
 import { Caso } from './caso.mjs';
 import { scegli } from './ia.mjs';
 import { costoTesto } from './carte.mjs';
-import { effetti } from './racconto.mjs';
+import { effetti, registra } from './racconto.mjs';
 
-const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id), en = q.get('lingua') === 'en', de = q.get('lingua') === 'de';
-const DE = { tu: 'Du', io: 'Spieler', turno: 'Du bist am Zug', tocca: (n) => `${n} ist am Zug…`, regole: 'Regeln', chiudi: 'Schließen', ancora: 'Noch einmal', vince: (n) => `${n} gewinnt`, vinci: 'Du hast gewonnen!', pari: 'Unentschieden', mano: (n) => `${n} auf der Hand`, mazzo: 'Deck', tira: 'Würfeln', scegli: 'Wähl eine Karte', attesa: 'Warte auf die anderen', copia: 'Einladungslink kopieren', copiato: 'Link kopiert', errore: 'Das Spiel wurde nicht geladen. Versuch es noch einmal.', rete: 'Verbindung verloren: neuer Versuch…', mie: 'Vor dir', round: 'Runde', briscola: 'Trumpf', senza: 'Ohne Trumpf', presa: 'Stich', ultima: (n) => `${n} hat den letzten Stich gemacht`, apre: 'Noch hat niemand ausgespielt', promette: (n) => `Ansage ${n}`, prese: (n) => `Stiche ${n}`, mazzetto: (m, x) => `Deck ${m} · Ablage ${x}`, scelto: 'hat gewählt', vede: 'Tipp auf eine Karte, um ihre Wirkung zu sehen', lanci: (n) => `Würfe übrig: ${n}`, ballo: (n) => `Im Spiel: ${n}`, premio: 'Bonus', totale: 'Gesamt', tieni: 'behalten', via: 'beiseite', dado: (n) => `Würfel: ${n}`, pile: 'übrig', tocco: 'Tipp auf die Würfel, die du behältst', asta: 'Auktion', offerta: (q, n) => `Höchstes Gebot: ${q} (${n})`, nessuna: 'Noch kein Gebot', segreta: 'Geheime Gebote', passato: 'passt', presaDa: (n, c, q) => `${n} ersteigert ${c} für ${q}`, invenduta: (c) => `Kein Gebot: ${c} wird abgeworfen`, offri: 'Bieten' };
-// Le mosse e la cronaca del motore sono in italiano (sono le stesse di Godot, confrontate mossa per mossa): in tedesco si traducono solo a schermo.
-// I nomi di carte, caselle e risorse restano quelli del designer.
-const FRASI_DE = [
-  [/^Si comincia\.$/, 'Es geht los.'], [/^Fine della partita\.$/, 'Spielende.'], [/^Tira i dadi$/, 'Würfeln'], [/^Libera il (\d+)$/, '$1 freigeben'], [/^Ritira (\d+) (?:dado|dadi)$/, '$1 Würfel neu würfeln'], [/^Metti da parte (\d+) e tira 1 dado$/, '$1 beiseitelegen und 1 Würfel würfeln'], [/^Metti da parte (\d+) e tira (\d+) dadi$/, '$1 beiseitelegen und $2 Würfel würfeln'],
-  [/^(.+) segna (.+) in (.+)\.$/, '$1 trägt $2 bei $3 ein.'], [/^(.+) si ferma: \+(\d+)\.$/, '$1 hört auf: +$2.'], [/^(.+) tira ([\d, ]+): perde (\d+)\.$/, '$1 würfelt $2 und verliert $3.'], [/^(.+) tira (\d+, [\d, ]+)\.$/, '$1 würfelt $2.'], [/^(.+) tira (\d+)\.$/, '$1 würfelt $2.'], [/^Pesca dal mazzo$/, 'Vom Deck ziehen'], [/^Gioca tutte le risorse$/, 'Alle Ressourcen ausspielen'], [/^Non eliminare$/, 'Nicht entfernen'], [/^Passa$/, 'Passen'], [/^Finisci$/, 'Fertig'], [/^Chiudi il round$/, 'Runde beenden'], [/^Tira il dado$/, 'Würfeln'], [/^Tira ancora$/, 'Noch einmal würfeln'], [/^Tira$/, 'Würfeln'], [/^Fermati: \+(\d+)$/, 'Aufhören: +$1'],
-  // le aste
-  [/^Non offro$/, 'Nicht bieten'], [/^Offri (\d+)$/, '$1 bieten'], [/^Offerte: (.+)\.$/, 'Gebote: $1.'], [/^Nessuna offerta: (.+) si scarta\.$/, 'Kein Gebot: $1 wird abgeworfen.'], [/^(.+) vince (.+) per (\d+)\.$/, '$1 ersteigert $2 für $3.'], [/^(.+) ha deciso\.$/, '$1 hat sich entschieden.'], [/^(.+) offre (\d+)\.$/, '$1 bietet $2.'],
-  [/^Prometti (\d+)$/, '$1 ansagen'], [/^Tieni il (\d+)$/, '$1 behalten'], [/^Tieni (.+)$/, '$1 behalten'], [/^Gioca (.+)$/, '$1 ausspielen'], [/^Prendi (.+)$/, '$1 nehmen'], [/^Scarta (.+?): \+(.+)$/, '$1 abwerfen: +$2'], [/^Scarta (.+)$/, '$1 abwerfen'], [/^Elimina (.+)$/, '$1 entfernen'], [/^Compra (.+)$/, '$1 kaufen'], [/^Incassa (.+)$/, '$1 kassieren'],
-  [/^Mano (\d+): (\d+) carte a testa, briscola (.+)\.$/, 'Hand $1: $2 Karten pro Person, Trumpf $3.'], [/^Mano (\d+): (\d+) carte a testa, senza briscola\.$/, 'Hand $1: $2 Karten pro Person, ohne Trumpf.'], [/^Fine della mano: (.+)\.$/, 'Ende der Hand: $1.'], [/^Fine della mano (\d+)\.$/, 'Ende von Hand $1.'], [/^Round (\d+): i meeple tornano a casa\.$/, 'Runde $1: Die Meeple kehren zurück.'],
-  [/^(.+) promette (\d+)\.$/, '$1 sagt $2 an.'], [/^(.+) ha scelto\.$/, '$1 hat gewählt.'], [/^(.+) pesca dal mazzo\.$/, '$1 zieht vom Deck.'], [/^(.+) ruba una carta a (.+)\.$/, '$1 stiehlt eine Karte von $2.'], [/^(.+) toglie (\d+) a (.+)\.$/, '$1 nimmt $3 $2 weg.'], [/^(.+) salta il turno\.$/, '$1 setzt aus.'], [/^(.+) chiude il round\.$/, '$1 beendet die Runde.'], [/^(.+) arriva in fondo e vince\.$/, '$1 erreicht das Ziel und gewinnt.'],
-  [/^(.+) tira (\d+): serve il numero esatto, resta dov'è\.$/, '$1 würfelt $2: Die genaue Zahl ist nötig, die Figur bleibt stehen.'], [/^(.+) tira (\d+) e arriva a (.*?)\.$/, '$1 würfelt $2 und landet auf $3.'], [/^(.+) va su (.+)\.$/, '$1 setzt auf $2.'], [/^(.+) passa\.$/, '$1 passt.'],
-  [/^(.+) gioca (.+)\.$/, '$1 spielt $2.'], [/^(.+) tiene (.+)\.$/, '$1 behält $2.'], [/^(.+) scarta (.+)\.$/, '$1 wirft $2 ab.'], [/^(.+) elimina (.+)\.$/, '$1 entfernt $2.'], [/^(.+) prende (.+)\.$/, '$1 nimmt $2.'], [/^(.+) compra (.+)\.$/, '$1 kauft $2.'], [/^(.+) incassa (.+)\.$/, '$1 kassiert $2.'],
-];
-// le azioni delle caselle (azioneTesto), anche dentro una frase
-const PEZZI_DE = [[/\bpaga (?=\d)/g, 'zahle '], [/\bprendi (?=\d)/g, 'erhalte '], [/(\d) punti\b/g, '$1 Punkte'], [/\bavanti di (\d+)/g, '$1 vor'], [/\bindietro di (\d+)/g, '$1 zurück'], [/\bsalti un turno\b/g, '1-mal aussetzen'], [/\bsalti (\d+) turni\b/g, '$1-mal aussetzen'], [/\britiri il dado\b/g, 'noch einmal würfeln']];
-const tx = (s) => {
-  if (!de || typeof s !== 'string') return s;
-  const f = FRASI_DE.find(([re]) => re.test(s));
-  return PEZZI_DE.reduce((a, [re, b]) => a.replace(re, b), f ? s.replace(f[0], f[1]) : s);
-};
-const T = de ? DE : en ? { tu: 'You', io: 'Player', turno: 'Your turn', tocca: (n) => `${n} is playing…`, regole: 'Rules', chiudi: 'Close', ancora: 'Play again', vince: (n) => `${n} wins`, vinci: 'You win!', pari: 'It\'s a draw', mano: (n) => `${n} in hand`, mazzo: 'Deck', tira: 'Roll the die', scegli: 'Choose a card', attesa: 'Waiting for the other players', copia: 'Copy the invitation link', copiato: 'Link copied', errore: 'The game did not load. Try again.', rete: 'Connection lost: trying again…', mie: 'In front of you', round: 'Round', briscola: 'Trumps', senza: 'No trumps', presa: 'Trick', ultima: (n) => `${n} won the last trick`, apre: 'Nobody has played yet', promette: (n) => `bid ${n}`, prese: (n) => `won ${n}`, mazzetto: (m, x) => `deck ${m} · discards ${x}`, scelto: 'has chosen', vede: 'Tap a card to see what it does', lanci: (n) => `Rolls left: ${n}`, ballo: (n) => `At stake: ${n}`, premio: 'Bonus', totale: 'Total', tieni: 'kept', via: 'set aside', dado: (n) => `Die: ${n}`, pile: 'left', tocco: 'Tap the dice to keep', asta: 'Auction', offerta: (q, n) => `Highest bid: ${q} (${n})`, nessuna: 'No bids yet', segreta: 'Secret bids', passato: 'passed', presaDa: (n, c, q) => `${n} won ${c} for ${q}`, invenduta: (c) => `No bids: ${c} discarded`, offri: 'Bid' }
-  : { tu: 'Tu', io: 'Giocatore', turno: 'Tocca a te', tocca: (n) => `Tocca a ${n}…`, regole: 'Regole', chiudi: 'Chiudi', ancora: 'Gioca ancora', vince: (n) => `Vince ${n}`, vinci: 'Hai vinto!', pari: 'Pareggio', mano: (n) => `${n} in mano`, mazzo: 'Mazzo', tira: 'Tira il dado', scegli: 'Scegli una carta', attesa: 'Aspetto gli altri giocatori', copia: 'Copia il link d\'invito', copiato: 'Link copiato', errore: 'Il gioco non si è caricato. Riprova.', rete: 'Connessione persa: riprovo…', mie: 'Davanti a te', round: 'Round', briscola: 'Briscola', senza: 'Senza briscola', presa: 'La presa', ultima: (n) => `L'ultima presa: ${n}`, apre: 'Nessuno ha ancora giocato', promette: (n) => `promesse ${n}`, prese: (n) => `prese ${n}`, mazzetto: (m, x) => `mazzo ${m} · scarti ${x}`, scelto: 'ha scelto', vede: 'Tocca una carta per vedere che cosa fa', lanci: (n) => `Lanci rimasti: ${n}`, ballo: (n) => `In ballo: ${n}`, premio: 'Premio', totale: 'Totale', tieni: 'tenuto', via: 'da parte', dado: (n) => `Dado: ${n}`, pile: 'rimaste', tocco: 'Tocca i dadi da tenere', asta: 'Asta', offerta: (q, n) => `Offerta più alta: ${q} (${n})`, nessuna: 'Ancora nessuna offerta', segreta: 'Offerte segrete', passato: 'passa', presaDa: (n, c, q) => `${n}: ${c} per ${q}`, invenduta: (c) => `Nessuna offerta: ${c} si scarta`, offri: 'Offri' };
+const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
+const tx = (s) => s;
+const EN = { tu: 'You', io: 'Player', turno: 'Your turn', tocca: (n) => `${n} is playing…`, regole: 'Rules', chiudi: 'Close', ancora: 'Play again', vince: (n) => `${n} wins`, vinci: 'You win!', pari: 'It\'s a draw', mano: (n) => `${n} in hand`, mazzo: 'Deck', tira: 'Roll the die', scegli: 'Choose a card', attesa: 'Waiting for the other players', copia: 'Copy the invitation link', copiato: 'Link copied', errore: 'The game did not load. Try again.', rete: 'Connection lost: trying again…', mie: 'In front of you', round: 'Round', briscola: 'Trumps', senza: 'No trumps', presa: 'Trick', ultima: (n) => `${n} won the last trick`, apre: 'Nobody has played yet', promette: (n) => `bid ${n}`, prese: (n) => `won ${n}`, mazzetto: (m, x) => `deck ${m} · discards ${x}`, scelto: 'has chosen', vede: 'Tap a card to see what it does', lanci: (n) => `Rolls left: ${n}`, ballo: (n) => `At stake: ${n}`, premio: 'Bonus', totale: 'Total', tieni: 'kept', via: 'set aside', dado: (n) => `Die: ${n}`, pile: 'left', tocco: 'Tap the dice to keep', asta: 'Auction', offerta: (q, n) => `Highest bid: ${q} (${n})`, nessuna: 'No bids yet', segreta: 'Secret bids', passato: 'passed', presaDa: (n, c, q) => `${n} won ${c} for ${q}`, invenduta: (c) => `No bids: ${c} discarded`, offri: 'Bid', suoni: 'Game sounds', versione: 'The game was updated while the room was open: everyone reload the page and create a new one.' };
+const T = EN;
+const L_CARTE = 'en';
 const stato = window.tabulaCaricamento = { fase: 'gioco', percento: 0 };
 const COLORI = ['#2E6FD8', '#D64541', '#E2A72E', '#3C9A5F', '#8B5FBF', '#E07B39', '#4AA8A8', '#C76B98'];
 const el = (tag, cl, testo) => { const e = document.createElement(tag); if (cl) e.className = cl; if (testo !== undefined) e.textContent = testo; if (tag === 'button') e.type = 'button'; return e; };
@@ -37,16 +18,14 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 const COLORE = /^#[0-9a-f]{3,8}$/i;   // i colori arrivano dai dati del gioco: in uno stile entra solo un colore
 const colore = (c, se) => (COLORE.test(c) ? c : se);
 
-// M59.7: gli stessi eventi di Godot per chi apre un link (aperto, partita, fine, uscita): niente nomi né cookie
-let fatte = 0, inizio = Date.now();
-const minuti = () => Math.round((Date.now() - inizio) / 6000) / 10, sessione = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
-function traccia(evento, dati = {}) {
-}
-const esci = () => s && traccia('uscita', { schermata: 'partita', modo: stanza ? 'online' : 'ai', mosse: fatte, minuti: minuti(), finita: w.finita(s) });
-addEventListener('pagehide', esci);
-document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && esci());
+// M59.7, M82.10: le stesse misure di Godot per chi apre un link o gioca dal catalogo (misura.mjs): niente nomi né cookie
+let M = null, chiediVoto = () => {}, nomeMossa = () => '', fatte = 0;
+const intero = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+// un tocco su una carta o un dado spenti, quando tocca a me: una mossa che il gioco non permette
+if (M) addEventListener('pointerdown', (e) => { if (s && s.turno === io && e.target.closest?.('button.carta:disabled, button.dado:disabled, button.cas:disabled')) M.rifiutata(); }, true);
 
-let aspetto, immagini = {}, w, s, caso, io = 0, scelta = -1, guarda = null, stanza = null, giro = 0;
+let suoni = null, veste = null;   // suoni.mjs e veste.mjs, caricati solo se il gioco li vuole
+let versione = '', aspetto, immagini = {}, w, s, caso, io = 0, scelta = -1, guarda = null, stanza = null, giro = 0;
 $('regole').textContent = T.regole;
 
 async function carica() {
@@ -55,6 +34,8 @@ async function carica() {
   if (u.origin !== location.origin) throw new Error('origine');
   const chiaro = (() => { try { return parent !== window && parent.tabulaPacchettoChiaro; } catch { return null; } })();   // link con password: già decifrato
   const d = chiaro ? JSON.parse(new TextDecoder().decode(chiaro)) : await fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  versione = d.versione || '';   // M82.2: in una stanza online tutti con la stessa
+  if (M) M.versione = versione;
   if (d.file) {
     aspetto = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.file['aspetto.json']), (c) => c.charCodeAt(0))));
     immagini = d.file;
@@ -65,10 +46,17 @@ async function carica() {
   const [r, g, b] = (t.length < 7 ? [1, 2, 3].map((i) => t[i] + t[i]) : [1, 3, 5].map((i) => t.slice(i, i + 2))).map((x) => parseInt(x, 16));
   if (r * 0.299 + g * 0.587 + b * 0.114 > 140) document.body.style.setProperty('--tavolo', `rgb(${[r, g, b].map((x) => Math.round(x * 0.45))})`);   // tavolo chiaro: si scurisce, il testo resta leggibile
   w = creaRegole(aspetto);
+  if (aspetto.audio === true) try {
+    const m = await import('./suoni.mjs'), x = m.creaSuoni(immagini, $('regole'), T.suoni);
+    suoni = { suona: x.suona, foto: m.foto, mossa: (prima) => m.eventi(prima, s).forEach(x.suona), inizio: () => x.suona(m.inizio(s)) };
+  } catch (e) { console.warn(e); }   // senza suoni si gioca lo stesso
+  if (aspetto.tema || aspetto.interfaccia || aspetto.materiale || aspetto.tavolo?.immagine || Object.keys(aspetto.carte || {}).length) try { veste = await (await import('./veste.mjs')).creaVeste(aspetto, immagini, buio()); } catch (e) { console.warn(e); }
 }
 
+// chiaro o scuro come in Godot (principale.gd): la scelta di chi apre il link, se no quella del sistema
+const buio = () => (['chiaro', 'scuro'].includes(q.get('interfaccia')) ? q.get('interfaccia') === 'scuro' : matchMedia('(prefers-color-scheme: dark)').matches);
 const chi = (g) => (g === io ? T.tu : s.giocatori[g].nome);
-function nuova(nomi, seme) { giro++; caso = new Caso(seme); s = w.setup(nomi.map((nome) => ({ nome })), caso); scelta = -1; guarda = null; fatte = 0; inizio = Date.now(); traccia('partita', { modo: stanza ? 'online' : 'ai', giocatori: nomi.length }); disegna(); }
+function nuova(nomi, seme) { giro++; caso = new Caso(seme); s = w.setup(nomi.map((nome) => ({ nome })), caso); scelta = -1; guarda = null; fatte = 0; M?.partita({ modo: stanza ? 'online' : 'ai', giocatori: nomi.length }); disegna(); suoni?.inizio(); }
 
 // sotto la carta: quanto costa e quante ne restano
 function conPrezzo(b, c) {
@@ -84,7 +72,7 @@ const statoAsta = (g) => {
 };
 /** Quello che serve sapere di un giocatore, oltre ai punti: promesse, prese, risorse, mazzo. */
 const situazione = (g) => [s.promesse && s.promesse[g] >= 0 && aspetto.partita.prese.promessa && T.promette(s.promesse[g]), s.prese && T.prese(s.prese[g]), ...Object.entries(s.risorse?.[g] || {}).map(([k, v]) => `${k} ${v}`), s.mazzi && T.mazzetto(s.mazzi[g].length, s.scartati[g].length), s.scelta?.[g] && T.scelto, statoAsta(g)].filter(Boolean).join(' · ');
-const cheFa = (c) => c.testo || effetti([c.titolo, c.seme, String(c.valore)].flatMap((k) => aspetto.partita.poteri?.[k] || []), de ? 'de' : en ? 'en' : 'it');
+const cheFa = (c) => c.testo || effetti([c.titolo, c.seme, String(c.valore)].flatMap((k) => aspetto.partita.poteri?.[k] || []), L_CARTE);
 
 function carta(c, mossa, i) {
   const b = el('button', `carta${mossa ? ' si' : ''}${i !== undefined && i === scelta ? ' scelta' : ''}`);
@@ -94,9 +82,10 @@ function carta(c, mossa, i) {
   if (img) { const x = el('img'); x.alt = ''; x.src = `data:image/${img[0] === 'i' ? 'png' : img[0] === 'U' ? 'webp' : 'jpeg'};base64,${img}`; b.append(x); }
   b.setAttribute('aria-label', c.titolo + (c.testo ? `. ${c.testo}` : ''));
   b.disabled = !mossa;
+  veste?.carta(b, c);
   return b;
 }
-const cartina = (c) => { const x = carta(c); const d = el('span', 'carta'); d.style.cssText = x.style.cssText; d.append(...x.childNodes); d.title = c.titolo; return d; };
+const cartina = (c) => { const x = carta(c); const d = el('span', x.className); d.style.cssText = x.style.cssText; d.append(...x.childNodes); d.title = c.titolo; return d; };
 
 // in partita la penalità delle carte in mano non si mostra ancora (come punti_in_vista di carte_dati.gd): si conta alla fine
 const puntiOra = () => { const p = w.punteggi(s); if (s.mani && !w.finita(s)) for (const r of aspetto.partita.punti || []) if (r.mano !== undefined && !r.valori) p.forEach((_, g) => { p[g] -= r.mano * s.mani[g].length; }); return p; };
@@ -119,7 +108,9 @@ function disegna() {
   });
   t.append(altri);
   if (dadi) tavoloDadi(t, mosse, punti); else if (s.mani) tavoloCarte(t, mosse, punti); else tavoloCaselle(t, mosse);
+  veste?.dopo(s);
   t.scrollTop = su;
+  M?.stato({ round: intero(s.round), fase: intero(s.fase), mosse: fatte, mio, possibili: mosse.map((m) => nomeMossa(s, io, m)) });
   $('dice').textContent = w.finita(s) ? tx(s.log.at(-1)) : mio ? `${T.turno}. ${tx(s.log.at(-1))}` : T.tocca(s.giocatori[s.turno].nome);
 }
 
@@ -233,7 +224,7 @@ function tavoloCaselle(t, mosse) {
 }
 
 const uguale = (a, b) => ['azione', 'zona', 'indice', 'tira', 'passa', 'quante', 'chi', 'voce'].every((k) => (a[k] ?? null) == (b[k] ?? null));
-function applica(m) { w.applica(s, m, caso); fatte++; scelta = -1; guarda = null; disegna(); if (w.finita(s)) fine(); }
+function applica(m) { const prima = suoni?.foto(s); M?.mossa(nomeMossa(s, s.turno, m), s.turno === io); w.applica(s, m, caso); suoni?.mossa(prima); fatte++; scelta = -1; guarda = null; disegna(); if (w.finita(s)) fine(); }
 let occupato = false;
 async function muovi(m) {
   if (!m || occupato) return;
@@ -241,7 +232,7 @@ async function muovi(m) {
   try {
     if (stanza) await manda(m);
     applica(m);
-  } catch { $('dice').textContent = T.rete; } finally { occupato = false; }
+  } catch { M?.rifiutata(); $('dice').textContent = T.rete; } finally { occupato = false; }
   if (!stanza) computer();
 }
 async function computer() {
@@ -258,41 +249,16 @@ function foglio(titolo, righe, bottone, fare) {
   const b = el('button', 'btn', bottone); b.onclick = () => { d.close(); fare?.(); }; d.append(b);
   d.onclose = () => d.remove(); document.body.append(d); d.showModal(); return d;
 }
-$('regole').onclick = () => foglio(aspetto?.partita.nome || '', (aspetto?.partita.regole_brevi || aspetto?.partita.descrizione || '').split('\n').filter(Boolean), T.chiudi);
+$('regole').onclick = () => { M?.regole(); suoni?.suona('foglio-gira'); foglio(aspetto?.partita.nome || '', (aspetto?.partita.regole_brevi || aspetto?.partita.descrizione || '').split('\n').filter(Boolean), T.chiudi); };
 function fine() {
   const v = w.vincitore(s), p = w.punteggi(s), ordine = p.map((_, g) => g).sort((a, b) => p[b] - p[a]);
-  traccia('fine', { modo: stanza ? 'online' : 'ai', mosse: fatte, minuti: minuti(), esito: v < 0 ? 'pareggio' : stanza ? `posto ${v + 1}` : v === io ? 'vinta' : 'persa' });
-  foglio(v < 0 ? T.pari : v === io ? T.vinci : T.vince(s.giocatori[v].nome), ordine.map((g) => `${chi(g)}: ${p[g]}`), stanza ? T.chiudi : T.ancora, stanza ? null : comincia);
+  const altri = p.filter((_, g) => g !== v);
+  M?.fine({ esito: v < 0 ? 'pareggio' : stanza ? `posto ${v + 1}` : v === io ? 'vinta' : 'persa', posto: v, distacco: v < 0 || !altri.length ? 0 : p[v] - Math.max(...altri) });
+  const d = foglio(v < 0 ? T.pari : v === io ? T.vinci : T.vince(s.giocatori[v].nome), ordine.map((g) => `${chi(g)}: ${p[g]}`), stanza ? T.chiudi : T.ancora, stanza ? null : comincia);
+  chiediVoto(d);
 }
 
-/* Partita online: le stesse stanze di Godot (dashboard/stanze.mjs). Viaggiano solo il seme e le mosse. */
-const chiama = async (via, corpo) => { const r = await fetch(via, corpo && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); const d = await r.json(); if (!r.ok) throw new Error(d.errore); return d; };
-const manda = async (m) => { await chiama('/api/stanze/mossa', { id: stanza.id, posto: io, gettone: stanza.gettone, n: stanza.n, mossa: m }); stanza.n++; stanza.attesa = 1000; };
-async function online(id) {
-  const d = await chiama('/api/stanze/entra', { id, nome: q.get('nome') || undefined });
-  io = d.posto; stanza = { id, gettone: d.gettone, n: 0, attesa: 1000 };
-  let sala = foglio(T.attesa, [id], T.copia, () => {});
-  const b = sala.querySelector('button'), invito = new URL(q.get('invito') || location.href);
-  invito.searchParams.set('stanza', id);
-  b.onclick = async () => { await navigator.clipboard.writeText(invito.href).catch(() => {}); b.textContent = T.copiato; };
-  sala.oncancel = (e) => e.preventDefault();
-  for (;;) {
-    let r = null;
-    try { r = await chiama(`/api/stanze/stato?id=${id}&da=${stanza.n}`); } catch { $('dice').textContent = T.rete; }
-    if (r && sala && r.posti.every(Boolean)) { sala.close(); sala = null; nuova(r.posti, r.seme); }
-    if (r && !sala && !occupato) for (const m of r.mosse) {
-      if (m.n !== stanza.n) continue;   // già applicata qui
-      const l = w.mosse(s, s.turno).find((x) => uguale(x, m.mossa));
-      if (!l) { $('dice').textContent = T.errore; return; }
-      stanza.n++; stanza.attesa = 1000; applica(l);
-    }
-    if (!sala && w.finita(s)) return;
-    // tavolo fermo o pagina nascosta: si chiede più di rado
-    await pausa(document.hidden ? 5000 : stanza.attesa);
-    stanza.attesa = Math.min(5000, stanza.attesa + 250);
-  }
-}
-document.addEventListener('visibilitychange', () => { if (stanza) stanza.attesa = 1000; });
+const manda = () => {};
 
 function comincia() {
   const [min, max] = aspetto.partita.giocatori || [2, 4], n = Math.min(max, Math.max(2, min));
@@ -302,8 +268,7 @@ function comincia() {
 }
 try {
   await carica();
-  traccia('aperto');
-  const id = (q.get('stanza') || '').toUpperCase();
-  if (/^[A-Z]{4,6}$/.test(id)) { s = w.setup([{ nome: '1' }, { nome: '2' }], new Caso(1)); online(id).catch((e) => { document.querySelector('dialog')?.close(); $('dice').textContent = e.message || T.errore; }); } else comincia();
+  comincia();
   stato.fase = 'pronto'; stato.percento = 100;
-} catch (e) { stato.fase = 'errore'; $('dice').textContent = T.errore; console.error(e); }
+  M?.evento('carica', { secondi: Math.round(performance.now() / 100) / 10 });
+} catch (e) { M?.errore(e.message); stato.fase = 'errore'; $('dice').textContent = T.errore; console.error(e); }

@@ -9,9 +9,9 @@ const LATO := 4
 
 func info() -> Dictionary:
 	return {
-		"nome": "Taccuino dei numeri", "giocatori": {"min": 1, "max": 20},
-		"descrizione": "Due dadi per tutti, un foglio a testa: scegli dove scrivere ogni numero.",
-		"regole_brevi": "Ogni round si tirano due dadi, gli stessi per tutti.\nAl tuo turno scegli uno dei due numeri e scrivilo in una casella vuota del tuo foglio: trascina il dado sulla casella.\nOgni riga e colonna dà 2 punti per ogni coppia di numeri uguali vicini, e 6 punti se è piena e i numeri salgono o scendono sempre.\nDopo 16 round i fogli sono pieni: vince chi ha più punti.",
+		"nome_en": "Number Notebook", "nome": "Taccuino dei numeri", "giocatori": {"min": 1, "max": 20},
+		"descrizione_en": "Two dice for everyone, one sheet each: choose where to write every number.", "descrizione": "Due dadi per tutti, un foglio a testa: scegli dove scrivere ogni numero.",
+		"regole_brevi_en": "Each round two dice are rolled, the same for everyone.\nOn your turn choose one of the two numbers and write it in an empty box of your sheet: drag the die onto the box.\nEach row and column gives 2 points for every pair of equal numbers side by side, and 6 points if it is full and its numbers always rise or always fall.\nAfter 16 rounds the sheets are full: most points wins.", "regole_brevi": "Ogni round si tirano due dadi, gli stessi per tutti.\nAl tuo turno scegli uno dei due numeri e scrivilo in una casella vuota del tuo foglio: trascina il dado sulla casella.\nOgni riga e colonna dà 2 punti per ogni coppia di numeri uguali vicini, e 6 punti se è piena e i numeri salgono o scendono sempre.\nDopo 16 round i fogli sono pieni: vince chi ha più punti.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -99,3 +99,18 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 		v.plance.append({"punti": punti_foglio(s.fogli[i]), "testo": "%d caselle scritte" % s.fogli[i].reduce(func(acc, r): return acc + r.filter(func(x): return x != null).size(), 0)})
 	v["round_di"] = "%d di %d" % [int(s.round), LATO * LATO]
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"Taccuino dei numeri": "Number Notebook",
+		"Round 1: escono %d e %d.": "Round 1: %d and %d come up.",
+		"Scrivi %d in %d,%d": "Write %d in %d,%d",
+		"Fogli pieni: si contano i punti.": "Sheets full: points are counted.",
+		"Round %d: escono %d e %d.": "Round %d: %d and %d come up.",
+		"%d caselle scritte": "%d boxes filled",
+		"%d di %d": "%d of %d",
+		"Il tuo foglio": "Your sheet",
+		"Trascina un dado su una casella": "Drag a die onto a box",
+		"Round": "Round",
+		"Appunti": "Notes",
+	}

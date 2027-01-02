@@ -201,6 +201,20 @@ export async function e2eCarte({ giri = 3, soglia = 300 } = {}) {   // 300 e non
       const id0 = await js(`return document.querySelector('.fg-tr[data-r="0"]').dataset.id`);
       const salvata = JSON.parse(fs.readFileSync(path.join(DIR_GIOCO, 'digital', 'carte.json'), 'utf8')).carte.find((x) => x.id === id0);
       if (salvata?.nome !== `Cella e2e ${giro}`) errori.push(`giro ${giro}: la cella scritta non arriva in carte.json (${salvata?.nome})`);
+      if (giro === giri) {   // la rete cade durante il salvataggio di una riga: «Riprova» la salva davvero, non dice solo «Salvato»
+        const scrivi = (r, t) => js(`${E} document.querySelector('.fg-tr[data-r="${r}"] [data-c="0"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+          document.querySelector('[data-griglia]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+          const i = await e.aspetta('.fg-edit'); i.value = '${t}'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));`);
+        const nomi = () => JSON.parse(fs.readFileSync(path.join(DIR_GIOCO, 'digital', 'carte.json'), 'utf8')).carte.map((x) => x.nome);
+        await js(`window.__fetch = window.fetch; window.fetch = (u, o) => (String(u).includes('/carte-editor/salva') ? Promise.reject(new Error('rete giù')) : window.__fetch(u, o));`);
+        await scrivi(0, 'Dopo la caduta');
+        await finché(() => js(`return document.querySelector('[data-stato-salva]').dataset.stato === 'errore'`), 10000, "l'errore di salvataggio");
+        await js(`window.fetch = window.__fetch; document.querySelector('[data-stato-salva]').click();`);
+        await finché(() => js(`return document.querySelector('[data-stato-salva]').dataset.stato === 'salvato'`), 10000, 'Riprova');
+        if (!nomi().includes('Dopo la caduta')) errori.push(`Riprova dice «Salvato» ma la riga non è in carte.json: ${nomi()}`);
+        await scrivi(0, `Cella e2e ${giro}`);
+        await finché(async () => nomi().includes(`Cella e2e ${giro}`), 10000, 'il salvataggio dopo Riprova');
+      }
       await js(`${E} await e.clic('[data-aggiungi-prop]'); const f = await e.aspetta('.fg-pop form'); f.nome.value = 'Risorse'; f.tipo.value = 'icone'; f.tipo.dispatchEvent(new Event('change')); f.requestSubmit(); await e.aspetta('[data-fg-dx] [data-campo-col^="risorse"]');`);
       const mostrata = await js(`const th = [...document.querySelectorAll('.fg-th')].filter((x) => /risorse/i.test(x.textContent)); return th.length && document.querySelectorAll('[data-fg-dx] [data-campo-col^="risorse"]').length > 0`);
       if (!mostrata) errori.push(`giro ${giro}: Aggiungi proprietà con Mostra sulla carta non collega la colonna alla carta (M57.3)`);

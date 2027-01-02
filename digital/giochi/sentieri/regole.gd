@@ -13,9 +13,9 @@ const GIRO := {"N": "E", "E": "S", "S": "O", "O": "N"}
 
 func info() -> Dictionary:
 	return {
-		"nome": "Sentieri", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Una mappa che cresce tessera dopo tessera: collega i sentieri, chiudi i vicoli.",
-		"regole_brevi": "Al tuo turno peschi una tessera e la attacchi a una già posata, girata come vuoi: sentiero contro sentiero, prato contro prato.\nOgni sentiero collegato a una tessera vicina vale 1 punto; una tessera con un solo sentiero (vicolo) che si collega vale 2 punti in più.\nSe la tessera non entra si scarta. Finisce quando il mazzo è vuoto: vince chi ha più punti.",
+		"nome_en": "Trails", "nome": "Sentieri", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "A map that grows tile after tile: connect the trails, close the dead ends.", "descrizione": "Una mappa che cresce tessera dopo tessera: collega i sentieri, chiudi i vicoli.",
+		"regole_brevi_en": "On your turn draw a tile and attach it to one already laid, turned as you like: trail against trail, meadow against meadow.\nEach trail connected to a neighbouring tile is worth 1 point; a tile with a single trail (dead end) that connects is worth 2 more.\nIf the tile does not fit it is discarded. It ends when the deck is empty: most points wins.", "regole_brevi": "Al tuo turno peschi una tessera e la attacchi a una già posata, girata come vuoi: sentiero contro sentiero, prato contro prato.\nOgni sentiero collegato a una tessera vicina vale 1 punto; una tessera con un solo sentiero (vicolo) che si collega vale 2 punti in più.\nSe la tessera non entra si scarta. Finisce quando il mazzo è vuoto: vince chi ha più punti.",
 	}
 
 ## La tessera girata di un quarto in senso orario, k volte.
@@ -130,3 +130,29 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Tessere nel mazzo", "valore": str(s.mazzo.size())}, {"testo": "Da posare", "valore": str(s.in_mano)}]
+
+func inglese() -> Dictionary:
+	return {
+		"Sentieri": "Trails",
+		"NESO": "NESW",
+		"La mappa parte da un incrocio.": "The map starts from a crossroads.",
+		"Posa la tessera (%s)": "Lay the tile (%s)",
+		"Scarta (non entra)": "Discard (it does not fit)",
+		"%s scarta una tessera che non entra.": "%s discards a tile that does not fit.",
+		"%s posa una tessera: %d %s.": "%s lays a tile: %d %s.",
+		"Il mazzo è finito.": "The deck has run out.",
+		"Tessere nel mazzo": "Tiles in the deck",
+		"Da posare": "To lay",
+		"NS": "NS",
+		"NE": "NE",
+		"NES": "NES",
+		"punti": "points",
+		"punto": "point",
+		"O": "W",
+		"EO": "EW",
+		"SO": "SW",
+		"NO": "NW",
+		"NEO": "NEW",
+		"NSO": "NSW",
+		"ESO": "ESW",
+	}

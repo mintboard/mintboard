@@ -19,9 +19,9 @@ const MAX_GIRI := 14
 
 func info() -> Dictionary:
 	return {
-		"nome": "Il consiglio", "giocatori": {"min": 4, "max": 7},
-		"descrizione": "Leali e traditori nello stesso consiglio: proponi, metti il veto, vota in segreto.",
-		"regole_brevi": "Hai un ruolo segreto: leale o traditore. I traditori si conoscono.\nIl presidente propone uno dei due decreti in tavola. Chi ha un gettone veto può annullare la proposta subito, anche fuori turno; un altro può rispondere con un contro-veto.\nSe la proposta regge, votate tutti in segreto: a maggioranza di sì il decreto passa. Dopo un decreto approvato il primo che grida «Rivendica!» riprende un veto.\nVincono i leali con 3 decreti buoni, i traditori con 3 cattivi.",
+		"nome_en": "The Council", "nome": "Il consiglio", "giocatori": {"min": 4, "max": 7},
+		"descrizione_en": "Loyalists and traitors in the same council: propose, veto, vote in secret.", "descrizione": "Leali e traditori nello stesso consiglio: proponi, metti il veto, vota in segreto.",
+		"regole_brevi_en": "You have a secret role: loyalist or traitor. Traitors know each other.\nThe president proposes one of the two decrees on the table. Anyone with a veto token can cancel the proposal right away, even out of turn; someone else can answer with a counter-veto.\nIf the proposal stands, everyone votes in secret: with a majority of yes the decree passes. After a decree passes, the first to shout «Claim!» takes back a veto.\nLoyalists win with 3 good decrees, traitors with 3 bad ones.", "regole_brevi": "Hai un ruolo segreto: leale o traditore. I traditori si conoscono.\nIl presidente propone uno dei due decreti in tavola. Chi ha un gettone veto può annullare la proposta subito, anche fuori turno; un altro può rispondere con un contro-veto.\nSe la proposta regge, votate tutti in segreto: a maggioranza di sì il decreto passa. Dopo un decreto approvato il primo che grida «Rivendica!» riprende un veto.\nVincono i leali con 3 decreti buoni, i traditori con 3 cattivi.",
 	}
 
 ## Chi vede chi: i traditori si riconoscono, i leali non vedono nessuno.
@@ -196,3 +196,63 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Decreti buoni", "valore": "%d / %d" % [int(s.buoni), PER_VINCERE]}, {"testo": "Decreti cattivi", "valore": "%d / %d" % [int(s.cattivi), PER_VINCERE]}, {"testo": "Il tuo ruolo", "valore": str(s.ruoli[g])}]
+
+func inglese() -> Dictionary:
+	return {
+		"Granai pubblici": "Public granaries",
+		"Strade nuove": "New roads",
+		"Scuole aperte": "Open schools",
+		"Acquedotto": "Aqueduct",
+		"Mura riparate": "Repaired walls",
+		"Mercato libero": "Free market",
+		"Tassa sul sale": "Salt tax",
+		"Coprifuoco": "Curfew",
+		"Guardie private": "Private guards",
+		"Porto chiuso": "Closed harbour",
+		"Archivi bruciati": "Burnt archives",
+		"Leva forzata": "Forced draft",
+		"Il consiglio": "The Council",
+		"Il consiglio si riunisce: tra voi %s.": "The council meets: among you %s.",
+		"c'è un traditore": "there is one traitor",
+		"ci sono due traditori": "there are two traitors",
+		"Rivendica!": "Claim!",
+		"Contro-veto": "Counter-veto",
+		"Veto": "Veto",
+		" (-1 gettone)": " (-1 token)",
+		"Vota sì": "Vote yes",
+		"Vota no": "Vote no",
+		"Proponi «%s»": "Propose «%s»",
+		"%s propone «%s».": "%s proposes «%s».",
+		"contro-veto": "counter-veto",
+		"%s rivendica per primo e riprende un veto.": "%s claims first: one veto back.",
+		"veto alla proposta": "veto on the proposal",
+		"La proposta «%s» è annullata.": "The proposal «%s» is cancelled.",
+		"Voti: %d sì, %d no. «%s» %s.": "Votes: %d yes, %d no. «%s» %s.",
+		"è respinto": "is rejected",
+		"Vincono i %s.": "Winners: the %s.",
+		"Il consiglio si scioglie: vincono i %s.": "The council breaks up: winners, the %s.",
+		"veti: %d": "vetoes: %d",
+		"decreto ": "decree ",
+		"in discussione": "under discussion",
+		" · annullata": " · cancelled",
+		"Decreti buoni": "Good decrees",
+		"Decreti cattivi": "Bad decrees",
+		"Il tuo ruolo": "Your role",
+		"Decreti": "Decrees",
+		"contro-veto!": "counter-veto!",
+		"Veto (-1 gettone)": "Veto (-1 token)",
+		"Contro-veto (-1 gettone)": "Counter-veto (-1 token)",
+		"rivendica": "claim",
+		"è approvato": "is approved",
+		"decreto buono": "good decree",
+		"decreto cattivo": "bad decree",
+		"buono": "good",
+		"cattivo": "bad",
+		"annullata": "cancelled",
+		"leale": "loyalist",
+		"traditore": "traitor",
+		"leali": "loyalists",
+		"traditori": "traitors",
+		"Leale": "Loyalist",
+		"Traditore": "Traitor",
+	}

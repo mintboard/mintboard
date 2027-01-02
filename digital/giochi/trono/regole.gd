@@ -16,9 +16,9 @@ const MAX_REGIONE := 5
 
 func info() -> Dictionary:
 	return {
-		"nome": "Il trono vacante", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Sei regioni, pochi seguaci: piazzali dove contano e scaccia gli avversari al momento giusto.",
-		"regole_brevi": "Al tuo turno metti un tuo seguace in una regione (al massimo 5 per regione): clicca la regione.\nOppure spendi 2 seguaci per scacciarne uno avversario da una regione dove ne hai almeno 2.\nQuando tutti hanno finito i seguaci, in ogni regione chi ne ha di più prende il valore della regione e il secondo la metà (in parità si divide).\nVince chi ha più punti.",
+		"nome_en": "The Vacant Throne", "nome": "Il trono vacante", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Six regions, few followers: place them where they count and drive out opponents at the right moment.", "descrizione": "Sei regioni, pochi seguaci: piazzali dove contano e scaccia gli avversari al momento giusto.",
+		"regole_brevi_en": "On your turn put one of your followers in a region (at most 5 per region): click the region.\nOr spend 2 followers to drive out an opposing one from a region where you have at least 2.\nWhen everyone has run out of followers, in each region whoever has the most takes the region's value and the second takes half (ties are split).\nMost points wins.", "regole_brevi": "Al tuo turno metti un tuo seguace in una regione (al massimo 5 per regione): clicca la regione.\nOppure spendi 2 seguaci per scacciarne uno avversario da una regione dove ne hai almeno 2.\nQuando tutti hanno finito i seguaci, in ogni regione chi ne ha di più prende il valore della regione e il secondo la metà (in parità si divide).\nVince chi ha più punti.",
 	}
 
 func _seguaci_iniziali(n: int) -> int:
@@ -118,3 +118,23 @@ func vista(s: Dictionary, g: int) -> Dictionary:
 	for i in s.giocatori.size():
 		v.plance.append({"risorse": {"seguaci": int(s.riserva[i])}, "punti": pt[i]})
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"Altopiano": "Highlands",
+		"Porto": "Harbour",
+		"Foresta": "Forest",
+		"Capitale": "Capital",
+		"Paludi": "Marshes",
+		"Miniere": "Mines",
+		"Il trono vacante": "The Vacant Throne",
+		"Seguace in %s": "Follower to %s",
+		"Scaccia %s da %s (-2 seguaci)": "Drive %s out of %s (-2 followers)",
+		"Passa": "Pass",
+		"%s scaccia un seguace di %s da %s.": "%s drives out a follower (%s) from %s.",
+		"%s manda un seguace in %s.": "%s sends a follower to %s.",
+		"Il trono ha un nuovo signore: si contano le regioni.": "The throne has a new lord: regions are counted.",
+		"Vale %d · secondo %d": "Worth %d · second %d",
+		"Le regioni": "The regions",
+		"Seguaci in riserva": "Followers in reserve",
+	}

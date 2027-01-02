@@ -42,15 +42,8 @@ func _init() -> void:
 	if Lingua.g("Pesca una carta") != "Pesca una carta":
 		printerr("LINGUA GIOCO: in italiano il testo deve restare com'è")
 		ok = false
-	# tedesco: «--lingua de» è accettata, l'interfaccia in tedesco, i testi del gioco in inglese
-	Lingua.scegli(PackedStringArray(["--lingua", "de"]))
-	Lingua.codice = "de"
-	for coppia in [[Lingua.t("Tu"), "Du"], [Lingua.t("Menu"), "Menü"], [Lingua.t("Fine turno"), "Zug beenden"], [Lingua.g("Du passa"), "You pass"], [Lingua.g("Pesca una carta"), "Draw a card"]]:
-		if coppia[0] != coppia[1]:
-			printerr("LINGUA GIOCO (de): «%s», atteso «%s»" % coppia)
-			ok = false
-	if not Lingua.de() or not Lingua.straniera() or Lingua.en():
-		printerr("LINGUA GIOCO (de): scelta della lingua sbagliata")
-		ok = false
+	Lingua.scegli(PackedStringArray([]))
+	var solo_inglese: bool = Lingua.codice == "en"   # la versione da scaricare
+	ok = ok and solo_inglese
 	print("LINGUA GIOCO OK" if ok else "LINGUA GIOCO ERRORE")
 	quit(0 if ok else 1)

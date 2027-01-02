@@ -22,9 +22,9 @@ const EDIFICI := [
 
 func info() -> Dictionary:
 	return {
-		"nome": "La corte", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Scegli il ruolo e tutti lo eseguono: tu con il privilegio. Le carte si prendono dalla piramide.",
-		"regole_brevi": "A ogni giro ognuno, a turno, sceglie un ruolo libero e tutti lo eseguono, cominciando da chi l'ha scelto (che ha un privilegio).\nMercante: prendi una carta libera dalla piramide. Architetto: costruisci una carta dalla mano pagandola. Esattore: monete per tutti. Cercatore: una moneta solo per chi sceglie.\nI ruoli non scelti accumulano monete per chi li sceglierà.\nFinisce quando la piramide è vuota: punti delle carte costruite più 1 ogni 3 monete.",
+		"nome_en": "The Court", "nome": "La corte", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Choose a role and everyone carries it out: you with the privilege. Cards come from the pyramid.", "descrizione": "Scegli il ruolo e tutti lo eseguono: tu con il privilegio. Le carte si prendono dalla piramide.",
+		"regole_brevi_en": "Each round players, in turn, choose a free role and everyone carries it out, starting with whoever chose it (who gets a privilege).\nMerchant: take a free card from the pyramid. Architect: build a card from your hand by paying for it. Tax collector: coins for everyone. Prospector: one coin only for whoever chooses it.\nRoles nobody chose pile up coins for whoever picks them later.\nIt ends when the pyramid is empty: points of the cards you built plus 1 for every 3 coins.", "regole_brevi": "A ogni giro ognuno, a turno, sceglie un ruolo libero e tutti lo eseguono, cominciando da chi l'ha scelto (che ha un privilegio).\nMercante: prendi una carta libera dalla piramide. Architetto: costruisci una carta dalla mano pagandola. Esattore: monete per tutti. Cercatore: una moneta solo per chi sceglie.\nI ruoli non scelti accumulano monete per chi li sceglierà.\nFinisce quando la piramide è vuota: punti delle carte costruite più 1 ogni 3 monete.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -204,3 +204,44 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Ruolo in corso", "valore": str(s.esecuzione.get("ruolo", "scelta dei ruoli"))}]
+
+func inglese() -> Dictionary:
+	return {
+		"Mercante": "Merchant",
+		"Architetto": "Architect",
+		"Esattore": "Tax collector",
+		"Cercatore": "Prospector",
+		"Mura": "Walls",
+		"Forno": "Bakery",
+		"Mercato": "Market",
+		"Tempio": "Temple",
+		"Scuola": "School",
+		"Cava": "Quarry",
+		"Torre": "Tower",
+		"Porto": "Harbour",
+		"Vigna": "Vineyard",
+		"Bosco": "Forest",
+		"La corte": "The Court",
+		"La corte si apre: scegliete i ruoli.": "The court opens: choose your roles.",
+		"Prendi %s": "Take %s",
+		"Costruisci %s (%d monete)": "Build %s (%d coins)",
+		"Passa": "Pass",
+		"%s sceglie %s.": "%s chooses %s.",
+		"%s prende %s dalla piramide.": "%s takes %s from the pyramid.",
+		"%s costruisce %s.": "%s builds %s.",
+		"La piramide è vuota: si contano i punti.": "The pyramid is empty: points are counted.",
+		"costo %d · %d punti": "cost %d · %d points",
+		" · %d monete": " · %d coins",
+		"Ruolo in corso": "Current role",
+		"scelta dei ruoli": "choosing roles",
+		"Ruoli": "Roles",
+		"La tua mano": "Your hand",
+		"Monete": "Coins",
+		"Scegli %s (+%d)": "Choose %s (+%d)",
+		"Scegli %s (+%d monete)": "Choose %s (+%d coins)",
+		"Scegli %s": "Choose %s",
+		"%d monete": "%d coins",
+		"libero": "free",
+		"scelto": "taken",
+		"monete": "coins",
+	}

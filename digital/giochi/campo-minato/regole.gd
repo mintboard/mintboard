@@ -11,9 +11,9 @@ const AZIONI := {"Sbircia": 4, "Salta": 4, "Mescola": 3}
 
 func info() -> Dictionary:
 	return {
-		"nome": "Campo minato", "giocatori": {"min": 2, "max": 6},
-		"descrizione": "Pesca e spera: le mine eliminano, i disinneschi salvano. In 4 o 6 a squadre.",
-		"regole_brevi": "Al tuo turno gioca quante carte azione vuoi, poi pesca.\nSe peschi una mina e hai un disinnesco, la rimetti nel mazzo dove vuoi senza che gli altri vedano; se no sei eliminato.\nSbircia: guardi da solo le prime 3 carte. Salta: finisci il turno senza pescare. Mescola: rimescoli il mazzo.\nIn 4 o 6 si gioca a squadre a posti alterni; vince l'ultima squadra (o l'ultimo giocatore) in gioco.",
+		"nome_en": "Minefield", "nome": "Campo minato", "giocatori": {"min": 2, "max": 6},
+		"descrizione_en": "Draw and hope: mines knock you out, defusers save you. In teams with 4 or 6 players.", "descrizione": "Pesca e spera: le mine eliminano, i disinneschi salvano. In 4 o 6 a squadre.",
+		"regole_brevi_en": "On your turn play as many action cards as you like, then draw.\nIf you draw a mine and have a defuser, you put it back in the deck wherever you want without the others seeing; if not, you are out.\nPeek: look at the top 3 cards on your own. Skip: end your turn without drawing. Shuffle: shuffle the deck.\nWith 4 or 6 you play in teams, seated alternately; the last team (or the last player) still in wins.", "regole_brevi": "Al tuo turno gioca quante carte azione vuoi, poi pesca.\nSe peschi una mina e hai un disinnesco, la rimetti nel mazzo dove vuoi senza che gli altri vedano; se no sei eliminato.\nSbircia: guardi da solo le prime 3 carte. Salta: finisci il turno senza pescare. Mescola: rimescoli il mazzo.\nIn 4 o 6 si gioca a squadre a posti alterni; vince l'ultima squadra (o l'ultimo giocatore) in gioco.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -191,3 +191,46 @@ func determinizza(s: Dictionary, g: int, rng: RandomNumberGenerator) -> Dictiona
 
 func riepilogo(s: Dictionary, g: int) -> Array:
 	return [{"testo": "Carte nel mazzo", "valore": str(s.mazzo.size())}, {"testo": "Mine", "valore": str(s.mazzo.filter(func(c): return str(c.titolo) == "Mina").size())}]
+
+func inglese() -> Dictionary:
+	return {
+		"Campo minato": "Minefield",
+		"Disinnesco": "Defuser",
+		"Scorta": "Supplies",
+		"Mina": "Mine",
+		" Si gioca a squadre.": " You play in teams.",
+		"Rimetti la mina ": "Put the mine back ",
+		"in cima": "on top",
+		"in fondo": "at the bottom",
+		"come %dª carta": "as card number %d",
+		"Rimetti la mina in fondo": "Put the mine back at the bottom",
+		"Gioca %s": "Play %s",
+		"Pesca": "Draw",
+		"%s rimette la mina nel mazzo, di nascosto.": "%s puts the mine back in the deck, in secret.",
+		"%s pesca.": "%s draws.",
+		"%s pesca una mina e la disinnesca!": "%s draws a mine: defused!",
+		"%s pesca una mina: eliminato.": "%s draws a mine: eliminated.",
+		"%s sbircia le prime 3 carte.": "%s peeks at the top 3 cards.",
+		"%s mescola il mazzo.": "%s shuffles the deck.",
+		"%s salta la pesca.": "%s skips the draw.",
+		"Il mazzo è finito: vince chi è ancora in gioco.": "The deck has run out: whoever is still in wins.",
+		"Vince %s.": "Winner: %s.",
+		"la squadra di ": "the team of ",
+		" · squadra %s": " · team %s",
+		"Carte nel mazzo": "Cards in the deck",
+		"Mine": "Mines",
+		"Sbircia": "Peek",
+		"Salta": "Skip",
+		"Mescola": "Shuffle",
+		"Mazzo": "Deck",
+		"Solo tu vedi": "Only you can see",
+		"La tua mano": "Your hand",
+		"Nel mazzo ci sono %d mine.": "There are %d mines in the deck.",
+		"Nel mazzo ci sono %d mine. Si gioca a squadre.": "There are %d mines in the deck. You play in teams.",
+		"Rimetti la mina %s": "Put the mine back %s",
+		"la squadra di %s": "the team of %s",
+		"%d carte": "%d cards",
+		"%d carte · squadra %s": "%d cards · team %s",
+		"eliminato": "eliminated",
+		"nessuno": "nobody",
+	}

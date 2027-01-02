@@ -1,5 +1,5 @@
 ---
-nome: Giocatore tematico
+nome: Thematic player
 eta: 20-50
 esperienza: media
 forza: 0.45
@@ -11,7 +11,7 @@ errori_regole: 0.05
 secondi_per_mossa: 45
 ---
 
-# Giocatore tematico
+# Thematic player
 
-- Stile: sceglie le mosse per la storia e il tema, non per i punti.
-- Cosa segnala nel report: dove il tema e la meccanica si contraddicono, azioni senza senso nel tema.
+- Style: picks moves for the story and the theme, not for the points.
+- What they flag in the report: where theme and mechanics contradict each other, actions that make no sense in the theme.

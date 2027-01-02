@@ -4,14 +4,17 @@
     {
       "id": "bosco-animali",
       "nome": "Bosco degli animaletti",
+      "nome_en": "Woodland critters",
       "ondata": 1,
       "ambientazione": "Un bosco accogliente abitato da piccoli animali vestiti: villaggi tra le radici, stagioni, scambi.",
+      "ambientazione_en": "A cozy forest home to small animals in clothes: villages among the roots, seasons, trades.",
       "giochi": [
         "Everdell",
         "Root",
         "Wingspan"
       ],
       "atmosfera": "accogliente, fiabesca, tranquilla",
+      "atmosfera_en": "cozy, fairy-tale, quiet",
       "stile": "storybook watercolor illustration, fine ink outlines, warm soft colors, lightly textured paper",
       "palette": "moss green, warm ochre, berry red, cream",
       "ambiente": "a cozy forest clearing seen from above at a slight angle, a large flat tree stump in the center as the play surface, mossy roots, mushrooms, fallen leaves and tiny lanterns around the edges",
@@ -89,14 +92,17 @@
     {
       "id": "spazio",
       "nome": "Spazio profondo",
+      "nome_en": "Deep space",
       "ondata": 1,
       "ambientazione": "Galassie, pianeti da colonizzare, flotte, stazioni orbitali e razze aliene.",
+      "ambientazione_en": "Galaxies, planets to colonize, fleets, orbital stations and alien races.",
       "giochi": [
         "Gaia Project",
         "Cosmic Encounter",
         "Twilight Imperium"
       ],
       "atmosfera": "vasta, epica, misteriosa",
+      "atmosfera_en": "vast, epic, mysterious",
       "stile": "painted sci-fi concept art, crisp highlights, deep space glow, clean shapes",
       "palette": "deep navy, nebula teal, magenta glow, silver",
       "ambiente": "the command deck of a starship seen from above, a large dark holographic table in the center as the play surface, glowing control panels and a starfield window around the edges",
@@ -174,14 +180,17 @@
     {
       "id": "antico-egitto",
       "nome": "Antico Egitto",
+      "nome_en": "Ancient Egypt",
       "ondata": 1,
       "ambientazione": "Il Nilo, piramidi in costruzione, templi, faraoni e mercanti del deserto.",
+      "ambientazione_en": "The Nile, pyramids under construction, temples, pharaohs and desert merchants.",
       "giochi": [
         "Cleopatra and the Society of Architects",
         "Ra",
         "Kemet"
       ],
       "atmosfera": "solenne, dorata, sacra",
+      "atmosfera_en": "solemn, golden, sacred",
       "stile": "painted illustration inspired by ancient Egyptian wall art, flat profile figures, gold leaf accents, papyrus texture",
       "palette": "sand beige, lapis blue, turquoise, gold, terracotta",
       "ambiente": "the floor of a torch-lit temple hall seen from above, a large flat sandstone slab with carved borders in the center as the play surface, columns, papyrus scrolls and oil lamps around the edges",
@@ -259,14 +268,17 @@
     {
       "id": "vichinghi",
       "nome": "Vichinghi",
+      "nome_en": "Vikings",
       "ondata": 1,
       "ambientazione": "Fiordi, drakkar, villaggi di legno, razzie, commerci e saghe del Nord.",
+      "ambientazione_en": "Fjords, longships, wooden villages, raids, trade and sagas of the North.",
       "giochi": [
         "A Feast for Odin",
         "Raiders of the North Sea",
         "Blood Rage"
       ],
       "atmosfera": "fredda, avventurosa, rude",
+      "atmosfera_en": "cold, adventurous, rugged",
       "stile": "painted Nordic illustration, carved wood and knotwork details, cold light, rugged textures",
       "palette": "slate grey, icy blue, pine green, rust red, bone white",
       "ambiente": "the inside of a longhouse seen from above, a large flat wooden feast table in the center as the play surface, furs, shields on the walls, a fire pit and drinking horns around the edges",
@@ -344,14 +356,17 @@
     {
       "id": "lovecraft",
       "nome": "Orrore cosmico",
+      "nome_en": "Cosmic horror",
       "ondata": 1,
       "ambientazione": "Una cittadina del New England anni Venti, investigatori, culti, portali e creature indicibili.",
+      "ambientazione_en": "A New England town in the 1920s, investigators, cults, portals and unspeakable creatures.",
       "giochi": [
         "Arkham Horror LCG",
         "Eldritch Horror",
         "Mansions of Madness"
       ],
       "atmosfera": "cupa, inquietante, misteriosa",
+      "atmosfera_en": "dark, unsettling, mysterious",
       "stile": "dark painted 1920s illustration, heavy shadows, greenish eerie glow, aged paper grain",
       "palette": "sepia, bottle green, deep teal, dried blood red, candle yellow",
       "ambiente": "a cluttered occult study seen from above, a large flat old desk covered by a worn map as the play surface, candles, ancient books, a magnifying glass, a dark tentacle shadow creeping at one corner",
@@ -429,14 +444,17 @@
     {
       "id": "fantasy-avventura",
       "nome": "Fantasy e avventura",
+      "nome_en": "Fantasy and adventure",
       "ondata": 1,
       "ambientazione": "Eroi, dungeon, regni, draghi e mostri da sconfiggere.",
+      "ambientazione_en": "Heroes, dungeons, kingdoms, dragons and monsters to defeat.",
       "giochi": [
         "Gloomhaven",
         "Mage Knight",
         "War of the Ring"
       ],
       "atmosfera": "eroica, avventurosa, pericolosa",
+      "atmosfera_en": "heroic, adventurous, dangerous",
       "stile": "painted high fantasy illustration, rich saturated colors, dramatic lighting, detailed but readable",
       "palette": "royal blue, crimson, forest green, gold, stone grey",
       "ambiente": "a tavern war room seen from above, a large flat stone table in the center as the play surface, swords, a helmet, potions, a rolled map and candles around the edges",
@@ -514,14 +532,17 @@
     {
       "id": "astratto-mosaico",
       "nome": "Astratto: mosaici e vetrate",
+      "nome_en": "Abstract: mosaics and stained glass",
       "ondata": 1,
       "ambientazione": "Nessuna storia: piastrelle, vetrate, geometrie e colori puri, come un pavimento di cattedrale.",
+      "ambientazione_en": "No story: tiles, stained glass, geometry and pure colors, like a cathedral floor.",
       "giochi": [
         "Azul",
         "Sagrada",
         "Santorini"
       ],
       "atmosfera": "elegante, calma, luminosa",
+      "atmosfera_en": "elegant, calm, luminous",
       "stile": "clean geometric illustration, glazed ceramic and stained glass, crisp edges, soft studio light",
       "palette": "cobalt blue, amber, emerald, ruby red, white marble",
       "ambiente": "a marble cathedral floor seen from above, a large flat square of polished white marble in the center as the play surface, stained glass light falling in colored patches around the edges",
@@ -599,14 +620,17 @@
     {
       "id": "rinascimento",
       "nome": "Rinascimento",
+      "nome_en": "Renaissance",
       "ondata": 1,
       "ambientazione": "Città italiane del Quattrocento, famiglie di mercanti, botteghe d'artista, mecenati e cantieri.",
+      "ambientazione_en": "Italian cities of the 1400s, merchant families, artists' workshops, patrons and building sites.",
       "giochi": [
         "Lorenzo il Magnifico",
         "Florenza",
         "Medici"
       ],
       "atmosfera": "raffinata, ambiziosa, luminosa",
+      "atmosfera_en": "refined, ambitious, luminous",
       "stile": "Renaissance painting style, soft sfumato, warm daylight, fresco textures, elegant details",
       "palette": "terracotta, ochre, Florentine red, sage green, gold",
       "ambiente": "a merchant's study seen from above, a large flat walnut desk with a green velvet top in the center as the play surface, ledgers, quills, coins, a globe and architectural drawings around the edges",
@@ -684,14 +708,17 @@
     {
       "id": "natura-selvatica",
       "nome": "Natura selvatica",
+      "nome_en": "Wild nature",
       "ondata": 2,
       "ambientazione": "Habitat naturali, uccelli, animali e parchi: osservare, catalogare, conservare.",
+      "ambientazione_en": "Natural habitats, birds, animals and parks: observe, catalog, preserve.",
       "giochi": [
         "Wingspan",
         "Cascadia",
         "Parks"
       ],
       "atmosfera": "serena, curiosa, naturalistica",
+      "atmosfera_en": "serene, curious, naturalistic",
       "stile": "naturalist field guide illustration, delicate watercolor, accurate animals, white paper margins",
       "palette": "sage green, sky blue, warm brown, soft yellow",
       "ambiente": "a naturalist's field desk seen from above, a large flat notebook-like wooden board in the center as the play surface, binoculars, feathers, pressed leaves and a magnifier around the edges",
@@ -769,14 +796,17 @@
     {
       "id": "fattoria",
       "nome": "Fattoria e villaggio",
+      "nome_en": "Farm and village",
       "ondata": 2,
       "ambientazione": "Campi, animali, raccolti, recinti e una famiglia che cresce stagione dopo stagione.",
+      "ambientazione_en": "Fields, animals, harvests, pens and a family that grows season after season.",
       "giochi": [
         "Agricola",
         "Caverna",
         "Stardew Valley Board Game"
       ],
       "atmosfera": "laboriosa, rustica, rassicurante",
+      "atmosfera_en": "hard-working, rustic, reassuring",
       "stile": "rustic painted illustration, warm sunlight, simple readable shapes, wood and straw textures",
       "palette": "wheat yellow, barn red, grass green, brown",
       "ambiente": "a farmhouse kitchen seen from above, a large flat rustic wooden table in the center as the play surface, baskets of vegetables, a bread loaf, a lantern and a straw hat around the edges",
@@ -854,14 +884,17 @@
     {
       "id": "grecia-mitologia",
       "nome": "Grecia e mitologia",
+      "nome_en": "Greece and mythology",
       "ondata": 2,
       "ambientazione": "Isole dell'Egeo, dei dell'Olimpo, eroi, oracoli e mostri del mito.",
+      "ambientazione_en": "Aegean islands, gods of Olympus, heroes, oracles and monsters of myth.",
       "giochi": [
         "Santorini",
         "Cyclades",
         "Kemet"
       ],
       "atmosfera": "luminosa, epica, mitica",
+      "atmosfera_en": "bright, epic, mythical",
       "stile": "ancient Greek red-figure pottery style mixed with painted Aegean light, clean silhouettes",
       "palette": "Aegean blue, white, terracotta orange, black, olive green",
       "ambiente": "a sunlit marble terrace above the sea seen from above, a large flat marble slab with a meander border in the center as the play surface, columns, olive branches, amphorae and a lyre around the edges",
@@ -939,14 +972,17 @@
     {
       "id": "rivoluzione-industriale",
       "nome": "Rivoluzione industriale",
+      "nome_en": "Industrial revolution",
       "ondata": 2,
       "ambientazione": "Ferrovie, canali, fabbriche, carbone ed energia nell'Ottocento.",
+      "ambientazione_en": "Railways, canals, factories, coal and power in the 1800s.",
       "giochi": [
         "Brass: Birmingham",
         "Power Grid",
         "Age of Steam"
       ],
       "atmosfera": "fumosa, operosa, ambiziosa",
+      "atmosfera_en": "smoky, busy, ambitious",
       "stile": "Victorian engraving mixed with muted oil painting, soot and brick textures, warm gaslight",
       "palette": "brick red, coal black, brass, smoky grey, canal green",
       "ambiente": "an engineer's office seen from above, a large flat drafting table with a map in the center as the play surface, brass instruments, a steam engine model, ledgers and coal dust around the edges",
@@ -1024,13 +1060,16 @@
     {
       "id": "dieselpunk",
       "nome": "Dieselpunk",
+      "nome_en": "Dieselpunk",
       "ondata": 2,
       "ambientazione": "Un'Europa alternativa degli anni Venti: campagne, mech giganti, fazioni rivali.",
+      "ambientazione_en": "An alternate 1920s Europe: countryside, giant mechs, rival factions.",
       "giochi": [
         "Scythe",
         "Iron Harvest"
       ],
       "atmosfera": "malinconica, tesa, rurale",
+      "atmosfera_en": "melancholic, tense, rural",
       "stile": "painterly alternative history art, giant rusty walking machines in peaceful farmland, soft atmospheric light",
       "palette": "muted olive, rust orange, steel grey, wheat gold, faded red",
       "ambiente": "a workshop table seen from above, a large flat steel and wood workbench in the center as the play surface, wrenches, oil cans, mech blueprints and a lantern around the edges",
@@ -1108,14 +1147,17 @@
     {
       "id": "guerra-fredda",
       "nome": "Guerra fredda e spionaggio",
+      "nome_en": "Cold War and espionage",
       "ondata": 2,
       "ambientazione": "Due blocchi, influenza nel mondo, spie, crisi e diplomazia segreta.",
+      "ambientazione_en": "Two blocs, influence around the world, spies, crises and secret diplomacy.",
       "giochi": [
         "Twilight Struggle",
         "Codenames",
         "Coup"
       ],
       "atmosfera": "tesa, segreta, strategica",
+      "atmosfera_en": "tense, secretive, strategic",
       "stile": "1960s spy poster illustration, bold flat shapes, halftone texture, strong shadows",
       "palette": "steel blue, crimson, cream paper, black, khaki",
       "ambiente": "a secret situation room seen from above, a large flat world map table under a lamp in the center as the play surface, red telephones, classified folders, a typewriter and coffee cups around the edges",
@@ -1193,14 +1235,17 @@
     {
       "id": "cyberpunk",
       "nome": "Cyberpunk",
+      "nome_en": "Cyberpunk",
       "ondata": 2,
       "ambientazione": "Megalopoli al neon, corporazioni, hacker, impianti e reti da violare.",
+      "ambientazione_en": "Neon megacities, corporations, hackers, implants and networks to breach.",
       "giochi": [
         "Android: Netrunner",
         "Neuroshima Hex",
         "The Shadow"
       ],
       "atmosfera": "notturna, elettrica, ribelle",
+      "atmosfera_en": "nocturnal, electric, rebellious",
       "stile": "neon cyberpunk digital painting, rain reflections, high contrast, glowing edges",
       "palette": "neon magenta, electric cyan, black, acid yellow",
       "ambiente": "a hacker's den seen from above, a large flat dark desk with a glowing grid surface in the center as the play surface, cables, monitors, energy drink cans and neon light from a rainy window around the edges",
@@ -1278,14 +1323,17 @@
     {
       "id": "pirati",
       "nome": "Pirati e mari",
+      "nome_en": "Pirates and seas",
       "ondata": 2,
       "ambientazione": "Isole tropicali, galeoni, tesori sepolti, porti e battaglie navali.",
+      "ambientazione_en": "Tropical islands, galleons, buried treasure, ports and naval battles.",
       "giochi": [
         "Twin Sails",
         "Jamaica",
         "Libertalia"
       ],
       "atmosfera": "avventurosa, solare, spavalda",
+      "atmosfera_en": "adventurous, sunny, swaggering",
       "stile": "colorful adventure illustration, painted ocean light, bold shapes, weathered wood textures",
       "palette": "turquoise sea, sand, mahogany brown, sail white, gold",
       "ambiente": "a captain's cabin seen from above, a large flat wooden chart table with a sea map in the center as the play surface, a compass, a spyglass, a lantern, coins and a parrot feather around the edges",
@@ -1363,14 +1411,17 @@
     {
       "id": "corse-epoca",
       "nome": "Corse d'epoca",
+      "nome_en": "Vintage racing",
       "ondata": 3,
       "ambientazione": "Gran premi degli anni Cinquanta e Sessanta: auto a ruote scoperte, box, tribune, sole e velocità.",
+      "ambientazione_en": "Grand prix of the 1950s and 1960s: open-wheel cars, pits, grandstands, sun and speed.",
       "giochi": [
         "Heat: Pedal to the Metal",
         "Flamme Rouge",
         "Formula D"
       ],
       "atmosfera": "veloce, solare, nostalgica",
+      "atmosfera_en": "fast, sunny, nostalgic",
       "stile": "vintage 1960s motorsport poster illustration, bold flat colors, halftone texture, clean shapes",
       "palette": "racing red, track grey, sun yellow, sky blue, poster ivory",
       "ambiente": "a vintage race team pit garage seen from above, a large flat workbench with a checkered cloth in the center as the play surface, tyres, fuel cans, helmets, stopwatches and goggles around the edges",
@@ -1448,14 +1499,17 @@
     {
       "id": "western",
       "nome": "Western",
+      "nome_en": "Western",
       "ondata": 3,
       "ambientazione": "Frontiera americana dell'Ottocento: praterie, mandrie, ferrovie, saloon e stazioni di posta.",
+      "ambientazione_en": "The American frontier of the 1800s: prairies, herds, railroads, saloons and stagecoach stops.",
       "giochi": [
         "Great Western Trail",
         "Colt Express",
         "Flash Point"
       ],
       "atmosfera": "polverosa, avventurosa, ruvida",
+      "atmosfera_en": "dusty, adventurous, rough",
       "stile": "painted western illustration, warm sunset light, dusty textures, bold silhouettes",
       "palette": "desert orange, saddle brown, sky turquoise, sage green, bone white",
       "ambiente": "a ranch office table seen from above, a large flat wooden table with a cowhide in the center as the play surface, a cowboy hat, lasso, lantern, train ticket stubs and spurs around the edges",
@@ -1533,14 +1587,17 @@
     {
       "id": "deserto",
       "nome": "Deserto e dune",
+      "nome_en": "Desert and dunes",
       "ondata": 3,
       "ambientazione": "Un pianeta o un regno di dune: spezie, carovane, fortezze nella sabbia e fazioni rivali.",
+      "ambientazione_en": "A planet or kingdom of dunes: spice, caravans, fortresses in the sand and rival factions.",
       "giochi": [
         "Dune: Imperium",
         "Dune",
         "Sands of Time"
       ],
       "atmosfera": "arida, solenne, politica",
+      "atmosfera_en": "arid, solemn, political",
       "stile": "epic desert sci-fi painting, hazy golden light, monumental shapes, fine sand textures",
       "palette": "dune ochre, burnt orange, deep indigo shadow, spice cinnamon, pale gold",
       "ambiente": "a war council room carved in sandstone seen from above, a large flat stone table in the center as the play surface, maps, a brass astrolabe, water flasks and folded cloaks around the edges",
@@ -1618,14 +1675,17 @@
     {
       "id": "medioevo-rurale",
       "nome": "Medioevo rurale",
+      "nome_en": "Rural Middle Ages",
       "ondata": 4,
       "ambientazione": "Campagna europea del Medioevo: campi, monasteri, strade di terra, città murate.",
+      "ambientazione_en": "The European countryside of the Middle Ages: fields, monasteries, dirt roads, walled towns.",
       "giochi": [
         "Carcassonne",
         "Kingdomino",
         "Village"
       ],
       "atmosfera": "serena, laboriosa, pastorale",
+      "atmosfera_en": "serene, hard-working, pastoral",
       "stile": "gentle illustrated medieval countryside, soft watercolor and ink, warm daylight",
       "palette": "wheat gold, meadow green, stone grey, roof terracotta, sky blue",
       "ambiente": "a farmhouse table seen from above, a large flat wooden table with a plain linen cloth in the center as the play surface, a loaf of bread, a wax seal, a quill, a small bag of grain and a candle around the edges",
@@ -1703,14 +1763,17 @@
     {
       "id": "giungla",
       "nome": "Giungla d'esplorazione",
+      "nome_en": "Jungle exploration",
       "ondata": 4,
       "ambientazione": "Spedizioni in una giungla tropicale piena di rovine perdute, fiumi e templi coperti di liane.",
+      "ambientazione_en": "Expeditions into a tropical jungle full of lost ruins, rivers and vine-covered temples.",
       "giochi": [
         "Lost Ruins of Arnak",
         "The Quest for El Dorado",
         "Jungle Speed"
       ],
       "atmosfera": "umida, avventurosa, misteriosa",
+      "atmosfera_en": "humid, adventurous, mysterious",
       "stile": "adventure illustration, lush tropical foliage, warm god rays, painterly detail",
       "palette": "jungle green, mossy stone grey, river teal, sunset orange, explorer khaki",
       "ambiente": "an explorer camp table seen from above, a large flat canvas map table with a plain worn canvas in the center as the play surface, a compass, a machete, a pith helmet, rolled maps, a lantern and jungle leaves around the edges",
@@ -1788,14 +1851,17 @@
     {
       "id": "crisi-moderna",
       "nome": "Crisi globale moderna",
+      "nome_en": "Modern global crisis",
       "ondata": 4,
       "ambientazione": "Il mondo di oggi in emergenza: centri di controllo, mappe con le allerte, squadre di specialisti.",
+      "ambientazione_en": "Today's world in an emergency: control centers, maps with alerts, teams of specialists.",
       "giochi": [
         "Pandemic",
         "Flash Point",
         "Daybreak"
       ],
       "atmosfera": "urgente, tecnica, corale",
+      "atmosfera_en": "urgent, technical, collective",
       "stile": "clean modern editorial illustration, cool screens glow, crisp flat shapes",
       "palette": "alert red, control room navy, screen cyan, clinical white, warning amber",
       "ambiente": "an emergency operations desk seen from above, a large flat dark desk with a plain matte surface in the center as the play surface, a headset, tablets with blank glowing screens, coffee cups, id lanyards and sticky notes without writing around the edges",
@@ -1873,14 +1939,17 @@
     {
       "id": "giallo-classico",
       "nome": "Giallo classico",
+      "nome_en": "Classic whodunit",
       "ondata": 4,
       "ambientazione": "Un delitto in una villa di campagna anni Trenta: biblioteche, serre, sale da biliardo, maggiordomi.",
+      "ambientazione_en": "A murder in a 1930s country house: libraries, conservatories, billiard rooms, butlers.",
       "giochi": [
         "Cluedo",
         "Mysterium",
         "Sherlock Holmes Consulting Detective"
       ],
       "atmosfera": "elegante, sospettosa, ironica",
+      "atmosfera_en": "elegant, suspicious, witty",
       "stile": "classic 1930s mystery illustration, art deco details, warm lamp light and deep shadows",
       "palette": "burgundy, billiard green, walnut brown, brass gold, ivory",
       "ambiente": "a detective desk in a country mansion library seen from above, a large flat walnut desk with a plain green leather blotter in the center as the play surface, a magnifying glass, a candlestick, a pipe, an envelope with a wax seal and a desk lamp around the edges",
@@ -1958,14 +2027,17 @@
     {
       "id": "seconda-guerra",
       "nome": "Seconda guerra mondiale",
+      "nome_en": "World War II",
       "ondata": 4,
       "ambientazione": "Campagne europee degli anni Quaranta viste come in una stampa d'archivio: siepi, villaggi di pietra, spiagge, ponti.",
+      "ambientazione_en": "European campaigns of the 1940s seen like an archive print: hedgerows, stone villages, beaches, bridges.",
       "giochi": [
         "Memoir '44",
         "Undaunted",
         "Commands & Colors"
       ],
       "atmosfera": "storica, sobria, non cruenta",
+      "atmosfera_en": "historical, sober, not gory",
       "stile": "realistic 1940s period illustration, archival print look, muted grain",
       "palette": "olive green, field grey, sand, hedgerow green, sepia",
       "ambiente": "a field headquarters table seen from above, a large flat wooden map table with a plain faded canvas in the center as the play surface, binoculars, a field radio, a compass, folded blank maps and a tin mug around the edges, no insignia, no flags",
@@ -2043,14 +2115,17 @@
     {
       "id": "fumetto-comico",
       "nome": "Fumetto comico",
+      "nome_en": "Funny comics",
       "ondata": 4,
       "ambientazione": "Il mondo assurdo dei fumetti web: animali buffi, esplosioni comiche, situazioni senza senso.",
+      "ambientazione_en": "The absurd world of webcomics: silly animals, comic explosions, nonsense situations.",
       "giochi": [
         "Exploding Kittens",
         "Munchkin",
         "Happy Salmon"
       ],
       "atmosfera": "comica, assurda, chiassosa",
+      "atmosfera_en": "funny, absurd, loud",
       "stile": "web comic marker drawing, thick wobbly black lines, flat bright colors",
       "palette": "paper white, marker black, bomb red, lime green, sunny yellow, sky blue",
       "ambiente": "a messy desk seen from above, a large flat white desk with a plain sheet of paper in the center as the play surface, markers, a coffee mug, crumpled paper balls, a rubber duck and a toy cat around the edges, all drawn in thick marker lines",
@@ -2128,14 +2203,17 @@
     {
       "id": "pastello-carino",
       "nome": "Pastello carino",
+      "nome_en": "Cute pastel",
       "ondata": 4,
       "ambientazione": "Un mondo di creature tenere e colori caramella, con un filo di umorismo nero.",
+      "ambientazione_en": "A world of cute creatures and candy colors, with a touch of dark humor.",
       "giochi": [
         "Unstable Unicorns",
         "Here to Slay",
         "Sushi Go!"
       ],
       "atmosfera": "dolce, buffa, un po' cattiva",
+      "atmosfera_en": "sweet, funny, a bit mean",
       "stile": "cute vector cartoon, soft rounded outlines, pastel candy colors",
       "palette": "cotton candy pink, lilac, mint, peach, baby blue, plum outline",
       "ambiente": "a pastel playroom table seen from above, a large flat white table with a plain pastel pink mat in the center as the play surface, candies, a rainbow plush toy, glitter stars, a cupcake and a tiny crown around the edges",
@@ -2213,14 +2291,17 @@
     {
       "id": "noir-casino",
       "nome": "Noir e casinò",
+      "nome_en": "Noir and casino",
       "ondata": 4,
       "ambientazione": "Banditi eleganti, tavoli da poker, caveaux e luci basse da film di rapine.",
+      "ambientazione_en": "Elegant crooks, poker tables, vaults and the low lights of heist movies.",
       "giochi": [
         "The Gang",
         "Cash 'n Guns",
         "Coup"
       ],
       "atmosfera": "silenziosa, tesa, elegante",
+      "atmosfera_en": "silent, tense, elegant",
       "stile": "noir heist movie illustration, dramatic low light, strong shadows, gold highlights",
       "palette": "felt green, noir black, gold, smoke grey, chip red",
       "ambiente": "a poker table in a dark backroom seen from above, a large flat table with plain green felt in the center as the play surface, poker chips, a whisky glass, a fedora, a vault key and a cigar in an ashtray around the edges, warm light from a hanging lamp",
@@ -2298,14 +2379,17 @@
     {
       "id": "onirico",
       "nome": "Onirico",
+      "nome_en": "Dreamlike",
       "ondata": 4,
       "ambientazione": "Scene di sogno dal significato aperto: oggetti fuori scala, cieli impossibili, fiabe surreali.",
+      "ambientazione_en": "Dream scenes with open meaning: oversized objects, impossible skies, surreal fairy tales.",
       "giochi": [
         "Dixit",
         "Mysterium",
         "Stella"
       ],
       "atmosfera": "sognante, poetica, ambigua",
+      "atmosfera_en": "dreamy, poetic, ambiguous",
       "stile": "dreamlike surreal hand-painted illustration, soft brushwork, gentle glow",
       "palette": "warm peach, lavender, soft turquoise, honey gold, evening blue",
       "ambiente": "a storyteller table at dusk seen from above, a large flat table with a plain soft blue velvet cloth in the center as the play surface, a paper moon, a feather quill, a small hourglass, scattered stars of paper, a sleeping cat and a candle around the edges",

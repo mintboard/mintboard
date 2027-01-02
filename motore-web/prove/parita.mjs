@@ -1,7 +1,7 @@
 // Stesso seme, stesse mosse: i giochi a dati devono fare la stessa identica partita su Godot e sul motore web.
 //   node motore-web/prove/parita.mjs [percorso di Godot] [partite per gioco]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import readline from 'node:readline'; import assert from 'node:assert'; import { spawnSync } from 'node:child_process';
-import { Caso } from '../caso.mjs'; import { creaRegole, scegliMotore, controllaCarte, sistemaCarte, controllaCaselle, sistemaCaselle } from '../motore.mjs'; import { guidePer } from '../guide.mjs'; import { racconta } from '../racconto.mjs';
+import { Caso } from '../caso.mjs'; import { creaRegole, scegliMotore, controllaCarte, sistemaCarte, controllaCaselle, sistemaCaselle } from '../motore.mjs'; import { guidePer } from '../guide.mjs'; import { racconta, registra } from '../racconto.mjs';
 
 const qui = import.meta.dirname, radice = path.join(qui, '..', '..'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'parita-'));
 process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -50,7 +50,8 @@ for (const [g, a] of Object.entries(aspetti)) if (a.partita.tipo === 'carte') as
 // senza dirlo, le voci nuove si rifiutano: chi non sa raccontarle non le accetta per sbaglio
 for (const g of Object.keys(aspetti)) if (aspetti[g].partita.tipo === 'carte') assert.strictEqual(controllaCarte(aspetti[g].partita).length === 0, ['maree', 'erbario'].includes(g), g);
 // e si racconta per intero, in tutte e tre le lingue
-for (const [g, a] of Object.entries(aspetti)) if (a.partita.tipo === 'carte') for (const lingua of ['it', 'en', 'de']) for (const x of Object.values(racconta(a.partita, lingua)).flat()) assert(x && !/undefined|null|\[object|NaN/.test(x) && !x.endsWith(': '), `${g}: ${x}`);
+const LINGUE = ['it', 'en'];
+for (const [g, a] of Object.entries(aspetti)) if (a.partita.tipo === 'carte') for (const lingua of LINGUE) for (const x of Object.values(racconta(a.partita, lingua)).flat()) assert(x && !/undefined|null|\[object|NaN/.test(x) && !x.endsWith(': '), `${g}: ${x}`);
 const rifiuta = (g, cambia, atteso) => { const p = structuredClone(aspetti[g].partita); cambia(p); const e = controllaCarte(p, true); assert(e.some((x) => x.includes(atteso)), `${g}: ${e}`); };
 rifiuta('venti', (p) => { p.prese.coppie = true; }, '«coppie» non esiste');
 rifiuta('ombre', (p) => { p.giocatori = [2, 3]; }, 'non si dividono in parti uguali');

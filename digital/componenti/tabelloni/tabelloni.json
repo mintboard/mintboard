@@ -4,6 +4,7 @@
     {
       "id": "aia-dei-quattordici-raccolti",
       "nome": "Aia dei Quattordici Raccolti",
+      "nome_en": "Farmyard of the Fourteen Harvests",
       "ispirato_a": [
         "Agricola"
       ],
@@ -68,6 +69,7 @@
         }
       ],
       "giocatori": "1-4; estensione diversa per 1-2, 3 e 4 giocatori",
+      "giocatori_en": "1-4; different extension for 1-2, 3 and 4 players",
       "tema_consigliato": "fattoria",
       "prompt_base": "Seventeenth-century countryside drawn with soft colored pencils, a patchwork of meadows, a small forest, a clay pit, a reed bank by a pond, a fishing spot, a village market with sheep and pigs, wooden fences, pale sky, earthy greens and ochres, naive rural style; empty background only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -94,6 +96,7 @@
     {
       "id": "riserva-del-consorzio",
       "nome": "La Riserva del Consorzio",
+      "nome_en": "The Consortium Reserve",
       "ispirato_a": [
         "Ark Nova"
       ],
@@ -208,6 +211,7 @@
         }
       ],
       "giocatori": "1-4; in 2 si coprono 3 donazioni e un livello per progetto base; progetti sopra 2/3/4 posti",
+      "giocatori_en": "1-4; with 2, cover 3 donations and one level per base project; projects at 2/3/4 slots",
       "tema_consigliato": "natura-selvatica",
       "prompt_base": "Illustrated background for a wildlife conservation board game: two side-by-side panels, a sunny modern nature park seen from above with green lawns, sandy paths, ponds, wooden fences and leafy trees, soft daylight, clean flat painted style with gentle textures, calm sandy and green palette with soft rose accents; empty background only, no spaces, no numbers, no text, no tracks, no icons, no animals in the foreground",
       "manca": [
@@ -235,6 +239,7 @@
     {
       "id": "valle-delle-fornaci",
       "nome": "La Valle delle Fornaci",
+      "nome_en": "The Valley of Furnaces",
       "ispirato_a": [
         "Brass: Birmingham"
       ],
@@ -328,6 +333,7 @@
         }
       ],
       "giocatori": "2-4; a 2 e 3 meno mercanti attivi; 10/9/8 giri per epoca",
+      "giocatori_en": "2-4; fewer active merchants with 2 and 3; 10/9/8 rounds per era",
       "tema_consigliato": "rivoluzione-industriale",
       "prompt_base": "Illustrated background for an industrial-era strategy board game: an invented hilly countryside valley seen from above, brick-red and soot-brown tones, winding canals and rivers, smoky skies at the edges, copper and sepia palette, realistic painterly style, warm gas-lamp glow. No towns, no buildings placed as spaces, no routes, no rails, no spaces, no numbers, no text, no labels, no tracks, no markets.",
       "manca": [
@@ -354,6 +360,7 @@
     {
       "id": "mercati-della-valle",
       "nome": "Mercati della valle",
+      "nome_en": "Markets of the Valley",
       "ispirato_a": [
         "The Castles of Burgundy"
       ],
@@ -443,6 +450,7 @@
         }
       ],
       "giocatori": "2-4; posti nei depositi 2/3/4, deposito centrale 4/6/8",
+      "giocatori_en": "2-4; depot slots 2/3/4, central depot 4/6/8",
       "tema_consigliato": "rinascimento",
       "prompt_base": "Flat pastel illustration of a medieval French river valley seen from above, vineyards in neat rows, green pastures, a winding blue river, small stone villages, monasteries and castles on low hills, clear light colors, simple readable shapes, gentle sunny mood, empty open meadow areas, no circles, no spaces, no numbers, no text, no tracks, no icons",
       "manca": [
@@ -469,6 +477,7 @@
     {
       "id": "isola-dei-raccolti",
       "nome": "L'Isola dei Raccolti",
+      "nome_en": "Harvest Island",
       "ispirato_a": [
         "Catan"
       ],
@@ -517,6 +526,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "3-4; 5-6 con esagoni in più",
+      "giocatori_en": "3-4; 5-6 with extra hexes",
       "tema_consigliato": "fattoria",
       "prompt_base": "Illustrated background for a hex-tile settlement board game: a calm turquoise ocean with gentle waves and foam, seen from above, sandy shallows fading toward an empty centre, a few distant seabirds and small sailing boats at the edges, warm storybook painting style. No island, no hexagons, no tiles, no harbours, no spaces, no numbers, no text, no tracks.",
       "manca": [
@@ -542,6 +552,7 @@
     {
       "id": "rotte-del-mare-di-mezzo",
       "nome": "Le Rotte del Mare di Mezzo",
+      "nome_en": "Routes of the Middle Sea",
       "ispirato_a": [
         "Concordia"
       ],
@@ -618,6 +629,7 @@
         }
       ],
       "giocatori": "faccia grande 3-5, faccia piccola 2-4",
+      "giocatori_en": "large side 3-5, small side 2-4",
       "tema_consigliato": "grecia-mitologia",
       "prompt_base": "Illustrated background for a classical trade board game: an invented inland sea surrounded by coastlines and islands, drawn as an antique parchment map, sand and ochre land, pale teal water, faint hills and rivers, subtle stains and fine engraved hatching, elegant but empty. No cities, no roads, no sea routes, no province borders, no spaces, no numbers, no text, no labels, no tracks, no compass rose with letters.",
       "manca": [
@@ -643,6 +655,7 @@
     {
       "id": "trono-delle-sabbie",
       "nome": "Trono delle Sabbie",
+      "nome_en": "Throne of the Sands",
       "ispirato_a": [
         "Dune: Imperium"
       ],
@@ -745,6 +758,7 @@
         }
       ],
       "giocatori": "1-4; tabellone uguale, rivale automatico in 1-2, terzo premio in 4",
+      "giocatori_en": "1-4; same board, automated rival with 1-2, third reward with 4",
       "tema_consigliato": "deserto",
       "prompt_base": "Epic painted desert planet seen from orbit and ground, endless dunes in ochre and burnt orange, a fortified sandstone city on a rocky ridge, wide sand basins, a dark circular arena-like plain in the center, four tall ornate heraldic panels on the left in gold, deep blue, violet and sand tones, harsh sunlight, serious science-fiction mood; empty background only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -773,6 +787,7 @@
     {
       "id": "radura-della-grande-quercia",
       "nome": "Radura della Grande Quercia",
+      "nome_en": "Clearing of the Great Oak",
       "ispirato_a": [
         "Everdell"
       ],
@@ -844,6 +859,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "1-4; foreste 3 con 2 giocatori, 4 con 3-4",
+      "giocatori_en": "1-4; 3 forests with 2 players, 4 with 3-4",
       "tema_consigliato": "bosco-animali",
       "prompt_base": "Storybook painted woodland valley seen from above, a winding blue river across the lower half with pebbly banks, grassy clearings in the forest, a flowery meadow at the bottom, a mountain path rising on the right, a huge ancient tree stump at the top center, warm autumn light, rich detailed fairy-tale illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -870,6 +886,7 @@
     {
       "id": "pista-della-mandria",
       "nome": "La pista della mandria",
+      "nome_en": "The Cattle Trail",
       "ispirato_a": [
         "Great Western Trail"
       ],
@@ -971,6 +988,7 @@
         }
       ],
       "giocatori": "1-4; mercato del lavoro 3/5/7 tessere, mercato del bestiame 7/10/13, tasse diverse",
+      "giocatori_en": "1-4; job market 3/5/7 tiles, cattle market 7/10/13, different taxes",
       "tema_consigliato": "western",
       "prompt_base": "Painted top-down view of a wide nineteenth century frontier landscape, golden prairie grass, a winding dusty cattle trail, shallow rivers, red rock canyons and mesas, a long steam railway line crossing the plains toward a small wooden town with corrals, warm dry afternoon light, detailed but calm, no spaces, no numbers, no text, no tracks drawn as game tracks, no icons, no people",
       "manca": [
@@ -999,6 +1017,7 @@
     {
       "id": "isola-delle-rovine-velate",
       "nome": "Isola delle Rovine Velate",
+      "nome_en": "Island of the Veiled Ruins",
       "ispirato_a": [
         "Lost Ruins of Arnak"
       ],
@@ -1077,6 +1096,7 @@
         }
       ],
       "giocatori": "1-4; posti dei campi base coperti in 2 (tutti e 5 i doppi) e in 3 (3 a caso)",
+      "giocatori_en": "1-4; base camp slots covered with 2 (all 5 doubles) and with 3 (3 at random)",
       "tema_consigliato": "fantasy-avventura",
       "prompt_base": "Lush painted tropical island seen from above, a sandy beach with explorer tents at the bottom, dense green jungle with vine-covered stone ruins in the middle, misty mountains and a hidden ancient temple at the top, a weathered stone stairway climbing along the right side, 1930s adventure mood, jungle greens, grey stone and antique gold; empty background only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -1105,6 +1125,7 @@
     {
       "id": "sentiero-delle-meraviglie",
       "nome": "Il Sentiero delle Meraviglie",
+      "nome_en": "The Path of Wonders",
       "ispirato_a": [
         "Magical Athlete"
       ],
@@ -1173,6 +1194,7 @@
       "lunghezza_pista": 30,
       "due_facce": true,
       "giocatori": "2-6 (non verificato sul regolamento); il tabellone non cambia",
+      "giocatori_en": "2-6 (not checked against the rulebook); the board does not change",
       "tema_consigliato": "fantasy-avventura",
       "prompt_base": "Illustrated background for a whimsical fantasy racing game: a winding dirt trail through bright meadows, mossy boulders, mushrooms, crooked trees and a looping hill, sunny day, saturated cartoon colors with bold clean outlines, playful and energetic; empty landscape only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -1199,6 +1221,7 @@
     {
       "id": "rete-allerta-globale",
       "nome": "Rete d'Allerta Globale",
+      "nome_en": "Global Alert Network",
       "ispirato_a": [
         "Pandemic"
       ],
@@ -1267,6 +1290,7 @@
         }
       ],
       "giocatori": "2-4; cambia solo la mano iniziale (4/3/2) e le epidemie per difficoltà (4/5/6)",
+      "giocatori_en": "2-4; only the starting hand changes (4/3/2), and epidemics by difficulty (4/5/6)",
       "tema_consigliato": "guerra-fredda",
       "prompt_base": "Illustrated background for a cooperative crisis board game: a stylised world map of an invented planet with imaginary continents, dark navy ocean, continents in slightly lighter cold blue, faint latitude and longitude grid, soft glow like a command-room screen, clean technical look. No cities, no dots, no connection lines, no spaces, no numbers, no text, no labels, no tracks, no icons.",
       "manca": [
@@ -1291,6 +1315,7 @@
     {
       "id": "sentiero-delle-stagioni",
       "nome": "Sentiero delle quattro stagioni",
+      "nome_en": "Trail of the Four Seasons",
       "ispirato_a": [
         "Parks"
       ],
@@ -1388,6 +1413,7 @@
         }
       ],
       "giocatori": "1-5; 6-9 tappe (7-10 a 4-5 giocatori), quarto posto attrezzatura a 4-5",
+      "giocatori_en": "1-5; 6-9 stops (7-10 with 4-5 players), fourth gear slot with 4-5",
       "tema_consigliato": "natura-selvatica",
       "prompt_base": "Vintage screen-printed travel poster style panorama of a wild national landscape, layered mountain ridges, pine forest, a quiet valley, a lake and a distant waterfall, warm sunset sky in orange, teal and cream, flat color fields with subtle paper grain, calm adventurous mood, wide horizontal composition, no spaces, no numbers, no text, no tracks, no icons, no people",
       "manca": [
@@ -1415,6 +1441,7 @@
     {
       "id": "isola-che-rinasce",
       "nome": "L'isola che rinasce",
+      "nome_en": "The Island Reborn",
       "ispirato_a": [
         "Rebirth"
       ],
@@ -1522,6 +1549,7 @@
         }
       ],
       "giocatori": "2-4; 36/27 tessere a testa a 4/3, blocchi sugli spazi gialli a 2; faccia avanzata con gruppi da 4",
+      "giocatori_en": "2-4; 36/27 tiles each with 4/3, blocks on the yellow spaces with 2; advanced side with groups of 4",
       "tema_consigliato": "natura-selvatica",
       "prompt_base": "Illustrated top-down map of a green northern island coming back to life, rugged coastline, deep blue sea and lochs, rolling green hills, small wind turbines and orchards, old stone castle ruins and a few cathedrals seen from above, soft hopeful morning light, painterly but clean, no hexagons, no spaces, no numbers, no text, no tracks, no icons",
       "manca": [
@@ -1550,6 +1578,7 @@
     {
       "id": "radure-del-sottobosco",
       "nome": "Radure del sottobosco",
+      "nome_en": "Undergrowth Clearings",
       "ispirato_a": [
         "Root"
       ],
@@ -1622,6 +1651,7 @@
         }
       ],
       "giocatori": "2-4 (6 con espansioni); il tabellone non cambia, cambiano le fazioni; faccia inverno con semi casuali",
+      "giocatori_en": "2-4 (6 with expansions); the board does not change, the factions do; winter side with random suits",
       "tema_consigliato": "bosco-animali",
       "prompt_base": "Top-down illustrated woodland seen from above, flat vector style with rounded tree crowns drawn as soft circles, warm autumn oranges, ochres and greens, twelve empty round dirt clearings scattered across the forest, a winding light-blue river, faint dotted footpaths between clearings, cozy storybook mood, no spaces, no numbers, no text, no tracks, no icons, no characters",
       "manca": [
@@ -1648,6 +1678,7 @@
     {
       "id": "campagna-delle-macchine",
       "nome": "Campagna delle macchine",
+      "nome_en": "Land of Machines",
       "ispirato_a": [
         "Scythe"
       ],
@@ -1746,6 +1777,7 @@
         }
       ],
       "giocatori": "1-5 (7 con espansione); il tabellone non cambia, le basi vuote restano libere",
+      "giocatori_en": "1-5 (7 with expansion); the board does not change, empty bases stay free",
       "tema_consigliato": "dieselpunk",
       "prompt_base": "Oil painting of a rural Eastern European countryside in the 1920s seen from above at a slight angle, rolling farm fields, snowy tundra, dark pine forests, rocky mountains, grey lakes and small villages, a large rusty industrial complex in the center, misty grey sky light, muted earthy palette, melancholic mood, no hexagons, no spaces, no numbers, no text, no tracks, no icons, no robots",
       "manca": [
@@ -1773,6 +1805,7 @@
     {
       "id": "linee-del-nuovo-continente",
       "nome": "Linee del Nuovo Continente",
+      "nome_en": "Lines of the New Continent",
       "ispirato_a": [
         "Ticket to Ride"
       ],
@@ -1828,6 +1861,7 @@
         }
       ],
       "giocatori": "2-5; a 2-3 le tratte doppie hanno un solo posto",
+      "giocatori_en": "2-5; with 2-3, double routes have only one slot",
       "tema_consigliato": "rivoluzione-industriale",
       "prompt_base": "Illustrated background for a railway board game: an invented continent seen from above as a vintage early-1900s wall map, soft beige and sage-green land, pale blue sea and lakes, faint mountain ranges and rivers, subtle paper texture and gentle vignette. No cities, no routes, no rail lines, no spaces, no numbers, no text, no labels, no tracks, no borders drawn as game elements.",
       "manca": [],
@@ -1849,6 +1883,7 @@
     {
       "id": "colline-delle-botti",
       "nome": "Colline delle Botti",
+      "nome_en": "Barrel Hills",
       "ispirato_a": [
         "Viticulture"
       ],
@@ -1922,6 +1957,7 @@
         }
       ],
       "giocatori": "1-6; spazi per azione: 1 con 1-2 giocatori, 2 con 3-4, 3 con 5-6",
+      "giocatori_en": "1-6; slots per action: 1 with 1-2 players, 2 with 3-4, 3 with 5-6",
       "tema_consigliato": "rinascimento",
       "prompt_base": "Soft painted Tuscan countryside at golden hour, rolling hills covered with vine rows, a stone farmhouse and wine cellar, a wooden cart, the upper half bathed in warm summer yellow light and the lower half in cool blue winter tones with light frost, cream paper texture, gentle warm illustration; empty background only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -1949,6 +1985,7 @@
     {
       "id": "ferrovie-della-costa-orientale",
       "nome": "Le Ferrovie della Costa Orientale",
+      "nome_en": "East Coast Railways",
       "ispirato_a": [
         "1830"
       ],
@@ -2014,6 +2051,7 @@
         }
       ],
       "giocatori": "2-6, mappa uguale",
+      "giocatori_en": "2-6, same map",
       "tema_consigliato": "rivoluzione-industriale",
       "prompt_base": "Illustrated background for a railway investment board game: an invented nineteenth century coastal region drawn as an engraved antique map, cream and sage green land, pale blue lakes and ocean, hatched hills and mountain ridges, winding rivers, sober and technical copperplate style, empty. No hexagon grid, no cities, no railways, no spaces, no numbers, no text, no labels, no tracks.",
       "manca": [
@@ -2040,6 +2078,7 @@
     {
       "id": "vallo-dei-due-regni",
       "nome": "Il Vallo dei Due Regni",
+      "nome_en": "The Rampart of the Two Kingdoms",
       "ispirato_a": [
         "7 Wonders Duel"
       ],
@@ -2105,6 +2144,7 @@
         }
       ],
       "giocatori": "2; nulla cambia",
+      "giocatori_en": "2; nothing changes",
       "tema_consigliato": "grecia-mitologia",
       "prompt_base": "Illustrated background for an ancient strategy game strip: a long stone causeway between two fortified ancient cities at opposite ends, bronze inlays, marble and sandstone, warm sunset light, painterly realistic style; empty surface only, no spaces, no numbers, no text, no tracks, no tokens",
       "manca": [
@@ -2131,6 +2171,7 @@
     {
       "id": "isolati-della-metropoli",
       "nome": "Gli Isolati della Metropoli",
+      "nome_en": "Blocks of the Metropolis",
       "ispirato_a": [
         "Acquire"
       ],
@@ -2162,6 +2203,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "2-6, tabellone uguale",
+      "giocatori_en": "2-6, same board",
       "tema_consigliato": "astratto-mosaico",
       "prompt_base": "Illustrated background for a real estate board game: an abstract modern city plan seen from directly above, a regular pattern of empty city blocks separated by thin pale streets, mid-century blueprint mood, soft grey blue and warm beige tones, subtle paper texture, clean and empty. No buildings, no grid labels, no spaces, no numbers, no letters, no text, no tracks.",
       "manca": [
@@ -2187,6 +2229,7 @@
     {
       "id": "villa-delle-nove-stanze",
       "nome": "Villa delle Nove Stanze",
+      "nome_en": "The Nine-Room Villa",
       "ispirato_a": [
         "Cluedo"
       ],
@@ -2246,6 +2289,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "3-6; il tabellone non cambia, cambiano le carte in mano (3-6)",
+      "giocatori_en": "3-6; the board does not change, the cards in hand do (3-6)",
       "tema_consigliato": "rinascimento",
       "prompt_base": "Top-down illustrated floor plan of an elegant invented country mansion from the 1930s: nine rooms around the edges with distinct floors (polished parquet, chequered marble, kitchen tiles, green billiard felt, a glass conservatory with plants), furniture seen from above, warm lamp light, a plain light corridor area between the rooms, a closed central room. No grid, no squares, no numbers, no text, no labels, no people, no tokens.",
       "manca": [
@@ -2272,6 +2316,7 @@
     {
       "id": "concerto-delle-sette-corone",
       "nome": "Concerto delle Sette Corone",
+      "nome_en": "Concert of the Seven Crowns",
       "ispirato_a": [
         "Diplomacy"
       ],
@@ -2329,6 +2374,7 @@
         }
       ],
       "giocatori": "7, una corona a testa; meno giocatori solo con varianti",
+      "giocatori_en": "7, one crown each; fewer players only with variants",
       "tema_consigliato": "rivoluzione-industriale",
       "prompt_base": "Illustrated background for a diplomacy war game: an invented continent seen as an early twentieth century political atlas, irregular coastlines, peninsulas and islands, inland seas, flat muted pastel land, light blue sea with fine engraved waves, aged paper texture, decorative compass rose and empty cartouche. No borders, no regions, no dots, no numbers, no text, no labels, no tracks, no units.",
       "manca": [
@@ -2355,6 +2401,7 @@
     {
       "id": "terre-del-sigillo",
       "nome": "Le Terre del Sigillo",
+      "nome_en": "The Lands of the Seal",
       "ispirato_a": [
         "Duel for Middle-earth"
       ],
@@ -2412,6 +2459,7 @@
         }
       ],
       "giocatori": "2; nulla cambia",
+      "giocatori_en": "2; nothing changes",
       "tema_consigliato": "fantasy-avventura",
       "prompt_base": "Illustrated fantasy map background seen from above: green rolling hills and old forests in the west, misty mountain ranges in the middle, a dark volcanic land with ash plains in the east, rivers and plains, painted storybook style with rich detail and golden light; landscape only, no spaces, no numbers, no text, no tracks, no labels, no borders",
       "manca": [
@@ -2438,6 +2486,7 @@
     {
       "id": "piana-dei-tre-fronti",
       "nome": "La Piana dei Tre Fronti",
+      "nome_en": "The Plain of Three Fronts",
       "ispirato_a": [
         "Memoir '44"
       ],
@@ -2494,6 +2543,7 @@
       "esagoni_righe": 9,
       "due_facce": true,
       "giocatori": "2 o squadre; cambia lo scenario, non il tabellone",
+      "giocatori_en": "2 or teams; the scenario changes, not the board",
       "tema_consigliato": "dieselpunk",
       "prompt_base": "Top-down illustrated background of a mid twentieth century European countryside battlefield: green meadows, hedgerows, a few dirt roads, scattered stone farmhouses, soft muted olive and sand tones, realistic vintage print style, overcast light; terrain only, no spaces, no hex grid, no numbers, no text, no tracks, no units",
       "manca": [
@@ -2520,6 +2570,7 @@
     {
       "id": "quotazioni-della-galleria",
       "nome": "Le Quotazioni della Galleria",
+      "nome_en": "Gallery Prices",
       "ispirato_a": [
         "Modern Art"
       ],
@@ -2555,6 +2606,7 @@
         }
       ],
       "giocatori": "3-5, tabellone uguale",
+      "giocatori_en": "3-5, same board",
       "tema_consigliato": "astratto-mosaico",
       "prompt_base": "Illustrated background for an art auction board game: the clean white wall of a contemporary art gallery, soft spotlights from above, light oak floor at the bottom edge, a few empty thin frames, warm white and soft grey palette, elegant and quiet. No paintings with content, no spaces, no numbers, no text, no labels, no tracks.",
       "manca": [
@@ -2579,6 +2631,7 @@
     {
       "id": "porto-delle-spezie",
       "nome": "Il Porto delle Spezie",
+      "nome_en": "The Spice Harbor",
       "ispirato_a": [
         "Puerto Rico"
       ],
@@ -2658,6 +2711,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "3-5; ruoli e navi cambiano col numero",
+      "giocatori_en": "3-5; roles and ships change with the player count",
       "tema_consigliato": "pirati",
       "prompt_base": "Illustrated background for a tropical trade board game: a sunny colonial harbor seen from above, wooden docks, warehouses with tiled roofs, terraced green fields on the hills, turquoise water with anchored sailing ships at the edges, warm painterly style, calm and empty. No buildings tiles, no spaces, no numbers, no text, no labels, no tracks.",
       "manca": [
@@ -2683,6 +2737,7 @@
     {
       "id": "fiera-degli-alambicchi",
       "nome": "La Fiera degli Alambicchi",
+      "nome_en": "The Alembic Fair",
       "ispirato_a": [
         "The Quacks of Quedlinburg"
       ],
@@ -2741,6 +2796,7 @@
         ]
       },
       "giocatori": "2-4; il tabellone non cambia",
+      "giocatori_en": "2-4; the board does not change",
       "tema_consigliato": "fattoria",
       "prompt_base": "Illustrated top-down background of a medieval town fair square: cobblestones, wooden market stalls with striped awnings, barrels, hanging herbs, colorful smoke rising from copper pots, warm firelight, soft cartoon style; empty surface only, no spaces, no numbers, no text, no tracks, no characters",
       "manca": [
@@ -2766,6 +2822,7 @@
     {
       "id": "terre-dei-sette-colori",
       "nome": "Le Terre dei Sette Colori",
+      "nome_en": "The Lands of Seven Colors",
       "ispirato_a": [
         "Terra Mystica"
       ],
@@ -2831,6 +2888,7 @@
         }
       ],
       "giocatori": "2-5, mappa uguale",
+      "giocatori_en": "2-5, same map",
       "tema_consigliato": "fantasy-avventura",
       "prompt_base": "Illustrated background for a fantasy land building board game: an invented magical land seen from above as a painted atlas, patches of golden desert, brown plains, dark swamps, blue lakes, green forests, grey mountains and red wastelands, a winding light blue river crossing the land, soft painterly style, readable and empty. No hexagons, no buildings, no spaces, no numbers, no text, no labels, no tracks.",
       "manca": [
@@ -2858,6 +2916,7 @@
     {
       "id": "scalata-del-serraglio",
       "nome": "La Scalata del Serraglio",
+      "nome_en": "Climb of the Menagerie",
       "ispirato_a": [
         "Zoo Vadis"
       ],
@@ -2907,6 +2966,7 @@
       ],
       "tracciati_bordo": [],
       "giocatori": "3-7; secondo tabellone per 6-7 (non verificato)",
+      "giocatori_en": "3-7; second board for 6-7 (not verified)",
       "tema_consigliato": "natura-selvatica",
       "prompt_base": "Illustrated background for a negotiation board game set in a zoo: a cheerful zoo seen from above, grassy areas, a turquoise pond, palm trees, bushes and rocks, light winding footpaths climbing toward a grand stage area at the top, vivid flat cartoon colors, joyful and empty. No enclosures with animals, no spaces, no numbers, no text, no signs, no labels, no tracks.",
       "manca": [

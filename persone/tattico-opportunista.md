@@ -1,5 +1,5 @@
 ---
-nome: Tattico opportunista
+nome: Opportunistic tactician
 eta: 20-45
 esperienza: alta
 forza: 0.75
@@ -11,7 +11,7 @@ errori_regole: 0.03
 secondi_per_mossa: 50
 ---
 
-# Tattico opportunista
+# Opportunistic tactician
 
-- Stile: non pianifica, coglie l'occasione migliore del momento, sfrutta gli errori altrui.
-- Cosa segnala nel report: turni in cui non c'è nessuna buona occasione, mosse sempre ovvie.
+- Style: does not plan, takes the best chance of the moment, exploits others' mistakes.
+- What they flag in the report: turns with no good opportunity, moves that are always obvious.

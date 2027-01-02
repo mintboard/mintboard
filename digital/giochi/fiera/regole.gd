@@ -10,9 +10,9 @@ const ROUND := 6
 
 func info() -> Dictionary:
 	return {
-		"nome": "La fiera", "giocatori": {"min": 2, "max": 4},
-		"descrizione": "Chi tiene il segnalino sceglie per primo; poi il segnalino passa a sinistra.",
-		"regole_brevi": "Dal primo giocatore, in senso orario, ognuno prende una merce dal banco.\nL'ultima si scarta, poi il segnalino passa a sinistra.\nDopo 6 round: punti delle merci, più 3 per ogni terna stoffa, spezie e vetro.",
+		"nome_en": "The Fair", "nome": "La fiera", "giocatori": {"min": 2, "max": 4},
+		"descrizione_en": "Whoever holds the marker chooses first; then the marker passes to the left.", "descrizione": "Chi tiene il segnalino sceglie per primo; poi il segnalino passa a sinistra.",
+		"regole_brevi_en": "Starting from the first player, clockwise, everyone takes one item from the stall.\nThe last one is discarded, then the marker passes to the left.\nAfter 6 rounds: points of the goods, plus 3 for each set of cloth, spices and glass.", "regole_brevi": "Dal primo giocatore, in senso orario, ognuno prende una merce dal banco.\nL'ultima si scarta, poi il segnalino passa a sinistra.\nDopo 6 round: punti delle merci, più 3 per ogni terna stoffa, spezie e vetro.",
 	}
 
 func setup(giocatori: Array, rng: RandomNumberGenerator) -> Dictionary:
@@ -97,3 +97,25 @@ func vista(s: Dictionary, _g: int) -> Dictionary:
 	for g in s.giocatori.size():
 		v.plance.append({"carte": s.prese[g], "punti": pt[g], "vuota": "Nessuna merce"})
 	return v
+
+func inglese() -> Dictionary:
+	return {
+		"La fiera": "The Fair",
+		"vale %d": "worth %d",
+		"Prendi %s": "Take %s",
+		"%s prende %s": "%s takes %s",
+		"La fiera chiude: si contano le merci.": "The fair closes: goods are counted.",
+		"prendi una merce dal banco": "take an item from the stall",
+		"Nessuna merce": "No goods",
+		"Round": "Round",
+		"Il banco": "The stall",
+		"stoffa %d": "cloth %d",
+		"spezie %d": "spices %d",
+		"vetro %d": "glass %d",
+		"Stoffa %d": "Cloth %d",
+		"Spezie %d": "Spices %d",
+		"Vetro %d": "Glass %d",
+		"stoffa": "cloth",
+		"spezie": "spices",
+		"vetro": "glass",
+	}
